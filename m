@@ -2,105 +2,170 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7E8606A31C
-	for <linux-nvme@archiver.kernel.org>; Mon, 30 Nov 2026 04:46:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F65606A31C
+	for <linux-nvme@archiver.kernel.org>; Mon, 30 Nov 2026 05:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BbI5XWfd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6dAxW8w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dW/5h2Y8;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ztVaFm3U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cdo7G4eucszFcB0i3Ll6KlvpBVsLrnpvZ3sv0wBd2hU=; b=BbI5XWfd4EG5l6GnSvPG+IePFF
-	Ah6NaN1QEnWDmh0zbWm0Ego0xsWAWgpeQCH8uj6Qg9vusZuXnEsI9yvnPaObGOySE3u9c/mxprptH
-	TsWX+sJoCtoqTbEEhjTaA2iNSHLuvuAlRw49bnQcRFpBNS/0B8lE+9exkj5BdtFlTALEZI7eMYQEL
-	cgdj9lVx5jeKaFSE7P76lJFsGwV6cdYYhUhAGctd59Q+n9RvTVEyJ4W9V5mQ27kL2DXqbiGPtQwqD
-	WpVH5/zLXotvvTXaQROtUSrQ2HBJ0A4/Py6XGyUPPbefMuD6wONY8/wZa1NuG/cTwtBIjQRZQl/Sw
-	493PT4yA==;
+	bh=InFw9UrHf154I8sJn+zyovCN+8fZW/KRWPL9D90xIcg=; b=dW/5h2Y8vPsabnefabIhGCCywR
+	8iQ5dCYVpqidghUwE0ggl9yF8e+tXEeEQmV8ZX3Ph1/IJ31YE5j7R0pK8DWcnG8zaiesZJ1INJeV6
+	FbQEZpWZx9HfYyXTyJUuPocTQjMi0rxaLoj1SH7ncrMTAKUvcFuRGW9PpI5uHblRfr1QCmOHeRHKi
+	In0C6zzU1j98/65A/4EooxhodAsEStxH262AYFUc+eXcOKhqN5WMsqq7rivzOSNYySnD+GSrKFP6M
+	B+h9/lHTmxuofLUEfcIGg5HISsOziKKzOwpFOQ30wQH0KTtL7uWG19YUpR+ylwmV9IRyaq1MKTacf
+	kc1M8e5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtH6-00000003DkU-2UJa;
-	Mon, 30 Nov 2026 04:46:00 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXtZK-00000003F3t-2QUc;
+	Mon, 30 Nov 2026 05:04:50 +0000
+Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtH5-00000003DkM-3sOc
+	id 1xWwG9-0000000GIfA-0J2A
 	for linux-nvme@lists.infradead.org;
-	Mon, 30 Nov 2026 04:46:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0823260E90;
-	Mon, 30 Nov 2026 04:45:59 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796013958;
-	b=Wh/2KR9TnX0rb/B6Mz9JSuyXQF8uO5FrRApGCf2a1wioiqBGugBGf9fQTlgaGX7GPNVO
-	 kYfxFna065+7p/xL6ylHfclLg9vyKEo3fn+Rt5FiPp2p7b0AVn1CEIGKxkdncfzXfTgCF
-	 FE5CvdorYgjEwpXq4+CCNS3ULrgJJpKgUMHcAAhnTQ7yxXwP2NRfSxjTfhw3651dijrGQ
-	 XCxoLss+LD8WZiCYGzNOlvnywIRq/0ELl/IbMkxkAEU0M7YkoI6nogynRKPNgyvKo9ktk
-	 CsccbCrybs1Y6y7mq3DiRqHMP/HwMtsf1lUM8nLyk8nJP0ygehvp9DY3U6wDI+eFUig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796013958;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cdo7G4eucszFcB0i3Ll6KlvpBVsLrnpvZ3sv0wBd2hU=;
-	b=C8RdGEb4eCqdC1RA4QrbDD85Qin5hjoEA48lnVdNzdqZIZfhZzhb4w4w9Ffr0V/+iNy6
-	 dRH6zsjGXSRStdp/aBvRiaUMG79yySu8xcgvYjXVLObwFWNYzC7hwt2tJyQiVeuNjl2Ah
-	 ESdNMarDOrlgwn83U2aEkQVHFe99PDIFLU6YJ0ke6/GgECKFv9zgqEygxrViUGrWeqLNi
-	 4f8gUnKNyZx1UjWH7BLIWFZYuMPBHXPlHCafXsX7KXMYRqWE7uUvTF4KybI3KNoM3Wyvb
-	 +R4m9QeLdLWZ6oE3ls7IM2MeKKgq90d9DqNmYmRHJG12gARPAh6MSoVhag45CfrINqA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06ED61F000C1;
-	Mon, 30 Nov 2026 04:45:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796013958;
-	bh=cdo7G4eucszFcB0i3Ll6KlvpBVsLrnpvZ3sv0wBd2hU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=a6dAxW8wdTFxsiI7CmYLuzr1fBkVGvlK8Ve0HQ5CNtpiMxAXfZq+tUo5dF5KlPIVd
-	 NfKkfpAgFGW/j0mQYqho+Fock3buSItjn0xpPGqNW2j6osfoxLCjQoHxQhjbjnaKur
-	 DN3lltFDJrn0GTxWfCIHTWZKRxaveZME9qDQVRFDqves/7jnsscaQxxNFK/LRTGv2s
-	 j5G4Op9y/6/9oBFIGLlUNtvr5oHKjTmnGFUGGp8nuvY2S4Yl2J25P/pGGu1h60VNCK
-	 F3bMDpnm9gCzVAbwOixKYkpVqVNiOVa7Qe8cfW9ocYQhJQ9IPeovDcQQVJ2p3RhkR7
-	 WGD2HP2nPW19A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7C7484E69B;
-	Mon, 30 Nov 2026 04:45:55 +0000 (UTC)
-From: Moncef Mechri via B4 Relay <devnull+moncef.mechri.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 01:45:50 -0300
-Subject: [PATCH] nvme-pci: Exclude Intel 760p on Dell XPS 13 7390 from
- simple suspend
+	Fri, 27 Nov 2026 13:45:06 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=F5g7mDTe9Q54VJo9cUP8Yz2gIiEMpJxMGERhAPybf6ZtD3Lu38eC31UoKXyjwE75neWcajmk1lmW1UKYizPfK8UJx6XEvqCp02CTFQpmutE5UvaNxQ/YzdrPnBA07hL92erKT1SmaC1SbXALRoDu/bQw4Tcfil8W8F/VDPeMJbYOvF4egJWadMHNB1LRN7M9c3RaKCZEb2Ep7C6U/WhNAm8hdL0sI4Q1WGYQAOTl5YqL5grljvo/7ObOYq4AxyPVPaB8Uc+8gExBmsbMG7yR1YEkGLDINbND8XE7UkZzFUFkpdjEBQskPNaZtystDr68ItFjto5/oDH0CcOUc/NaxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=InFw9UrHf154I8sJn+zyovCN+8fZW/KRWPL9D90xIcg=;
+ b=CHAxM4coZ+ldsQ9Y7D7FbCgYZkP0MwXcqqr5iTWaXeqhJ1rMl1P4ri9CrvhfsHFNip0jUM1rTzfl707x4Nw5yeNqRgJdCAsEenroh0nqN+ConMKu0Ge2ec47+aEnXIwhRwbwOOIz7HhkP7y7W0OsLNcUbP6gPhGz0fvj79WfN6Xmvc6RVG7k8Hnq97qr9s0rB/4D4vTPHq/V8fypXTxB1gE1T4ftP6w0DN9KkDbiWoETno3v8Oi5AQuW9kj0u55ztcSwMCSn0nUc1PszF7FJu8Z4hGeefHCMh+LLmsefyLMQX96Z9FAdbINfs5pVyAbPJRxBpQcNSAp2d8PznZ4pVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=InFw9UrHf154I8sJn+zyovCN+8fZW/KRWPL9D90xIcg=;
+ b=ztVaFm3UcgLwMuPXRkQjeejIDdXDxQwsPqf1sQ0jf4OZweV+nrBnfa2qgstHZLwbg2Fg1nuO2k/k8/kMOS7fCvpYKntmN5cOTQgrWeInzs7aoa5j1kEqihbS+geeqC3H+hVTQL0i5s9tAeEi/Xl1klzH8YoTifEVCIacxsYAk9M=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by MW4PR12MB5625.namprd12.prod.outlook.com (2603:10b6:303:168::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Fri, 27 Nov
+ 2026 13:44:57 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Fri, 27 Nov 2026
+ 13:44:56 +0000
+Message-ID: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+Date: Fri, 27 Nov 2026 14:44:46 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Dave Airlie <airlied@gmail.com>, Alistair Popple <apopple@nvidia.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+ Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
+ jhubbard@nvidia.com, chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+References: <20261120-dma_mapping_type_v4-v3-0-c0183a409bdf@nvidia.com>
+ <20261120-dma_mapping_type_v4-v3-3-c0183a409bdf@nvidia.com>
+ <ad46d60a-189d-4dd5-9ad8-ecfd3c90f9d9@amd.com>
+ <20261123165716.GM179082@ziepe.ca>
+ <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com>
+ <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261127125753.GS246011@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BLAP220CA0011.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:208:32c::16) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQ6CMBAF0KtM/ppJOkXQ9irEheJUJ8YKbSAkh
- Lub+A7wdlQtphWRdhRdrdo3I5I0hPF1y09leyASvPO9iA+c14/yNlVp+dwGx/Ni5c2dS0Evp3Q
- fk6AhTEWTbf93uB7HD3fW591nAAAA
-X-Change-ID: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Moncef Mechri <moncef.mechri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796013954; l=3344;
- i=moncef.mechri@gmail.com; s=20261130; h=from:subject:message-id;
- bh=sdKtVNZkWEu4rGm4ke+P5wWTYnEZfzhWu7elone5xcE=;
- b=OcBRJHpxdGwCU9qVQIGsijb+4PgGWpYkWJBpXZpKY8XyFiCoKaRt+CBPzaaVJ5Kw5NPUCME9X
- hA9cnM55ZVOCaADanLAXFuMqSrLDyrlpUgUqrr5cjWRjWEzyCEhYKHq
-X-Developer-Key: i=moncef.mechri@gmail.com; a=ed25519;
- pk=JBiV0QQIDgdWrPavu3mnOMkgdVrKnei/lJ8j9BxANVM=
-X-Endpoint-Received: by B4 Relay for moncef.mechri@gmail.com/20261130 with
- auth_id=1692
-X-Original-From: Moncef Mechri <moncef.mechri@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|MW4PR12MB5625:EE_
+X-MS-Office365-Filtering-Correlation-Id: d92c2e9f-b456-41b3-176c-08df4c8c9f98
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|261028144727099003|261102130727099003|261102123227099003|261021135927099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|4143699003|11063799006|56012099006|10067099003|22082099003|18002099003|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info: sMwH5oCGXSW3jaJccl+mWHwagaSg6j3HRWx1ppqY575jg57WtkUlFU77KU5YDPUqyWKL9+de30JlvPNRouRjxH3cBiDjnMeoesCidVo9VOgYHkHUOwI81q4exRcIyB1nKBBYYspPhGTqgKThTzcQnBIuos5lKTq2OjLEQEaxsQiXhh3dZvYjGNYFaWuEtFFJ+ExZVEHTakfvi9fZ7+LdmLM2x4+/1yXqx1e9Pd54n+ZnN5IBEZY2OCuxKr8oWatR1+8423C6WbKa6I63xpXzTYcUCSNa3DhD6jnvFvUcic0hDdzXXSgRmiMV8v4KQYV40f4mtZBRf/vXVNbDrVrZ0I8W/xIikhOHpoCtNLvXE5IitdUovYpzM/6qpbUEVPBHondpBNsnR2PxlLhcgcMbQC+md+SYS1lJvSKJNVho7mmbVr8fks5wmtf9F4CwIQ9f5ksLf1vqWOlJWs2WgB9Rw6JNYsSqCUAFvFDi/i2bfNkJcSqYKvw2nZQpo8erq1GJcG2+nFN76clmJ23PvCmX5EqzQbisOuJnDXu3dDT3NX/DAte5Y6gNmXeTlE/G2IsfI9JBDORjPaNdetJ3RYva+7PG1yiIZqfytdDDhPWg6h0bWkk9sJCo0a2Gf/B9elZ48x44t/wJ/YO1okfgevL5Ov0lp5dWT9xP/4cdrLfSOSM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(261028144727099003)(261102130727099003)(261102123227099003)(261021135927099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(4143699003)(11063799006)(56012099006)(10067099003)(22082099003)(18002099003)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NnZTQ0plZ1hVcHNIM3Q4bXplUS9jNGdFYjA4WjZKVUluS29LVXpmVHIrd08x?=
+ =?utf-8?B?d0Q1cGtrVFQ3ZVFYRW9hZzJwL1hkZGlUdHd4MDRkbHEzaDlpMTIzVEVOM2Zs?=
+ =?utf-8?B?c1YzbVUrd2R3R2NGUXJoSm8xMHVHMFJPa0E1aU5yQkFOejQybFF1VWJJa29t?=
+ =?utf-8?B?dkNqNFZ6cnlPT2t4NGl5R3l0Qks0ZCtzZ1lBc2ZMQ1dESlorYjByaWhleWdM?=
+ =?utf-8?B?M2phV0tiZUs3aFZaVEtPRytwUFRhU2dBd2RNblQ4RDNKL1lHSHpDZUJpUTE1?=
+ =?utf-8?B?S1BseWFIKzMzcVRMbVhic2J3UXNRaExqV2J6WStUb1NvSjQzVGlCK2tTc3Er?=
+ =?utf-8?B?T1NzazJTbDEwUUhlQVhpR2JmV29HZHQvMEFoWHZoaEMwdU52M0tocDVYeXlq?=
+ =?utf-8?B?SGlsRVlPS1hSWmY4MnVQZ3VzNmVldS9uMzNzK2xvZVdOeUs5emI0cnBOVmRP?=
+ =?utf-8?B?NFhhdndKUlpBQnVGYWZ4bGFzU0xyWHJydHZla053MExWbGJvQnBpTUNQU2k1?=
+ =?utf-8?B?NWdkc1R2b3MzcU1hOHUzZTdnMmNNYk9jcEZUdVpvdGRHbmxtN2QwMGkxay8w?=
+ =?utf-8?B?NVNiYUo3QVhDTnRuRnVBZXdja3RxSFF3WFB6UzFaRU80YSsvaEdoZXV5Umtp?=
+ =?utf-8?B?V3dyL1owUU1yRjd1MHlHdTF4ZTlqZDIwUmFOdzk3ZGhHUmlES2QvRDcxNUVj?=
+ =?utf-8?B?bmlqL21lazhFaWxWZ2JDQnh6SXJIUkhIR3R1djhoKzUzcVRYaUh6ckp5MW5o?=
+ =?utf-8?B?S3NZS1g2Rm9sNFJlaGtIcEEyT0ZVRFBjVlhZVDVHamU1SzhQSHhBa2NKamtj?=
+ =?utf-8?B?L3NiRk5IK2txdnA3K0N3cm5zN0lOeXNiWXlGbytQS1VYa2draGlqZ010RWE0?=
+ =?utf-8?B?VVpJK3dqNEdCVGJKK2h6MG9iRE5taXNsWFN3WkFFTDVJOGJZUHhDblZnR1lX?=
+ =?utf-8?B?bEh6Mzc3M2hmbnFPT0F3TytsWEw4a0YrUEdoUVJNUVNNOFhkZS9VSHdPL2M5?=
+ =?utf-8?B?RzNlMVBXQ0htSkNEQi82QWUwMGhpcXFqc3Jxb0poTFBOdytUQjBHd2JDaktE?=
+ =?utf-8?B?M0I5TUFIM1BFTjdnajN4NmNsamhNWUsyQ0dKSzgwblF4bGU5dmYzOHJUU1ZI?=
+ =?utf-8?B?aTFUc09heExubUNYOVpjbnFIQlpoTnVpTTVWZUxFQ2ZkNFE2TVI3czFjZ1BR?=
+ =?utf-8?B?eGtUN2g0RHZ2bTQrUkZWUHpXRVZFeHpFNytGK2Zwb0s4UjdzVTIwNWpqd3pQ?=
+ =?utf-8?B?NXJxTWlCWm90M01JVTdiOUQxbmdEL3BmeXBFSDZib2luWFo1OGIxQTZoaGph?=
+ =?utf-8?B?T0Z0MDFzSTRvL0p3Uy9YeHFubUFEWGhTWWR4eVlycHJ4c09XNTh1RWt6ZVlq?=
+ =?utf-8?B?TnNkMGk3bUFsbVBjcXg5VHlHdkVYZEZ5OXJNVmpNRlBBZEZMckpEWVlVeTNt?=
+ =?utf-8?B?dU9BNmp5RExGVnNYQ01VODl0K2RpR3pGWjl2N3VmbnBydkVJeW8xTVpYK0xu?=
+ =?utf-8?B?Z2RFU1M3VWhPTWlsS2wydDFwTTMvVDFsbm5WSXdoeXVIZ1h1eTRlNUxoTE8v?=
+ =?utf-8?B?ZnJEUUMwdVBrQkdkSmlJcTlEd1ZkM2s1c3BvTkgrdzFHVk9WVG1XWE41cXZ3?=
+ =?utf-8?B?eld5S2pSQnlhaG1JNzg3K1pEbGJFS0JuWHMyY3UvQjNVZnRXTFVTaXN4UHZJ?=
+ =?utf-8?B?YlV4bEJKQ21CVzZ2ekNQQ01rMXR6d3lSSzdkR013TGljWDZxekJlWUlWSzlo?=
+ =?utf-8?B?OFBTSS8rVVFzeGZaeS9KeHo3Z1BIY2VOMlNSczNHZE81Y2doZG5IUkllZHk1?=
+ =?utf-8?B?TmMzalFBN2F1L0ZtamIrSFljVC9mc3FGaGpyWHFwSnBPdDBoNWlFWWpFbWVi?=
+ =?utf-8?B?NDFHallqb2VRclUwLzU3RkNBcXJOT1VPWDdsSVpyaXBGdDI5ZnF1ZDYwdWRV?=
+ =?utf-8?B?ODlJMHN5djZYeGE5M3g2K1hmZ0ZEK25aQWx6dnk4L3hBeDRsRDFHTzZiZFZi?=
+ =?utf-8?B?RWZjeUNCWnNXcEluOEFxbXpXTU1vdTJ3SDBLMXNLN0M4Rlh4U0k5Z2RKaHlp?=
+ =?utf-8?B?aHpLVk01L2lPU0ExMWR3V0xZMlAvcURQbW5JYXE3WnpHSFE2RytzUWEyeWZ5?=
+ =?utf-8?B?ZHcyZ1ZKYUZmVVdxSUJjWGVnRnRaNFBkYUFlN1hBbVdua1pLcHpiVndMeUc1?=
+ =?utf-8?B?eGMvNnRtM0YwSktra1NELzV5UXEvZmtFK3owRVQrMXpvcE5DT01JTUNobEUy?=
+ =?utf-8?B?azBVQTdIczlCYjhLb09ieFdWZjRvSTBHaWJ1N2VtejJNTk5UeHJ4ck5XbS9W?=
+ =?utf-8?Q?FJvK3QUoumGB56BX9J?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d92c2e9f-b456-41b3-176c-08df4c8c9f98
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Nov 2026 13:44:56.8183
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dkYgQ+qjs3pQ1PKzW4whenm0xDv0qTAbMYkK2G0k91C83ME/axC1+i8IY5tTnSzZ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5625
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261127_054505_281372_693CD6B4 
+X-CRM114-Status: GOOD (  32.86  )
+X-Spam-Score: -2.1 (--)
+X-Mailman-Approved-At: Sun, 29 Nov 2026 21:04:48 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,95 +175,102 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: moncef.mechri@gmail.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Moncef Mechri <moncef.mechri@gmail.com>
+On 11/27/26 13:57, Jason Gunthorpe wrote:
+> On Fri, Nov 27, 2026 at 09:04:15AM +0100, Christian König wrote:
+> 
+>> If we somehow prevent the CPU physical address from being casted to
+>> a struct page and/or used with vmf_insert_pfn/page/dma_map_page
+>> etc.. then there is not much of a problem with passing around
+>> physical addresses.
+> 
+> I already offered that in v1 of the series using limits on
+> EXPORT_SYMBOL and you NAK'd it too.
 
-The Dell XPS 13 7390 (Comet Lake) firmware sets StorageD3Enable for
-the NVMe drive, so the driver applies NVME_QUIRK_SIMPLE_SUSPEND and
-puts the drive into D3hot during s2idle. With an Intel 760p/Pro 7600p
-(8086:f1a6) in D3hot, the PCH never enters S0ix: the package is in C10
-for nearly all of the suspend, but the SLP_S0 residency counter does
-not move. With intel_pmc_core.warn_on_s0ix_failures=1, a resume from
-such a suspend logs, for example:
+Yes, because I think that this is not sufficient to prevent importers from doing nasty things.
 
-  intel_pmc_core INT33A1:00: CPU did not enter SLP_S0!!! (S0ix cnt=0)
+>>> If we need to shared object backings and have clearly typed and
+>>> negotiated on what the backing contains then we should allow it.
+>>> However I mostly agree on the mapping thing, I'd want drivers to
+>>> negotiate and natively support whatever backings they can rather than
+>>> having an intermediate trying to handle the conversions Not saying the
+>>
+>> Yes, exactly that's my concern as well. We need to avoid this middle
+>> layer trap.
+> 
+> You avoid middle layers by having reasonable subsystem helpers for
+> things to use to build their stuff, especially to encapsulate common
+> patterns. These helpers are part of the subsystem, or in a related
+> subysstem helper library.
+> 
+> In Linux terms middle layer almost always means something wrapping a
+> function pointer callback into a driver and enforcing specific actions
+> on top of that. The recommended counter is to have the driver perform
+> the actions with helpers and not wrapper the ops. It particularly came
+> from the block world where they stuck something like SCSI after the
+> block ops but before the driver.
+> 
+> It is hard to see that DMABUF is anywhere close to a middle layer.
+> 
+> This is also why we don't understand your remarks about
+> dma_buf_phys_vec_to_sgt(). Of course it belongs in dmabuf, it produces
+> the dmabuf spec'd mangled scatterlist that only dmabuf uses. Where
+> else would you put this code?
 
-and the SLP_S0 debug status shows, among others, PCIE_LOW_POWER,
-USB2_SUS_GATED and MPHY_CORE_GATED as not met. Over several overnight
-suspends, the battery charge dropped by 1.5-1.6 percentage points per
-hour, roughly 0.8 W based on the battery's design capacity.
+No, that doesn't even remotely belong to DMA-buf.
 
-The platform does reach S0ix in runtime idle with the display off,
-with the drive in D0. Keeping the drive in D0 during s2idle, so that
-the driver sets an NVMe power state instead, restores S0ix:
+What could be done inside DMA-buf is converting dma-addr[] and SGT. Because we need that for backward compatibility.
 
-  - nvme.noacpi=1: 556.8 s of S0ix in a 596.7 s suspend
-  - this patch, all devices enabled in the BIOS: 556.5 s of S0ix in a
-    596.5 s suspend
+But creating the DMA addresses from the physical addresses is low level DMA API and is not a task the DMA-buf framework should fulfill.
 
-In both cases about 40 s of the suspend is spent outside S0ix. Over a
-20,995 s (5.8-hour) suspend with this patch, the battery charge dropped
-by 153 mAh, about 0.38 percentage points of the design capacity per
-hour, or roughly 0.2 W.
+Again: DMA-buf is just the utility which allows importers and exporters to exchange information how to access a buffer.
 
-Add this drive and laptop to the combinations that ignore
-StorageD3Enable, as is already done for some Kingston and Samsung
-drives. The XPS 13 7390 also shipped with other SSDs, which were not
-tested, so the quirk is limited to this drive.
+>>> code doing the conversions can't be a helper, bit it shouldn't ever be
+>>> autoamtic or outside driver control.
+> 
+> I think you do want it automatic, if an exporter is new and makes,
+> say, a dma_addr_t[] and the importer is old and wants a sgt, why
+> should we be open coding anything in every driver to deal with this?
 
-Tested on a Dell XPS 13 7390 (i7-10710U, BIOS 1.29.0) with an Intel
-SSDPEMKF512G8 (firmware 7002), on 7.3.6 with this change applied.
+We shouldn't. That is not what I'm suggesting.
 
-The analysis that led to this change, the patch and this changelog were
-produced with the help of an AI coding assistant (Claude, by Anthropic),
-working from intel_pmc_core debug output, suspend traces and battery
-measurements collected on the affected laptop. OpenAI Codex reviewed
-the analysis and the patch.
+> You can argue if it is automatic because the driver called a very
+> general helper or automatic because the helper is wrapping a callback,
+> but that should be a fairly minor quibble not a huge thread full of
+> NAKs.
+> 
+> Ultimately DMABUF has a fairly simple flow:
+>  1) Allow importer/exporter to negotiate what kind of interconnect
+>     they want to use (PCI, ualink, etc)
+>  2) Give the exporter enough information about the interconect path to
+>     make a placement decision
+>  3) Describe the exporter's buffer so any mappings/translation/etc can
+>     be setup for the importer
+>  4) Program the importers HW.
+> 
+> Many of these have very common patterns, like PCI GPUs always make the
+> same kind of VRAM placement decision in #2 based on P2P support.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
----
- drivers/nvme/host/pci.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 076603df0..1bb88898b 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -3874,6 +3874,16 @@ static unsigned long check_vendor_combination_bug(struct pci_dev *pdev)
- 		    dmi_match(DMI_BOARD_NAME, "PH4PRX1_PH6PRX1") ||
- 		    dmi_match(DMI_BOARD_NAME, "PH6PG01_PH6PG71"))
- 			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
-+	} else if (pdev->vendor == 0x8086 && pdev->device == 0xf1a6) {
-+		/*
-+		 * Exclude Intel 760p/Pro 7600p from NVME_QUIRK_SIMPLE_SUSPEND
-+		 * on the Dell XPS 13 7390. With the drive in D3hot the PCH
-+		 * never enters S0ix in s2idle sleep, which more than doubles
-+		 * the battery drain while suspended.
-+		 */
-+		if (dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
-+		    dmi_match(DMI_PRODUCT_NAME, "XPS 13 7390"))
-+			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
- 	}
- 
- 	/*
+> This should all be in helpers under the dmabuf umbrella and not open coded.
 
----
-base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
-change-id: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
+Well I completely agree that this shouldn't be open coded in drivers, but it also doesn't belong into DMA-buf.
 
-Best regards,
--- 
-Moncef Mechri <moncef.mechri@gmail.com>
+DMA-buf is just the utility which allows you to communicate the parameters and the result of the mapping/translation back and forth between importer and exporter.
 
+DMA-buf is not and should not be involved in creating the actually mapping, that is the job of a low level DMA API.
+
+Christian.
+
+> 
+> Jason
 
 
