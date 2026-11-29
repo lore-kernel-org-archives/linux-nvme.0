@@ -2,59 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91FB606A323
-	for <linux-nvme@archiver.kernel.org>; Sun, 29 Nov 2026 03:46:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6DD606A32C
+	for <linux-nvme@archiver.kernel.org>; Sun, 29 Nov 2026 13:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DiEyHIdp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JomGSGvH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=II+Flmc4;
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pfX5zRaG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fb+SvNk76Ov7V8SPevZLM8g4lTRAFyNCO4CSrPYQFbA=; b=DiEyHIdpz53QnESZNQcQ2ItRdv
-	TpNRyIlwYOpDWUSNlzNhazVvtr/hXdRwZPl7CjZmYsi1yaUnVyhBYiM6vaZi1KBFXay1HBfk8EgIQ
-	GkLEB0CpEr68e4wgwNb9yFI2DUJg/MMNIugQPmg3s5GoQ/ocq0OoYAP99wZlesxvwkbczyLrPUc5+
-	RwQrght5JFnXCN4QlxtjzX6v7vMoQx7Za5zbiKsv5pwSIKHLhKYpsFGjVuhdL6kNs5DcuxWyVU7p6
-	3/YrqS6KE1rPUNyX8rKfQ1Y0K016nYesydrCt3u1+6BeTiO1A4eQtHXHDn2LcoB00kA6gUCH6mueD
-	AAu4VTow==;
+	bh=R5nG14+6f2ve1ylb9aa90Is38RsPYCvddeKou6i0xjY=; b=II+Flmc4hDP+dVX+buc/JG/2wO
+	lVYf2NiSGqbk+/SxsaskIutSqjQ6lma1/mbMcwpOtciXsTkX5/TjEf6IXXirDMyJp40kkdsjuOjWA
+	X1jlbm/k/1PpeTDz6ZVCCqO3aFM+CuIBhnAWFdGYXnC7pp99s7XUj3wSaot3XDgq+QIm8uTtF8WXk
+	YO6AJX/0OAgcjbowBPOXVDf9Xoupexgj7TjtbwCjFjr1BDEojpbAmeRu9zdYO8bhuaJep8YHt3GIY
+	5qZvk49pJZqW4TuNIbWLvsnjCn3rwHyjZVIFIwLLyGd/G2gXGsW5cPrjb4jMn7YXWLd0VSJl+I1jo
+	qQwRiqPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXVrl-00000001YJe-0QCv;
-	Sun, 29 Nov 2026 03:46:17 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXfKz-000000024vf-3fPr;
+	Sun, 29 Nov 2026 13:53:05 +0000
+Received: from mail-qk1-x72a.google.com ([2607:f8b0:4864:20::72a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXVri-00000001YJY-3tYd
+	id 1xXfKo-000000024uu-0Hnj
 	for linux-nvme@lists.infradead.org;
-	Sun, 29 Nov 2026 03:46:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0E11A602A8;
-	Sun, 29 Nov 2026 03:46:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A41DF1F000C1;
-	Sun, 29 Nov 2026 03:46:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795923973;
-	bh=fb+SvNk76Ov7V8SPevZLM8g4lTRAFyNCO4CSrPYQFbA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JomGSGvHTphB3CcL8T/kfpVvSeHdLlblT7z3ncLo2/J6g61uCbbmhAegpvbwPx5s2
-	 TxdFV51qZoaIyYZU0FZXzguM3ve4gG6+aWsuyHsA9DZdXx04Aoc/O34lGxBEA6wyxB
-	 uzUKzxXcI/RJ+MaUi0yOfoeNoaf+gTKjq1Mv/jkKTwHSpPx58dI3rZM3zh72eoe3mD
-	 8O5uk8Qn/+5GJuFv90ULp7mTvn+otondj8s9tSKLUL57dl/XbdAXpBaDWZ65TwHB2Q
-	 uvpPXmSw2Vr0As7nvBTJMuu8KPupd5MYEAwpfTgBONeWJMgwY7Fj0L+HXelq+hcGjz
-	 k2ZV7qL1rYFCQ==
-Message-ID: <sashiko-outbox-239302@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvme-tcp: drop the queue's reference to a timed-out
- request
-To: "Yehyeong Lee" <yhlee@isslab.korea.ac.kr>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261129031537.1993449-1-yhlee@isslab.korea.ac.kr>
-References: <20261129031537.1993449-1-yhlee@isslab.korea.ac.kr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 03:46:13 +0000
+	Sun, 29 Nov 2026 13:52:55 +0000
+Received: by mail-qk1-x72a.google.com with SMTP id af79cd13be357-94961d90b79so973797685a.3
+        for <linux-nvme@lists.infradead.org>; Sun, 29 Nov 2026 05:52:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795960372; x=1796565172; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R5nG14+6f2ve1ylb9aa90Is38RsPYCvddeKou6i0xjY=;
+        b=pfX5zRaGgQeODDgbEtSTJ5ljs5K32qjVjIHFS1HSApwdSJalVW0j8/T0oMGWXLgwgU
+         AMcOjQ5XZiM+oeQrRF7YtHZDJ7uSDdc9s1J/NPRtekElx9OB4l3lrVapGvVoJ/zrVDGk
+         Hx4movceUvqpaXVS7XfXxLGfbFMoDyZOxEXJ3WcXDt2GCRTamP5cqxx6HXch0Ee+ks56
+         gELZBDsFo47P7T/RAmowQarAaY9sQjMKx5pCxt5381fN2LBP/iXoZlEPUFKs9P+cJoXP
+         eFYvdnsH9K85FCmiTZUlXCUvRU0Nt8GhZslxlixhYZ1glNkNSa6enyxu4ihFlKY7D5wF
+         F8Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795960372; x=1796565172;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R5nG14+6f2ve1ylb9aa90Is38RsPYCvddeKou6i0xjY=;
+        b=mtIlrKmo1/oCihQ5whEhGVA9yld7ltB3bqJjSjL2nEwsNL+PKTazZeC6QoPyjQbo6W
+         y64WAzv2Gdd2iHpN+duFbLXCs4MdVrAXWxwXCwp21nvrt0Wu9AcLjMLfhEWXvYvBRuyP
+         NwADFKZdJXJBM3nMqXr/Th7naLoyLofa2d7lWpitrQiFfAVZ+kqYNUxbKuSD+pneC3Bu
+         C5rnXii47Tv0/22vB2wAdY57CjUexSD7ECyNV7ifXMVxNm2U5jCcfmyhjlCIvrD82/wD
+         +lSQpjjmYOQdxQAQn/43D0Bc9+gdyS1c2s9zOuRnnznJXc1JwQCdCq2B9ZixP8FVngtO
+         /NRg==
+X-Forwarded-Encrypted: i=1; AL+hErGtvTEOGfh7ZeR9yoajwmuG+1CRRI/sKuu0JKKnVfKYW7hQz9W6g7OSD4p1itSRSp447wRPq/mtGt0o@lists.infradead.org
+X-Gm-Message-State: APuU4Z8nz59sQY/U/zezHnPD3ttuApLLYVBsqKol2kJ/gAT0DMFM/Nxv
+	YpI6Io2GtAp3uwMJYyVRKALwdAP7VsrRXujGJmLroH9ux2HMIBEnV0azpv6MU2oXGjo=
+X-Gm-Gg: AZFdTZfsX01gD+eJVCYCliY6pYV/ZNdOPePcklToAa+fWzVtKP6PDQakpAzExDpoUGO
+	0TeIp7Wyy0McJ1nc+Hv6p++FiZlESF9R3pFRoUNlEJB5XHUSwkomwaEwFQlmGVcc3MYnWdBP/l/
+	qC1GJraKZ6yQoRa/hMnHfYywdPyNJbtvAlcKS/M1tYZ2jC0Yoy8ojHfuDaSJKowCP9M+qnVqVv5
+	p9nM9dTOCwMIDgUKMf7tnm82l9/Yccl0Q1E8q23T4IKSJW7gc5Y0VgRUXFTd45mjPCcCOSladdI
+	BN84WJyuo0rQdAmWxhEXXJP6UhDhLreRFJYEEIRFrqwyKNhrXUDszkgt1y0Z/yp9TGkV2AOuD9i
+	vaKNi4LpUdkfQNd8uw/1+c5DcBR6tLYSD64gyNUx3fSSx79MsvNX8h2xqagKrpO//+FYYy/MDbx
+	7DnsVhieXLtg0P2nXxo9SqguyC6TYiDYz/FankVEW1YDl1v6akMaqxSjV2mAz6Mc4T09pTNH5sZ
+	qYXN3OygNOOhvhFx1qV8K7cpdD60Yhbaoa/1hBC5N3AjaN3S1YkiOksQSJb2CtDXIEQBcxHZNH4
+	Xlj4IDpR4eQhLzL9h2VgOlWtqp83DFQc0VP1GPjs9hY/0p5DhCCQ6CzP3JbskC4p4Cj2pimlZye
+	4VA==
+X-Received: by 2002:a05:620a:1996:b0:944:9cb:d41c with SMTP id af79cd13be357-949ba95e8d7mr5692491285a.19.1795960372086;
+        Sun, 29 Nov 2026 05:52:52 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb397b4bsm2308952185a.21.2026.11.29.05.52.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 05:52:51 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Hannes Reinecke <hare@suse.de>,
+	Keith Busch <kbusch@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	linux-nvme@lists.infradead.org
+Subject: [PATCH] nvme-auth: validate DH value length when reusing a group
+Date: Sun, 29 Nov 2026 08:52:47 -0500
+Message-ID: <20261129135247.80697-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_055254_175853_7FAA6CEB 
+X-CRM114-Status: GOOD (  14.51  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,157 +100,72 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] nvme-tcp: residual recv state and genctr in
-  nvme_tcp_complete_timed_out()
-- [High] nvme-tcp: race in nvme_tcp_complete_timed_out() before dropping
-  queue ref
---
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-commit 3e4a03d71fdd623bf2fb0e79370c509e4168fd7a
-Author: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+When a DH-HMAC-CHAP challenge names the DH group already in use,
+nvme_auth_process_dhchap_challenge() jumps to skip_kpp before the DH
+value length checks. A challenge with an empty DH value for a non-NULL
+group, or with a DH value for the NULL group, then returns 0. The
+fresh-group path rejects both.
 
-nvme-tcp: drop the queue's reference to a timed-out request
+Apply the same two checks, with the same error and status codes, on
+the reuse path before the jump. These challenges are now rejected with
+-EPROTO.
 
-This commit drops the queue's send-path references (queue->request,
-send_list, and req_list) to a timed-out request in
-nvme_tcp_complete_timed_out() before completing it.
+Tested on mainline 7.4.0-rc4-g4f069ab1ec24 in an arm64 QEMU guest,
+using a test-only debugfs hook that calls the function with synthetic
+challenges: both malformed reuse cases returned 0 without the patch and
+-EPROTO with it, and the three control cases (an empty DH value for a
+fresh group, and valid challenges for a reused NULL and non-NULL group)
+gave the same results either way. Not tested over a live NVMe/TCP
+connection.
 
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index 62a594b8ab9bf..ca3a63d260ed8 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
-> @@ -3031,12 +3031,46 @@ static void nvme_tcp_submit_async_event(struct nv=
-me_ctrl *arg)
->  	nvme_tcp_queue_request(&ctrl->async_req, true);
->  }
-> =20
-> +/*
-> + * The timeout handler below completes the request itself, which ends it=
- and
-> + * frees its bio.  The queue the request was being sent on can still hol=
-d a
-> + * reference to it: as queue->request if a send was in progress, or link=
-ed on
-> + * the queue's send_list or req_list if it was waiting its turn.  Stoppi=
-ng the
-> + * queue cancels io_work but drops none of those references, and nothing=
- else
-> + * drops them either - only the send path does, and that is what was jus=
-t shut
-> + * down.  If the queue is handed work again the send path picks the requ=
-est up
-> + * and walks the bio this completion is about to free.
-> + *
-> + * Drop the queue's references to the request before completing it.
-> + */
-> +static void nvme_tcp_drop_queue_ref(struct nvme_tcp_request *req)
-> +{
-> +	struct nvme_tcp_queue *queue =3D req->queue;
-> +
-> +	mutex_lock(&queue->send_mutex);
-> +
-> +	if (queue->request =3D=3D req)
-> +		queue->request =3D NULL;
-> +
-> +	/*
-> +	 * req_list is a lockless list, so a single entry cannot be removed
-> +	 * from it; splice it onto send_list first, as the send path does.
-> +	 */
-> +	nvme_tcp_process_req_list(queue);
-> +	if (!list_empty(&req->entry))
-> +		list_del_init(&req->entry);
-> +	init_llist_node(&req->lentry);
-> +
-> +	mutex_unlock(&queue->send_mutex);
-> +}
+The issue was found by Claude Opus 5.5, Claude Opus 4.8, OpenAI GPT-6
+Sol and Claude Sonnet 5.5 running Quality Playbook, an LLM-driven code
+review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+Claude Opus 5.5, and both were reviewed by me.
 
-[Severity: High]
-Can the receive path still reference the completed request when io_work
-is re-armed on the stopped queue?
+Fixes: b61775d185a3 ("nvme-auth: Diffie-Hellman key exchange support")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+A reproducer is available on request.
 
-Neither __nvme_tcp_stop_queue() nor nvme_tcp_drop_queue_ref() clears
-queue->rd_enabled or resets the receive context with
-nvme_tcp_init_recv_ctx(), and kernel_sock_shutdown(queue->sock,
-SHUT_RDWR) leaves already-queued packets in sk->sk_receive_queue.  When a
-new request is later dispatched to the stopped queue and re-arms io_work,
-nvme_tcp_io_work() reaches nvme_tcp_try_recv():
+ drivers/nvme/host/auth.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-- If the timed-out command was a read in NVME_TCP_RECV_DATA or
-  NVME_TCP_RECV_DDGST, nvme_tcp_recv_data() looks up rq directly via
-  nvme_cid_to_rq(nvme_tcp_tagset(queue), pdu->command_id), copies
-  payload into req->iter / req->curr_bio (writing to the freed bio's
-  pages), and completes rq a second time on NVME_TCP_F_DATA_SUCCESS.
-
-- If the queue is in NVME_TCP_RECV_PDU, nvmf_complete_timed_out_request()
-  does not increment nvme_req(rq)->genctr, so nvme_find_rq() still
-  matches a buffered nvme_tcp_rsp or nvme_tcp_r2t for rq's command_id.
-  nvme_tcp_process_nvme_cqe() then completes rq a second time, or
-  nvme_tcp_handle_r2t() sees the reinitialized req->lentry and
-  req->entry and queues the completed req back onto queue->req_list.
-
-> +
->  static void nvme_tcp_complete_timed_out(struct request *rq)
->  {
->  	struct nvme_tcp_request *req =3D blk_mq_rq_to_pdu(rq);
->  	struct nvme_ctrl *ctrl =3D &req->queue->ctrl->ctrl;
-> =20
->  	nvme_tcp_stop_queue(ctrl, nvme_tcp_queue_id(req->queue));
-> +	nvme_tcp_drop_queue_ref(req);
->  	nvmf_complete_timed_out_request(rq);
->  }
-
-[Severity: High]
-Can nvme_tcp_try_send() fail and requeue rq while nvme_tcp_stop_queue()
-is shutting down the socket, allowing rq to be re-dispatched onto
-queue->req_list before nvmf_complete_timed_out_request() completes it?
-
-timeout work                      kworker
-nvme_tcp_complete_timed_out(rq)
-  nvme_tcp_stop_queue()
-    __nvme_tcp_stop_queue()
-      kernel_sock_shutdown()
-                                  nvme_tcp_io_work()
-                                    nvme_tcp_try_send()
-                                      sock_sendmsg() -> -EPIPE
-                                      nvme_tcp_fail_request(req)
-                                        ...
-                                          nvme_retry_req(rq)
-                                            blk_mq_requeue_request()
-      cancel_work_sync()
-    nvme_tcp_wait_queue()
-  nvme_tcp_drop_queue_ref(req)
-                                  blk_mq_requeue_work()
-                                    ...
-                                      nvme_tcp_queue_rq(rq)
-                                        nvme_start_request(rq)
-                                        nvme_tcp_queue_request(req)
-  nvmf_complete_timed_out_request(rq)
-    blk_mq_complete_request(rq)   <-- req still on queue->req_list
-
-When sock_sendmsg() fails on the shut-down socket, nvme_tcp_fail_request()
-completes rq with NVME_SC_HOST_PATH_ERROR.  For retryable commands that
-do not use multipath (such as fabrics auth commands during
-NVME_CTRL_CONNECTING, or I/O when multipath is disabled),
-__nvme_complete_rq() calls nvme_retry_req(), which resets rq->state to
-MQ_RQ_IDLE and clears RQF_TIMED_OUT.  Once nvme_tcp_queue_rq()
-re-dispatches rq, rq->state is MQ_RQ_IN_FLIGHT again, so
-nvmf_complete_timed_out_request() completes rq and frees its bio while
-req is back on queue->req_list with io_work armed, causing the same
-use-after-free in nvme_tcp_try_send_data() and double completion.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129031537.1993=
-449-1-yhlee@isslab.korea.ac.kr?part=3D1
+diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+index 9a3da74dec5aa..c45f88ca5db34 100644
+--- a/drivers/nvme/host/auth.c
++++ b/drivers/nvme/host/auth.c
+@@ -219,6 +219,19 @@ static int nvme_auth_process_dhchap_challenge(struct nvme_ctrl *ctrl,
+ 
+ 	if (chap->dhgroup_id == data->dhgid &&
+ 	    (data->dhgid == NVME_AUTH_DHGROUP_NULL || chap->dh_tfm)) {
++		if (data->dhgid != NVME_AUTH_DHGROUP_NULL && !dhvlen) {
++			dev_warn(ctrl->device, "qid %d: empty DH value\n",
++				 chap->qid);
++			chap->status = NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
++			return -EPROTO;
++		}
++		if (data->dhgid == NVME_AUTH_DHGROUP_NULL && dhvlen) {
++			dev_warn(ctrl->device,
++				 "qid %d: invalid DH value for NULL DH\n",
++				 chap->qid);
++			chap->status = NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
++			return -EPROTO;
++		}
+ 		dev_dbg(ctrl->device,
+ 			"qid %d: reuse existing DH group %s\n",
+ 			chap->qid, gid_name);
 
