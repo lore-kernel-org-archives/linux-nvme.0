@@ -2,60 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21D5606A320
-	for <linux-nvme@archiver.kernel.org>; Mon, 30 Nov 2026 11:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4CA606A31C
+	for <linux-nvme@archiver.kernel.org>; Mon, 30 Nov 2026 11:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jum8cxUf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeGOH19b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U6WfE80s;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1Got+r7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=z5axWYiSAn2S3zPtdv5CySawwQiSL/qyCzYve4nBips=; b=Jum8cxUf+j97Xr2c2/orl/7C+R
-	SDqhBcr0Yd/hnQn+8pubTZsB/9oUyMGxjwAKVPOHB16BsEmrhuwOGp0piQKQuEev2VeWxMIns8DtO
-	SZ7n5vAR2R4CTyCCNwK7lz4OZEXPY1JssQh6fQhGuwZjh4F3Ke1ostgj8I14XiQHSYWRxEk/zUf4h
-	ylwjz9iFnM4O8g4R9sZ/PqM/fwWBdMF5/ZRNqk8Dt0Mp5BKW5uaV/eO3sSL0db3QBomv9CpCgVUoZ
-	TC17qC6k5BgH9zHKdZOo7gnteMhVaMbLcWXEXk4upTvyZXnaKOBY10Yd0maF3OpLONo4oa71/fFX9
-	i5DueKbQ==;
+	bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=; b=U6WfE80s6GhnvqQFII6h9xRhDi
+	DF1rHL1nFkqDmgkZntytdvY7UOlq+fNbXdhFTbMOSRQOL+fc18E2RQRIaNYoaoejt05gG3IDBx+uK
+	oLentPdumKILQzbEJWE911jW5+soLy9mIoExa1Vr2vBrnALCtub7GLBFmN6fpiYuUwkcXOUE0L6cM
+	ozeJZQ5K4t9lH2zHujOKUilgulvuLsvXAP0eRbHwDkC7+l3bwXLdEeoYUMrOrwa2/X4/fzxPxBcc+
+	qrnoCoLVIffmCFl4aMUm3aSSZ874qY7h1x8CazqkSkZBoGPSmIMcD3xAgY2ZfNB8/7jLJX+u7X23p
+	MgbBZ/KQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzOD-00000004ISK-2ef8;
-	Mon, 30 Nov 2026 11:17:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXzqp-00000004NJK-41pA;
+	Mon, 30 Nov 2026 11:47:19 +0000
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzOC-00000004IRr-0lfF
+	id 1xXzqn-00000004NIm-3Tl6
 	for linux-nvme@lists.infradead.org;
-	Mon, 30 Nov 2026 11:17:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8D29560F7C;
-	Mon, 30 Nov 2026 11:17:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31C21F000C1;
-	Mon, 30 Nov 2026 11:17:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796037462;
-	bh=z5axWYiSAn2S3zPtdv5CySawwQiSL/qyCzYve4nBips=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CeGOH19b/Xq0i0Rbo9NRh2oEehAu7aubepJmTrfK9ZNgMkI58Fc8Nkk1xH3SSye99
-	 pqNdYICnurQHHKFcrmTgA7gGPMVDYorqDATou39g4bjn9LAHL4xnhUJIDLfZb/+X+u
-	 j1d+fjWOB7GkFUA4tTYnFtjiHyaP3DLSsjamFVUOf76Fz51XKex1BvIQ8Bu+8Fm82C
-	 bhsfwMuAV6LIn/pzHEcz0CU70zL8Pc7Gm1Ug0lOIw7n9BhzZf/cDTt2ly6jZ3oD/1G
-	 xpifdrXxiCtMsOFJ2QkuZzTcwpVA7E3PnsT9VZJe4d33OQmp4vjBPC4aBiCWM9vEl4
-	 aZLanpLAj7drg==
-Message-ID: <sashiko-outbox-240937@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] nvme-tcp: do not refer to a timed-out request after
- completing it
-To: "Yehyeong Lee" <yhlee@isslab.korea.ac.kr>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261130104426.2140231-1-yhlee@isslab.korea.ac.kr>
-References: <20261129031537.1993449-1-yhlee@isslab.korea.ac.kr>
- <20261130104426.2140231-1-yhlee@isslab.korea.ac.kr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 11:17:42 +0000
+	Mon, 30 Nov 2026 11:47:19 +0000
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8b904d10882so4229523b3a.0
+        for <linux-nvme@lists.infradead.org>; Mon, 30 Nov 2026 03:47:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796039237; x=1796644037; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
+        b=A1Got+r7OndlRaSJGM5ICYzPY0bt99VyW3wqSJh2y0xDxXBnJVg/JGmB/zf6NTi3zv
+         S/nYmWXoV++Muzu+/9gwnKM9CKhkgK7z9QiCKkjh8yKlW/QV15uwb4XhGXHTOwqo6esZ
+         tr8zYNYE86T5qfeZV8HDLZ28/v3nmrtLtc+9+gqb7w6lw5gzUQZp8bRGGmjeZmGGwWov
+         Ca8Iqz9ZadtrHNZG7Ze3rmfn162FvyJTDLldc4L10RdWVg+uKWSGO8S1KCvRx6IN/k/W
+         9+oXz39HcmGuMK9BGwWwogYNHSEJBaA9+9OCJOlNbJrNyMtNiOswhG4UPSO7gMPX/g4j
+         MM4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796039237; x=1796644037;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
+        b=LU41esDtKZoPX5WAeANq1xEVz+jolU4D2W5gzAUcNyzdV8T7HMftDiZ+6kKChZ6kU3
+         kvuTIwjMMtrYd5S7Y1rX3XGOC3bZn5NZx3l7DJDEdX32gzRnPFmcfVAOd9susDHdOTeW
+         w9mT8st5qhwYbSJnstvZF5iZ0GwFErpbl55BFdTLSqurRh6D4annKcCnyXH3rbCE8i5O
+         IvTy/4JNZkim4ame8+9Ql4co9jhvMuFgdqTaNQlPiX62RtXeVXSKUJPy0RuhG5XkJl7T
+         Pk6vSrSFHUfuGx6CDnTZms2pk3fj9sPnH6hJE1zfhhdgR1pErqAf9O9/SCCeE1C2IZiN
+         Rreg==
+X-Forwarded-Encrypted: i=1; AL+hErHBDmOD4UN9gcKRc8yp5DwcEt76wibYOUd530rKUh83N3ZQGb9wQxNl3P+DCM6ya5LSDKVmGpCYDWK0@lists.infradead.org
+X-Gm-Message-State: APuU4Z8rsa+0f9fDSTn1IRme2X09lHdK+vzoiCHgQHhpic/P3vZh0bCu
+	+5P3xy3xMYYMzo8RSQlwiR8XkCgG5SaUPr8i4Iga8ns5tNHAr1eaZ4FM
+X-Gm-Gg: AZFdTZcPVAFOPdPPECWQgWOlFF5vfcjFSLtH8AxNPVPBdN+rM3JuEtDzoftrPYEcmqh
+	v5ICIjNWYT4f+WSAW53nwSkaA8jiYCv2JeelP+YfWum+5ka/W1HGsFFf6GJ2lax/lD1nXRiVlHd
+	WmY2jJqz6mbUYseQlIcEe6aqr/vKXglFr6/sXS2cbY1PfF1Y/Qg82H0xgR17/Hatx+oymHHUcWX
+	Nue7LokKlE+/XbHsOng+/pKO9z/2EqXD80hMxw9IJ4nAYpXdBGOwR56fZ7TI0dm45W0qmQk2vM+
+	KrMh2YhUqQwC/o0MneXrJABjesGthRJcqdv3Dx0yZQoRbAy3acrOOH+72YZD6YqcUdLfVKuQZeH
+	L8kTdOxVWIrCq3I0SLKYBJHPYABnmnFt/1hv/rIanqLkN3/hDZKu7bnpKPSMGwX6qPEb6TIYdqY
+	mqauPLBUxM5xeZ5EY6YVrMewWNv3ezre7PzKBhM7cjgq6OwjcrqPTiH+gp9VcVcHFoOidg2nZjW
+	vE7DKFHPASPxsD2JBgXUpH8lmdgTnxEUmiA5OkM/QupiNUvm9/AhTp2KHdRFvkXSfoYeMZrMvfD
+	LG/Yz6AzDG6z6DEhHkiHLPl91i9tNi5fpJcnD7IbuNUb8YJVt8Tq8aBuQxBZT1vj5YfwP/W4+ko
+	lng04KLU=
+X-Received: by 2002:a05:6a00:2d06:b0:8a9:95d6:31f4 with SMTP id d2e1a72fcca58-8c87c8605d3mr30421801b3a.32.1796039236302;
+        Mon, 30 Nov 2026 03:47:16 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8706844a0sm17782030b3a.1.2026.11.30.03.47.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:47:15 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>,
+	Hannes Reinecke <hare@suse.de>,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] nvmet: fix one-byte overflow in configfs string show callbacks
+Date: Mon, 30 Nov 2026 19:47:11 +0800
+Message-ID: <20261130114711.842577-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_034717_870402_117229EB 
+X-CRM114-Status: GOOD (  12.69  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,204 +101,95 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] nvme-tcp: missing queue stop in nvme_tcp_stop_queue_nowait()
-  before LIVE
-- [High] nvme-tcp: race in nvme_tcp_complete_timed_out() before dropping
-  queue ref
---
+The show callbacks for the namespace attribute device_path and the
+host attributes dhchap_key and dhchap_ctrl_key print the stored string
+with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+store, and the store side keeps them all, so with a 4095-byte value the
+show writes the string, the newline and the terminating NUL, one byte
+past the PAGE_SIZE buffer.
 
-commit 525e6d2baaccfcee477c6959e45a7456d4788b99
-Author: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+KASAN in a QEMU arm64 guest, after writing 4095 bytes to
+namespaces/1/device_path and reading it back:
 
-nvme-tcp: do not refer to a timed-out request after completing it
+  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+  Write of size 1 at addr ffff0000127cf000 by task cat/4329
+   vsnprintf+0xdd8/0xdfc
+   sprintf+0xb0/0xec
+   nvmet_ns_device_path_show+0x44/0x68
+   configfs_read_iter+0x284/0x46c
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region
 
-This commit clears queue->rd_enabled when stopping a queue and drops the
-queue's send references to a timed-out request in
-nvme_tcp_complete_timed_out() before completing it.
+dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
+bytes give the same report.
 
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index 62a594b8ab9bf..e0a2fa1d8d355 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
-> @@ -2303,6 +2303,21 @@ static void nvme_tcp_stop_queue_nowait(struct nvme=
-_ctrl *nctrl, int qid)
->  	}
-> =20
->  	mutex_lock(&queue->queue_lock);
-> +
-> +	/*
-> +	 * Stop receiving, whether or not this queue got as far as LIVE.
-> +	 * SHUT_RD below does not discard what the socket has already
-> +	 * received, and the receive path nvme-tcp uses - read_sock() -
-> +	 * does not look at the shutdown state, so residual bytes stay
-> +	 * readable; rd_enabled is what keeps nvme_tcp_recv_skb() from
-> +	 * consuming them.  Clearing it here, before anything else, means
-> +	 * neither an io_work that is running now nor one armed after the
-> +	 * cancel_work_sync() below can resolve a command id on a queue
-> +	 * that is being stopped.  nvme_tcp_start_queue() sets it again,
-> +	 * next to the receive context, on the next connect.
-> +	 */
-> +	queue->rd_enabled =3D false;
-> +
->  	if (test_and_clear_bit(NVME_TCP_Q_LIVE, &queue->flags))
->  		__nvme_tcp_stop_queue(queue);
->  	/* Stopping the queue will disable TLS */
+Use scnprintf() with PAGE_SIZE, as the passthru device_path show
+already does. A value that does not fit loses its trailing newline
+instead of overflowing the buffer.
 
-[Severity: High]
-Does clearing queue->rd_enabled without calling __nvme_tcp_stop_queue()
-leave io_work running and queue->sock open when a command times out before
-NVME_TCP_Q_LIVE is set?
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+---
+Tested on configfs-next 2e0fad9d2eae in a QEMU/KVM arm64 guest with
+KASAN and kasan_multi_shot. Writing 4095 bytes to each of the three
+attributes and reading it back gave one KASAN report per attribute
+before the patch, and none after; reads return 4095 bytes. Normal
+values such as /dev/nullb0 and DHHC-1:00:abcd: still read back with
+their newline, and enabling the namespace still works. Build-tested
+with W=1 on nvme-7.4.
 
-nvme_tcp_start_queue() enables rd_enabled, installs socket callbacks, and
-runs nvmf_connect_admin_queue() or nvmf_connect_io_queue() (including
-in-band authentication) before setting NVME_TCP_Q_LIVE.  If a Connect or
-auth command times out there, test_and_clear_bit(NVME_TCP_Q_LIVE, ...) is
-false, so __nvme_tcp_stop_queue() is skipped until connect returns.
+Found by writing boundary values to every nvmet configfs attribute.
 
-Because nvme_tcp_recv_skb() checks queue->rd_enabled only once at entry
-before its while (len) loop, an already running receive or zero-copy send
-in io_work is not fenced by cancel_work_sync():
+This patch was written with the help of an AI coding assistant
+(Claude). I ran the tests above and reviewed the change.
 
-CPU0 (timeout)                    CPU1 (io_work)
-nvme_tcp_Start_queue()
-  nvmf_connect_admin_queue()
-  ...
-nvme_tcp_complete_timed_out(rq)
-                                  nvme_tcp_recv_skb()
-                                    if (!queue->rd_enabled)
-                                    while (len) {
-  nvme_tcp_stop_queue()
-    queue->rd_enabled =3D false;
-    /* NVME_TCP_Q_LIVE not set,
-     * __nvme_tcp_stop_queue()
-     * skipped
-     */
-  nvme_tcp_drop_queue_ref(req)
-  nvmf_complete_timed_out_request(rq)
-    /* rq completed, buffer freed */
-                                      nvme_tcp_recv_pdu() /
-                                      nvme_tcp_recv_data()
-                                        <-- double completion or
-                                            use-after-free
+ drivers/nvme/target/configfs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-In addition, nvme_auth_submit() submits auth commands with
-NVME_SUBMIT_RETRY, so completing a timed-out auth request with
-NVME_SC_HOST_ABORTED_CMD retries it onto the still-open socket after
-nvme_tcp_stop_queue_nowait() has cleared queue->rd_enabled and
-queue->tls_enabled.  That bypasses the !nvme_tcp_queue_tls(queue) guard in
-nvme_tcp_queue_request() (risking inline kTLS send under blk-mq set->srcu)
-and drops the reply because rd_enabled is false, hanging each retry for
-the full command timeout.
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index 27c50fa533..f88a295bc1 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -531,7 +531,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
+  */
+ static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
+ {
+-	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
++	return scnprintf(page, PAGE_SIZE, "%s\n",
++			 to_nvmet_ns(item)->device_path);
+ }
+ 
+ static ssize_t nvmet_ns_device_path_store(struct config_item *item,
+@@ -2242,7 +2243,7 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+@@ -2275,7 +2276,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+-- 
+2.47.3
 
-> @@ -3031,12 +3046,46 @@ static void nvme_tcp_submit_async_event(struct nv=
-me_ctrl *arg)
->  	nvme_tcp_queue_request(&ctrl->async_req, true);
->  }
-> =20
-> +/*
-> + * The timeout handler below completes the request itself, which ends it=
- and
-> + * frees its bio.  The queue the request was being sent on can still hol=
-d a
-> + * reference to it: as queue->request if a send was in progress, or link=
-ed on
-> + * the queue's send_list or req_list if it was waiting its turn.  Stoppi=
-ng the
-> + * queue cancels io_work but drops none of those references, and nothing=
- else
-> + * drops them either - only the send path does, and that is what was jus=
-t shut
-> + * down.  If the queue is handed work again the send path picks the requ=
-est up
-> + * and walks the bio this completion is about to free.
-> + *
-> + * Drop the queue's references to the request before completing it.
-> + */
-> +static void nvme_tcp_drop_queue_ref(struct nvme_tcp_request *req)
-> +{
-> +	struct nvme_tcp_queue *queue =3D req->queue;
-> +
-> +	mutex_lock(&queue->send_mutex);
-> +
-> +	if (queue->request =3D=3D req)
-> +		queue->request =3D NULL;
-> +
-> +	/*
-> +	 * req_list is a lockless list, so a single entry cannot be removed
-> +	 * from it; splice it onto send_list first, as the send path does.
-> +	 */
-> +	nvme_tcp_process_req_list(queue);
-> +	if (!list_empty(&req->entry))
-> +		list_del_init(&req->entry);
-> +	init_llist_node(&req->lentry);
-> +
-> +	mutex_unlock(&queue->send_mutex);
-> +}
-> +
->  static void nvme_tcp_complete_timed_out(struct request *rq)
->  {
->  	struct nvme_tcp_request *req =3D blk_mq_rq_to_pdu(rq);
->  	struct nvme_ctrl *ctrl =3D &req->queue->ctrl->ctrl;
-> =20
->  	nvme_tcp_stop_queue(ctrl, nvme_tcp_queue_id(req->queue));
-> +	nvme_tcp_drop_queue_ref(req);
->  	nvmf_complete_timed_out_request(rq);
->  }
-
-[Severity: High]
-Can nvme_tcp_try_send() fail and complete req between
-kernel_sock_shutdown() in nvme_tcp_stop_queue() and
-nvme_tcp_drop_queue_ref(req)?
-
-__nvme_tcp_stop_queue() calls kernel_sock_shutdown(queue->sock, SHUT_RDWR)
-before cancel_work_sync(&queue->io_work) and without holding
-queue->send_mutex, and nvme_tcp_wait_queue() then sleeps for up to 100ms
-before nvme_tcp_drop_queue_ref() is reached.  If io_work or a direct send
-from nvme_tcp_queue_request() runs during that window while req is still on
-the queue, sock_sendmsg() returns -EPIPE and nvme_tcp_fail_request()
-completes rq with NVME_SC_HOST_PATH_ERROR:
-
-CPU0 (timeout)                    CPU1 (io_work / direct send)
-nvme_tcp_complete_timed_out(rq)
-  nvme_tcp_stop_queue()
-    kernel_sock_shutdown()
-                                  nvme_tcp_try_send()
-                                    sock_sendmsg() -> -EPIPE
-                                    nvme_tcp_fail_request(req)
-                                      nvme_try_complete_req(rq)
-    cancel_work_sync()
-    nvme_tcp_wait_queue()
-  nvme_tcp_drop_queue_ref(req)
-                                  /* softirq or sync waiter frees
-                                   * or requeues rq -> MQ_RQ_IDLE
-                                   */
-  nvmf_complete_timed_out_request(rq)
-    blk_mq_request_started(rq)
-      /* sees MQ_RQ_COMPLETE */
-    !blk_mq_request_completed(rq)
-      /* sees MQ_RQ_IDLE */
-    blk_mq_complete_request(rq)   <-- double completion
-
-If the request is retryable, nvme_complete_rq() can also requeue and
-re-dispatch rq during nvme_tcp_wait_queue() (setting rq->state back to
-MQ_RQ_IN_FLIGHT), causing nvmf_complete_timed_out_request(rq) to abort the
-newly restarted request.  Dropping the queue reference under send_mutex
-before shutting down the socket, or preventing nvme_tcp_try_send() from
-failing requests once the queue is stopping, would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130104426.2140=
-231-1-yhlee@isslab.korea.ac.kr?part=3D1
 
