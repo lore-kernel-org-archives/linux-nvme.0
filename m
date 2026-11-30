@@ -2,102 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5305606A31C
-	for <linux-nvme@archiver.kernel.org>; Mon, 30 Nov 2026 00:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C551F606A31C
+	for <linux-nvme@archiver.kernel.org>; Mon, 30 Nov 2026 00:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=USgGigZU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFbNAVlf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lFRDNBHf;
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=gQdiFWVA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
-	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ubotYAECrPXAW5F7FqTZWNCQ5BbXmOzonr5PfcsmbAI=; b=USgGigZUarjTtC
-	LV1/DdNzmLTneieCkDzNNOrxv5LSa5tbMxfCvU1o0XDkkqSZ5G5bvWyGT4cQqI4zB0ch/3+IMsevh
-	Bi2w/WhZ4NkxWf3QvoAxJY/P1ViPqd1neey4KXgQZ7bqlW6IyI28clxL+hkIGayZmyUjbeedcybdR
-	LH3oT1OuxmaD+0K8/zhS7QE+q+tg3vCEvM146NqmsIBB49pbEXxG/upcMnM3RzfDszu5TWmLB9pAG
-	fX54e0OzAVIUKRIOR4fNjALWDjhnJAKY4z4VTaWjZ4igYWagk3mjayYoyLXaBUA8tYMdp1WHmlolF
-	Oj4ex7GwtWC3q3d88YHQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:References:In-Reply-To:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=; b=lFRDNBHfm/PwUkjpFx6GJr+gOc
+	O9GzbUr7seeA1iuqxxX79KjTgEos8tFwiSOsZekz7bFOJf3iPfn00D+/QQnntdP2hYDClhLZWmxuq
+	RAJFe97WlkbVeUTJ/Bbpm2JYvipwtHgHyuJP//TllBtqWAKL+4wZDPqeScdqyxKgWa0juLwU+xy7I
+	I6dkbLTXZ1O64463OfHdcnCZFF3Ffj82CeQ+qNTRU1gG/1LltAf7T07IEmmP5t4PGBMrQetyBi3y8
+	q8RLHZbNehMO2yXox3ufpcDTN6tLXEPP/vW+ls5IO4DryrLMSYQ6+uVzgJUaBP6+k6sANUxw4sdg7
+	vIuQjwoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXp5e-00000002f46-3gEP;
-	Mon, 30 Nov 2026 00:17:54 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXp8I-00000002fOz-25dT;
+	Mon, 30 Nov 2026 00:20:38 +0000
+Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXp5c-00000002f3c-3lSB
+	id 1xXp8F-00000002fOb-2p3W
 	for linux-nvme@lists.infradead.org;
-	Mon, 30 Nov 2026 00:17:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7498140624;
-	Mon, 30 Nov 2026 00:17:52 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795997872;
-	b=WkZ/HRW6MlByzwJsGLP0fu1K56WZDeSMhTyIt9BJCQPAw0hQo0I+bUo1uA0HZPio9roD
-	 ox2aLKjqJe4sdJTgWFZzo+E9lz4RlKv6ARiesg/aNG6K4UqiK2qTVRL68BGi2JPd4sVP5
-	 8h5PC2Hrm6k5Szn9WaQzP8fxypdzMwZqdNNW3wLxhd2asYsWXA66IdabYmov2mzv+yzKY
-	 lzWBqw3jT1rNNXsh3O/kzrz6ldd4hkzYETv66XA2OjjEftmLLY/JZP/BJ3e2qpUnErZch
-	 uzmmTwPMPz1noLPWkZy4mGPMgnCDr8Ns9I99hbKMzieE8Z12+UcS8cauawlCilQiCpQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795997872;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ubotYAECrPXAW5F7FqTZWNCQ5BbXmOzonr5PfcsmbAI=;
-	b=sGkf+jt+Tl30m4+CANmUHMKhhP9emE7P7ulWL/PMA5eherYW+OrFK7wcsdcXX1nrsA+5
-	 rFUmE5WnY23O4eEmqov6Q9gpyoiD8JzA2vVbpiqLHX490PnzQH2NXiC5VtzU/akm25Vm0
-	 F7jAY2wSiL+4Md0c/hI/TeYcXsn1hXd//vt8H6NAzx4Q6sQvmSCcIpXuS2xyfbNJCnM0z
-	 M+emQSm82LGkxv/FPM/HIoGaHoQOnSQsSrQAMQSs1p4OmOqk9vbDe1jQOU2nwGz9GKuN1
-	 7bezGlK1HPPO6nfCu1G20r0ANCjHmcfEMBwUanSgMLZxZEzDD3b/zRjh2+33aosYlmA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 879FA1F0089F;
-	Mon, 30 Nov 2026 00:17:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997872;
-	bh=ubotYAECrPXAW5F7FqTZWNCQ5BbXmOzonr5PfcsmbAI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jFbNAVlfjQ/pu9Mn5JOAXwT5FT9GqrQ+ttnA84Sengk5p1p8jGVIvrU9D2P/aP74q
-	 l+ymyRxtM9tykXKW8M+RZ3yg5MqyY/8Pu0qZVAmhqlaQMRX2TW7txNyxxMCgiFbUT3
-	 awqbXgAj9ynH7Mq0IzPttl4WfDB78YncP6QSVbVnpHdOYU1l6umIWyQKVn/nev/Oyc
-	 218DrdoRbY0Li6TNI6SW/b5J6Q5ng3oD90z1BmcQklnoMh4LCJ2AYu9FtI1qhBEqLf
-	 tOL3syDX2iKm+OUxwVOfKupf+xf60FOavAm/g4YZ0wcPb7WtTU4OvT9OH5FYdhqjIe
-	 LU3HqngiHw0Ew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1D7A84E611;
-	Mon, 30 Nov 2026 00:17:46 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Mon, 30 Nov 2026 00:14:01 +0000
-Subject: [PATCH 6.1.y v2 1/2] llist: add interface to check if a node is on
- a list.
+	Mon, 30 Nov 2026 00:20:37 +0000
+Received: by mail-yx1-xb135.google.com with SMTP id 956f58d0204a3-67db89857abso10073075d50.0
+        for <linux-nvme@lists.infradead.org>; Sun, 29 Nov 2026 16:20:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795998032; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T9R1c9IzryRqI97SGDdOFTedKGXseb9+jV1v9KLmYag0LYp3I+fl11vdcm6/+engZU
+         xk0XbcdZxMZ01ZSHgiUH95X+bIsxUmCuw0s+TAVLjoPEamxw1KxV1N8WKsIYOjRMVFvD
+         bryRsFCGWzhlXS6mp7WnGonQcDY5Fjntg9DH/rKRzq0G6hzSMszMRV7SQUjNjCubsQy8
+         uIHJh1QDmjPtPilVdpLYPBO73zmVxtXd0Mq2itEbZ1aP3ev/pwHmZmUazDPEgYMHjdFx
+         7BYx+2bIq87ct9W6FDjEKLelxIh8OqTJpv6qwonx71ZNr930WKnTUw5/8OP4mletF+UF
+         4TEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=;
+        fh=k9ht3LH6XZvealCCOZJY26cYVFAoIO9aByL02YuIuck=;
+        b=cG7gIaSPwJiHo0orjdG0GwLjp0erZk7oVvH/eUFVV2d5N1jEDtzVVMZdkkyPihaPfx
+         F+bnviWiEqaSYISRZy3tJGpMbAWU2IKqWy1yzLy08lgtS0Adn/jvMYoRUtUzUyXNZRG+
+         AfoxZ588GmVSroh4XlDm6vIx0INHsSbf0haKflXAVckHoHsGRL7QfjW5Wibass0Bclm+
+         upBxGSNRL7xWSUDigFLYESU+s1roB6Xv0TZj08FfUbyMs4ZSiGqRhTsHphHcPsCDIMpG
+         w0ztkNJDu9UMZliExa9FbwFWa9sS3FWwueR4YBHWkKaYbi1gIxwzYUywyuJIYWY+Fx3H
+         68jA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1795998032; x=1796602832; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=;
+        b=gQdiFWVAKAGSwMRjmEjvt8RJgIMUDu3wz3X/NvhPE/u3oVbAZ9D+m7LnTIO/r8fJdf
+         aPgZlmVoDVqSY2E37YlRIhzckrPzNxRoF5ahVuRdEvhxCxA+OjsgpNXNn+pcIpKN16aE
+         C6DO6Lqbb/PF2bQ8oOBvvgtam616sqQmleeOM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795998032; x=1796602832;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=;
+        b=L2oTJjRbU00EzuzP45dKcmtUHtXzoM+T+MEOY+VrpJlAtIPDl7u3QH1fvvo05xKx1t
+         N6eVP3o+DHETnzUT/T+yzpZmhMpLXZrJIy3IqicXLoiVq+arZ8gtf2hWsGnYksvkM0Ul
+         X094omzpZkYVg28w3zTvgfl5p3oYj0vrE+ydKpAmn5xUTCzMR3sT2DyERAW8KO5xlUP7
+         ni39QVm7lsVVCdzFIfgpYZW+y2+RVAdksHr9Vo1ve2L2xCTuxCDtWf8VkAZov3zHLcCu
+         Ny4hKrYipkRUZsB/4RPE0NpYFxCo+i6T+6oTN9Fa5OzI0IHHPxhgQgHwLIy61LzRnQBp
+         Kjyg==
+X-Forwarded-Encrypted: i=1; AL+hErFzXD6/MIXjBkeDO5AtXWiJsU4xyA+yFCEr+5OmDPPBIUOo8dvGzITAZ+Vn9CIbByDoVQAIQOcKOHCb@lists.infradead.org
+X-Gm-Message-State: APuU4Z8oFbXStqP5EHOfoiMPEsBXPk/euGowBpxhmole9SnEX3FKVJ6a
+	9huJKDv9z/yFoZqTTHdfHOiSevfsuu3wm26BO7RHRVdk9+k1dT9XIiY7QT2uNJ9e9pD+OOGGISo
+	HED/U8PsQ5HZywR1/9yWGYFbKOTFbbOy2aPFKYOBmtw==
+X-Gm-Gg: AZFdTZdTrtZgSYrmWKbFX+u1V+75qQcztKNb1592Nn4uC0NXMBAt/h802uFRWgyt0Pv
+	SdY0XFQDjHEH8KK5FAv5xG+jADDP63LKP+qMc+GuyCJ+aZi+JF2sn6CMRF1EsWrzrlBwR4AnKFe
+	tXhQW5c8jvIixTzU9IOCgceA2qRKqPz6Ci1UuRbDt0cHrlVmKNloYi5vfYMo0Ah/aIulvgCYJ/j
+	Dl/22+z/v+v7QrnnnF+/rJtCtLjFESZ3Wsbv4d9GfmTpgsBpZbs+rUZNDnAZrpc5zCdt1egjbp7
+	Gxu1nLWCQADn5+WSUv3iSFc3KHPYxyf9mhgq7lLFukLU31U4O+ZUjGaTgNd+NbmLY2ldS5LouHz
+	GDlFcUEdNrOi3BuWsnPgRTFw4ItyUsjFbbpllDL82pfdT1Xwwp7YvAUFUMJnDwHsxE6xcV9IoK+
+	y7FvGp4DL5G0+Gm1+NxjWYCe1WG1HdV65gYaWibQVLUwsTCCT7q69KpwmaQz+65TUU0ElL9Zu7U
+	+rwKjcLrMXO6VvRXmoI8NpPIbNtX3kHIyc+
+X-Received: by 2002:a53:d005:0:b0:67c:8ea:be19 with SMTP id
+ 956f58d0204a3-67df44c20c3mr8631602d50.104.1795998032086; Sun, 29 Nov 2026
+ 16:20:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 18:20:31 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-nvme-r2t-61v2-v2-1-bcb5d92ced96@certik.com>
-References: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
-In-Reply-To: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
+In-Reply-To: <2026-11-28-1-daily-reply-0023@kernel.org>
+References: <20261128-nvme-r2t-61-v1-1-2c1875964e5c@certik.com> <2026-11-28-1-daily-reply-0023@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Sun, 29 Nov 2026 18:20:31 -0600
+X-Gm-Features: Aa3M54pu-2NbRzWYSeY59HA6gWvjVRGZ5WKkrzVFSYsjvFYBtAmyNG-4z3ADvPk
+Message-ID: <CAFaZ9eq6=+xDDs36buZG76hc9fXaG157AOQjrqTR3ME735CjHw@mail.gmail.com>
+Subject: Re: [PATCH 6.1.y] nvme-tcp: sanitize request list handling
 To: stable@vger.kernel.org
-Cc: Hannes Reinecke <hare@kernel.org>, Sagi Grimberg <sagi@grimberg.me>, 
- Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, 
- Jens Axboe <axboe@fb.com>, linux-nvme@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795997640; l=3146;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=x7luX9b2eedqZm4De1ueAD72DOiO0GlcftZzS+J8eV4=;
- b=ST3hOs7PER9/4q6cNqxdalmnyNVscVjErpidJWf0wfZ5EM69to2yB26be5xbo54U8I29Qdi6n
- xB0BV4JEX+HDjpeJ2+gOlboaMutvChEvSIrgWL+9SecwDDz0sSGJvIL
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Cc: Sasha Levin <sashal@kernel.org>, Hannes Reinecke <hare@kernel.org>, Sagi Grimberg <sagi@grimberg.me>, 
+	Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@fb.com>, 
+	linux-nvme@lists.infradead.org, 
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_162036_563139_2D43CDAE 
+X-CRM114-Status: GOOD (  10.79  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,113 +118,39 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: dickson.wu@certik.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: NeilBrown <neilb@suse.de>
+On Sun, Nov 29, 2026 at 06:59:50 PM +0000, Sasha Levin wrote:
+> Could you send the 6.6-style backport instead: d6b3358a2813 ("llist:
+> add interface to check if a node is on a list.") as a prerequisite,
+> then 0bf04c874fcb ("nvme-tcp: sanitize request list handling")
+> unmodified, so that 6.1 matches 6.6?
 
-commit d6b3358a2813bb14791259a2227d9af1e7019ca0 upstream.
+Done, thanks! v2 is out as a two-patch 6.1.y series: d6b3358a2813
+first, then 0bf04c874fcb in the 6.6.y form, with only the 6.1.y
+three-arg nvme_tcp_queue_request() context differing.
+Message-ID <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
 
-With list.h lists, it is easy to test if a node is on a list, providing
-it was initialised and that it is removed with list_del_init().
-
-This patch provides similar functionality for llist.h lists.
-
- init_llist_node()
-marks a node as being not-on-any-list be setting the ->next pointer to
-the node itself.
- llist_on_list()
-tests if the node is on any list.
- llist_del_first_init()
-remove the first element from a llist, and marks it as being off-list.
-
-Signed-off-by: NeilBrown <neilb@suse.de>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Clean cherry-pick of the llist helper the next patch relies on.
-6.6.y carries it as 604cf76a6a7e.
-
-Tested on 6.1.193: W=1 build of lib/llist.o on base and patched,
-no warnings; the patched kernel boots under KVM.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- include/linux/llist.h | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
-
-diff --git a/include/linux/llist.h b/include/linux/llist.h
-index 85bda2d02d65..dcb91e3bac1c 100644
---- a/include/linux/llist.h
-+++ b/include/linux/llist.h
-@@ -73,6 +73,33 @@ static inline void init_llist_head(struct llist_head *list)
- 	list->first = NULL;
- }
- 
-+/**
-+ * init_llist_node - initialize lock-less list node
-+ * @node:	the node to be initialised
-+ *
-+ * In cases where there is a need to test if a node is on
-+ * a list or not, this initialises the node to clearly
-+ * not be on any list.
-+ */
-+static inline void init_llist_node(struct llist_node *node)
-+{
-+	node->next = node;
-+}
-+
-+/**
-+ * llist_on_list - test if a lock-list list node is on a list
-+ * @node:	the node to test
-+ *
-+ * When a node is on a list the ->next pointer will be NULL or
-+ * some other node.  It can never point to itself.  We use that
-+ * in init_llist_node() to record that a node is not on any list,
-+ * and here to test whether it is on any list.
-+ */
-+static inline bool llist_on_list(const struct llist_node *node)
-+{
-+	return node->next != node;
-+}
-+
- /**
-  * llist_entry - get the struct of this entry
-  * @ptr:	the &struct llist_node pointer.
-@@ -249,6 +276,21 @@ static inline struct llist_node *__llist_del_all(struct llist_head *head)
- 
- extern struct llist_node *llist_del_first(struct llist_head *head);
- 
-+/**
-+ * llist_del_first_init - delete first entry from lock-list and mark is as being off-list
-+ * @head:	the head of lock-less list to delete from.
-+ *
-+ * This behave the same as llist_del_first() except that llist_init_node() is called
-+ * on the returned node so that llist_on_list() will report false for the node.
-+ */
-+static inline struct llist_node *llist_del_first_init(struct llist_head *head)
-+{
-+	struct llist_node *n = llist_del_first(head);
-+
-+	if (n)
-+		init_llist_node(n);
-+	return n;
-+}
- struct llist_node *llist_reverse_order(struct llist_node *head);
- 
- #endif /* LLIST_H */
-
--- 
-2.43.0
+Thanks,
+Dickson
 
 
+On Sun, 29 Nov 2026 13:59:50 -0500, Sasha Levin <sashal@kernel.org> wrote:
+> > [ adapted to 6.1.y: open-code absent llist node helpers ]
+>
+> Could you send the 6.6-style backport instead: d6b3358a2813 ("llist: add
+> interface to check if a node is on a list.") as a prerequisite, then
+> 0bf04c874fcb ("nvme-tcp: sanitize request list handling") unmodified,
+> so that 6.1 matches 6.6? This one open-codes init_llist_node() and
+> llist_on_list().
+>
+> --
+> Thanks,
+> Sasha
 
