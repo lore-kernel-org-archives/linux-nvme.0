@@ -2,59 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E02606A31A
-	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 08:08:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89EF606A32F
+	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 08:35:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0AmVSAaX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZJk+L4C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=igE85vF1;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JPGnIvI8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=l7rkQgTTcgqS6tfa1wwgzPrIpCQlVOkuQoiMUgYdF9I=; b=0AmVSAaXhRAXKi/yOzb8PIIh8z
-	bHkrFM2EBoRbtqsjx20JKImaeGGVNricfbUb/trZ7YmNFCIKjp/xUsoPzNETv18Bs0x9bUaIqw45+
-	TcWybufH1rLvHzcCOjxjNmZl5BD6kxrfpZuvN6iM5dsLaikPnwpXnETXA7ZhIbdRPYWhffnAkXFfG
-	0YwdMxaD4RYfuTLrpvLtToKZhU4yDj60AdHz8B9d4iWV4YX0fseyttKYtxHcbuobanjw/Yix3D/Ou
-	DBtyLGqQhhyjQwQwjwSnKd8JIbHZo7caH28WTPwIX5ppxR/58tLA4Kijzzrbz+7fgG83hiADll/gT
-	u+VvNlQQ==;
+	bh=hMEAlc6RZANpo6VydxR8Zf6J81GofLQj9CPZjlP4LOI=; b=igE85vF1lpKaFLzBOS4FTphRID
+	bSJdlQlP7sV4xn9RXJ7vo1zrherMn+C+i76wpCh815OsUNA2SW+d+jb4KFd07C7xTNuPO0zy9JuWS
+	sBspaPQoZaY+O3AczamkajrB+7WVOa8gP0sqWd3YCI7dSrdbYMmBLrJOLDrei5B/2b7D4GZJLemJX
+	WrQKFrymnjnbJA0++RR+2BNwhpHCQNOEIOlZJaoR3kF4WSgeXtohWmIU4ykWP0zquz3qHjHP6JY23
+	Zrh4VdmCmINHr/pw0/2SfIDQGO7R6vpf5xJTLS3CbjAoWqA5KMQvp7co0o0AubeiPTDdKyBUuWL5N
+	3pF+9oEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYIuO-00000006y4L-2E1g;
-	Tue, 01 Dec 2026 08:08:16 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYJKw-000000072gp-0FH1;
+	Tue, 01 Dec 2026 08:35:42 +0000
+Received: from out30-101.freemail.mail.aliyun.com ([115.124.30.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYIuN-00000006y41-2Vms
+	id 1xYJKQ-000000072J9-0Vud
 	for linux-nvme@lists.infradead.org;
-	Tue, 01 Dec 2026 08:08:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D87DB40BF9;
-	Tue,  1 Dec 2026 08:08:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F4D1F00893;
-	Tue,  1 Dec 2026 08:08:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796112493;
-	bh=l7rkQgTTcgqS6tfa1wwgzPrIpCQlVOkuQoiMUgYdF9I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aZJk+L4C2KhPVmxl+F3XJuAFW8eLKxzRRFkkg6M6lkJDxVVsku7scFMkp+nUxMDMq
-	 AIIYOf2MJ99Uu+TdR8uUyAjYKqAKphrVkBruSROn3rAcUpn3VQAWHzTSKMf+6MmSQj
-	 LGQPrLNhaOIQOfSk//mMoQibO6m6Eu7s/3rEnSTKmb96un+sZCrJPE6OP+6madNfAg
-	 hgbBcouabnjwyJ93/tHrjXu5DDL7eJo7wukBwSE6oLv7dW+KLoChI/4lVXXcFSTFl0
-	 DEFfL5j6JwVamcnmTKCNVHHSAlyonCDECl6/80rTOj74QIkMfxQhugl48BhWs278Fn
-	 WASVSdJmA2tlA==
-Message-ID: <sashiko-outbox-242814@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] nvme-multipath: serialize ana_log_buf lifecycle with
- ana_lock
-To: "Guixin Liu" <kanie@linux.alibaba.com>
+	Tue, 01 Dec 2026 08:35:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796114101; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=hMEAlc6RZANpo6VydxR8Zf6J81GofLQj9CPZjlP4LOI=;
+	b=JPGnIvI8wSC3FMSkr+f2MXqeRgG1QHaC4lvktcKJyVMgRrQpjJwRmil2CULath7D1FG/zprpmqCSfUX0WSUct6sZWSra92Icd0QDYX3OdfXsr7iuD1Zd8u+lzq1LcMDxSob048/xQ1KmDCPwJ/SIrgQxLqp1Ndm/fAwevgmS4OI=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R891e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XFxgDtF_1796114100;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XFxgDtF_1796114100 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 16:35:00 +0800
+From: Guixin Liu <kanie@linux.alibaba.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Daniel Wagner <dwagner@suse.de>,
+	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261201074919.1051448-1-kanie@linux.alibaba.com>
-References: <20261201074919.1051448-1-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 08:08:13 +0000
+Subject: [PATCH] nvmet: bound zone append to BIO_MAX_VECS segments
+Date: Tue,  1 Dec 2026 16:34:55 +0800
+Message-ID: <20261201083456.1221724-1-kanie@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_003521_850646_E73B02E2 
+X-CRM114-Status: GOOD (  13.59  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,108 +67,91 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nvme-multipath: TOCTOU race on ana_log_buf in
-  nvme_mpath_add_disk()
---
+nvmet_bdev_execute_zone_append() builds a single bio with req->sg_cnt
+entries. A fabric host can submit a zone append whose data length
+exceeds BIO_MAX_VECS pages, and bio_alloc() then hits the BUG() in
+biovec_slab(), killing the target. Unlike the read/write path, zone
+append cannot be split into multiple bios.
 
-commit f8acdff41f6798914e6883d82fb65ecaaa130b49
-Author: Guixin Liu <kanie@linux.alibaba.com>
+The ZASL advertised to the host is derived from the backend device
+limit without accounting for this, so even a host that respects the
+advertised limit can trigger the BUG.
 
-nvme-multipath: serialize ana_log_buf lifecycle with ana_lock
+Cap the advertised ZASL at BIO_MAX_VECS pages, mirroring the passthru
+mdts cap, and reject commands with more segments than a single bio
+can hold with Invalid Field.
 
-This commit serializes ctrl->ana_log_buf freeing and reallocation with
-ctrl->ana_lock and makes nvme_parse_ana_log() and nvme_read_ana_log() bail
-out when ctrl->ana_log_buf is NULL.
+Fixes: aaf2e048af27 ("nvmet: add ZBD over ZNS backend support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+---
+Found by code inspection, reproduced and verified on a QEMU loopback
+nvmet-tcp target (7.3.0, KASAN) with a zoned null_blk namespace
+(max_sectors 8 MiB) and port mdts 9.
 
-> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
-> index 27facdbb3d4c0..e0476af20f3e8 100644
-> --- a/drivers/nvme/host/multipath.c
-> +++ b/drivers/nvme/host/multipath.c
-> @@ -867,6 +867,9 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl,=
- void *data,
-> =20
->  	lockdep_assert_held(&ctrl->ana_lock);
-> =20
-> +	if (!ctrl->ana_log_buf)
-> +		return 0;
+Reproduction: a 2 MiB Zone Append passthru (512 pages) hits
+"kernel BUG at block/bio.c:64" in biovec_slab(), called from
+bio_alloc_bioset() via nvmet_bdev_execute_zone_append(); the target
+I/O work dies and the command times out on the host. With this patch
+the same command completes with Invalid Field (DNR) and the target
+stays alive.
 
-[Severity: Medium]
-Can returning 0 here cause nvme_mpath_add_disk() to mistake a freed
-ana_log_buf for a missing ANA group descriptor when racing with
-nvme_mpath_uninit()?
+With the ZASL cap the controller advertises zasl 8 (1 MiB) instead of
+9 (2 MiB), and a 1 MiB append through the host block layer succeeds.
+A 257-page passthru append is rejected with Invalid Field; zone reset
+and report zones keep working.
 
-drivers/nvme/host/multipath.c:nvme_mpath_add_disk() {
-	if (nvme_ctrl_use_ana(ns->ctrl)) {
-		struct nvme_ana_group_desc desc =3D {
-			.grpid =3D anagrpid,
-			.state =3D 0,
-		};
+Note: the null_blk backend defaults to max_segments 128, so a 1 MiB
+append whose receive pages are fragmented (> 128 segments) is rejected
+by the block layer with Internal status on both the base and the
+patched target; this is pre-existing device-limit behavior, unchanged
+by this patch.
 
-		mutex_lock(&ns->ctrl->ana_lock);
-		ns->ana_grpid =3D le32_to_cpu(anagrpid);
-		nvme_parse_ana_log(ns->ctrl, &desc, nvme_lookup_ana_group_desc);
-		mutex_unlock(&ns->ctrl->ana_lock);
-		if (desc.state) {
-			/* found the group desc: update */
-			nvme_update_ns_ana_state(&desc, ns);
-		} else {
-			/* group desc not found: trigger a re-read */
-			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
-			queue_work(nvme_wq, &ns->ctrl->ana_work);
-		}
-	} else {
-		ns->ana_state =3D NVME_ANA_OPTIMIZED;
-		nvme_mpath_set_live(ns);
-	}
-}
+ drivers/nvme/target/zns.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Because nvme_mpath_add_disk() checks nvme_ctrl_use_ana() outside ana_lock,
-a concurrent nvme_mpath_uninit() can clear ana_log_buf before ana_lock is
-acquired:
+diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
+index cea05b4bc740..3575047dd0c2 100644
+--- a/drivers/nvme/target/zns.c
++++ b/drivers/nvme/target/zns.c
+@@ -34,7 +34,12 @@ static int validate_conv_zones_cb(struct blk_zone *z,
+ 
+ bool nvmet_bdev_zns_enable(struct nvmet_ns *ns)
+ {
+-	u8 zasl = nvmet_zasl(bdev_max_zone_append_sectors(ns->bdev));
++	/*
++	 * Zone append is submitted as a single bio, so limit the ZASL
++	 * based on BIO_MAX_VECS as well.
++	 */
++	u8 zasl = nvmet_zasl(min_t(u32, bdev_max_zone_append_sectors(ns->bdev),
++				   BIO_MAX_VECS << PAGE_SECTORS_SHIFT));
+ 	struct gendisk *bd_disk = ns->bdev->bd_disk;
+ 	int ret;
+ 
+@@ -565,6 +570,12 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
+ 	if (!nvmet_check_transfer_len(req, nvmet_rw_data_len(req)))
+ 		return;
+ 
++	if (req->sg_cnt > BIO_MAX_VECS) {
++		req->error_loc = offsetof(struct nvme_rw_command, length);
++		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
++		goto out;
++	}
++
+ 	if (data_len >
+ 	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
+ 		req->error_loc = offsetof(struct nvme_rw_command, length);
+-- 
+2.43.7
 
-CPU0                                  CPU1
-nvme_mpath_add_disk()                 nvme_mpath_init_identify()
-  nvme_ctrl_use_ana() -> true           /* ana_log_size > max_transfer_size=
- */
-                                        nvme_mpath_uninit()
-                                          cancel_work_sync(&ctrl->ana_work)
-                                          mutex_lock(&ctrl->ana_lock)
-                                          ctrl->ana_log_buf =3D NULL
-                                          mutex_unlock(&ctrl->ana_lock)
-  mutex_lock(&ctrl->ana_lock)
-  nvme_parse_ana_log() -> 0
-  mutex_unlock(&ctrl->ana_lock)
-  /* desc.state =3D=3D 0 */
-  set_bit(NVME_NS_ANA_PENDING, ...)
-  queue_work(..., &ctrl->ana_work)  <-- queued after ANA teardown
-
-When nvme_mpath_init_identify() disables ANA because ana_log_size exceeds
-max_transfer_size, it returns 0 and the controller proceeds without ANA.
-CPU0 sets NVME_NS_ANA_PENDING instead of taking the non-ANA branch to mark
-the namespace live, and nvme_read_ana_log() now bails out on the NULL
-ana_log_buf, leaving the path stuck in NVME_PATH_DISABLED_ANA_PENDING.
-Also, once ana_log_buf is NULL, nvme_mpath_stop() returns early because
-nvme_ctrl_use_ana() is false, so it will not cancel the newly queued
-ana_work.
-
-Would rechecking nvme_ctrl_use_ana() under ana_lock in
-nvme_mpath_add_disk() (or having nvme_parse_ana_log() return an error such
-as -ENOENT when ana_log_buf is NULL) allow nvme_mpath_add_disk() to fall
-back to the non-ANA path?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201074919.1051=
-448-1-kanie@linux.alibaba.com?part=3D1
 
