@@ -2,150 +2,155 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030CE606A31A
-	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 13:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6616606A327
+	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 13:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h2n5MkPr;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ynyDDNtG;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/UtRF3v6;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ym5UI58c;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5qjpEdi4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oi0LNvAM;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=k2Gs+A5t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:References:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=; b=h2n5MkPr0MdgEp
-	LjMmIfs41nsxMdhGW4TPR5aCm8yP15NwPMiAIn3qS5Ehf2lz4A1VOAt3WWGCYhBa7Ozwg15PA2PHu
-	/sO1joiZgRJEYjh0c+GzRtG7LgnFRSQU+y7K/MRKOwbYZNqqsxfl5unQAG/GCeby5JV2pKufVq30i
-	iblRg3QucBy0njhbeauAGLseDAc3wwNVx/W/8lsw1F90bw2NprY8gnZQoHIMSEcr8i/o4OyZg+T6s
-	BH9s2F9+n6w3a/r2jUlFzWD61bZTUHOb/s6Azy7cXFQdGrLxzfzbTjOUiuTWXakcL2DsllgVesbQN
-	DH55jZ/pzFHJLnLqp9FQ==;
+	List-Owner; bh=Md4TQLfiJg8tOpgqHgDkwPo8JW50HSNG9RYhy0ZsX+s=; b=oi0LNvAMKiXMX3
+	r7yXgYG/z4CwQKUm83YSD0NYj/FWRVZ4F5qSCrQDLV0l0S+KN28laOfpl1KSgKStXUiDF15i8IABq
+	1QDSs+sOR4x0OzuXJAZ8cICEWRX+crv29Gdzxsnhk+N8GY/AEXar5+7Cw5woCDkx9llUKGzPV1Yio
+	bF+HlbfoxUznV8kc3bTaeO2Qy1brPEO1kpzO2UIMNQu4fJBVfxfcuSf300wuu85QfhT1rSPMoObG3
+	wmBAQdZgEEEBUr+uOxG2/T6sF2SlyvJvlBwziEOp8ybD2QZiREefXFqolhoHAOvanG9bdwtU/xOjV
+	DosLOpXURn1YcdBlFQLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNtI-00000008FqJ-0YRq;
-	Tue, 01 Dec 2026 13:27:28 +0000
-Received: from smtp-out1.suse.de ([2a07:de40:b251:101:10:150:64:1])
+	id 1xYO22-00000008HUd-476A;
+	Tue, 01 Dec 2026 13:36:30 +0000
+Received: from mail-eastusazlp170120007.outbound.protection.outlook.com ([2a01:111:f403:c101::7] helo=BL0PR03CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNtF-00000008Fpw-2HoZ
+	id 1xYKF5-00000007CyZ-2QVQ
 	for linux-nvme@lists.infradead.org;
-	Tue, 01 Dec 2026 13:27:27 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2C67E22201;
-	Tue,  1 Dec 2026 13:27:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796131643; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
-	b=ynyDDNtGHYwKmUNSxIb/z3TwqX1APo0tjH7yTnGiybohci5qJIAUNDjU3oNbqCYl/HtlNK
-	c+CVNe2N+FJ9YgWC9vkI8ZIU+EjKnIV+xWYO2YSM4ga9xY6FiIUJy9+5FyQlkFqHEkZisN
-	L/xDf98U7iXsrbsyuHn+satbe9TcFFI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796131643;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
-	b=/UtRF3v6zi1GtjpNhLP1lZ7S7sCi0Qfr2eJWUV/9gVhiq9ngkHlemTMSkm65nXYUJDDBro
-	5AwqOecKGdpZK7DQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796131642; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
-	b=ym5UI58cFn8zfHS8G5qnjAHztntCcJTX5HljmNUYUy3twc6JHJVObyhtPzDtQeEfv6X78Z
-	OVAo6ssabHgSjs+Up3Se/SiUUuQoB+eXIWRp/OBFUzyPyqPSgv+GvD5m6MozYFpB2SQgj7
-	uQJMy91lxtc2Yt5xfv2T7XjxBTf5lhU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796131642;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
-	b=5qjpEdi4HDLbI7JdO+CTQ+lyAsZ4b7bTyflqEcXRWlG34N/nWcUhfkNVotFweNAmYC+wiX
-	msx3HdVitdrFFSCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BFE8E133F6;
-	Tue,  1 Dec 2026 13:27:21 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id loMnJTnLDmuhDQAAD6G6ig
-	(envelope-from <hare@suse.de>); Tue, 01 Dec 2026 13:27:21 +0000
-Message-ID: <cedc9575-8f31-4bfc-8274-c02cbefb131d@suse.de>
-Date: Tue, 1 Dec 2026 14:27:21 +0100
+	Tue, 01 Dec 2026 09:33:45 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RiVGcZ7ibtQWpkg3WsqKh6PNuR362rJaZTFtsxBgcfhkKuSda7jQRMzX1JCVf4TGkT0AtbYpxJEWSqX69Lc8QDKBkqRsKY0f5trUtBw/wItdMTiQTyMqtXfssqIuv4ONEvpQW2SSoq2F2KHcg01HW/V37UYVx6nfMnb5LoBIfP5v2s58umfdC7lh3PisEP2XX+rqDKYE/HvmADol2V9GS9ApUHcV/X7hrjQHYYO0L/WeF+eQEOLRuKMkFaaQORKMrAXt/82IhlfvQ7BRqI3KAsFA0pPSC4DOIr9buCTG6/jWs9xgFZ9YVbaWGAR57uYVGMBxZgYsmoxQy6KS/mB21w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GosMNPbVkO0nkLs9oix5qeOXhC3yBWeViVqL7dIT5nM=;
+ b=E0hmz3tPtmgAuvQcR2aDlvoLMkdjR7B4AFvC8KwYG0IXycrEAzHQ88SpLuItcFJfWyNFDRzfa3dz047vXZ6m57X1iUPnTzWC2Yvf2k0JE8l6X/aqpiqkLKGC6LkYnFEgChMlNyMk3knCRDjVodPs7Tcwcp6youM0qk0QOf788XPlp0h0ifkyVWLrAefDzrUalqC9rzS4vLjxwY5WHXpOwwhifT/StUZsLwjBAJWEM7PlUTvxN5wDZT9co+TUh9n80407z1wL3Yu5b/E4RGw5jvd6SXjwvUwE2c6fmOwd80Ikv8kPAEUyQKTC0R1X0NxGRMXSCmlP0dOtwjNMTZT0hQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GosMNPbVkO0nkLs9oix5qeOXhC3yBWeViVqL7dIT5nM=;
+ b=k2Gs+A5tOSB1L58maT5qMdkGpLTjwsdPafqj1K5rNbdrAsEvDkmMZzfJ+kysUddGy0WVTSPqfrwMldN03tDtcLyow33xi2m/7mgL0uAdVniPxcCcNxVj1+ioc0nbn8jckJP/08wP/H3uGAroxSuOTJBzi0Iq33OWHyK49K/UDYT+P/2dLjhC9cQ2Ek/3ozCW6+s0phsunFzYchMYjgUS0fs0gaM3/Zl6ueoijGcNAZ6ZCRShzE3M8tlRD06vrsbZoQpvzG+23BRY4xM+CjwGLaVdA7D7xr6Xjl1RhOInKKOE4ZWPgsLP0D6xkC03gJCsNgDB2eEcjH8zKXPyjRuHnw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by AT6PR12MB026552.namprd12.prod.outlook.com
+ (2603:10b6:170:116::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 09:33:36 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 09:33:35 +0000
+Date: Tue, 1 Dec 2026 20:33:29 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: Dave Airlie <airlied@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, 
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Simona Vetter <simona.vetter@ffwll.ch>, 
+	Matthew Brost <matthew.brost@intel.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Xu Yilun <yilun.xu@linux.intel.com>, Karl Mehltretter <kmehltretter@gmail.com>, 
+	Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling <felix.kuehling@amd.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, Alexey Kardashevskiy <aik@amd.com>, 
+	zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com, 
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <aw6MunWRlt-_MIke@nvdebian.thelocal>
+References: <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+X-ClientProxiedBy: SY6PR01CA0039.ausprd01.prod.outlook.com
+ (2603:10c6:10:e9::8) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-To: Sabrina Dubroca <sd@queasysnail.net>,
- Martin Belanger <martin.nvme.dev@gmail.com>
-Cc: John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- Alistair Francis <alistair.francis@wdc.com>,
- Martin Belanger <martin.belanger@dell.com>,
- Daniel Pereira <danielmaraboo@gmail.com>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <aw6-EhjhIh5TuHIt@krikkit>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[23];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[queasysnail.net,gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com,kernel.org,davemloft.net,redhat.com,lwn.net,linuxfoundation.org,infradead.org,vger.kernel.org,lists.linux.dev,lists.infradead.org,wdc.com,dell.com];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -11.79
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|AT6PR12MB026552:EE_
+X-MS-Office365-Filtering-Correlation-Id: fffb7ca5-1a8d-4159-a91a-08df4f8e2c54
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261102130727099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: vHFPJ8Mw1VRPoDee8IPk+tv+UhfQ999MVZb5gEX/CMgCGtRMPsEpWwGqwh1qtV401vZz3iw06phVlARfvbm/culdAr7dhOjtObJbNbJVHCeCWjZgXfmUSWVytxcowCoafgVGEvF45gEo4xalyQeBBIf8qIa/G4snl620umNXi6Wx2Mj9hdBtj07HECbReBIoN8n5cVIREozwONW8QfbraoswDfrDkLLAeh15hRrxH8TRCZXWU7jrIYTcI4xgXotIUIqfXjxim70ku6/jttyBpLx2Bftybb/GZz5EfKOjVDwuD3i7ZsssPsPJx7DKBekyo3aR8NRTcSDBHK0G3FeL/7cRGPbGRNrsjwEj3grVBlSWvMlo5GlFQLT3O6NTBZGpHUl12GL5Lq84Yeg95gFVcRDDjAcSnffbmpniZiTo7q+Fd6EZtXiY+Bk2rZx399ZOHm89GX16RPEmE1Bk6m5j96iq5Uu+1V9h3ABuhmHB+oYMk87bH6KGeOQ+qaIzAF2T29TCZCWTp9tevhPnQ+aLS7L9/nrNxkQ9l9ofhBTS2dmU18wCU09JsE7xEKdI9xVg7Y7XjgWUwfxF+IwGSIarFN1KwP5G4C8oreGeZLcNtdg4tXfop13ciry9hHAFXlXYNkqYM+Qf2SV21WVSGSxVaMwYBwodA34966E0Fma/hvw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?K2n+pw5TEp79laVtMlmcbpN6EOy1tlmzgx3Wg097aE0hU/ZSqcoNLfr3CL?=
+ =?iso-8859-1?Q?L/CgSgHWqVtVSrd3i/cBaqR9+bybqa/crjgb9HSPFkip5VAy+htMDaUjym?=
+ =?iso-8859-1?Q?0LSnPEzLp+jkzrBkErsHgzgWCreSpAgfPccqAUjoVT4/v6MxaKPMQr7cet?=
+ =?iso-8859-1?Q?vgUA7jvA/AqShVhhFqOE8XuzLzZXT2vf4OkS20ibjG9zEmibK3ly9muWGd?=
+ =?iso-8859-1?Q?ydpEN7R6CLkXwJFBdHgRwcrfrjtvQtGav2pXmkoVhI2f3c282VWhElLsNf?=
+ =?iso-8859-1?Q?4Jhdlc0XYEtMpZ5dhiSN3lvANLMemOhtLJnPKYH9Pd2pgWsHNt42Wzbecb?=
+ =?iso-8859-1?Q?W1I5fuVqOXes817RElRB6bU7pbiSPgfjlQMqTuAAPtO10EyRCBPmjCerUk?=
+ =?iso-8859-1?Q?5UI3kwxCmEVQbyLZ1fLVyFCEaVIsWnbpEc4jReuso4OWx2K6hBCmZCue+L?=
+ =?iso-8859-1?Q?Zh1ay98WhXEAROqAHRjSVt6x+GrxdgIU29PNEEAZRok5cTObGWb/VHaCgv?=
+ =?iso-8859-1?Q?ZgkQqX8TPYXWjxXr+dXp0igPEUi25Tjji3pnsips8HZECJrc+lrQXv4RDD?=
+ =?iso-8859-1?Q?jydtpJmkpVTn2uaXTqLMDYH9rJJtGudkAnyJh/utvEgIVQXQd5DLvl0M7b?=
+ =?iso-8859-1?Q?MLS9aa5lNQw5RtMPj2GSARK6VTW8Cowp36LXPrU71fRZ3GV/XZHmRLgYVh?=
+ =?iso-8859-1?Q?qyIDZVbyuQx11t19/AiIE6NtjfVrW5IuSAmKYNQAgzCWBLhzJOrolSOu+W?=
+ =?iso-8859-1?Q?HpjyVbc0mkp3ZZmpGf5K8dItHT5IWHOkW/DFoCX2i00RauMPCBl7xfaY4K?=
+ =?iso-8859-1?Q?dIoIUc7g5baMi/TN9xh2K713GPSJ5XRuc6TiUyeOU8MI1FgXGAU4CTa8QX?=
+ =?iso-8859-1?Q?qZCB8VTEHw0Igq2IlQIi77uxi6y4j/Fsds3/ih8M5FWSp2Bqi89QFwDivh?=
+ =?iso-8859-1?Q?8QW+m/7W2n/NWS+TTYeKGmZFBzQ6FdDTEzaJUbmFOB7sGZfiBz9OpFfZb/?=
+ =?iso-8859-1?Q?v8eNc0obDX4bzTo6CHKnAEO6dp7CGgq0PXaDzrrtaKm+HVIoUiemDgon8j?=
+ =?iso-8859-1?Q?O64HPwOKPIQsTU6oDhCbskhF6LHXOdn3iI/PQ3yIJr9DtWqPQdYPB1zjRz?=
+ =?iso-8859-1?Q?pWb+5/r5SbOcGcwiibGT+a8CCxN+Yb8lRyOW0vAOlU4N1mrq78fenYCqns?=
+ =?iso-8859-1?Q?eSe3hVnt1KeL7ds80Uxl2ciH0jVAhnYeUglM1ZnVMsB2DvQ2rt0dkxc6fq?=
+ =?iso-8859-1?Q?DjALIfZByRMykjntN4IFJq3wNd6QCNFfhjhyNEqQ7BL/rLXh0drfNUU/4F?=
+ =?iso-8859-1?Q?fa3QFLsZwTowziUo59yu7Y/laGbnR914QefxzklXqdFuvInWZDqGxylJyf?=
+ =?iso-8859-1?Q?0NZGJAVmwk594NXNlYqldyCHb7nmhLsaXouJVOlHZMH1ag5tXE7RxM5Z6V?=
+ =?iso-8859-1?Q?BQcIt0dBovvJTVjn6K/P/OnaJo3m8MDGnL/lGo0m/xkfqjKrnQD9AgTCfG?=
+ =?iso-8859-1?Q?1QvMYIbKb1NwwdoDLh0Ax1YbtZ3JFSPJXxAEJ7luaYohE8coaK0OQwbp62?=
+ =?iso-8859-1?Q?25jJZ1+CXOB9ZLHHUZsx2W1aoMLJF6W6ZuflZcATkfrT3tpDQlivXkPznD?=
+ =?iso-8859-1?Q?kjQCuVYO3DqmBmfGq1BqsinDIaa6ERjei3QMpIO9NTAlcq2tKBdnxDRwUz?=
+ =?iso-8859-1?Q?MthgOcZRLrKYdsSF+KCPthfy8c154TdzLUXhfZBxQYyu+88xeDUAQlKIhf?=
+ =?iso-8859-1?Q?jsO9SNDFOgFjnqaNEcUffnOk/GZM32fU8HPUc+85d3lJ0q+Jws5WliCx7Y?=
+ =?iso-8859-1?Q?ER12Yy010g=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fffb7ca5-1a8d-4159-a91a-08df4f8e2c54
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:33:35.8969
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cu38r3Siy3C6XjUnk9zBChb3o8OO9dG+syobvDtFNmu69kfgMlr+yPDWcQzSdGGiirM3ZewcWqGnJ2zZePDWWg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR12MB026552
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_052725_888309_79F133C6 
-X-CRM114-Status: GOOD (  57.52  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_013344_128236_EFE8A38A 
+X-CRM114-Status: GOOD (  40.14  )
+X-Spam-Score: -1.7 (-)
+X-Mailman-Approved-At: Tue, 01 Dec 2026 05:36:29 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -156,236 +161,161 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey Sabrina,
+On 2026-12-01 at 19:11 +1100, Christian K�nig <christian.koenig@amd.com> wrote...
+> Hi guys,
 
-(hope you've recovered now; good to hear that you are back)
+Hi!
 
-On 12/1/26 1:31 PM, Sabrina Dubroca wrote:
-> 2026-11-09, 07:14:01 -0500, Martin Belanger wrote:
->> Hi Sabrina,
->>
->> On 11/6/26 16:40, Sabrina Dubroca wrote:
->>> I'm on a medical break so I won't be able to give this a proper review
->>> for another week or two, but since it keeps landing in my inbox, I
->>> want to make a comment.
->> [...]
->>> So this is kind of a "can we slow down until we agree that we
->>> really want that?"
->>
->> I am sorry to hear that. I hope you feel better soon. There is no
->> hurry. I will not send a new version before we agree on the
->> direction.
+> On 12/1/26 08:13, Alistair Popple wrote:
+> > On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote...
+> >>> The problem is I can't figure out how to build that low level API.
 > 
-> Thanks. I'm back now, I'm not fully caught up on everything but
-> getting there.
+> Seconded.
 > 
-> 
->>>> kTLS does not currently handle TLS 1.3 KeyUpdate. It never sends a
->>>> KeyUpdate.
->>>
->>> Because it isn't meant to handle any part of the handshake at all,
->>> just the record layer.
->> [...]
->>> So what you're proposing is a very fundamental change to how kTLS
->>> works, I'm not convinced we want to go this way.
->>
->> KeyUpdate is a handshake message, but it changes only record layer
->> state: the traffic key and the record sequence number. The new
->> secret is one HKDF-Expand-Label of the current one. Nothing else from
->> the handshake is needed.
-> 
-> "nothing else but change the keys" is already significant IMO, even if
-> recomputing them is quite simple.
-> 
-This 'nothing else' probably refers to the fact that one does _not_ have
-to do the full TLS handshake, but can derive the new traffic keys directly.
+> I can give you quite a bunch of requirements based on what the high level DMA-buf API and uAPI has on functionality and based on what I have seen on use cases in the wild.
 
->>> If userspace libraries don't do the right thing, we can fix the
->>> libraries.
->>
->> I agree. The main users of this series are kernel consumers:
->> NVMe/TCP (host and target) and sunrpc (client and nfsd). They have
->> no user-space process above the socket. tlshd does the handshake,
->> hands the keys to the kernel and exits.
-> 
-> Not a TLS expert (beyond what's in the kernel), but that feels wrong.
-> 
-Ah, how so? This is basically the core design of tls handshake, so if
-someone has objections we'd be most interested in having them ...
+I think a bunch of requirements would be helpful, because they've kind of been
+scattered across threads at this point and I concluded it was kind of impossible
+to build given the constraints.
 
->>> And that can't be handled with the existing handshake subsystem?
->>
->> Not without new problems:
->>
->> - A handshake daemon cannot write the KeyUpdate record to a kernel
->>    socket. It has no file descriptor for it.
-> 
-> That sounds like something is missing in net/handshake.
-> 
-We could, but it doesn't change the issue.
+In particular the one thing that PCIe P2P, IOMMUFD, KVM, etc. all need is the
+physical address. That is the vendor agnostic thing below but providing that has
+been consistently NACKed and I can't see how you can make any low level API work
+without having the physical address.
 
->> - NVMe/TCP sets sk_set_memalloc() on its sockets so that it can
->>    write out pages under memory pressure. A daemon has no such
->>    guarantee. With root or swap on NVMe/TCP, the daemon can wait for
->>    a page-in from the queue that waits for the daemon. An upcall or a
->>    reconnect every few minutes makes this deadlock possible every few
->>    minutes.
-> 
-> Is swap on NVMe/TCP really a thing? This whole paragraph sounds
-> bonkers to me.
-> 
-Swap is not the problem. root on NVMe/TCP is the problem.
-If we get the KeyUpdate message the root fs is not directly accessible
-(we cannot load the daemon from disk if it's swapped out, as this would
-require I/O on the connection which we need to reset). So we would need
-to mlock() the daemon to avoid that from happening.
-And mlock() all libraries. And hope like hell none of these are using
-pthreads, as the linux pthreads implementation _cannot_ be mlocked.
-(Which we learned the hard way from years of debugging multipathd.)
+I know in the past you've suggested passing all the importer context through to
+the exporter, but that is also a complete non-starter. It lets arbitrary drivers
+implement the mapping wrong and likely get all the life-times, which belong to
+the importer, wrong. So until we can solve that I'm not really seeing much of
+way forward here.
 
->> - The traffic secrets must reach the kernel in any design. If each
->>    consumer does the KeyUpdate itself, NVMe/TCP, nvmet-tcp, sunrpc,
->>    nfsd and every future kTLS consumer need the same state machine.
->>    In kTLS it is one implementation, which user-space applications
->>    can use too.
-> 
-> I think almost all of it could be in net/handshake.
-> 
-Yep. Hence the patchset :-)
+> But I can't say either what the low level API needs to look like and one of the major reasons I want DMA-buf separated from that low level API is that it seems like this needs a different field of expertise and responsibilities.
 
->>>> the 2^24 limit can be reached in less than 10 minutes in many cases.
->>>
->>> My math says that's 28k records/second, it's a lot.
->>
->> Storage traffic is different from HTTPS. The NVMe/TCP host sends one
->> TLS record per command, and a 4 KiB read is a 72-byte record. The
->> record count follows I/O operations, not bytes. 28k operations per
->> second on one queue is normal for NVMe. I measured one queue reaching
->> 2^24 records in about 80 seconds. Connections stay up as long as the
-> 
-> I know rekeys in 1.3 are pretty lightweight, but this feels kind of
-> silly.
-> 
-Not with 100GigE. You're reaching the limit pretty fast there.
-And storage arrays (or fast NVMe SSDs) can easily do 100k IOPs nowadays.
+I get it, and I do appreciate the expertise provided here. However if DMA-buf
+is supposed to be some separate mechanism just for passing pointer types between
+exporter/importer with some lifetime and location negotiation rules it shouldn't
+also be seeking to impose constraints on what information those types actually
+contain. That is none of it's business and is up to what the low level API
+needs.
 
->> host does, so even at 1000 records per second the limit comes after
->> about 4.7 hours.
->>
->> Without KeyUpdate, the consumer must reconnect at the limit. For
->> NVMe/TCP this tears down all queues of the controller, stops the I/O
->> in flight and repeats every handshake. NVMe/TCP is storage for
->> critical systems: databases for banking and stock trading, AI
->> training data, and systems that hold personal data. These systems
->> cannot reset their storage every few minutes.
->>
->>> I'm not yet convinced this is a strong enough argument to justify
->>> changing the model under which ktls operates
->>
->> RFC 9846 4.7.3: after a KeyUpdate with update_requested, the receiver
->> MUST send its own KeyUpdate "prior to sending its next Application
->> Data record". If a sendmsg() or sendfile() is in progress on another
->> thread, nothing above kTLS can stop it before its next record. kTLS
->> checks before each record.
-> 
-> And the next paragraph says "oh well there may be some messages in
-> flight", so I don't understand what difference it makes to stop a few
-> records earlier.
-> "rekey ASAP" sure, anything else makes no sense to me.
-> 
-Because stopping would be a hard stop, ie we have to stop RX/TX while
-doing the upcall.
+If the low level API needs importer context and physical addresses to do
+anything useful then so be it.
 
+> >>>
+> >>> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+> >>> the KVM/confidential compute use-cases (I'm less familiar with those). It can
+> >>> only handle creating a DMA mapping for system memory for a specific importing
+> >>> device.
+> >>>
+> >>> So I assume you are talking about some new API. Following Dave's lead lets call
+> >>> that shared_buf_map(). That would need to take some importing device context
+> >>> so that it could dispatch to the correct mapping code and a list of physical
+> >>> locations the exporter needs mapped.
+> >>>
+> >>> At a high level something like:
+> >>>
+> >>> struct dma_addr_list *shared_buf_map(import_context, location_list);
+> >>>
+> >>> Where the import_context is some importer specific struct opaque to the exporter
+> >>> and the location list is a list of either PCIe MMIO or system RAM physical
+> >>> addresses.
+> >>>
+> >>> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+> >>> open-coding their own mapping code, as I think we all agree we don't want that
+> >>> open-coded.
+> >>>
+> >>> Placement selection can be dealt with as a separate topic, so setting that
+> >>> aside means passing in the same location list regardless of importing device.
+> >>> shared_buf_map() then has to dispatch to the correct mapping generation code -
+> >>> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+> >>> importing device/driver specific API.
 > 
-> [answering your new message here, since it arrived as I was finishing this:]
->> The series is not only for kernel consumers. User-space libraries
->> benefit as well.
-> 
-> Not much, since they can't rely on the new feature being present. So
-> they will still have to implement everything needed to handle rekeys
-> in userspace.
-> 
-But that's the thing; we can't.
-Rekey is transparent by virtue of being asynchronous; you get a rekey
-message on the RX side, recompute traffic secret for the TX side, update
-keys, and RX is flowing again. _Then_ you send a rekey message on the RX 
-side, recompute the traffic secret, and encrypt the following messages
-with the new traffic secret.
-This has to be _strictly_ timed, ie there is zero leeway once you 
-receive an rekey or send a rekey; the very next record is using the
-new traffic secret.
-If you are using upcalls to recompute traffic secrets you _have_ to
-stop RX once you receive the rekey message, wait for the upcall to
-complete, and start the RX side again. That is inserting stalls in
-the RX flow (in a regular basis, mind ...) and is kinda defeating
-the purpose of rekeying.
-The same goes for the TX side, obviously.
-(And my suspicion is that most of the latency is the upcall itself,
-not in the TLS handshake, so we'll be better off by just dropping
-the connection entirely and let it reconnect. Which, incidentally,
-is what we're doing now...)
+> That sounds totally sane to me, yes.
 
-But most annoyingly we would have to do the upcall from the ULP
-(as that is where we're doing the upcall nowadays).
-So if we were going with that model we either
-- do the upcall from the in-kernel TLS code, resulting in two
-   independent instances (TLS and ULP code) doing upcalls.
-   With all the race conditions that entails. Bah.
-- do the upcall from the ULP code. But that would require the
-   ULP code to suddenly have to be aware of protocol-specific
-   corner case (are we using TLS? Does the upcall support Rekey?).
-   Equally, bah.
+Ok. The problem is how this shared_buf_map() gets the importer context.
 
->> A library above kTLS cannot count records
->> precisely, because the kernel splits and merges the bytes it writes.
-> 
-> Yeah, you're not meant to do that, but you get getsockopt() and get
-> the recseq back.
-> 
->> It also cannot place a KeyUpdate at an exact point in the record
->> stream.
-> 
-> Why not?
-> 
-See above. Timing is the key. In order to do that you'll have
-to stop RX/TX.
+It would be easy enough to make work if an impoter could call eg.
+shared_buf_map(import_type, attachment) or something like that, but I got the
+impression from the middle-layer discussion that that would be undesirable and
+get NACKed because only exporter should call that. So not sure how to actually
+make that work, unless my impression there is wrong.
 
->> With the series, GnuTLS or OpenSSL can register the traffic
->> secrets when they install the kTLS keys. The kernel then handles
->> KeyUpdate in both directions, also for sendfile() and splice().
->> Without the secrets, nothing changes.
+> >>>
+> >>> I could see how that could be made to work, but it seems more complex than
+> >>> a dma_buf exporter op that returns a list of physical locations and a helper
+> >>> library that importers call to do the mapping into whatever importer specific
+> >>> context is needed. Instead you would have to add importer specific callbacks
+> >>> that the shared_buf_map code could call along with plumbing the importer context
+> >>> through.
 > 
-> Stealing handshake messages under a full TLS implementation's feet
-> doesn't seem right.
+> I've thought about that as well for a while but came to the conclusion that we most likely want some more differentiation here.
 > 
->> If the direction is acceptable, I would like to post v7 before
->> net-next closes for the 7.5 merge window. v7 drops TLS_TX_KEY_UPDATE
->> and addresses the Sashiko findings on v6. If you still have doubts,
->> I will wait for your review and not post v7.
-> 
-> I'm not convinced right now.
-> 
-I do agree it's putting quite some protocol bits into the TLS code.
-But at the same time TLS KeyUpdate is _meant_ to be handled in-line;
-unfortunately it's at odds with the current kernel TLS concept of
-moving the TLS handshake to userspace.
+> On the one hand we have the vendor agnostic things like PCI P2P, IOMMU, IOVAs, bus addresses, CPU physical addresses etc... which a vendor agnostic API should be dealing with.
 
-But thanks for your comments.
+Right - I'd like to tackle the vendor agnostic things, as they provide the most
+value. Vendor specific things have already been hacked up to work in all sorts
+of horrible ways, which is why I want to fix this so I can at least remove some
+of the horrid hacks from our code.
 
-Cheers,
+> On the other hand we have vendor specific things like XGMI, GDS/GWS/OA, I2C, I2S, doorbells, <just name the strange thing people stuffed into a DMA-buf> which only specific drivers understand.
+> 
+> The problem is now that those things at least partially overlap, for example a doorbell which is ringed by a PCI P2P write.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+I'd argue that a doorbell rung by a PCI P2P write isn't any different than any
+other PCI P2P access. The data in these buffers doesn't change the type from a
+buffer sharing perspective, the type of data in these buffers is always up to
+some other layer (eg. userspace), so I don't see the overlap.
+
+> >>
+> >> This is where I got to thinking it might end up, not that we have an
+> >> export function that actually exports anything, but merely advertises
+> >> this provider has an object with this fd and it can export it in these
+> >> ways.
+> >>
+> >> Then on import we'd have to go into the exporter and setup the object
+> >> that gets shared between that specific importer/exporter combination
+> >> and not always have a singular export, but one per import, that I
+> >> suppose could be refcounted per export if lots of importers wanted the
+> >> same thing.
+> 
+> Yes that is a requirement of ROCm as well and we have hacked around such things massively with the KFD and all the rat tail of consequences seen by it.
+
+I should introduce you to RM :-)
+
+Thanks.
+
+ - Alistair
+
+> > That sounds reasonably complex. Do you have a vague plan, ideally in the form
+> > of data-structures/API definitions, that would help explain what it would look
+> > like?
+> > 
+> > For now I have sent a simplified RFC series -
+> > https://lore.kernel.org/dri-devel/20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com/T/#t - that drops the placement
+> > bits and implements the rough plan I outlined in
+> > https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/ . I'm not
+> > sure it addresses everything, but I'd be interested in getting feedback on what
+> > it gets right and what specifically needs fixing/changing, and how, to satisfy
+> > the design constraints.
+> > 
+> > Thanks.
+> > 
+> >  - Alistair
+> > 
+> >> Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
+> 
+> I would say that DMA-buf is the high level API which allows importers and exporters to exchange the data structures of the low level API.
+> 
+> Christian.
+> 
+> >>
+> >> Dave.
+> 
 
