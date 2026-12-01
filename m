@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CA1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D26606A320
 	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 11:54:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uLjw3qdi;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eZ5ZZdsl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W6qfAGb9;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rmb0SF/g
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=c6lAKlFE/17M1OxE48N8LiPDPo5eMbVOwFtph447DDE=; b=uLjw3qdiZglCsH
-	yb63OPjlwUZHR8K1zyfDX26KgcqYrFeJi2EyIIM1zetQgYd2ykeT5UbDsyh5crOdN3rP2b4M3+dYh
-	eNz+UCoVldmmtxpSBEh3nfi/ruOSav9wm5uJedWMRAqBWq+QtTN46cVNmphNJEfxxDTaGOXBv+zgQ
-	9VepXCA0cQM4oqQmN0wHLp78LzY5NzZ1YtowCVgUiVN8KXQ5h1b+TpV5rP3RXVa6PjjNXcUDAh2b5
-	bWz6RxpVeB5MTXXApdW1cm7k+3ZMYGPG9f/4lxEcC9RjsHF+tFSwFGIobTu7FCJkDV1iRXuELDyRm
-	550BBz/naacN7XGEOYNw==;
+	List-Owner; bh=xJOjWHAIzUkyI49HnOCLxjUfEUmYVy3FX0mnC1E0GnE=; b=W6qfAGb9r7t35E
+	6vJl00oWDk+u9TvzzNAqA3clWlyvRQykveIKACPP7Wv0nxV4/6irH2Qx3KGYRzAdaac+mryVeYuWa
+	37XIYsPY5AxWt7Qv/jpX4YyRu3Yapjk8ICG2sXGXVGjnlMYMq7mxay3PVOr4pTJvN0/lcMFzR9Yke
+	ZuaU/LqriR1TcsWFFB98oh4MSg8AZMVDAiTkoWxGN3n8FBDg/LvCy9nt/H3t1k5w8C1enKbRCJig+
+	see/DxnwO5RaMybQwajTfhI+efJB00WgTdy0eHzQuYagg5V6u6vozgcewmGlZfrIuYAltpzKfODgC
+	0vz2DDYO/P6vypxDc0Zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMQq-00000007fHw-2YFh;
+	id 1xYMQq-00000007fIH-3GCj;
 	Tue, 01 Dec 2026 11:54:00 +0000
-Received: from out30-118.freemail.mail.aliyun.com ([115.124.30.118])
+Received: from out30-100.freemail.mail.aliyun.com ([115.124.30.100])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMQn-00000007fEI-01UG
+	id 1xYMQo-00000007fEl-1j5m
 	for linux-nvme@lists.infradead.org;
-	Tue, 01 Dec 2026 11:53:58 +0000
+	Tue, 01 Dec 2026 11:53:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
 	t=1796126034; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=c6lAKlFE/17M1OxE48N8LiPDPo5eMbVOwFtph447DDE=;
-	b=eZ5ZZdslWv+STcE4TpxSykWuPVUtV5XdObrF6pjBssFytq6nYatvrJC44jJvzk/ta9G8tC5UPxaRTXO74O5h2NmP0dMyX7m1rWrj5E8/C7aN1HleNyZyQK2DxLDuGZt9FQn6nNegSFJnQEW4ZHqRyQmhUmwpr59+A4O/3s2ZuA8=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R641e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG-M2Aj_1796126032;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG-M2Aj_1796126032 cluster:ay36)
+	bh=xJOjWHAIzUkyI49HnOCLxjUfEUmYVy3FX0mnC1E0GnE=;
+	b=rmb0SF/gKXcV2TThLiumEWnj2FKvzqgAajs6K9IHC6jAnsgANmjlUN8efTI2Mu9CAMxt7O2c1Lc7a0NfHVPv0ARQcQOXrmlub/G/t7iV8f1FGaV46N77uoSpDu/2f+oJ48287GKJvdwrr1zT4VyQHfds7oHEpSQ0EE0lhucIeS0=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG-M2B1_1796126033;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG-M2B1_1796126033 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 19:53:52 +0800
+          Tue, 01 Dec 2026 19:53:53 +0800
 From: Guixin Liu <kanie@linux.alibaba.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -46,9 +46,9 @@ To: Keith Busch <kbusch@kernel.org>,
 	Daniel Wagner <dwagner@suse.de>,
 	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH 3/4] nvmet-fc: clear the DMA address of the fod that failed mapping
-Date: Tue,  1 Dec 2026 19:53:44 +0800
-Message-ID: <20261201115345.2349875-4-kanie@linux.alibaba.com>
+Subject: [PATCH 4/4] nvme-fcloop: initialize port structures before publishing them
+Date: Tue,  1 Dec 2026 19:53:45 +0800
+Message-ID: <20261201115345.2349875-5-kanie@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261201115345.2349875-1-kanie@linux.alibaba.com>
 References: <20261201115345.2349875-1-kanie@linux.alibaba.com>
@@ -56,8 +56,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_035357_417569_7438DEA9 
-X-CRM114-Status: GOOD (  12.99  )
+X-CRM114-CacheID: sfid-20261201_035358_631705_61535BAD 
+X-CRM114-Status: GOOD (  12.01  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,52 +78,119 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When fc_dma_map_single() fails for one fod, nvmet_fc_prep_fcp_iodlist()
-unmaps the preceding entries and clears their rspdma, but leaves the
-DMA error value in the failing fod itself. The queue is still set up,
-and nvmet_fc_destroy_fcp_iodlist() walks the whole fod array, so the
-non-zero error value passes the "if (fod->rspdma)" check and is handed
-to dma_unmap_single().
+fcloop_create_remote_port() and fcloop_create_target_port() publish the
+new port in nport before initializing its flags, lock, LS work and LS
+list, and do so without fcloop_lock. A concurrent del_remote_port or
+del_target_port write can pick up the half-initialized port and call
+flush_work() on an uninitialized work_struct and list_empty() on an
+uninitialized list head. The private area comes from kmalloc(), so
+these fields contain heap garbage.
 
-Clear rspdma on the failing fod as well.
+Initialize everything before publishing, and publish under fcloop_lock
+so the unlink side sees either NULL or a fully initialized port.
 
-Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
+Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
+Fixes: 437c0b824dbd ("nvme-fcloop: add target to host LS request support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 ---
 
-Reproduced in a QEMU/KVM guest with nvme-fcloop and a test kernel
-built with CONFIG_DMA_API_DEBUG=y. A TEST-ONLY injection in the test
-tree (not part of this patch) fails the DMA mapping of the 4th fod in
-nvmet_fc_prep_fcp_iodlist(). Because fcloop registers the target port
-with dev=NULL, which turns the fc_dma_* wrappers into no-ops, the
-injection also passes a real device with a 64-bit dma_mask so the
-bogus unmap reaches the DMA API.
+Reproduced in a QEMU/KVM guest with nvme-fcloop. A TEST-ONLY
+msleep(2000) in the test tree (not part of this patch) widens the
+window between publishing nport->rport / nport->tport and initializing
+the port fields; a concurrent del_remote_port / del_target_port write
+0.5s into the window picks up the half-initialized port.
 
-Unpatched: disconnect frees the queue and dma_unmap_single() is called
-with DMA_MAPPING_ERROR; DMA-API reports "device driver tries to free
-an invalid DMA memory address" (check_unmap). Patched, same injection:
-the failing fod's rspdma is 0 at destroy time and error_count stays 0.
-The connection stays live and IO passes in both cases, as the failing
-fod is only removed from the free list.
+Unpatched: every iteration hits "WARNING: __flush_work" (workqueue.c)
+and "WARNING: fcloop_targetport_delete" (list_empty on a garbage list
+head; LIST_POISON values observed). The private area is kmalloc'd, not
+zeroed. Patched, same recipe with the sleep moved before the locked
+publish: the in-window delete finds no port (-ENOENT), 16 iterations
+produce no warnings, and the normal add/delete sequence still works.
 
-Regression without the injection: fcloop connect, IO and disconnect
-pass with no DMA-API errors.
- drivers/nvme/target/fc.c | 1 +
- 1 file changed, 1 insertion(+)
+A separate KASAN use-after-free in nvmet_fc_rcv_ls_req() showed up when
+udev auto-connect (70-nvmf-autoconnect.rules) raced the port deletion;
+it is a pre-existing tgtport/LS lifetime issue unrelated to this patch
+and does not occur with auto-connect disabled.
 
-diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
-index 4f4b30f5df573..42f8b17dee07b 100644
---- a/drivers/nvme/target/fc.c
-+++ b/drivers/nvme/target/fc.c
-@@ -635,6 +635,7 @@ nvmet_fc_prep_fcp_iodlist(struct nvmet_fc_tgtport *tgtport,
- 		fod->rspdma = fc_dma_map_single(tgtport->dev, &fod->rspiubuf,
- 					sizeof(fod->rspiubuf), DMA_TO_DEVICE);
- 		if (fc_dma_mapping_error(tgtport->dev, fod->rspdma)) {
-+			fod->rspdma = 0;
- 			list_del(&fod->fcp_list);
- 			for (fod--, i--; i >= 0; fod--, i--) {
- 				fc_dma_unmap_single(tgtport->dev, fod->rspdma,
+Regression without the injection: add/delete and fcloop IO pass.
+ drivers/nvme/target/fcloop.c | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
+index a9cde536c33ba..e0ce7c5d5ed5a 100644
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -1445,6 +1445,7 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_rport *rport;
+ 	struct nvme_fc_port_info pinfo;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	nport = fcloop_alloc_nport(buf, count, true);
+@@ -1467,19 +1468,22 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	rport = remoteport->private;
+ 	rport->remoteport = remoteport;
+-	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
+-	if (nport->tport) {
+-		nport->tport->remoteport = remoteport;
+-		nport->tport->lport = nport->lport;
+-	}
+ 	rport->nport = nport;
+ 	rport->lport = nport->lport;
+-	nport->rport = rport;
+ 	rport->flags = 0;
+ 	spin_lock_init(&rport->lock);
+ 	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
+ 	INIT_LIST_HEAD(&rport->ls_list);
+ 
++	spin_lock_irqsave(&fcloop_lock, flags);
++	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
++	if (nport->tport) {
++		nport->tport->remoteport = remoteport;
++		nport->tport->lport = nport->lport;
++	}
++	nport->rport = rport;
++	spin_unlock_irqrestore(&fcloop_lock, flags);
++
+ 	return count;
+ }
+ 
+@@ -1547,6 +1551,7 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_tport *tport;
+ 	struct nvmet_fc_port_info tinfo;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	nport = fcloop_alloc_nport(buf, count, false);
+@@ -1567,17 +1572,20 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	tport = targetport->private;
+ 	tport->targetport = targetport;
+-	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
+-	if (nport->rport)
+-		nport->rport->targetport = targetport;
+ 	tport->nport = nport;
+ 	tport->lport = nport->lport;
+-	nport->tport = tport;
+ 	tport->flags = 0;
+ 	spin_lock_init(&tport->lock);
+ 	INIT_WORK(&tport->ls_work, fcloop_tport_lsrqst_work);
+ 	INIT_LIST_HEAD(&tport->ls_list);
+ 
++	spin_lock_irqsave(&fcloop_lock, flags);
++	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
++	if (nport->rport)
++		nport->rport->targetport = targetport;
++	nport->tport = tport;
++	spin_unlock_irqrestore(&fcloop_lock, flags);
++
+ 	return count;
+ }
+ 
 -- 
 2.43.7
 
