@@ -2,120 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0B7606A320
-	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 12:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030CE606A31A
+	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 13:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tn6/AYqD;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KcO93ZwT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h2n5MkPr;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ynyDDNtG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/UtRF3v6;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ym5UI58c;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5qjpEdi4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qM4HZZmnnA87dtbz1C6PI/IUG8K54lYZuyhhIzAM6G4=; b=Tn6/AYqDBQRNsi
-	eW678FyTEDm0bdhB8ZjAIGksLcNLWPWUcGcGxy7XLy1XoX+wIupoGZnJO4FeySly4edwKZLm6ajhL
-	A0QPJtNXy2xJm697kg0H7G6tTGhKx0yDFm75t9V6ktVu0YxDdmruTw09374a/otuN+9Uye/yMrBb8
-	WW3qo2Zchcsnpa7Zo0QgKHuP0IZiNJ248VbvpOsg+pwoaWPWsN6Y4FcW77BqTsSrsccndVR/OKMPL
-	jS6ieCrZPD+s4BplrflmnKT8svC5GQoMboL0UN8l/O2kVUj1ZCSW5AnsGdf4Fhj1t3KYmQsTnSn6c
-	KNWhqYGRX9shMtE93u8A==;
+	List-Owner; bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=; b=h2n5MkPr0MdgEp
+	LjMmIfs41nsxMdhGW4TPR5aCm8yP15NwPMiAIn3qS5Ehf2lz4A1VOAt3WWGCYhBa7Ozwg15PA2PHu
+	/sO1joiZgRJEYjh0c+GzRtG7LgnFRSQU+y7K/MRKOwbYZNqqsxfl5unQAG/GCeby5JV2pKufVq30i
+	iblRg3QucBy0njhbeauAGLseDAc3wwNVx/W/8lsw1F90bw2NprY8gnZQoHIMSEcr8i/o4OyZg+T6s
+	BH9s2F9+n6w3a/r2jUlFzWD61bZTUHOb/s6Azy7cXFQdGrLxzfzbTjOUiuTWXakcL2DsllgVesbQN
+	DH55jZ/pzFHJLnLqp9FQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNOI-00000007qll-4AVG;
-	Tue, 01 Dec 2026 12:55:26 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xYNtI-00000008FqJ-0YRq;
+	Tue, 01 Dec 2026 13:27:28 +0000
+Received: from smtp-out1.suse.de ([2a07:de40:b251:101:10:150:64:1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNOF-00000007qkm-2a2E
+	id 1xYNtF-00000008Fpw-2HoZ
 	for linux-nvme@lists.infradead.org;
-	Tue, 01 Dec 2026 12:55:25 +0000
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYkG91577471;
-	Tue, 1 Dec 2026 12:55:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=qM4HZZ
-	mnnA87dtbz1C6PI/IUG8K54lYZuyhhIzAM6G4=; b=KcO93ZwTAzjUpDJOc8UJpz
-	zfte2BVWLcp8uLy96Pi7S6NVkURz3MQcp8CbQjbjatJstV+oCbRRTrOIBHBeSZMJ
-	EMl5Y2VCNfx+m+wcosFTz6zpuorbNvcykw7GyNqH0OfvyOEPNA37G7IdhNxA1G4x
-	JlCTLbtz754/i7Qi4LV6P5zfwYEk3spxoJjr3ebCoi1TzXwp3D9MUaCN52Q0dRBO
-	pw8cwwlENywu5Te1VtYpSoH7oeWA2RB6qNYp0XjmYXtdRaBhR8RJYj6gN9d4oLBS
-	jm9yC0dyJhMd0o/7N5qCLP21hW3vhUTj7rPYKfw/QH6Gtbs3v/j12MLh+v5Ghrww
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku42sy-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 12:55:01 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYL7A1470634;
-	Tue, 1 Dec 2026 12:55:01 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w0fku-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 12:55:00 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1Ct0kh13632178
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 12:55:00 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 369E658054;
-	Tue,  1 Dec 2026 12:55:00 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 80B8F5804E;
-	Tue,  1 Dec 2026 12:54:57 +0000 (GMT)
-Received: from [9.61.17.248] (unknown [9.61.17.248])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 12:54:57 +0000 (GMT)
-Message-ID: <7e50ed7f-3f4f-48cd-9bd2-517b6402b0f5@linux.ibm.com>
-Date: Tue, 1 Dec 2026 18:24:55 +0530
+	Tue, 01 Dec 2026 13:27:27 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2C67E22201;
+	Tue,  1 Dec 2026 13:27:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796131643; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=ynyDDNtGHYwKmUNSxIb/z3TwqX1APo0tjH7yTnGiybohci5qJIAUNDjU3oNbqCYl/HtlNK
+	c+CVNe2N+FJ9YgWC9vkI8ZIU+EjKnIV+xWYO2YSM4ga9xY6FiIUJy9+5FyQlkFqHEkZisN
+	L/xDf98U7iXsrbsyuHn+satbe9TcFFI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796131643;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=/UtRF3v6zi1GtjpNhLP1lZ7S7sCi0Qfr2eJWUV/9gVhiq9ngkHlemTMSkm65nXYUJDDBro
+	5AwqOecKGdpZK7DQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796131642; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=ym5UI58cFn8zfHS8G5qnjAHztntCcJTX5HljmNUYUy3twc6JHJVObyhtPzDtQeEfv6X78Z
+	OVAo6ssabHgSjs+Up3Se/SiUUuQoB+eXIWRp/OBFUzyPyqPSgv+GvD5m6MozYFpB2SQgj7
+	uQJMy91lxtc2Yt5xfv2T7XjxBTf5lhU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796131642;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=5qjpEdi4HDLbI7JdO+CTQ+lyAsZ4b7bTyflqEcXRWlG34N/nWcUhfkNVotFweNAmYC+wiX
+	msx3HdVitdrFFSCQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BFE8E133F6;
+	Tue,  1 Dec 2026 13:27:21 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id loMnJTnLDmuhDQAAD6G6ig
+	(envelope-from <hare@suse.de>); Tue, 01 Dec 2026 13:27:21 +0000
+Message-ID: <cedc9575-8f31-4bfc-8274-c02cbefb131d@suse.de>
+Date: Tue, 1 Dec 2026 14:27:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] nvme-multipath: serialize ana_log_buf lifecycle with
- ana_lock
-To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
-        Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-        Sagi Grimberg <sagi@grimberg.me>, Daniel Wagner <dwagner@suse.de>,
-        Hannes Reinecke <hare@suse.de>
-Cc: linux-nvme@lists.infradead.org
-References: <20261201074919.1051448-1-kanie@linux.alibaba.com>
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Sabrina Dubroca <sd@queasysnail.net>,
+ Martin Belanger <martin.nvme.dev@gmail.com>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit>
 Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261201074919.1051448-1-kanie@linux.alibaba.com>
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <aw6-EhjhIh5TuHIt@krikkit>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0ec3a6 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=91mSN3xrS9PvjIdtmHMA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfXzNi7fFnfrA10
- tYNiu69DjFjLhEzoWx1iN1lgoMw+Grh9VT4fflCxLylkDB/249nRIwmayo8bANHhxtmN40oJLLA
- YcAq+Vf2qWZ5cFWISW3P2TC4c5ydGpT+rYIDindD63GcBKP9YLHMmQ8jwccAWKIjvT5Rk5Ha0bC
- IuVETMQb2fcrLKmShNGtH17zaHRaqo50dMkpWJZR5BJ2bp6bqZ6xillaxm+Qj8UitLOJSfYDJ10
- Hk3nq5pSsl7s3RmGiihKiLivaHwKHnciwLZgPsivG8i47ZK5cOSsHblHfvwX3vrzEtLp5gRbTlM
- bYEEXvxHZ89jYorZmbbHv7pzv1vW2nGfVuEElFTsLw+RUyVrOXNyTHkmVPkrbVAZ7+CNVm9WNV2
- 2sYxrY5qyW5Xtj+FX2BS6HLhvM76OtkQ46WeVfwkS9LtjWHa9W0r25lSZohWUo5KOs1abN+YuDW
- 9Dz60a0GjanhsbxSmxw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX5cFwshLrZ3gy
- hEl4jbmAe/sJBcCEdKcuK5zvTVfFL1dDmBkcRuQFQ8u0jjDMM7YNHW/8Al/QW0xx8nZ5Tb3jEFk
- x3Yi6B7fXbCygct58oh2j+733M4gprQ=
-X-Proofpoint-ORIG-GUID: aN1g0U3qL-3A1AyH6sTJhtBsrFi4hybl
-X-Proofpoint-GUID: 03_UjwTR9nBBhtAX01CpwyPeL1LXFkvu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010050
+Content-Transfer-Encoding: 8bit
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[23];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[queasysnail.net,gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,kernel.org,davemloft.net,redhat.com,lwn.net,linuxfoundation.org,infradead.org,vger.kernel.org,lists.linux.dev,lists.infradead.org,wdc.com,dell.com];
+	MID_RHS_MATCH_FROM(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -11.79
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_045523_783763_E800F963 
-X-CRM114-Status: GOOD (  18.92  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261201_052725_888309_79F133C6 
+X-CRM114-Status: GOOD (  57.52  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,53 +156,236 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 1:19 PM, Guixin Liu wrote:
-> nvme_parse_ana_log() reads ctrl->ana_log_buf and ctrl->ana_log_size
-> under ctrl->ana_lock, but the buffer lifecycle is not fully serialized
-> against it:
-> 
->   - nvme_mpath_uninit() frees the buffer without ana_lock, so a
->     concurrent parser in nvme_mpath_add_disk() can use freed memory.
->   - nvme_mpath_init_identify() reallocates the buffer and updates
->     ana_log_size outside ana_lock. nvme_mpath_add_disk() tests
->     nvme_ctrl_use_ana() before taking the lock, so it can pass the check
->     and then dereference a NULL buffer after nvme_mpath_uninit() cleared
->     it; and the freshly allocated buffer can be parsed before
->     nvme_read_ana_log() populates it, reading uninitialized memory.
->   - The shrink path leaves the old log in place while shrinking
->     ana_log_size, and anagrpmax is updated outside ana_lock, so a
->     concurrent parser validates stale descriptors against the new
->     limits and trips WARN_ON_ONCE().
->   - After nvme_mpath_uninit() clears the buffer, nvme_mpath_add_disk()
->     can still queue ana_work; nvme_read_ana_log() then calls
->     nvme_get_log() with a NULL buffer and size 0, and
->     nvme_bytes_to_numd(0) underflows to 0xffffffff.
-> 
-> Take ana_lock around the buffer release in nvme_mpath_uninit() and
-> around the reallocation in nvme_mpath_init_identify(), updating
-> ana_log_buf, ana_log_size and anagrpmax together so a parser never
-> observes a freed or NULL buffer or stale limits. Allocate the new
-> buffer outside the lock and zero it, and clear ngrps on the shrink
-> path, so a parser running before nvme_read_ana_log() populates the log
-> sees ngrps == 0. nvme_parse_ana_log() and nvme_read_ana_log() bail out
-> when the buffer is NULL. Keep the ana_work drain outside the lock:
-> ana_work itself takes ana_lock, so cancelling it under the lock would
-> deadlock.
-> 
-Along with this change, can we also annotate relevant ANA fields
-in struct nvme_ctrl using ctrl->ana_lock? That would help document
-all fields protected with ana_lock as well as all references
-to those fields would be also analyzed by thread-safety context
-analyzer when compiled with clang.
+Hey Sabrina,
 
-Thanks,
---Nilay
+(hope you've recovered now; good to hear that you are back)
 
+On 12/1/26 1:31 PM, Sabrina Dubroca wrote:
+> 2026-11-09, 07:14:01 -0500, Martin Belanger wrote:
+>> Hi Sabrina,
+>>
+>> On 11/6/26 16:40, Sabrina Dubroca wrote:
+>>> I'm on a medical break so I won't be able to give this a proper review
+>>> for another week or two, but since it keeps landing in my inbox, I
+>>> want to make a comment.
+>> [...]
+>>> So this is kind of a "can we slow down until we agree that we
+>>> really want that?"
+>>
+>> I am sorry to hear that. I hope you feel better soon. There is no
+>> hurry. I will not send a new version before we agree on the
+>> direction.
+> 
+> Thanks. I'm back now, I'm not fully caught up on everything but
+> getting there.
+> 
+> 
+>>>> kTLS does not currently handle TLS 1.3 KeyUpdate. It never sends a
+>>>> KeyUpdate.
+>>>
+>>> Because it isn't meant to handle any part of the handshake at all,
+>>> just the record layer.
+>> [...]
+>>> So what you're proposing is a very fundamental change to how kTLS
+>>> works, I'm not convinced we want to go this way.
+>>
+>> KeyUpdate is a handshake message, but it changes only record layer
+>> state: the traffic key and the record sequence number. The new
+>> secret is one HKDF-Expand-Label of the current one. Nothing else from
+>> the handshake is needed.
+> 
+> "nothing else but change the keys" is already significant IMO, even if
+> recomputing them is quite simple.
+> 
+This 'nothing else' probably refers to the fact that one does _not_ have
+to do the full TLS handshake, but can derive the new traffic keys directly.
+
+>>> If userspace libraries don't do the right thing, we can fix the
+>>> libraries.
+>>
+>> I agree. The main users of this series are kernel consumers:
+>> NVMe/TCP (host and target) and sunrpc (client and nfsd). They have
+>> no user-space process above the socket. tlshd does the handshake,
+>> hands the keys to the kernel and exits.
+> 
+> Not a TLS expert (beyond what's in the kernel), but that feels wrong.
+> 
+Ah, how so? This is basically the core design of tls handshake, so if
+someone has objections we'd be most interested in having them ...
+
+>>> And that can't be handled with the existing handshake subsystem?
+>>
+>> Not without new problems:
+>>
+>> - A handshake daemon cannot write the KeyUpdate record to a kernel
+>>    socket. It has no file descriptor for it.
+> 
+> That sounds like something is missing in net/handshake.
+> 
+We could, but it doesn't change the issue.
+
+>> - NVMe/TCP sets sk_set_memalloc() on its sockets so that it can
+>>    write out pages under memory pressure. A daemon has no such
+>>    guarantee. With root or swap on NVMe/TCP, the daemon can wait for
+>>    a page-in from the queue that waits for the daemon. An upcall or a
+>>    reconnect every few minutes makes this deadlock possible every few
+>>    minutes.
+> 
+> Is swap on NVMe/TCP really a thing? This whole paragraph sounds
+> bonkers to me.
+> 
+Swap is not the problem. root on NVMe/TCP is the problem.
+If we get the KeyUpdate message the root fs is not directly accessible
+(we cannot load the daemon from disk if it's swapped out, as this would
+require I/O on the connection which we need to reset). So we would need
+to mlock() the daemon to avoid that from happening.
+And mlock() all libraries. And hope like hell none of these are using
+pthreads, as the linux pthreads implementation _cannot_ be mlocked.
+(Which we learned the hard way from years of debugging multipathd.)
+
+>> - The traffic secrets must reach the kernel in any design. If each
+>>    consumer does the KeyUpdate itself, NVMe/TCP, nvmet-tcp, sunrpc,
+>>    nfsd and every future kTLS consumer need the same state machine.
+>>    In kTLS it is one implementation, which user-space applications
+>>    can use too.
+> 
+> I think almost all of it could be in net/handshake.
+> 
+Yep. Hence the patchset :-)
+
+>>>> the 2^24 limit can be reached in less than 10 minutes in many cases.
+>>>
+>>> My math says that's 28k records/second, it's a lot.
+>>
+>> Storage traffic is different from HTTPS. The NVMe/TCP host sends one
+>> TLS record per command, and a 4 KiB read is a 72-byte record. The
+>> record count follows I/O operations, not bytes. 28k operations per
+>> second on one queue is normal for NVMe. I measured one queue reaching
+>> 2^24 records in about 80 seconds. Connections stay up as long as the
+> 
+> I know rekeys in 1.3 are pretty lightweight, but this feels kind of
+> silly.
+> 
+Not with 100GigE. You're reaching the limit pretty fast there.
+And storage arrays (or fast NVMe SSDs) can easily do 100k IOPs nowadays.
+
+>> host does, so even at 1000 records per second the limit comes after
+>> about 4.7 hours.
+>>
+>> Without KeyUpdate, the consumer must reconnect at the limit. For
+>> NVMe/TCP this tears down all queues of the controller, stops the I/O
+>> in flight and repeats every handshake. NVMe/TCP is storage for
+>> critical systems: databases for banking and stock trading, AI
+>> training data, and systems that hold personal data. These systems
+>> cannot reset their storage every few minutes.
+>>
+>>> I'm not yet convinced this is a strong enough argument to justify
+>>> changing the model under which ktls operates
+>>
+>> RFC 9846 4.7.3: after a KeyUpdate with update_requested, the receiver
+>> MUST send its own KeyUpdate "prior to sending its next Application
+>> Data record". If a sendmsg() or sendfile() is in progress on another
+>> thread, nothing above kTLS can stop it before its next record. kTLS
+>> checks before each record.
+> 
+> And the next paragraph says "oh well there may be some messages in
+> flight", so I don't understand what difference it makes to stop a few
+> records earlier.
+> "rekey ASAP" sure, anything else makes no sense to me.
+> 
+Because stopping would be a hard stop, ie we have to stop RX/TX while
+doing the upcall.
+
+> 
+> [answering your new message here, since it arrived as I was finishing this:]
+>> The series is not only for kernel consumers. User-space libraries
+>> benefit as well.
+> 
+> Not much, since they can't rely on the new feature being present. So
+> they will still have to implement everything needed to handle rekeys
+> in userspace.
+> 
+But that's the thing; we can't.
+Rekey is transparent by virtue of being asynchronous; you get a rekey
+message on the RX side, recompute traffic secret for the TX side, update
+keys, and RX is flowing again. _Then_ you send a rekey message on the RX 
+side, recompute the traffic secret, and encrypt the following messages
+with the new traffic secret.
+This has to be _strictly_ timed, ie there is zero leeway once you 
+receive an rekey or send a rekey; the very next record is using the
+new traffic secret.
+If you are using upcalls to recompute traffic secrets you _have_ to
+stop RX once you receive the rekey message, wait for the upcall to
+complete, and start the RX side again. That is inserting stalls in
+the RX flow (in a regular basis, mind ...) and is kinda defeating
+the purpose of rekeying.
+The same goes for the TX side, obviously.
+(And my suspicion is that most of the latency is the upcall itself,
+not in the TLS handshake, so we'll be better off by just dropping
+the connection entirely and let it reconnect. Which, incidentally,
+is what we're doing now...)
+
+But most annoyingly we would have to do the upcall from the ULP
+(as that is where we're doing the upcall nowadays).
+So if we were going with that model we either
+- do the upcall from the in-kernel TLS code, resulting in two
+   independent instances (TLS and ULP code) doing upcalls.
+   With all the race conditions that entails. Bah.
+- do the upcall from the ULP code. But that would require the
+   ULP code to suddenly have to be aware of protocol-specific
+   corner case (are we using TLS? Does the upcall support Rekey?).
+   Equally, bah.
+
+>> A library above kTLS cannot count records
+>> precisely, because the kernel splits and merges the bytes it writes.
+> 
+> Yeah, you're not meant to do that, but you get getsockopt() and get
+> the recseq back.
+> 
+>> It also cannot place a KeyUpdate at an exact point in the record
+>> stream.
+> 
+> Why not?
+> 
+See above. Timing is the key. In order to do that you'll have
+to stop RX/TX.
+
+>> With the series, GnuTLS or OpenSSL can register the traffic
+>> secrets when they install the kTLS keys. The kernel then handles
+>> KeyUpdate in both directions, also for sendfile() and splice().
+>> Without the secrets, nothing changes.
+> 
+> Stealing handshake messages under a full TLS implementation's feet
+> doesn't seem right.
+> 
+>> If the direction is acceptable, I would like to post v7 before
+>> net-next closes for the 7.5 merge window. v7 drops TLS_TX_KEY_UPDATE
+>> and addresses the Sashiko findings on v6. If you still have doubts,
+>> I will wait for your review and not post v7.
+> 
+> I'm not convinced right now.
+> 
+I do agree it's putting quite some protocol bits into the TLS code.
+But at the same time TLS KeyUpdate is _meant_ to be handled in-line;
+unfortunately it's at odds with the current kernel TLS concept of
+moving the TLS handshake to userspace.
+
+But thanks for your comments.
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
