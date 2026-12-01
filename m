@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBB7606A336
-	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 07:58:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C4C606A31A
+	for <linux-nvme@archiver.kernel.org>; Tue,  1 Dec 2026 07:59:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IblzNw59
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4qlawYXy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -13,43 +13,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=IblzNw59W47X6HNogEMzKDHJRr
-	9gUggMDaz0Qb2DiVID7fm9SY3nlUDKEzpv044P5oY2Cnr1FvvuSEGRY0YRKTPL549EFhV2aNxKqwM
-	PsGxvn3tyxfq6LhkSSecQDRsDdkveTVCH7i/sCffZGfn4tMhL6n7lDE5M5373GKqmcuhcorx7QsPn
-	SLkk4jYcEOeuGrE3xR+c6FyZqeq4F+MMDt/ldJ4sagZDnrtkLH00pVERXjpsYg8GfZJnL9PPXKolq
-	gS49o62cKJ6BD7GmEEyEizoqDrKE5YCFl4BIfhW7FESSiOrFCkF0IwFN1BQ6pcgD/HbgFNDfAB9Kv
-	IU3E9vSA==;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=4qlawYXyfUif8vH75JdvHrmRil
+	qn/FOcbXlaInnyDjzBZnMs4ZPQbOzWVorPq/l8X8rnX3OlWoah1tikX6ZGcdn29YG8CGR4w9KzFC4
+	ACFgqHMCGIPLCQbmwjIMsGYhr0jqEypBeWc6jMSxgkfdzXB+jHm6rvDYNgqnhP4qyDaTb8I5VyOgs
+	5cIb/kGSYCP7PB0EQJjxXmQ24YGZr+qYRV79VPiL0XN+a6eS9HZ/y7Mb9Vwigu3gwJoBH2TUV2bZk
+	b1i5plAFSTs45qsW1QLpRkQVreepf+lJ5qXw/ESEWmMFnjQQj3kRAzu4oR/4XsvNjnzJsINX65Njf
+	yATKJutQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYIl5-00000006xGJ-3M6c;
-	Tue, 01 Dec 2026 07:58:39 +0000
+	id 1xYIlj-00000006xLl-3ve2;
+	Tue, 01 Dec 2026 07:59:19 +0000
 Received: from verein.lst.de ([213.95.11.211])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYIl1-00000006xFy-49nV
+	id 1xYIlh-00000006xLI-1LEz
 	for linux-nvme@lists.infradead.org;
-	Tue, 01 Dec 2026 07:58:38 +0000
+	Tue, 01 Dec 2026 07:59:18 +0000
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 66C4368AFE; Tue,  1 Dec 2026 08:58:29 +0100 (CET)
-Date: Tue, 1 Dec 2026 08:58:29 +0100
+	id E33D568AFE; Tue,  1 Dec 2026 08:59:13 +0100 (CET)
+Date: Tue, 1 Dec 2026 08:59:13 +0100
 From: Christoph Hellwig <hch@lst.de>
-To: Bilal Hashim <AeeSec@126.com>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Pavel Begunkov <asml.silence@gmail.com>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nvme-pci: validate dmabuf size and sg_table bounds in
- nvme_dma_buf_io_map()
-Message-ID: <20261201075829.GA26508@lst.de>
-References: <179610715173.42980.4278125034253504647@126.com>
+To: Luke Macken <luke@phorex.org>
+Cc: kbusch@kernel.org, axboe@kernel.dk, sagi@grimberg.me,
+	linux-nvme@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for UMIS
+ AM6B0
+Message-ID: <20261201075913.GB26508@lst.de>
+References: <20261130181315.1552287-1-luke@phorex.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179610715173.42980.4278125034253504647@126.com>
+In-Reply-To: <20261130181315.1552287-1-luke@phorex.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_235836_864131_ABE25DE0 
-X-CRM114-Status: UNSURE (   9.23  )
+X-CRM114-CacheID: sfid-20261130_235917_506414_28C228C9 
+X-CRM114-Status: UNSURE (   8.93  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -72,4 +71,5 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Looks good:
 
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+
 
