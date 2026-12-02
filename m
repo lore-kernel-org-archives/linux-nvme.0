@@ -2,94 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F2D606A330
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 16:49:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93AF9606A69C
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 16:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1I5fzYze;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PC2v559d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gb5EGshg;
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ED84Rtm9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=K0phsNQL5zcmFB9YR/65goZcJG40tqW7hkyprRwQ40g=; b=1I5fzYzeq0AoOaTTYADEHWBK7q
-	Qk7fKpV20l3QGw4c1jTRHgxu0bv9ptzNH0NcWn0ewQUa5o+pDfumW4Avff0laTmeDaOuuLVtKzoN3
-	AWtoWZyAzCUMRI0Y8iF1FafP03iv08Wn0H0Vn9SEEfUX0IeqcIyeDW6KoJHU0SjR1aygdTvNaAIf1
-	EMFrY9ZaebVeZdKg9tGeoIA16FVILacUzQRaPQV/zsY9Fjpl57ubHty5wulXZKN8u/jUlPpPUCzip
-	uoeFEA/b4akEhPGeKn1yeBS56xyE5zcKZlcm+juArY7uXWf1hUmjw0YWOMA51Y7TlDxQmmbMMWMhK
-	/5eaaoTw==;
+	bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=; b=Gb5EGshgA5o7WsGlAIUL2iokBQ
+	KW9uz63dEKltOFasGqTjkLHzfMzwFEGFv+42SQN2JrAhUMo/cHy4o3peoRsvKivOijZPzoueEhCzk
+	c/FXnSK14paba4vRt3Rvlg4ofVn6meY57TX48PPVjtUt/mFdn8IY6hgJrMXmL3Z98l2yTXG22LmqY
+	39gxWyyxiLkJMewZIyaHI/0i2NZh8Elu+gO2/ZovzYbzWzOob3wma8Hv7rYMblFAKkkwTiN1WbSZp
+	G93UgeoU2YmWIcHlZA/Un8WzGs1ovrRX0+vnD+YIF7shjj4KDQgSSfDq1RoI8Dr7Mg++Ydlxm7bB/
+	iUFC+OFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnWf-0000000CH4y-4BYj;
-	Wed, 02 Dec 2026 16:49:49 +0000
-Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831])
+	id 1xYnWt-0000000CH9F-0vkK;
+	Wed, 02 Dec 2026 16:50:03 +0000
+Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnWc-0000000CH3q-318c
+	id 1xYnWp-0000000CH7X-1TER
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 16:49:48 +0000
-Received: by mail-qt1-x831.google.com with SMTP id d75a77b69052e-536c8f958d7so100862791cf.1
-        for <linux-nvme@lists.infradead.org>; Wed, 02 Dec 2026 08:49:46 -0800 (PST)
+	Wed, 02 Dec 2026 16:50:02 +0000
+Received: by mail-qt1-x833.google.com with SMTP id d75a77b69052e-536c8f958d7so100864641cf.1
+        for <linux-nvme@lists.infradead.org>; Wed, 02 Dec 2026 08:49:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230185; x=1796834985; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K0phsNQL5zcmFB9YR/65goZcJG40tqW7hkyprRwQ40g=;
-        b=PC2v559dsQLVTyV2uE2GBhAGKSLsZshLg+NAKhW9DXJZnvOA9O4b2KLvdLQKeDxEY9
-         cB9Xp5mxwMSlkfkHbxsKxzh5bAKWimQyPUln/he/VRKHaF83YTkjnyVze2OiUVPfeLRe
-         oOaWPjFX3ZF8RC84jHyNUraqB3aQ2arkDf1JZCAR7pBd0KxarjNIN6WR17t8DIFgaZtE
-         1OhVhEXCDv7YH6OwUmgckUxPC1LLlwA/K5oAH4KK7sGQfPl5xLOv51d8XAG5SNa+vczq
-         ijWqqevR+V126QFPB4BI0LHTKg313rQQCAcnLxUkAAB2Bke3TRimdu2I9HKeV3TGnoRY
-         h+Tw==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230198; x=1796834998; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=;
+        b=ED84Rtm9yP6pky6a2rmjx6nrqw/QltMnOKt0CxGbY+wpMr8qzj4RlHsTEaSiRtvs1h
+         2BQbVn3DmZXZNTPXBmLHgBXuVvIZ++t2ebXfm5Kh1a0eJCts115/T/fxes6WWe+uvZih
+         5LfjX60TAMnycx7acYWRuWS/RErzEwswdiwGBJ5Lc+vMt6hAkKNaRT6bM2G0x2YBlHjp
+         ZNBp3t8sU0TNLMGaY6Q7C88ytpPR9LQcjExCdsMiK8AMvrSn6G3YByXbfx3FfjZXBzav
+         kFyuiQEyzm5ecYEHWmYYPInstRV6M+FXiVGmNhjYClMFhpdTwTs4mc3utx16o5jttAAT
+         xlAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230185; x=1796834985;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K0phsNQL5zcmFB9YR/65goZcJG40tqW7hkyprRwQ40g=;
-        b=QK06ngLWZq41m30tEIDVb7UcDcE0nx8+MUOwdsvGaBazQMz+28/7Vg0/WP6Hd6mJA8
-         XwuHz3vR+hnwPzrLxXRU1Wbj3yD6j9t6qshYbJMz+QX6AC/JnhIcEnquueHsXki5qqeH
-         Wt6rdsZZEZ0Lc3YXAqeDwAPl0axf+EvmY7Ay1iLwq8chdPZ/TIox7iZraS+JREF/+zc9
-         +s1TPjXu0BqAsjwKqPgzszlUElg2flOjehTRFtyBKIeQAl8T1YJUut0BqVaWK8dSDDQz
-         uUe1usgx6adRbLg155wNU8mFK4Uw9b4fmgqfL3k1GF9kr17SxgadO0jodL1KFD/7Q0hy
-         FEtg==
-X-Forwarded-Encrypted: i=1; AL+hErHzIrkcM6ub+aaDthNukYT2CwAwR8H7JHwBTABjCCAtnIkNPyV9DDV1/4W+WLplrKzC3wPbbypKfXMK@lists.infradead.org
-X-Gm-Message-State: APuU4Z8nfV8n6lVu8o3Zyoz7tYHHYc63C/mWMWhvbk+Xb5YiW8LPD0fy
-	3pIJDf7AWaXYJoxCEljaVS3veQb4UQmcxpNBTsh9V9G8Sn4PbvKwIqpksqA196+OTx4=
-X-Gm-Gg: AZFdTZeq+PQD1c8kNjZM4TseV8SAMpxvlblfux0yh2sGx+Kj+kv1buFsVHB+I8GPFgs
-	U6gf20p6R454OY1P74B8r6B2CaklO2Z6S1dKEr5aJgMzbRlVvhdlTsbYROwXLvLRsr2eJ21bQWM
-	VJ8BKCYL8aTd8HAqTl3UhCOcbEF/S0bLQ3/Eb46ygefaWpGKWlZK20LcMVE+6b2k7czyeiQBEJB
-	z2R2kEf/BMTq4tHDNvExdCJhfgILGZW/lQApTPKjW2wtGUqWRfsxVAosZZgyHsDNHSz/vCg50t9
-	oo44SpNk1OqTL2avdIwGmjQPU6aEPhbKefJ0uLest0d6FeMeav8RM2QwExLxrpvwCOhnNCofbmk
-	YszR751RjF7pGAb1pOoWJUMV+VYivSXkOUGVkteNgBj+22ld8TBlbuw7iN7dNDX+wSJN3Ea1kO2
-	AZRTUccWOo8w2HGt1sHduL4WnxbrUd6KMPsdn8LaJZghxZDd/uzY2d1m0o3GFUDZONhDvrPiFkO
-	2sPJbzqGkiB2mXhTDRa5MwOfhPVvcqqLJnRHhAlpbJ/hEfcJSon4s5We8kuWHRkqkA62d8wMx38
-	9vrTmKoIhNO4Rq1lBZmUymtAsPJSoyTw6y3uvPVaM3DoRaNNhXavYZ/J6MnMl9QxvrPHPFUXyh3
-	i
-X-Received: by 2002:a05:622a:2512:b0:536:3600:f0af with SMTP id d75a77b69052e-55d7688dc30mr782573221cf.7.1796230185142;
-        Wed, 02 Dec 2026 08:49:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796230198; x=1796834998;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=;
+        b=ac8SjLegJQehpotKEZgQQOWZYwfaDr0Lag5DT1mkBjSlBIaUogoq5L1lhLNVHcezJx
+         DylWQugOa930X1eCbImc8YYb80BE4UOheQ9VtLXRP32MLo7uZGTw1+3ytk5dmaYWch6P
+         1wJRN2p3E7JhX6UU6n5kXv1NFPBWJvio27nawyUxyT1ruDePFKq49rUxwUKTwukHSMvo
+         Sqf4zXm1txn7XKMRfIXNYdYUef2g191JYoNSN7d+00InMaJSlwEkrhpLWMMjwiyKXZvd
+         B4peHy8ft09QM304qoJR6oSjLx/1i+6Apg6gpNOXT3dmYEjbg1AO1IHei/qlhnT1Q9TY
+         g7RA==
+X-Forwarded-Encrypted: i=1; AL+hErHC9wg4NLUQLvWUTwZw9pr3NS0QdvJHpuniXmHU3QQ+BgqbC1vng3iwb2xG36MH7wHPt/loRbMFaLTU@lists.infradead.org
+X-Gm-Message-State: APuU4Z9yD7XXKgZdX5aUo1vi8OCYNyorjHOIse+D6K46KP8h+wt1b7Qy
+	veIstuBffZvMK/XS1AmGeZAbVDFkviW9+NdQ6nhUvTutM5Ctlcrvqsx+Z1ifT+lz2tw=
+X-Gm-Gg: AZFdTZfv7i4nCQyHHhH2m/5WXizQoBIGn/Ans4/Nsy5Jk8vBVOAYBg60/gYN+wXB+e6
+	ddlSTRkLN12l2DrAGJblueP9tOPktN/SMI93z/3RiDYYe9pE/X0sUHUFZc8uoertEMYdIAhSsAQ
+	DCXv9MHyWD9JxDn6FRtwMf468kAZJvUTlvJLQ7HtPk2otxgL8R8T+8m8PFmge7xu1AsMn+rKl4u
+	0xUaJFGsVW3/BMteaCQafG+cphEld0dcfHxRLjwSfdmpfp/4ta0nVuYaBmlTapQ+J+QrirjOPs1
+	1O0o9nxhQPrXI3Ddk8O2X1A8lCuJw7vShqFJhWMkAJ73C1KeM7SRR97A9tT/BUYT9d798/0vo8E
+	oDyhGcGHTnZk4xIIpQlR6EhUMU4nRjZuo5ZIwFrmWU6lkJCYl+fPpgs0YJrUMwvpr97+d/c0Yrv
+	0Lq4EcDr3z+0KnkkPWSDvapUH5d8ekaBORpiOCw2ao+B8se44zRd2tlzJO4TsT+/YjNUrtsAf+V
+	ABbNo4lEHEgrkjgHh3HSKLmqg0K3geExxBUGxn73VG5dY1m2WEejqlake0oMEJsWmxckY3q4TQl
+	uKnvTmYeuXtdUSaK7+VrWUvSg2AXQ+r8Ml2ZRWLr5Kgk26t4KRVOolofPdyE5e8OMJcKSsIUk26
+	B
+X-Received: by 2002:a05:622a:4891:b0:55d:25a1:72ae with SMTP id d75a77b69052e-55de6f3c3e9mr233453001cf.13.1796230197891;
+        Wed, 02 Dec 2026 08:49:57 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78812968sm341248071cf.9.2026.12.02.08.49.44
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921cf3d306esm3160926d6.11.2026.12.02.08.49.57
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 08:49:44 -0800 (PST)
+        Wed, 02 Dec 2026 08:49:57 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Christoph Hellwig <hch@lst.de>
 Cc: Jens Axboe <axboe@kernel.dk>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Akinobu Mita <akinobu.mita@gmail.com>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvme: requeue keep-alive work when a Keep Alive fails
-Date: Wed,  2 Dec 2026 11:49:44 -0500
-Message-ID: <20261202164944.49770-1-bugs@stellman-greene.com>
+Subject: [PATCH] nvme-hwmon: clamp threshold input before Kelvin conversion
+Date: Wed,  2 Dec 2026 11:49:56 -0500
+Message-ID: <20261202164956.49925-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_084946_817756_7E7EA960 
-X-CRM114-Status: GOOD (  12.01  )
+X-CRM114-CacheID: sfid-20261202_084959_417026_7637543D 
+X-CRM114-Status: GOOD (  12.54  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,52 +115,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-When a Keep Alive command completes with an error,
-nvme_keep_alive_end_io() logs it and returns without requeueing
-ctrl->ka_work, so no further Keep Alives are sent while the controller
-stays LIVE. With a test-only nvmet change that failed one Keep Alive,
-the target's keep-alive timer expired.
+nvme_set_temp_thresh() calls millicelsius_to_kelvin() before clamping
+the value. From reading the code, an input close to LONG_MAX
+overflows in that conversion, so the clamp then programs 0 K instead
+of the maximum.
 
-Requeue ka_work on the error path under the same LIVE/CONNECTING check
-the success path uses.
+Clamp the millidegree input before converting it.
 
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook).
-
-Fixes: 038bd4cb6766 ("nvme: add keep-alive support")
+Fixes: 52deba0f02a9 ("nvme: hwmon: provide temperature min and max values for each sensor")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-This changes behavior: after a Keep Alive error in LIVE or CONNECTING,
-Keep Alives now continue instead of stopping.
+Tested on mainline 19cc08c1a6a6 (7.4.0-rc5) in arm64 QEMU with KASAN:
+writing 9223372036854775807 to temp1_max set 0 K without the patch and
+65535 K with it.
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook) running Claude Opus
+5.5; the fix was drafted with OpenAI GPT-6 (Codex).
+A reproducer is available on request.
 
-Tested on mainline 7.4.0-rc5 (19cc08c1a6a6) in arm64 QEMU with KASAN,
-NVMe/TCP loopback to nvmet with keep_alive_tmo=6, using a test-only
-nvmet change that fails one Keep Alive with Internal Error/DNR. Without
-the patch no further Keep Alive was sent before the target's keep-alive
-timer expired; with it the next Keep Alive arrived about 3 seconds later
-and the controller stayed LIVE. No other status, transport or the
-CONNECTING case was tested.
-
-I found this issue running Quality Playbook with Claude Opus 5.5. The
-fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; both were reviewed by me. A
-reproducer is available on request.
-
- drivers/nvme/host/core.c | 2 ++
+ drivers/nvme/host/hwmon.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f43582e5f6c4..ca04ff0f437d 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -1387,6 +1387,8 @@ static enum rq_end_io_ret nvme_keep_alive_end_io(struct request *rq,
- 		dev_err(ctrl->device,
- 			"failed nvme_keep_alive_end_io error=%d\n",
- 				status);
-+		if (state == NVME_CTRL_LIVE || state == NVME_CTRL_CONNECTING)
-+			queue_delayed_work(nvme_wq, &ctrl->ka_work, delay);
- 		return RQ_END_IO_NONE;
- 	}
+diff --git a/drivers/nvme/host/hwmon.c b/drivers/nvme/host/hwmon.c
+index 406203d8b9ad..fd5aea5c5d9a 100644
+--- a/drivers/nvme/host/hwmon.c
++++ b/drivers/nvme/host/hwmon.c
+@@ -43,6 +43,8 @@ static int nvme_set_temp_thresh(struct nvme_ctrl *ctrl, int sensor, bool under,
+ 	unsigned int threshold = sensor << NVME_TEMP_THRESH_SELECT_SHIFT;
+ 	int ret;
+ 
++	temp = clamp_val(temp, ABSOLUTE_ZERO_MILLICELSIUS,
++			 kelvin_to_millicelsius(NVME_TEMP_THRESH_MASK));
+ 	temp = millicelsius_to_kelvin(temp);
+ 	threshold |= clamp_val(temp, 0, NVME_TEMP_THRESH_MASK);
  
 -- 
 2.53.0
