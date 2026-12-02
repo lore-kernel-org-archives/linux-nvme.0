@@ -2,121 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1D9606A322
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 17:41:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3338606A690
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 18:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cMWn2Eyx;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BNs1+mUM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GjqFpxWK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0oyoVEZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ROZKnH+1WOWNX/iTOeo4o3Axuw84sGhUIY2MB0rzC6E=; b=cMWn2EyxWzz5OJ
-	dBKZrH1qmzlfnr61yNJkclh5Duu8TbWWZ/K5vzPHAxTECZBpbhDPl/yBUUcW4Yj8R3ub2LOXE4yNZ
-	2akx7baLUaFfsUq0H6gLp2ViqPIcLGC8Gpm9dDMFydOG1ahzwuWT+YB3GTtUXfmdpur0ZoNEbXaW6
-	a6L2ubfHAmnwrlK5+pnV69HAuSW38cH4QYjc+mmwtlvlggkCW7Vii2vFZkB7n/rWhyBcYQLoI36Qc
-	aES8U1fcMjRNLxUIbfuMKizCskirihP2XkDTT25/JaB8eY/klp+4RYhkJgMiLzKQzJRcVTeVxz8ZI
-	ngdeqlq1PvmtPd04QNsw==;
+	List-Owner; bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=; b=GjqFpxWKgPQQP0
+	aAuMm0quv4bHL1mV2IqF6IK4VV48gQwCHYOkFMGXo3i/j9jtv9L6gr8FA/3IyYtvAy0hiw7CIALsW
+	UA40P7SNRNPbEi0lbAQnAr7BKkQ1zywxr1uIXV0m3flXnEilPrLNG8CA6fqx9qfivRXYI5eaq/FQh
+	YdoTo7vrTPViZbgRRGCStM4pCJB5cF6GdBhvQkl09ij68Y8/KedqB+qANPLqfh3ozWQSzGqZkzdLc
+	nonS0m12B+wm7pLatqka4oZufrlBH5lYgXkS+cp++g3Zu5ndUcjulBGP7rAlNpnCfTgJCokvABt0e
+	SsYBbmW65Ncd5If309mg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoKF-0000000CPXq-0fzS;
-	Wed, 02 Dec 2026 17:41:03 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xYpQi-0000000CaME-2ZtY;
+	Wed, 02 Dec 2026 18:51:48 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoKC-0000000CPXV-1yhf
+	id 1xYpQh-0000000CaM6-09aX
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 17:41:01 +0000
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2HYjjL1128263;
-	Wed, 2 Dec 2026 17:40:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=ROZKnH
-	+1WOWNX/iTOeo4o3Axuw84sGhUIY2MB0rzC6E=; b=BNs1+mUM/OfsksidT0J9UM
-	otxX2PksGEmN1KHxUu4ywj2beOKnZXFfeARakuWVNC+hsVJ9LlgOr3yXNQS1Pt7D
-	FsfL3Ip4W0CrdPmp+aZ38J47xYj5iQifIXXktHyIMkg/Y1Y/vo5vLUxTS1iD5DFp
-	rldnveZQU/lDVFG0YiuCV6Z+/xxAwgGwZmBtkYb4BeTGEUFXyp6G2bSrVuk1vZmD
-	B4wmZdaP8vDFQyCfruA+SStXbB+Xw2ykODhk82muIDkSawy/gZbP6FBGT7mpBSXL
-	MY0H6w00L2ipw6vRAhnyApCBNHRPuAklc5uEfranOG7F3y+THs2MWrkPKOQLSGWw
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pkuawrm-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 17:40:45 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2HYXGQ3515162;
-	Wed, 2 Dec 2026 17:40:44 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w62kr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 17:40:44 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2HehHE56033768
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 17:40:43 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E10A58054;
-	Wed,  2 Dec 2026 17:40:43 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0520F5804E;
-	Wed,  2 Dec 2026 17:40:39 +0000 (GMT)
-Received: from [9.61.160.13] (unknown [9.61.160.13])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 17:40:38 +0000 (GMT)
-Message-ID: <68b7b365-0e6e-4cbd-bdad-38981c664bdc@linux.ibm.com>
-Date: Wed, 2 Dec 2026 23:10:37 +0530
+	Wed, 02 Dec 2026 18:51:47 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 54A974384B;
+	Wed,  2 Dec 2026 18:51:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB4E1F00897;
+	Wed,  2 Dec 2026 18:51:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796237506;
+	bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=f0oyoVEZ8jG53OuZ5LNkyezwTfxkTNGgZ2VgS0kYpDxuzKKVx+58FOm6LFx1HLdCC
+	 mS7PkJ6Nsi8jhCyfBIBlP3RA5SLvY9LGXM+3F8MQNgFq/EcJn7AEbX/6Y08WyJLgb1
+	 CsGk/uLB7Jfa5I7mdve7e18zQgD2bUS1wJfQJeH4jFJ3YR4PNaiU2rLyeM7VTWfxFs
+	 y4PSY+lhtK2jlZGAuiETQOMi6QyOssrqX4mYwijU97MCr7PTjGYhmOJQa9kspneq7H
+	 5VM5ovxS+rklpR0F+ZPJENJKE4vORgB4SLh5eoUNtA8/7hRLXOjnGcDOh/RKHq+SQC
+	 c0o5KtJKqmIlQ==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 9CB7FF40068;
+	Wed,  2 Dec 2026 13:51:44 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 13:51:44 -0500
+X-ME-Sender: <xms:wGgQaxr-qrYqqEliJIK2hoMFr-QAC5tNA3W2RHO258RbUvSJpzsd2g>
+    <xme:wGgQa-dgoA7O898aky3pgGbJ3ZOFk_f8fNuEO9YGk2szvpulDgYKsDwKnQvQ4rguH
+    bSB8rs8VwzYvH2soU-Hyj6k7P8izTCM0es9bTpny8lzScacaKL6f7M>
+X-ME-Proxy-Cause: dmFkZTGcq+RibXV6vKgIpqAO9KOol8ABC12W+1Nt2kFVxsZn6U8w9qSffYBGcmOmkTFXl2
+    PBvz4Vxe1v5+slQjgnVkIy/skrTab8KM/LwEq8ddlXCiNRBgizq8+4Ho8Tt7ulYXcadfqt
+    Y6wI88lczAPFS1NPXd8sWzKMW1DRwgMPkhbwL5axbdROcDd6NDZTHsaySgDGeuC+CkpQJT
+    TjMgEpd+e9EuZeY2njJtaMEzvBQ4pV0w5KY27DZvfJUFH6L7Ae9EGjANaebKgZy1E+bHAk
+    40RWv/WQvbKI9H3AwCJybZNAvi4Cpf8nO3KigBdQmt+/CsYUxri/qstnlj/NcaAsV8XuoE
+    7RBR7cQfZSOqr3Zb9lp6xz2oWI0eE2qt1b9gSfSzHoZFCQpVOiPgUV46aQLqC0XJ1ybRbM
+    W7k5sH0+kjqUFIEnA0kUeBTWGWwqmg5TcW7oM1axBWI8trfHJijDrrInoQ/xgbmFpqkSeL
+    k5U0/wgI2JIY4n4dtT4PS6GEDn95KY2gtCGNyoDYvd576r3PZAywuBOHFQ9ERI8nswRf3U
+    2IBqi5voCr+Jx1DUtlqkOBR0cl/1whnBJYimKz3JT8TxQ0j/Vt33ieKPB4jsh68gQdmMW4
+    V+wztKEcfvPknS0YMT8FooifnycG53MiUNGcrV649RaY8hNXCojNpT+A9UjQ
+X-ME-Proxy: <xmx:wGgQa7lITf5comcXRYhZ86ygS5q424_Rvj53DEMAwNI2xTnfxt1bTA>
+    <xmx:wGgQa6bT2_SiabgpNd7G4LOeHrh4g7OpxrkO5HudoYBma1OvA-r4dg>
+    <xmx:wGgQaxrewqDOcJIJar96mJ3QK7PRgxFXHB2w5fO7bhixqKsD8o2JRw>
+    <xmx:wGgQa4jgzNTCiw3M2DvdgUmgJEN-hVubbkl19qzR3bNiy5Tn418cXg>
+    <xmx:wGgQa7zagfJuvmS-5mk71ST2GAjzNZ6WTeur5xoxWXXDOO7kAa2Knq7P>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 7174C780070; Wed,  2 Dec 2026 13:51:44 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 01/22] nvmet: add context annotation for nvmet_ns::bdev
-From: Nilay Shroff <nilay@linux.ibm.com>
-To: Bart Van Assche <bvanassche@acm.org>, kbusch@kernel.org, hch@lst.de,
-        sagi@grimberg.me, axboe@kernel.dk, chaitanyak@nvidia.com
-Cc: gjoyce@linux.ibm.com, elver@google.com, linux-nvme@lists.infradead.org
-References: <20261118073505.288910-1-nilay@linux.ibm.com>
- <20261118073505.288910-2-nilay@linux.ibm.com>
- <23016086-7d09-4a42-94d4-3270caee36e8@acm.org>
- <5c756c41-9db2-4c30-90f9-1e170621d552@linux.ibm.com>
- <acebc852-60f7-4479-b53d-139015d3f722@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <acebc852-60f7-4479-b53d-139015d3f722@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b10581d cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=04iSLynIkGQrUVReX_YA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfXzejGdhC4enH8
- oJoWTwH3QctHEcAbWVslZQ67Q9Rdh7TzBd1iJk/+V0OLvN1ZOH7JkUlmfJ3e4Q3nMO8XMWuHSmj
- ZcZRhYw38QEHiG1UtpNJYhuNHNhXLiuQcGCZHSIQD6/A7oot7tpwnEe132fEy33JkejJVLsIdlP
- GDn1zHdfu7c7Lt8fcPcMUER3aSJ/YH8NWKD/LVn3oWFIVfc1twwgg/GpI/Lmbg6uVDIJrKRhjx4
- geplxdbD6XVKzFeap9I2Bl/6gBoXM4J7cKVT4n6I5Qet2yh+MFDjwe1DVKNhXYqsaq1oN8PDTGL
- JTIo2fGkrH/PFime0RzXSls5GIL68HXWv8vo8iLsypPQ1qgC1kPHpzpURZo2/yFJ/sQtr0u3AWp
- 5lSUX7CqfJDHnkHM/Z4qrbKm54FzbtJIzOvRoYiuHnVarfNkOZuRBCRoNG2HJeqlVM1olljC7Lc
- khOOe1Y8hahz8QhT2+A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfX4BXOecuF6kvn
- Tb2GQjboruuxi6RpULN9oVDzHnt7rBwOpc7PT67Uqll4HWQrAB678D8QN4zX7/CfMIb3OH/bor/
- NDuPLZ3pZWuAYI1pdAZb8J8+1icmIiM=
-X-Proofpoint-ORIG-GUID: 4sVkh519_Yu_5scWoa9sJOvxQj_e8Ynt
-X-Proofpoint-GUID: RDN03_SN9KUAz_SCtOHgnqatdzO7Ndue
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_05,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020070
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_094100_635113_DDB19F50 
-X-CRM114-Status: GOOD (  35.57  )
-X-Spam-Score: -2.6 (--)
+X-ThreadId: A1Jadd-yofGo
+Date: Wed, 02 Dec 2026 13:51:24 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Martin Belanger" <martin.nvme.dev@gmail.com>,
+ "Sabrina Dubroca" <sd@queasysnail.net>
+Cc: "John Fastabend" <john.fastabend@gmail.com>,
+ "Jakub Kicinski" <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Simon Horman" <horms@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
+ "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Shuah Khan" <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ "Hannes Reinecke" <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
+ linux-nvme@lists.infradead.org,
+ "Alistair Francis" <alistair.francis@wdc.com>,
+ "Martin Belanger" <martin.belanger@dell.com>,
+ "Daniel Pereira" <danielmaraboo@gmail.com>
+Message-Id: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+In-Reply-To: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the kernel
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -127,164 +108,101 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Bart,
 
-A gentle ping on this one...
 
-Do you have any feedback for using token_context_lock() as I have
-outlined in this thread?
+On Wed, Dec 2, 2026, at 10:37 AM, Martin Belanger wrote:
+> Hi Sabrina,
+>
+> Welcome back, and thank you for the review.
+>
+>
+> On 12/1/26 07:31, Sabrina Dubroca wrote:
+>> I think almost all of it could be in net/handshake.
+>
+> I agree. Here is a proposal along that line. I would like your view
+> before I post patches.
+>
+>> Stealing handshake messages under a full TLS implementation's feet
+>> doesn't seem right.
+>
+> No new socket options. TLS_TX_TRAFFIC_SECRET, TLS_RX_TRAFFIC_SECRET
+> and TLS_TX_KEY_UPDATE go away. User space cannot give secrets to kTLS,
+> so kTLS never takes KeyUpdate away from a TLS library. Libraries keep
+> the rekey support you added.
+>
+> This is less than v6 offered. Only kernel consumers (nvme-tcp,
+> nvmet-tcp, sunrpc) get KeyUpdate in the kernel. User-space TLS
+> libraries such as GnuTLS and OpenSSL get nothing new from this. They
+> keep doing KeyUpdate themselves, as today.
+>
+> KeyUpdate moves to net/handshake. tlshd passes the traffic secrets in
+> the DONE command. net/handshake keeps them and does all the TLS 1.3
+> parts: HKDF-Expand-Label, the KeyUpdate message, the update_requested
+> state, and the choice of the record limit. The consumers (nvme-tcp,
+> nvmet-tcp, sunrpc) do not change.
+>
+> kTLS gives three record layer services to net/handshake.
+> net/handshake registers for them on the socket when the handshake
+> completes:
+>
+> 1. kTLS shows each received handshake record to net/handshake.
+>    net/handshake consumes a KeyUpdate. Any other handshake message
+>    goes to the consumer as today.
+> 2. Before the next data record, kTLS sends a KeyUpdate from
+>    net/handshake, with the current key. kTLS does this when a reply is
+>    pending (net/handshake set this flag when it processed the received
+>    KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
+>    Both are plain checks in kTLS: there is no call into net/handshake
+>    for each record.
+> 3. At a record boundary, kTLS installs the next key that net/handshake
+>    derives, through tls_set_sw_offload(), the same path as your
+>    rekey. The sequence number restarts at 0.
+>
+> kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
+> for the software path only.
 
-Thanks,
---Nilay
+Do you have a long-term plan for KeyUpdate for hardware offload?
+That's where we expect to win back some performance for NVMe and
+NFS when using full encryption. (I realize that kTLS's TLSv1.3
+implementation does not yet support hardware offload).
 
-On 11/23/26 2:25 PM, Nilay Shroff wrote:
-> On 11/20/26 10:56 PM, Nilay Shroff wrote:
->> Hi Bart,
->>
->> On 11/19/26 5:36 AM, Bart Van Assche wrote:
->>> On 11/17/26 11:34 PM, Nilay Shroff wrote:
->>>> Some accesses to nvmet_ns::bdev in the I/O hotpath do not require
->>>> holding nvmet_subsys::lock, as the namespace reference guarantees that
->>>> the namespace remains valid and the field is not modified while I/O is
->>>> in flight. However, the clang context analyzer cannot express this
->>>> access pattern directly. So introduce nvmet_ns_bdev() as an inline
->>>> helper annotated with __context_unsafe() to allow these accesses
->>>> without requiring the subsystem lock. Convert the relevant accesses in
->>>> the I/O hotpath and other request-processing paths to use this helper.
->>>
->>> This is not what __context_unsafe() is intended for. Has it been
->>> considered to introduce a token context lock and to annotate the
->>> functions called with either the namespace reference held or with the
->>> nvmet_subsys::lock held?
->>>
->>
->> I spent some time evaluating whether we could model namespace references
->> using token context locks, but it looks like this approach does not fit
->> the namespace-reference lifetime particularly well.
->>
->> A namespace reference is optional. It is acquired after a successful namespace
->> lookup and stored in req->ns. Later, nvmet_req_complete() drops the reference
->> only if req->ns is non-NULL. Clang's conditional context annotations cannot
->> express this ownership relationship directly. They can conditionally acquire
->> or release a context based on a function's return value. Consequently, modeling
->> this with token context locks would likely require splitting several existing
->> completion and error paths into separate variants depending on whether the
->> request holds a namespace reference.
->>
->> Callback dispatch makes this even more complicated. req->execute is a common
->> callback used by I/O commands, Fabrics commands, and admin commands. I/O
->> handlers generally execute with a namespace reference held, whereas Fabrics
->> and many admin handlers do not require one. Annotating the req->execute
->> ccallback type as requiring the namespace-reference token would therefore
->> incorrectly impose that requirement on all command handlers. Leaving the
->> callback type unannotated, on the other hand, means Clang cannot propagate
->> the token requirement from the dispatcher to individual I/O handlers.
->>
->> Splitting the callback mechanism solely to accommodate context annotations
->> would add considerable complexity to the existing design.
->>
->> Given these constraints, I think it would be more practical to retain the
->> NVMET_NS_ACCESSOR() helpers marked with __context_unsafe() for accesses
->> protected by a live namespace reference. We can keep these helpers narrowly
->> scoped to the relevant namespace-field accesses and document the namespace-
->> reference requirement explicitly.
->>
->> For control paths, we can continue using lock-based context annotations,
->> since nvmet_subsys::lock directly describes the synchronization protecting
->> those fields.
->>
->> This approach does not provide the same level of static checking for I/O-path
->> accesses, but it avoids introducing substantial complexity into namespace-
->> reference handling and request dispatch.
->>
-> After thinking about it for a while, I found a middle ground which shall
-> help getting rid of context_unsafe annotation around nvmet namespace
-> accessor macro while still using token context lock:
-> 
-> // Define token context lock modeling ns ref count
-> token_context_lock(nvmet_ns_ref);
-> 
-> Then, we guard ns field using both subsys->lock and nvmet_ns_ref.
-> 
-> struct nvmet_ns {
->      ...
->      struct block_device    *bdev
->          __guarded_by(&subsys->lock, nvmet_ns_ref);
->      ...
-> }
-> 
-> Then I'd define helpers which are just wrapper around subsys->lock.
-> 
-> static inline void nvmet_subsys_lock(struct nvmet_subsys *subsys)
->      __acquires(&subsys->lock)
->      __acquires(nvmet_ns_ref)
-> {
->      mutex_lock(&subsys->lock);
->      __acquire(nvmet_ns_ref);
-> }
-> 
-> static inline void nvmet_subsys_unlock(struct nvmet_subsys *subsys)
->      __releases(nvmet_ns_ref)
->      __releases(&subsys->lock)
-> {
->      __release(nvmet_ns_ref);
->      mutex_unlock(&subsys->lock);
-> }
-> 
-> These wrappers model holding subsys->lock as also holding the exclusive
-> nvmet_ns_ref context. This allows the control path to satisfy both
-> context requirements when updating ns->bdev.
-> 
-> For I/O-path accesses, I would retain the accessor macro, but instead of
-> __context_unsafe() assume an explicit shared-context assumption and also
-> add a lokcdep assertion for runtime validation:
-> 
-> #define NVMET_NS_ACCESSOR(_type, _name)                        \
-> static inline _type nvmet_ns_##_name(struct nvmet_req *req)            \
-> {                                        \
->      lockdep_assert(req->ns != NULL);                    \
->      __assume_shared_ctx_lock(nvmet_ns_ref);                    \
->      return req->ns->_name;                            \
-> }
-> 
-> With this arrangement, Clang's context analyzer would enforce the following:
-> 
-> 1. Reading ns->bdev requires holding at least one of subsys->lock or nvmet_ns_ref.
->     I/O-path accesses would go through nvmet_ns_bdev(), which assumes the shared
->     namespace-reference context.
-> 
-> 2. Updating ns->bdev requires holding both subsys->lock and nvmet_ns_ref. The
->     subsystem lock wrappers provide both capabilities to the control path.
-> 
-> 3. Direct/plain accesses to ns->bdev outside the accessor would still be checked
->     by Clang. An access without either capability would result in a compilation
->     warning. This would alert the user about requirement of accessing ns->bdev
->     only after acquiring subsys->lock or nvmet_ns_ref token context lock or access
->     ns->bdev after acquiring namespace reference (if called from the I/O hotpath).
-> 
-> And at runtime (when lockdep is enabled), the accessor checks that req->ns is
-> non-NULL. This relies on the fact that req->ns is populated only after successfully
-> acquiring a namespace reference and remains valid until request completion.
-> 
-> The main advantage is that we retain static checking for direct accesses to ns->bdev,
-> while confining the context assumption to a small accessor used by the I/O path.
-> 
-> This also avoids having to propagate the namespace-reference token through the
-> common req->execute callback and deal with the different reference-ownership
-> requirements of I/O, Fabrics and admin commands.
-> 
-> I think this could provide a reasonable compromise between static checking and the
-> existing nvmet request-lifetime design. Any thoughts?
-> 
-> Thanks,
-> --Nilay
-> 
 
+> I have a working prototype. kTLS gets about 210 lines of code, instead
+> of about 400 in v6. net/handshake gets about 230. I tested NVMe/TCP
+> host and target with AES-128-GCM and AES-256-GCM, with and without
+> update_requested, and with a KeyUpdate every 20000 records to make
+> them frequent. The data read back matched the data written.
+>
+> Testing: the v6 selftests register the secrets from user space. That
+> is not possible without the socket options. I plan KUnit tests in
+> net/handshake, which already has KUnit tests. I have not checked yet
+> how well KUnit can drive a kTLS socket pair. If you prefer another
+> way, please tell me.
+>
+>> If we end up going further with this approach, please CC some crypto
+>> folks on at least the first patch
+>
+> I will Cc the lib/crypto maintainers and Herbert Xu.
+>
+> Chuck, this adds attributes to the DONE command and per-socket state
+> to net/handshake. Is that acceptable for you?
+
+Not adding new socket options IMO is helpful, as that kind of kABI
+change can be difficult to coordinate.
+
+The netlink handshake protocol is fairly flexible about the addition
+of new attributes. The only concern is about dealing with mismatched
+tlshd and kernel versions with regard to KeyUpdate support. That
+typically involves just a little bit of extra complexity to sort.
+
+
+-- 
+Chuck Lever
 
