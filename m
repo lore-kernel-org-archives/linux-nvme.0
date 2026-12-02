@@ -2,42 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45FB606A322
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 03:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4DA606A31A
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 03:47:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=raykk0lD;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pO8J+2zA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H2+r3e2C;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aSsC9AKa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Ffgumw6PAHkYgQRw2mr5kSLiy2AutdOidcfrhTRjcQE=; b=raykk0lDiolK4NhFUUy1YATfJt
-	WsOfnctSLgj71q7QjbI997zSSZOTtbm6/8Lzn2AMMsN9q2RG0wog8jihMZVgYKOkn4NQyi+RQSZ8z
-	RU6VF9Ws9mOG0kJVN4Zj/YSw5a4ZqjwY6kCg+w6aa2j0eDGAvE7uKGqsix3M4LqnAmv8l6qN1+EoX
-	sknu1ZTxTZKwbU1lvKd4XU7nFZz5yTg9IBwwKeO3dY1HKCp1AIBwnjlL0zfVyKQNHrZIp9o9+iO6L
-	KIO1ydNSodL+pog7Qz5JYI81EQYEtGZKuo0GmMeRlR/tv/FXskWxY7y333YmMXTjd1GOYvMN9QkSU
-	6YSqD06A==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=qD4u5h3HbjS1UbhPBrrHkDZxy9TrlKXIAJjuC52ZE5I=; b=H2+r3e2C/d+Qux
+	Z+PI/6r3Bmb+kRugse7VogVv83KLtmxFEn2P1OAcdDp6PS+uUJ3JBSUoq2q405PYhRQkd/fOWOIUo
+	H04CRI9/oL415wPBhdvB6Knhd6Ib6da3B22sHwzDMn597vZoq3Kvgrp2Ds2wRmmf0SpbkgpmAodWK
+	tiCZFwuJr3o0x2qvWGDyjS0fSCXRcr12qB3eSubZ4hqEUSEf8v1ul0TnpBcoJcbDbiYSBbSnNYP3D
+	UGxtK2+LcC4TGyJV1uCmjAaVnv7bXzIo+CKfBNOOAnqxIt0nCtVJx0OjjoRmiX4eB4NcXUVUJkvGd
+	C4cPMLqjA6+1fSOwS9qQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbJP-0000000A7l7-44jd;
-	Wed, 02 Dec 2026 03:47:19 +0000
-Received: from out30-113.freemail.mail.aliyun.com ([115.124.30.113])
+	id 1xYbJT-0000000A7oO-1tE9;
+	Wed, 02 Dec 2026 03:47:23 +0000
+Received: from out30-118.freemail.mail.aliyun.com ([115.124.30.118])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbJL-0000000A7iv-2MdK
+	id 1xYbJP-0000000A7k8-19q4
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 03:47:18 +0000
+	Wed, 02 Dec 2026 03:47:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796183233; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Ffgumw6PAHkYgQRw2mr5kSLiy2AutdOidcfrhTRjcQE=;
-	b=pO8J+2zAQPAGrUI+PI7d/ZqkhUpHb1NK6ssXOYCzDuOKB7+PYTIVmsN7JZ7vTTVzdHSxOf3vCI9P6d45TDd/SofAbbITrp2mjiyUOlrMIq3cqXpkrq5+3cA8pRyNJBZvGmsRYLqOubOBNVtLNGYo1yl9/UbSM2pH/0RK/yjns1s=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG6LROZ_1796183232;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG6LROZ_1796183232 cluster:ay36)
+	t=1796183237; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=qD4u5h3HbjS1UbhPBrrHkDZxy9TrlKXIAJjuC52ZE5I=;
+	b=aSsC9AKaij0HdFgs3ciQ5Giaq6FAs/HgbRuWHovIWK3ljUZbq1SHudwLiFHtC2q9VLAH8Ym1/A+dvnVP5JBTr/FhVpZ44NiJMti2+7ggd0dN1+IPeFTo8PT1TWGV+SmkRCOGfcIVC1UJiQYTgcvypLDxE2YUoef6C3WXU8GLIEo=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R251e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG5ywSC_1796183235;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG5ywSC_1796183235 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 11:47:12 +0800
+          Wed, 02 Dec 2026 11:47:16 +0800
 From: Guixin Liu <kanie@linux.alibaba.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -47,16 +46,18 @@ To: Keith Busch <kbusch@kernel.org>,
 	Daniel Wagner <dwagner@suse.de>,
 	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH 0/4] nvme: target and host fixes from a drivers/nvme audit
-Date: Wed,  2 Dec 2026 11:47:03 +0800
-Message-ID: <20261202034707.3844378-1-kanie@linux.alibaba.com>
+Subject: [PATCH 4/4] nvmet-auth: select the configured DH group from the host's list
+Date: Wed,  2 Dec 2026 11:47:07 +0800
+Message-ID: <20261202034707.3844378-5-kanie@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261202034707.3844378-1-kanie@linux.alibaba.com>
+References: <20261202034707.3844378-1-kanie@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_194716_580915_69E04996 
-X-CRM114-Status: GOOD (  10.78  )
+X-CRM114-CacheID: sfid-20261201_194719_498600_2B275BD7 
+X-CRM114-Status: GOOD (  17.97  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -68,54 +69,96 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A static audit of drivers/nvme turned up these four independent bugs.
-Each patch has its own reproducer and regression run, described below
-the --- line.
+The DH group negotiation loop adopts the first offered group that
+differs from the configured one and never assigns it, so the
+configured group is kept even when the host did not offer it, against
+the negotiation rule that the controller select from the host's list.
+The fallback path is only reached for entries equal to the configured
+group, which defeats its purpose.
 
-  nvme: mask the status before checking for Host Identifier Inconsistent
-    The EDS->legacy reservation report fallback never triggers when the
-    controller sets DNR.
+Mirror the hash negotiation loop: record the first usable offered
+group as the fallback, then adopt the configured group when the host
+offers it. When falling back, regenerate the DH context with
+nvmet_setup_dhgroup(), as the key pair was set up for the configured
+group at controller initialization. Treat the NULL DH group as usable
+like the configfs dhgroup store does, and guard against unknown group
+ids.
 
-  nvmet: read CRTO from the capability register
-    The CRTO property is extracted from CSTS and always reads zero.
+Fixes: 7a277c37d3522 ("nvmet-auth: Diffie-Hellman key exchange support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+---
 
-  nvmet: snapshot the passthru command before completing the request
-    nvme_passthru_end() reads req->cmd after the loop host request has
-    been freed.
+Reproduced in a QEMU/KVM guest with nvmet-tcp and DH-HMAC-CHAP
+authentication. The target host is configured for ffdhe2048; a
+TEST-ONLY injection in the test host (not part of this patch) makes it
+offer only ffdhe3072.
 
-  nvmet-auth: select the configured DH group from the host's list
-    DH group negotiation keeps a group the host did not offer and the
-    fallback is dead logic.
+Unpatched: the target keeps ffdhe2048, a group the host did not offer
+(observed via the selected-DH-group print). Patched: the target falls
+back to the offered ffdhe3072, regenerates the DH context, and
+authentication succeeds. An intermediate version that changed the
+group without regenerating the DH key pair failed authentication
+(host response mismatch); regenerating with nvmet_setup_dhgroup()
+fixes that.
 
-Testing: QEMU/KVM guest, 7.3.0 kernel with KASAN, nvmet-tcp, nvme-loop
-and nvmet passthru to a QEMU nvme backend. Each fix was reproduced on
-the unpatched code, verified with the same recipe after patching, and
-regression-tested with the test-only injections removed. The
-passthru use-after-free is evidenced by free/read address tracking; the
-test kernel's module-side KASAN does not splat on that access, as noted
-in patch 3. The test-only injections live in the test environment only,
-not in these patches.
-
-Guixin Liu (4):
-  nvme: mask the status before checking for Host Identifier Inconsistent
-  nvmet: read CRTO from the capability register
-  nvmet: snapshot the passthru command before completing the request
-  nvmet-auth: select the configured DH group from the host's list
-
- drivers/nvme/host/pr.c                 |  2 +-
+Regression without the injection (host offers the full group list):
+authentication with the configured group succeeds.
  drivers/nvme/target/fabrics-cmd-auth.c | 21 +++++++++++++--------
- drivers/nvme/target/fabrics-cmd.c      |  2 +-
- drivers/nvme/target/passthru.c         | 10 +++++++++-
- 4 files changed, 24 insertions(+), 11 deletions(-)
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
+diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
+index 34c2e14d0bd9..96765add5e4d 100644
+--- a/drivers/nvme/target/fabrics-cmd-auth.c
++++ b/drivers/nvme/target/fabrics-cmd-auth.c
+@@ -118,17 +118,21 @@ static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
+ 	fallback_dhgid = -1;
+ 	for (i = 0; i < data->auth_protocol[0].dhchap.dhlen; i++) {
+ 		int tmp_dhgid = data->auth_protocol[0].dhchap.idlist[i + 30];
++		const char *kpp;
+ 
+-		if (tmp_dhgid != ctrl->dh_gid) {
+-			dhgid = tmp_dhgid;
+-			break;
+-		}
+ 		if (fallback_dhgid < 0) {
+-			const char *kpp = nvme_auth_dhgroup_kpp(tmp_dhgid);
+-
+-			if (crypto_has_kpp(kpp, 0, 0))
++			if (tmp_dhgid == NVME_AUTH_DHGROUP_NULL) {
+ 				fallback_dhgid = tmp_dhgid;
++			} else {
++				kpp = nvme_auth_dhgroup_kpp(tmp_dhgid);
++				if (kpp && crypto_has_kpp(kpp, 0, 0))
++					fallback_dhgid = tmp_dhgid;
++			}
+ 		}
++		if (tmp_dhgid != ctrl->dh_gid)
++			continue;
++		dhgid = tmp_dhgid;
++		break;
+ 	}
+ 	if (dhgid < 0) {
+ 		if (fallback_dhgid < 0) {
+@@ -139,7 +143,8 @@ static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
+ 		pr_debug("%s: ctrl %d qid %d: configured DH group %s not found\n",
+ 			 __func__, ctrl->cntlid, req->sq->qid,
+ 			 nvme_auth_dhgroup_name(fallback_dhgid));
+-		ctrl->dh_gid = fallback_dhgid;
++		if (nvmet_setup_dhgroup(ctrl, fallback_dhgid) < 0)
++			return NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
+ 	}
+ 	if (ctrl->dh_gid == NVME_AUTH_DHGROUP_NULL && ctrl->concat) {
+ 		pr_debug("%s: ctrl %d qid %d: NULL DH group invalid "
 -- 
 2.43.7
 
