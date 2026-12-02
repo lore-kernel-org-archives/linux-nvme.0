@@ -2,83 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB25606A334
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 09:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4E6606A327
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 10:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JFpM0DA6;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=nnBFLfSP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lY7K/ehh;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kvtde0O3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5B3ay4EK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kvtde0O3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5B3ay4EK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Unsubscribe-Post:
-	List-Owner; bh=83gnoZlsub+xit1SHC59JaSv2Ecu2FcYOKtMFuRYNV0=; b=JFpM0DA6tya08O
-	bQqdcNCkURZd034TLSOf2bKZhB0eL3tXMmt6EPXIfULtAg7DL/2Wp+YQlHCx3RxFQDT/ZuZuVvmSt
-	rknqWsA982HuMj54h2qw9aRXXDMOecWVIMpGrsnzdvr5TAFTIJDjgIoOLfi3RGqX9GaZHV4mbzE+Y
-	mKBXBtB75jLLYxayfkebXNJjiIIYRLtL5LxpFhEndyJctUmQmLDd+Xk4Fz7hz9p3p/E2kjrE9R1t4
-	6EopdIaM8bYvUKwzomQN5ZTWnikYYeURxdXJaD1LINMfLBt+sc+N7g9XGPYIW1LmCiZf3iPgbl/Ya
-	+tXaKw5G85jKc/XHCJ/Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=hvOEbR62s3sJDVZ/IXuaNJh86qXxPBd+5DWm9p0cCwk=; b=lY7K/ehhQuGxNQ
+	hN7LiLW9Mmm1WvJy4z0V5HYN5MwgRZqjhZV+jaT36033exGwaIoH92sFABu5s0EyRsBTLwnNlvdBT
+	sSHQvP5e14G1oZVGp8lO+DXCr1Slr8FhYA/h5SPDFKyMKVDqeXI73tlKVkBVTujewY3+lJWLEsBTm
+	FF6T4pwkagdvIolbaQAJkgSCaBAwhJh5mkmISWeqoBSeSjYozXLPxPoCQDx06q2iupx23d2VrEjul
+	gmjM23TyuBwv8ewuCFX+uz4A5kpjOnYjOKgY7xBS36GDh3ugnAfRfqvqtA6g1xVKNntNRT6CC/p8F
+	hycQ+p4EDOHLaABjZJBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgng-0000000AslB-3fK9;
-	Wed, 02 Dec 2026 09:38:56 +0000
-Received: from mailout3.samsung.com ([203.254.224.33])
+	id 1xYhn9-0000000BD31-1de0;
+	Wed, 02 Dec 2026 10:42:27 +0000
+Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgnc-0000000Asht-1A0p
+	id 1xYhn6-0000000BD1t-2fGK
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 09:38:55 +0000
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261202093843epoutp03015cc5574ac4552a38b0d36cd1963589~tZlDRS_P31882218822epoutp036
-	for <linux-nvme@lists.infradead.org>; Wed,  2 Dec 2026 09:38:43 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261202093843epoutp03015cc5574ac4552a38b0d36cd1963589~tZlDRS_P31882218822epoutp036
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796204323;
-	bh=83gnoZlsub+xit1SHC59JaSv2Ecu2FcYOKtMFuRYNV0=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=nnBFLfSP02C6RgT4g/Z4S2p4pbcjflIn5p7YJEcwQwXzrAVyezKbAuxyf15GuuAlB
-	 gAtvs/iYsNXFkDvt0MY2DYbWmpItic7VHLUcAcO0BWiYRGg2Sien26MAkqlEpUuK4Z
-	 C0mpJfJNVlBt/DrlB3cd3WbqZU6aN9NiIiywj7gA=
-Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
-	20261202093842epcas5p4b1e368530984a0a50a1dffff3cbb1645~tZlCbtz9Q2480924809epcas5p4d;
-	Wed,  2 Dec 2026 09:38:42 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.89]) by
-	epsnrtp04.localdomain (Postfix) with ESMTP id 4jfXkn5g91z6B9m7; Wed,  2 Dec
-	2026 09:38:41 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261202085206epcas5p325a4bd8c613e503530309907b0ca8cff~tY8VzQuh22449624496epcas5p3l;
-	Wed,  2 Dec 2026 08:52:06 +0000 (GMT)
-Received: from localhost.localdomain (unknown [107.99.41.245]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202085204epsmtip19c93841f46e75192d2d79f55a0870db2~tY8UhpgTj1497214972epsmtip1G;
-	Wed,  2 Dec 2026 08:52:04 +0000 (GMT)
-From: Anuj Gupta <anuj20.g@samsung.com>
-To: axboe@kernel.dk, asml.silence@gmail.com, kbusch@kernel.org, hch@lst.de,
-	sagi@grimberg.me
-Cc: io-uring@vger.kernel.org, linux-nvme@lists.infradead.org,
-	linux-block@vger.kernel.org, joshi.k@samsung.com, anuj20.g@samsung.com
-Subject: [PATCH v5 0/4] dma-buf backed NVMe passthrough I/O
-Date: Wed,  2 Dec 2026 14:21:02 +0530
-Message-Id: <20261202085106.2566419-1-anuj20.g@samsung.com>
-X-Mailer: git-send-email 2.25.1
+	Wed, 02 Dec 2026 10:42:26 +0000
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 320881F863;
+	Wed,  2 Dec 2026 10:42:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796208141; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hvOEbR62s3sJDVZ/IXuaNJh86qXxPBd+5DWm9p0cCwk=;
+	b=kvtde0O3aJi0aadA5OBJJcaINYHRu6tE8YC9wNOBcGXFbVnmNNnA87HpK3AeoMN+1Z30W5
+	W4lW3Y+mrbFe5tcm7lTGtai4CjpOFwNpOyi2lnvODCG4k8wkLIVMTBtnfs/A9CxpyK3S82
+	Ab7KFCoMnHUZZ6ddFx1aeONTxNelgAI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796208141;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hvOEbR62s3sJDVZ/IXuaNJh86qXxPBd+5DWm9p0cCwk=;
+	b=5B3ay4EKHOIdzvuSRyb+zhwzpVr8LlQqB5CndC7ynmocTXKU6Z1kXHSl2AzwEf6Fd72MOs
+	E0ONB0L7SE0MSuCw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kvtde0O3;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=5B3ay4EK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796208141; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hvOEbR62s3sJDVZ/IXuaNJh86qXxPBd+5DWm9p0cCwk=;
+	b=kvtde0O3aJi0aadA5OBJJcaINYHRu6tE8YC9wNOBcGXFbVnmNNnA87HpK3AeoMN+1Z30W5
+	W4lW3Y+mrbFe5tcm7lTGtai4CjpOFwNpOyi2lnvODCG4k8wkLIVMTBtnfs/A9CxpyK3S82
+	Ab7KFCoMnHUZZ6ddFx1aeONTxNelgAI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796208141;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hvOEbR62s3sJDVZ/IXuaNJh86qXxPBd+5DWm9p0cCwk=;
+	b=5B3ay4EKHOIdzvuSRyb+zhwzpVr8LlQqB5CndC7ynmocTXKU6Z1kXHSl2AzwEf6Fd72MOs
+	E0ONB0L7SE0MSuCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EE72D13505;
+	Wed,  2 Dec 2026 10:42:20 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id sSmbLwz2D2trdwAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 02 Dec 2026 10:42:20 +0000
+Message-ID: <1b16c1fc-1030-4a8c-a499-d0ef65880168@suse.de>
+Date: Wed, 2 Dec 2026 11:42:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] nvmet: fix one-byte overflow in configfs string show
+ callbacks
+To: Lin Tzu Yang <rongh7426@gmail.com>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261130114711.842577-1-rongh7426@gmail.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261130114711.842577-1-rongh7426@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261202085206epcas5p325a4bd8c613e503530309907b0ca8cff
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261202085206epcas5p325a4bd8c613e503530309907b0ca8cff
-References: <CGME20261202085206epcas5p325a4bd8c613e503530309907b0ca8cff@epcas5p3.samsung.com>
+X-Rspamd-Queue-Id: 320881F863
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com,lst.de,grimberg.me,nvidia.com];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,suse.de:email]
+X-Spam-Score: -13.50
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_013853_768771_36A21CEB 
-X-CRM114-Status: GOOD (  13.10  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261202_024224_827788_23B25F05 
+X-CRM114-Status: GOOD (  19.85  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,73 +150,70 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for dma-buf registered buffers in NVMe
-uring_cmd passthrough.
+On 11/30/26 12:47 PM, Lin Tzu Yang wrote:
+> The show callbacks for the namespace attribute device_path and the
+> host attributes dhchap_key and dhchap_ctrl_key print the stored string
+> with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+> store, and the store side keeps them all, so with a 4095-byte value the
+> show writes the string, the newline and the terminating NUL, one byte
+> past the PAGE_SIZE buffer.
+> 
+> KASAN in a QEMU arm64 guest, after writing 4095 bytes to
+> namespaces/1/device_path and reading it back:
+> 
+>    BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+>    Write of size 1 at addr ffff0000127cf000 by task cat/4329
+>     vsnprintf+0xdd8/0xdfc
+>     sprintf+0xb0/0xec
+>     nvmet_ns_device_path_show+0x44/0x68
+>     configfs_read_iter+0x284/0x46c
+>    The buggy address is located 0 bytes to the right of
+>     allocated 4096-byte region
+> 
+> dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
+> bytes give the same report.
+> 
+> Use scnprintf() with PAGE_SIZE, as the passthru device_path show
+> already does. A value that does not fit loses its trailing newline
+> instead of overflowing the buffer.
+> 
+> Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+> Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+> ---
+> Tested on configfs-next 2e0fad9d2eae in a QEMU/KVM arm64 guest with
+> KASAN and kasan_multi_shot. Writing 4095 bytes to each of the three
+> attributes and reading it back gave one KASAN report per attribute
+> before the patch, and none after; reads return 4095 bytes. Normal
+> values such as /dev/nullb0 and DHHC-1:00:abcd: still read back with
+> their newline, and enabling the namespace still works. Build-tested
+> with W=1 on nvme-7.4.
+> 
+> Found by writing boundary values to every nvmet configfs attribute.
+> 
+> This patch was written with the help of an AI coding assistant
+> (Claude). I ran the tests above and reviewed the change.
+> 
+>   drivers/nvme/target/configfs.c | 7 ++++---
+>   1 file changed, 4 insertions(+), 3 deletions(-)
+> 
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-Patch 1 adds import flags to io_import_reg_buf(). Patch 2 adds
-io_uring_cmd_import_fixed_dmabuf(), so uring_cmd can users opt in to
-dma-buf by calling it. Patch 3 lets the block layer map dma-buf
-iterators for passthrough, and patch 4 enables it for the NVMe namespace
-character device.
+Cheers,
 
-Tested with this liburing test:
-https://github.com/anuj7781/liburing/tree/rw-dmabuf-pt
-
-Changes since v4:
-- add io_uring_cmd_import_fixed_dmabuf() instead of adding an import
-  flags argument to io_uring_cmd_import_fixed() (Jens)
-
-v4: https://lore.kernel.org/linux-block/20261119095615.1840522-1-anuj20.g@samsung.com/
-
-Changes since v3:
-- rebase on current for-next; no functional changes
-
-v3: https://lore.kernel.org/linux-block/20261030014540.3065403-1-anuj1072538@gmail.com/
-
-Changes since v2:
-- return -EOPNOTSUPP when the controller has no dma-buf support (Pavel)
-
-v2: https://lore.kernel.org/linux-block/20261022144501.2478417-1-anuj1072538@gmail.com/
-
-Changes since v1:
-- split into io_uring, block and nvme patches (Christoph)
-- pass import flags to io_import_reg_buf() and
-  io_uring_cmd_import_fixed(), and make callers opt in to dma-buf
-  (Christoph, Pavel)
-- add io_uring_cmd_hw_done(), so nvme no longer handles the dma-buf
-  map (Pavel)
-- warn if task_work is queued with a dma-buf map attached (Pavel)
-- make the -EREMOTEIO conversion explicit and comment it (Christoph)
-- refuse dma-bufs larger than 4GiB on the character device
-
-v1: https://lore.kernel.org/linux-nvme/20261016103453.1129150-1-anuj1072538@gmail.com/
-
-Anuj Gupta (4):
-  io_uring/rsrc: pass import flags to io_import_reg_buf()
-  io_uring/uring_cmd: support dma-buf registered buffers
-  block: map dma-buf iterators in blk_rq_map_user_iov()
-  nvme: support dma-buf registered buffers for passthrough
-
- block/blk-map.c              | 15 +++++++++++-
- drivers/nvme/host/core.c     | 16 +++++++++++++
- drivers/nvme/host/ioctl.c    |  4 ++--
- include/linux/io_uring/cmd.h | 18 +++++++++++++++
- io_uring/net.c               |  6 ++---
- io_uring/rsrc.c              |  6 ++---
- io_uring/rsrc.h              | 13 +++--------
- io_uring/rw.c                |  5 ++--
- io_uring/uring_cmd.c         | 44 +++++++++++++++++++++++++++++++++++-
- 9 files changed, 105 insertions(+), 22 deletions(-)
-
+Hannes
 -- 
-2.25.1
-
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
