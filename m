@@ -2,87 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE2F606A331
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 15:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE5D606A31A
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 15:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vgeVkKB8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=el50n8MQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkMTVUo4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VbRegQrXhppjhMrZSNYKi6KNc2uES7pK/2dbfGqCHZU=; b=vgeVkKB8riFQkb
-	8f2QXwsz9t6C/VDXY3ahJijBJPsnydafMVqmMS3dgsx3bbvfusD3OGLhrwxSZdEqJ5efzwch1S8VI
-	NxDRaEPirK01inALweU/IMJ/WdkSLI7NiOrhDEsaBGFEclYCBmiYMef4JVrj1MF65qRFXiMUFLtJf
-	rrz3VYXvZlo7LO5ZXRTe07O1Q7PPePBWJxHV9h4ArWJbcLAh2ji6ArOGRLtF9lfBVJMG0cC9TMX3V
-	J6D1udCIBJGX/jvABh0bRhQj6HWAiOBrX3RyJo+OMnaCw46U02xb2TD3G2uZMKbiRxML7D/HvI+E8
-	KGczbmFAAY19SPoub5Zg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=K8RxIJ7LaoJGx8xrq0Dtsj3lqDlfpfRe9U+70SHcnUQ=; b=el50n8MQlZR8fsxHotOp/Wd5Fd
+	++oFbr2c3k1wsYHmFF6ThQLOny5sOh4gL2C546jjvfsXi7DKqg6v0Db/9L6Ap6Gl/qEEOTYE/Ioog
+	ThwNSj+FGBzRe+B1kQLbqc5iyzcSNf20rZ/M4TAiMU8aiAhaEsSgKr7L6lBQdk3ee44EpsExoMbKq
+	QJDy4F/pNNDM5iCubMUw6z0DTFlHWWLhNPK9ps6aYptW3qwAWWMiaRLJ/jryCdghLMrPygpBIsn7r
+	eizrjPZ6q6HWbj+lCsSjVcEnkMFZHHRpY3yNf2M7lWtUpzP1jvG8BOV6pTrqAi+WLtqpCwPLP/kMl
+	ILGH3/gw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm42-0000000BubY-37gS;
-	Wed, 02 Dec 2026 15:16:10 +0000
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42])
+	id 1xYmhS-0000000C2yL-2p7m;
+	Wed, 02 Dec 2026 15:56:54 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm3w-0000000BuXA-47fZ
+	id 1xYmhR-0000000C2y4-1kpV
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 15:16:09 +0000
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERNEt2517283
-	for <linux-nvme@lists.infradead.org>; Wed, 2 Dec 2026 07:16:04 -0800
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja1vkypc6-20
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-nvme@lists.infradead.org>; Wed, 02 Dec 2026 07:16:04 -0800 (PST)
-Received: from twshared36151.31.frc3.facebook.com (2620:10d:c0a8:1c::11) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.56; Wed, 2 Dec 2026 15:15:53 +0000
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 71D202FE84E89;
-	Wed,  2 Dec 2026 07:15:36 -0800 (PST)
-From: Keith Busch <kbusch@kernel.org>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Lin Tzu Yang <rongh7426@gmail.com>
-CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261201110448.893469-1-rongh7426@gmail.com>
-References: <20261201110448.893469-1-rongh7426@gmail.com>
-Subject: Re: [PATCH] nvmet: use scnprintf() in the passthru device_path
- show
-Message-ID: <179622453646.3405999.15440461734450498295.b4-ty@kernel.org>
-Date: Wed, 2 Dec 2026 07:15:36 -0800
+	Wed, 02 Dec 2026 15:56:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 68D9D6187F;
+	Wed,  2 Dec 2026 15:56:52 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796227012;
+	b=PAMlS55u6JgHnR4rMQx0sD/+5YgsFZ7dO0llvXFbovzh0DDHna6zgt8Kowl2nda0dZut
+	 lRtoplJKXHPIhbXuqodUyrehmzNTOcaXf+Dh+eGBDSczd984T2bJ2TRulhWBNMWoV+GcB
+	 lC/zopti1PxQKrkP6bx7HIYBdGacw6FLz9OXfP44gEp74ZwvAW+/A8LJyDOqmVL2IO/o1
+	 YewAr2JsAJHKzZttvd7bFQpPLPX4YKgbwUANHe8ePcRjmtnMhViluABeVKFDOZh8Mt5pJ
+	 ngeNCke1TH6OwRWcKx/1umLLxByPg/b+9wqco9rZcrH8/GKv6L451PLYC7zT/p5B3sQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796227012;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K8RxIJ7LaoJGx8xrq0Dtsj3lqDlfpfRe9U+70SHcnUQ=;
+	b=GqYKPRU3b96qfqSqdjocoWBTAGfolWBN+q1AFlPzI0Gf0s4kh3yY+I5CjQCYRdwiURle
+	 rhTV7Jq2XKLqMYUDZiF8f+KYBwJbv1tnC8WoGt0Oq+1PY0ITG8QamBtyY4W7cSc1v0YX5
+	 IYKhnhulcJ6hmQgWiadwCkpiTnmmSeF0Fo9rWnbbPtBr8RKBpjchW2TGpiFI8clcjErsS
+	 FOJ//+o3kZNwt6TJuWQdJ/wJIGLbm/6TpoqVOnBo3cQ9y7PoDxtP/RsOzMKBHBVTEe8Ln
+	 doKRmI0yAdGL6nrEp4oSJr2yDs+qcpm6wEJl5eN4kchwqHzwj/ORK04YEb7rpVLDRRA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8864D1F00896;
+	Wed,  2 Dec 2026 15:56:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796227012;
+	bh=K8RxIJ7LaoJGx8xrq0Dtsj3lqDlfpfRe9U+70SHcnUQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ZkMTVUo47ri79WT0lAOGkDCCUMK60F+ebxWKlw+oCQr/qrOI5Hz/JKM9p4A28DlWZ
+	 o/kRyzIzm0r3WHFcBxiCOV87NBsldFWRcMYpQLFrCNcULS19RGfBvXKoIwY+cNWaXq
+	 ciS8wTxzvT/DnYZUYJX2hL8KYY5+7+GVDK6AzMWvvK5BhDDwjUQkEcjIvJqYMl5eDA
+	 KmgEIakLg2mvRQ6+wxIQPU42KWFn7iuO5BQRHZjLnfmm6TwZkkJ42bPg069R4Yzm/A
+	 Lej/d/fHaST4N8yurrlAUNANhrtPPYAf+J7/2lECOTuNtjsUfK2+uegqhIpPKr1mgm
+	 zDjdmgaiY4fNA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DC7864F4DB;
+	Wed,  2 Dec 2026 15:56:50 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Subject: [PATCH 7.3.y 0/3] nvme-tcp: consume TLS records without
+ application data on a live queue
+Date: Wed, 02 Dec 2026 10:56:00 -0500
+Message-Id: <20261202-live-stable-7-3-v1-0-a1c81558f118@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-FB-Internal: Safe
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX1UMgH3CVLn0S
- edKci/QyuNvokeyVilboZvZTeZS7YayBTGdUH9JxivNqSmUb72++y3V28BAKwxQWPV+w2XPr59q
- wZj6YlWYproiuHKiUBVA5S6Z9q1jj8M=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfXzDiCsTCfdDGX
- Rv+mUSp2uLGWpKLh2LS57FKWXfGGmTYvhU0L5CRifEABGVIDUY+Z2BrH50WXsMoR3i7TGQLmRLv
- NXzYkEMNgc//i/JOizIQtvR/CKWIE3nUCwohB8CzzQsoSaMXDeiQLzX0F1zZEsgX+EFjTGS6mX0
- Cy4HuPoLG4ygil0Rxguybl7Th1tB60U6hqSStGz0TrioM5929Y6rPtIOCNkfsM2MNyy5xZ293/6
- sFLiOty6cduk1yMU85CDwQmk/2reXGPpZ6VuJcxz6YljJpk/H8IPMTm6JpiUOFBLMi0cRFeLQpl
- 5twsn/uw4Sc/qvPLijAPQEjkRcuxfVvMOMeCIAioPrNBV7v9OAyKE7HUEAN2Q7dHuq/vrGI0Cdw
- XHDF9axtDBGGo68pvySMY+yZlkiRK3yDpg4VTtCZJfnxD9zQgd4FAdebBoJ8jgOcTnppYwklFWb
- YvACpLY5L7C6o8ifPsg==
-X-Proofpoint-GUID: UDqnryfPQ4ARBHNSh4VgKOfgs8mE6Mq8
-X-Authority-Analysis: v=2.4 cv=N8O8hG9B c=1 sm=1 tr=0 ts=6b103634 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22
- a=VwQbUJbxAAAA:8 a=lSuaH4r9i0iyJ3yqY1wA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: UDqnryfPQ4ARBHNSh4VgKOfgs8mE6Mq8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_071605_055822_1E967743 
-X-CRM114-Status: GOOD (  11.79  )
-X-Spam-Score: -1.2 (-)
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqCQBBFf0XucyPuLmj1K9HDaLM1IRo7JoX47
+ 635cuFcOGeBSVIxnIsFSWY1HYcM7lCge/BwF9JbZvjK1y4P9ToL2cRtL9RQIMfsjtUp+hgY2Xo
+ lifr5Fy9oylB+cd1ve7dP6aathnX9AXDTQ4h6AAAA
+X-Change-ID: 20261202-live-stable-7-3-1aa1809f2f3a
+To: stable@vger.kernel.org
+Cc: kbusch@kernel.org, sagi@grimberg.me, hch@lst.de, 
+ martin.nvme.dev@gmail.com, hare@kernel.org, linux-nvme@lists.infradead.org, 
+ axboe@kernel.dk
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796227010; l=976;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=6UrYv+Cuo6Q+WKiAWSJETa4r8l9av7rHSyIgWq3Ngts=;
+ b=zcFRolJD86Pvp471jmLeogQU2tZU5vfWZYjuAU/TQ9x6+u2CGIrIecH97bWpoh51njLyHpdjk
+ cn0AnzI1qBPCFMIBQmnD09qFL03jkg4PzNwouXan+9AUwFYufIkNNyt
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,29 +110,40 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: martin.nvme.dev@gmail.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026 19:04:48 +0800, Lin Tzu Yang wrote:
-> nvmet_passthru_device_path_show() returns the value of snprintf(),
-> which is the length the output would have had. device_path keeps up
-> to 4095 bytes, and for such a path the string plus newline does not
-> fit: snprintf() stores 4095 characters and the NUL, and returns 4096.
-> configfs then hands all 4096 bytes to userspace, so the read ends
-> with a NUL byte instead of the last character of the path.
-> 
-> [...]
+Backport of the three patches that failed to apply to 7.3-stable
+(FAILED mails of 2026-12-02). Patch 1 had a context conflict next to
+nvme_tcp_cpu_queues. Patches 2 and 3 then apply cleanly.
 
-Thanks, applied to nvme-7.4.
+Tested on v7.3.7 with records injected on a live TLS queue:
+NewSessionTickets, close_notify and a warning alert no longer start
+error recovery, and the data read back matches. A fatal alert and a
+KeyUpdate still start error recovery, as upstream.
 
-[1/1] nvmet: use scnprintf() in the passthru device_path show
-      commit: 24ceb59772a29ae70b5f0f23c4835f00310d1b41
---
-Keith Busch <kbusch@kernel.org>
+---
+Martin Belanger (3):
+      nvme-tcp: use an aligned buffer for the TLS record type
+      nvme-tcp: move the TLS record read loop into a helper
+      nvme-tcp: consume TLS records without application data
+
+ drivers/nvme/host/tcp.c | 170 ++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 136 insertions(+), 34 deletions(-)
+---
+base-commit: c75c928bb4af01748aa107d9fb254e7ac79c49a9
+change-id: 20261202-live-stable-7-3-1aa1809f2f3a
+
+Best regards,
+--  
+Martin Belanger <martin.nvme.dev@gmail.com>
+
 
 
