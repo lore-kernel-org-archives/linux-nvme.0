@@ -2,159 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67776606A31A
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 12:58:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BDC606A330
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 13:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M0YXkuqh;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SoKZYXaR;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kMwvxTh0;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=F+jWHXlC;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=T6Fz8TBV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S3o7gEtH;
+	dkim=pass (2048-bit key) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E86sbKG/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=; b=M0YXkuqhzKOeBq
-	nElnuMztE4kqNm9IgolfLBQ+NoRXw1euO8cH+xaaP6OoN2VYpAwpcQapvM3ELSPNyqbRoRGSlmara
-	GQcCLeStTKzC01QrXp/a1n6hK72uG//hr8zak/d9wo7W/QfV5XzdwhRIoFrmYx7xQO14RhqrzRS4Z
-	WsJqf5bFM/K7vWIDS++ANoyx8/IZ0Z1ZafUFWNztKCJlOEWn64ydGegZjMjiqV9eYDtGQ7RwGcSv2
-	NbbvFWdJeQpdW/qYrOdmrHfgfOkf6J9shNXDQZY7XMuz0ED3L81k3QpONrrl4syG1mo8lD0kuqJQY
-	XiEvCFdSqgo2bASsdvxQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=gIeR6l7PQ1q1uh5T4yulTl8kOnAww9bfKCyAwMOm4G8=; b=S3o7gEtHpnctCLbdeYAxplOzEk
+	iyWq62hIGRW6FSTD2mc/P0IrcChhghjeNOaTrHBiOEzeY/8VnvLafwf1f6Kfqns7CpXjrIP9fADla
+	pTcRbO78Ugdm99NkpCK/toIm3Z+RNqKYSe6TKkWwEzolvHB06EVMiPpQ1A086NQSn4WKUw2gf6tYy
+	pKsZqvS5iorSDcmb1/Tu6M6n++D14sC4FnoljTNqPlLVYAws7/3imDMTsZSv/MvC1CNTFoDVMfYXC
+	g1yR8YQ2h/Syzkc+ZssnNxKLUw/Xt9R+pLNZzKUw3CeNFHnDyYe+9otqS7j7DVJgwItCpa5nkVsBq
+	/EEK9zfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjvC-0000000BXVI-2egI;
-	Wed, 02 Dec 2026 12:58:54 +0000
-Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
+	id 1xYkF4-0000000BZTm-3k4n;
+	Wed, 02 Dec 2026 13:19:26 +0000
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjvA-0000000BXUx-2GhR
+	id 1xYkF1-0000000BZSM-2OFz
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 12:58:53 +0000
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 0EA6E1F84A;
-	Wed,  2 Dec 2026 12:58:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796216330; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
-	b=SoKZYXaRrwT7i49jfrFo27THQZ8KSXt4G2+fTVrk7zlucri4pve4VfvRKGz0qxNbaOsA01
-	0OabyVBH4BshwBJswWLRYqp/2UBybvPnMfJyuF+Sg4J83HDvufTBNFV0jJ2tp37FlfDwWR
-	clGl77bKAsGPiVGQrh6R0kaP5ugY/Lw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796216330;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
-	b=kMwvxTh0W8CKuhlZ0pJUQmzfVrssG7wh5+jbOs9M966LVR6Gg6Ud1lyjItmBdESbkfj/Vs
-	Sjk0Nxq5YnaQGTCA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=F+jWHXlC;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=T6Fz8TBV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796216329; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
-	b=F+jWHXlCrd+VZfGX9MWRRrkbLSUhZhBUk/vi8c0bUeSuY2HGzvUFrFP30Fg2pO9680WD3N
-	lNGqoMMjUhdqwUCSw3wGrMN8xgfcxDvv2dVUoTxJhZJq0MhMEHO94UyHOsUKc3GVY/S+9f
-	GazpBJX1zfKZr7OaeVpg46ikgV3Yf0k=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796216329;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
-	b=T6Fz8TBVjrFpIg4YE1LYHZWJZZNBVHIlxNB8kyI4armd74r4SGmKTA0EWTEgO7AYS+f7/b
-	cX1KLI7z89Gu0VBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9067213505;
-	Wed,  2 Dec 2026 12:58:48 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id bvaeGQgWEGsdBwAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 02 Dec 2026 12:58:48 +0000
-Message-ID: <4a471c28-37d6-4473-8985-32ecfcd6cfc2@suse.de>
-Date: Wed, 2 Dec 2026 13:58:48 +0100
+	Wed, 02 Dec 2026 13:19:25 +0000
+Received: by mail-pj1-x1034.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so4652223a91.1
+        for <linux-nvme@lists.infradead.org>; Wed, 02 Dec 2026 05:19:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1796217562; x=1796822362; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gIeR6l7PQ1q1uh5T4yulTl8kOnAww9bfKCyAwMOm4G8=;
+        b=E86sbKG/KhIKRMuThfyJreObiDyiL4UuT2j5bdcydQE2SL4k/QtcvU16Gf6rXikSZY
+         b/JRaKlQV/qlvf6PMiIKigqbyDg5iPfuB9K85xm+iRqViXrDDZ+VsrERSpezxCvVR2eZ
+         6tMLMAkezJaZQLRjTuCUToWzSQolQqh6/tKAbnazgIP0K8WMMz20iXxAAyj6Ei7J7v9H
+         D2g4pDljBm+0rIaPBkO7vLDDeNKEoUIx/BbkWrN4O88zaP2L5kera2rpA0BKuxyD/ML0
+         Q4KQimwMgS63eGjaGhxgPgx0YKjrKCuo22/Zly5yQtAWigFIft1tf079/Z7vQX0/KWFx
+         Zqaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217562; x=1796822362;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gIeR6l7PQ1q1uh5T4yulTl8kOnAww9bfKCyAwMOm4G8=;
+        b=HRcvhvwgMPdAWwc5KtfYlX+TKbuKVHBZg/maA19pwbxXMHM6HCAErdcVJ4rOy4Yi1q
+         f2uFIipG+b3hL7+AxgZO6Hd/ID3LMr1z08YHX/b93imJYDvg4KxWrQuD3EH/MLAVSxOY
+         i5IYbsyZPgK8z7iGRlFZ6bHi7l7+4a3RquJRVLZmv0HlOUN5rKCjLzi4fF4JDayR3riM
+         KP004lwma217lsyplDswnVB4s+uiu8gaMdhpHxM9w1Rb6yxX2NY0P7vsVMoxyozA0X8d
+         DGKc5YGda/DMfv2QZSdjMU156ph8o2v3ycxkkY5P+JjjjgLSm00wUQEsd/stT4Fs5lui
+         4yvw==
+X-Gm-Message-State: APuU4Z/Q6ko2t6m5fNrMDnkG1X5IygghHcHpAlyV1S18BLKejsQf8LdL
+	Dsb1cRQDPlnAcuS/dPjmLbssZXu8abZZcUrZsvo3E0oh7ouEWrEeassTrH9Uy5T5BhE=
+X-Gm-Gg: AZFdTZdJPD5fd86mAKy9UCvjx1c/0k+VcDOp9SktMMDZ2HpnqfY4bFrdkw1JgCAaHEw
+	t6hUlPDFINN1o3wV8K8lQZAF2TzR3wnWWWLCHxQQ3PjLl1j+LfrYb1IkA51gvJ4dVTWm+WenUEc
+	fmKkveatyIhm51vALfMsu383FWQ6XtrS54OJrhOKNf+qezDZbVWfCIkwqMW3O/uQFTzBrS9eycm
+	Z7svDn1bV5FCOGLz3NZCETMjtZSGVW/nptM+DKsrn7Lz49/h/tjHVdoMRwnvr9pWrj04+lhlzWj
+	5yHeAc26HkIuLAQWN1sGt6nLlp2NI+3KR1/wJtan868/II+Q9TvtXiwQbH1QVxH3dII8CsdlZmn
+	4xr2vfdU758TS8Rs2Mrs6U3W2BPAXtBEVYeTQuAk5mJnRUtN4ZivqskFy/eyIppxkBW9cDqzU1R
+	FFVaB15CMJINiYcPDtbhQ/T4ZH3Uq7QtRXT2Kl8Nrw1bk1nY8tuWu314m5LIAIEs43TskZoZYxG
+	XgocJF34BzSY9i6l1k+pyJN+auA1K6GfIZ51unMUZoRbYI8kNGVJCwZT44Qpi8ocrCgffr0wfYS
+	9KVO7SHzOnkvWnh1/6MiNVKb40UHIT3hp1sghkzSGjQ8ebXyIHsKXabH4iPbYXMFz5b6/PqAUWP
+	T4E6lf/ZTYNPdafj9DHMqdcMo86PVWXl7frEofQ==
+X-Received: by 2002:a17:90b:3a4d:b0:3b4:52b:4dd with SMTP id 98e67ed59e1d1-3b41c9c0507mr41942333a91.65.1796217561974;
+        Wed, 02 Dec 2026 05:19:21 -0800 (PST)
+Received: from localhost.localdomain ([2406:5900:1044:110c:692b:79be:9ef5:6ca5])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm64821740a91.3.2026.12.02.05.19.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:19:21 -0800 (PST)
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+To: hch@lst.de,
+	kbusch@kernel.org,
+	sagi@grimberg.me
+Cc: linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] nvme-tcp: do not refer to a timed-out request after completing it
+Date: Wed,  2 Dec 2026 22:19:07 +0900
+Message-ID: <20261202131909.2556796-1-yhlee@isslab.korea.ac.kr>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
- secret
-To: Martin Belanger <martin.nvme.dev@gmail.com>,
- Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
- <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
- <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
- <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
- <92bd7230-87cf-42e6-91ba-05e62bd6f2e5@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <92bd7230-87cf-42e6-91ba-05e62bd6f2e5@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 0EA6E1F84A
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[suse.de:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,suse.de:email]
-X-Spam-Score: -12.00
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_045852_744623_4A2F9DBD 
-X-CRM114-Status: GOOD (  30.47  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_051923_671218_D8080868 
+X-CRM114-Status: GOOD (  30.64  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -165,73 +99,186 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 12:27 PM, Martin Belanger wrote:
-> 
-> 
-> On 12/1/26 05:21, Hannes Reinecke wrote:
->> We have been there before with the TLS keys, and found that using
->> serial numbers to identify keys is really a bad idea if you want
->> to store it in a configuration file.
-> 
-> Agreed, and I did not mean that. A serial cannot go into a
-> configuration file. It changes each time a key is added to the
-> keyring. The configuration holds the key description.
-> 
->> And there's an additional attribute dhchap_key and dhchap_ctrl_key
->> which will display the key serial.
-> 
-> You are right, v7 already has them, and I missed them. libnvme can
-> use the presence of this attribute to detect keyring support. That
-> is all it needs. For everything else, the description that
-> dhchap_secret shows for a pre-provisioned key is enough, because
-> the kernel accepts it on connect.
-> 
-> On the names: I would still prefer kxchap_key and kxchap_ctrl_key.
-> These attributes are new ABI. Base 2.4 renamed DH-HMAC-CHAP to
-> KX-HMAC-CHAP because the key exchange is no longer only
-> Diffie-Hellman (ML-KEM). The same key is used with any of these
-> key exchanges. Also, nvmet configfs already has a dhchap_key
-> attribute, and there it holds the secret. A host attribute with
-> the same name that shows a serial would be confusing. The
-> existing attributes keep their names.
-> 
-True; but I'd rather defer the naming change to a different
-patchset. Lumping it together with this one will get too
-confusing.
+When a command times out while the controller is not LIVE,
+nvme_tcp_timeout() completes it in place: it stops the one queue the
+command was on and ends the request, which frees its bio and hands its
+command id back to the tagset.
 
->> To honour you original request of not allowing to rotate
->> pre-provisioned keys we could return -EBUSY (-EINVAL?)
->> when someone writes to dhchap_secret / dhchap_ctrl_secret
->> of a pre-provisioned key, and allow writes to dhchap_key /
->> dhchap_ctrl_key for pre-provisioned keys.
-> 
-> My request was a little different. A pre-provisioned key should be
-> rotated in the keyring: keyctl update changes the payload, the
-> serial stays the same, and the next authentication uses the new
-> key. I would like that to be the only way to change such a key.
-> 
-Okay, we can do that.
+Two references to that command outlive the completion, and they are
+independent of each other:
 
-> So I would prefer kxchap_key and kxchap_ctrl_key to stay
-> read-only, as in v7. A write can be added later if someone needs
-> it. Once it is released, it cannot be removed.
-> 
-Okay.
+ - the queue's send references - queue->request, and the links on
+   send_list and req_list - which only the send path drops, and the
+   send path is what stopping the queue just shut down;
 
-Cheers,
+ - the command id itself, because nvmf_complete_timed_out_request()
+   ends the request with blk_mq_complete_request() rather than through
+   nvme_try_complete_req(), which is the only place the host advances
+   the generation counter nvme_find_rq() checks against an incoming id.
 
-Hannes
+One patch each.  1/2 is byte for byte the patch posted as v1 and has not
+changed since.  2/2 is new in this version: it replaces the
+queue->rd_enabled gate that v2 and v3 used with a generation advance,
+for the reasons below.  Either patch can be applied or reverted without
+the other, but they close different halves of the same hole, so both are
+marked for stable.
+
+Our continued audit of this path is what moved the second half onto the
+command id rather than onto the queue.  Three receive paths resolve an
+incoming id - nvme_tcp_process_nvme_cqe(), nvme_tcp_handle_r2t() and
+nvme_tcp_handle_c2h_data() - and all three go through nvme_find_rq(), so
+advancing the generation closes them together, while a per-queue receive
+flag closed them only for a queue that had gone live.
+
+Two notes on scope:
+
+ - nvme_tcp_stop_queue_nowait() already clears NVME_TCP_Q_IO_CPU_SET and
+   queue->tls_enabled outside the NVME_TCP_Q_LIVE test, so a queue that
+   never went live has those two reset while its socket stays up.  That
+   is mainline's behaviour today, and neither patch changes it or relies
+   on it; it is not part of what either patch fixes.
+
+ - 2/2 is not the "nvme: reject completions for requests that are not in
+   flight" proposal [1], which added an MQ_RQ_IN_FLIGHT test inside
+   nvme_find_rq() and was not applied.  That one rejects on the
+   completion side, from the request's current state; 2/2 advances the
+   generation on the timeout side, so the id the controller was told to
+   use simply stops matching.  That also answers the objection raised
+   there - a reused tag turns in-flight again, and then a bogus
+   completion cannot be told from a real one - because a reused tag
+   carries a new generation.  And R2T and C2HData are not completions,
+   so they were never in that proposal's reach.  The same distinction
+   applies to "nvme: bump genctr when cancelling a request" [2], which
+   advanced the generation in nvme_cancel_request() for a PCIe
+   controller posting completions after the host stopped waiting, and
+   was not applied either.
+
+2/2 touches a helper two transports use.  Everything below was measured
+on nvme-tcp; nvme-rdma was not tested.  The generation advance 2/2 adds
+sits in nvmf_complete_timed_out_request() itself, which nvme-rdma reaches
+from nvme_rdma_complete_timed_out() in the same state - the queue
+stopped, the request about to be ended without passing through
+nvme_try_complete_req() - so it applies there identically; that part is
+read from the source, not measured.  nvme-fc does not use this helper.
+
+2/2's Fixes: tag names the commit that factored the helper out, because
+that is the point from which both fabrics transports complete a
+timed-out command through one shared place that does not advance the
+generation.  The deeper origin is commit e7006de6c238 ("nvme: code
+command_id with a genctr for use-after-free validation"), which
+introduced the generation check this relies on; if you would rather the
+tag named that commit, say so and I will respin.
+
+[1] https://lore.kernel.org/linux-nvme/20261103-nvme-double-cmpl-uaf-blk-mq-v1-1-b10fea474423@igalia.com/
+[2] https://lore.kernel.org/linux-nvme/20260913124053.86565-1-mateusz.nowicki@posteo.net/
+
+v1: https://lore.kernel.org/linux-nvme/20261129031537.1993449-1-yhlee@isslab.korea.ac.kr/
+v2: https://lore.kernel.org/linux-nvme/20261130104426.2140231-1-yhlee@isslab.korea.ac.kr/
+v3: https://lore.kernel.org/linux-nvme/20261201113916.2322397-1-yhlee@isslab.korea.ac.kr/
+
+Sent as its own thread this time.
+
+Changes since v3:
+
+- The receive half is now closed by advancing the command id generation
+  where the host gives up on a command, not by turning a queue's receive
+  off.  v2 cleared queue->rd_enabled in nvme_tcp_stop_queue_nowait(),
+  outside the NVME_TCP_Q_LIVE test; v3 moved that clear inside it.
+  Neither placement can be right, because the flag cannot separate the
+  two things that have to be separated.  Outside the test it also
+  silences a queue that never went live, and that is where in-band
+  authentication runs, so every auth retry lost its answer: with one
+  authentication response abandoned by the target, the unpatched kernel
+  and v1 take one timeout, 10.1 s, and authenticate, while v2 takes
+  three timeouts, 30.2 s, and fails.  Inside the test authentication
+  recovers again, but the queue that never went live is then left with
+  no gate at all.
+
+- Carrying the audit onto that residual is what changed the shape of the
+  fix.  The v3 changelog said a second completion was the worst left
+  behind.  That was measured against a target that never answers a
+  command it has already answered, so there was nothing there to see.
+  With the target made to send one response for the abandoned command
+  id, the residual is a fault on the first attempt.  Four injections,
+  one stale PDU each, same build per arm, nvme_core.io_timeout=10:
+
+                   stale capsule   stale R2T    stale R2T   stale
+                   response        in capsule   out of      C2HData
+                                                capsule
+    unpatched      GPF             KASAN UAF    KASAN UAF   refused
+    v2             clean           clean        clean       clean
+    v3             GPF             KASAN UAF    KASAN UAF   refused
+    1/2 + 2/2      clean           clean        clean       clean
+
+  With 2/2 all four are refused by name - "request 0x0 genctr
+  mismatch (got 0x0 expected 0x1)", then "got bad cqe.command_id" or
+  "got bad r2t.command_id" - and the stale C2HData does not even reach
+  the direction check that was refusing it before.
+
+- The R2T column needs nothing unusual on the wire.
+  nvme_tcp_try_send_data() deliberately does not advance req->data_sent
+  on the last payload send of a request, because that would race the
+  receive path completing it.  So a fabrics command whose payload goes
+  out in a single send - Connect, auth_send - still has data_sent == 0
+  with data_len == 1024 after it has been sent in full, and a stale R2T
+  at offset 0 for the full length passes both of
+  nvme_tcp_handle_r2t()'s length checks.  Payload in the capsule,
+  nothing about the host changed.
+
+- With the generation advance, in-band authentication recovers exactly
+  as on an unpatched kernel: one timeout, 10.05 s, authenticated,
+  connect returns 0, against v2's three timeouts, 30.18 s and failure.
+  The advance does run on that path - it fires on the abandoned auth
+  command, on a queue that never went live - and nothing is refused
+  afterwards, because a retry is a new dispatch through
+  nvme_setup_cmd(), which recomputes cmd->common.command_id from the
+  current generation.
+
+- Three things the generation advance does not do:
+
+  * A controller with NVME_QUIRK_SKIP_CID_GEN gets no generation at all.
+    nvme_try_complete_req() skips those too, so this is the existing
+    policy and not a new hole; the quirk is set only for PCIe devices,
+    which do not reach this helper.  1/2 is unconditional either
+    way.
+  * The generation is four bits wide, so sixteen completions of the same
+    tag bring it back around.  That bound is pre-existing and unchanged.
+  * A response for an abandoned command id now fails nvme_find_rq() and
+    goes to error recovery, where before it was resolved onto the
+    request.  That is what already happens for every other generation
+    mismatch.  nvme_cid_to_rq(), which nvme_tcp_recv_data() uses, still
+    checks nothing; it is only reachable once
+    nvme_tcp_handle_c2h_data() has accepted the PDU, which is the check
+    2/2 restores.
+
+- On the original stimuli the receive-side shape the first Oops came
+  from is closed.  With an already-live I/O queue held for as long as
+  the controller is CONNECTING, the command id the controller holds
+  still resolves onto the completed request 128 times out of 128 with
+  only the send-side half, and 0 times out of 128 with 2/2 as well
+  (nvme_cid_to_rq() keeps resolving, as above).
+
+- Rebased on 7cd8495c0f16.  checkpatch --strict clean.  The six
+  ordinary-path checks pass 54 of 54 across mainline, v7.3.6 and
+  v6.12.118 on three arms - unpatched, v3, and both patches applied -
+  with 0 KASAN reports, 0 warnings and 0 oopses in all nine runs.
+
+Yehyeong Lee (2):
+  nvme-tcp: drop the queue's reference to a timed-out request
+  nvme-fabrics: do not leave a timed-out command's id resolvable
+
+ drivers/nvme/host/fabrics.h | 11 ++++++++++-
+ drivers/nvme/host/tcp.c     | 24 ++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+), 1 deletion(-)
+
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.43.0
+
 
