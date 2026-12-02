@@ -2,63 +2,159 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DD1606A31A
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 11:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67776606A31A
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 12:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qX08LA4e;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hGZjigpz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M0YXkuqh;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SoKZYXaR;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kMwvxTh0;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=F+jWHXlC;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=T6Fz8TBV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=emp06BN6ePO9QP02N+u0/UxZv3jNTjWA1PS7IeNDf/w=; b=qX08LA4esQkfIg
-	amEWzCZST59yhE53rdfcs1dolM1M9yV+A93vFiMXwjXl66E2bZkv54pAka+BHUtSQrAHNyKAMP+AT
-	zn2hIP5/OR2pAiG6LYADECzLr1fCtSZ7fKEn6elKr0ANBz13mfKJCNKoIII5uScYdfQJZJRyPxfIo
-	mzv3z8EfzKnJsm1S5PdgSF8WD0doCDfi0/l5kPNe8jIgrWr10vxRymimxyXdXlAuH0Pqo292ODYZi
-	a69ege1aaCOAek31XzhtgO0+iefhXB+gAFLLVDvmaaE73NX52n4U6geNQgwpE9gobTQQoaGE11zGM
-	vkEoJDQKAxm50OEfr8Ig==;
+	List-Owner; bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=; b=M0YXkuqhzKOeBq
+	nElnuMztE4kqNm9IgolfLBQ+NoRXw1euO8cH+xaaP6OoN2VYpAwpcQapvM3ELSPNyqbRoRGSlmara
+	GQcCLeStTKzC01QrXp/a1n6hK72uG//hr8zak/d9wo7W/QfV5XzdwhRIoFrmYx7xQO14RhqrzRS4Z
+	WsJqf5bFM/K7vWIDS++ANoyx8/IZ0Z1ZafUFWNztKCJlOEWn64ydGegZjMjiqV9eYDtGQ7RwGcSv2
+	NbbvFWdJeQpdW/qYrOdmrHfgfOkf6J9shNXDQZY7XMuz0ED3L81k3QpONrrl4syG1mo8lD0kuqJQY
+	XiEvCFdSqgo2bASsdvxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYizR-0000000BOZ5-2cnf;
-	Wed, 02 Dec 2026 11:59:13 +0000
-Received: from out30-101.freemail.mail.aliyun.com ([115.124.30.101])
+	id 1xYjvC-0000000BXVI-2egI;
+	Wed, 02 Dec 2026 12:58:54 +0000
+Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYizN-0000000BOU3-0ZXT
+	id 1xYjvA-0000000BXUx-2GhR
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 11:59:10 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796212747; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=emp06BN6ePO9QP02N+u0/UxZv3jNTjWA1PS7IeNDf/w=;
-	b=hGZjigpzTQEWUkBAc4P3QdfFoP0Qil1HjsfqadreMS745AEzUXEoE6sM1WWub6WaiPHC261LcCGkfED2XsEFKutPTanQabFrT5lk+BWA3LL///uVPi5vRq5RFOxeDJ9tw3WpWHWBYJb2XcAUUNfDOLnLhVZ+fTVEYsf20nPVWoY=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R621e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGAWaz-_1796212746;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XGAWaz-_1796212746 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 19:59:06 +0800
-From: Guixin Liu <kanie@linux.alibaba.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Daniel Wagner <dwagner@suse.de>,
-	Hannes Reinecke <hare@suse.de>
-Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH v2 5/5] nvmet-auth: require a DH value when a DH group was negotiated
-Date: Wed,  2 Dec 2026 19:58:56 +0800
-Message-ID: <20261202115856.2235187-6-kanie@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261202115856.2235187-1-kanie@linux.alibaba.com>
-References: <20261202115856.2235187-1-kanie@linux.alibaba.com>
+	Wed, 02 Dec 2026 12:58:53 +0000
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 0EA6E1F84A;
+	Wed,  2 Dec 2026 12:58:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796216330; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
+	b=SoKZYXaRrwT7i49jfrFo27THQZ8KSXt4G2+fTVrk7zlucri4pve4VfvRKGz0qxNbaOsA01
+	0OabyVBH4BshwBJswWLRYqp/2UBybvPnMfJyuF+Sg4J83HDvufTBNFV0jJ2tp37FlfDwWR
+	clGl77bKAsGPiVGQrh6R0kaP5ugY/Lw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796216330;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
+	b=kMwvxTh0W8CKuhlZ0pJUQmzfVrssG7wh5+jbOs9M966LVR6Gg6Ud1lyjItmBdESbkfj/Vs
+	Sjk0Nxq5YnaQGTCA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=F+jWHXlC;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=T6Fz8TBV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796216329; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
+	b=F+jWHXlCrd+VZfGX9MWRRrkbLSUhZhBUk/vi8c0bUeSuY2HGzvUFrFP30Fg2pO9680WD3N
+	lNGqoMMjUhdqwUCSw3wGrMN8xgfcxDvv2dVUoTxJhZJq0MhMEHO94UyHOsUKc3GVY/S+9f
+	GazpBJX1zfKZr7OaeVpg46ikgV3Yf0k=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796216329;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rfJYleP8Sqt047DtnUGxqLLjnnfKeshVsmP5GGk+q3Y=;
+	b=T6Fz8TBVjrFpIg4YE1LYHZWJZZNBVHIlxNB8kyI4armd74r4SGmKTA0EWTEgO7AYS+f7/b
+	cX1KLI7z89Gu0VBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9067213505;
+	Wed,  2 Dec 2026 12:58:48 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id bvaeGQgWEGsdBwAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 02 Dec 2026 12:58:48 +0000
+Message-ID: <4a471c28-37d6-4473-8985-32ecfcd6cfc2@suse.de>
+Date: Wed, 2 Dec 2026 13:58:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
+ secret
+To: Martin Belanger <martin.nvme.dev@gmail.com>,
+ Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
+ <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
+ <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
+ <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
+ <92bd7230-87cf-42e6-91ba-05e62bd6f2e5@gmail.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <92bd7230-87cf-42e6-91ba-05e62bd6f2e5@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 0EA6E1F84A
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,suse.de:email]
+X-Spam-Score: -12.00
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_035909_374484_9722D2C9 
-X-CRM114-Status: GOOD (  11.79  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261202_045852_744623_4A2F9DBD 
+X-CRM114-Status: GOOD (  30.47  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,66 +165,73 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvmet_auth_reply() only processes the host's DH value when dhvlen is
-non-zero. If a non-null DH group was negotiated (ctrl->dh_tfm is set)
-but the host sends a reply with dhvlen == 0, the session key derivation
-is skipped and req->sq->dhchap_skey stays NULL. nvmet_auth_host_hash()
-then builds the augmented challenge from an empty session key, so the
-response no longer depends on the DH shared secret, and with secure
-channel concatenation the TLS PSK is derived without any DH entropy.
+On 12/1/26 12:27 PM, Martin Belanger wrote:
+> 
+> 
+> On 12/1/26 05:21, Hannes Reinecke wrote:
+>> We have been there before with the TLS keys, and found that using
+>> serial numbers to identify keys is really a bad idea if you want
+>> to store it in a configuration file.
+> 
+> Agreed, and I did not mean that. A serial cannot go into a
+> configuration file. It changes each time a key is added to the
+> keyring. The configuration holds the key description.
+> 
+>> And there's an additional attribute dhchap_key and dhchap_ctrl_key
+>> which will display the key serial.
+> 
+> You are right, v7 already has them, and I missed them. libnvme can
+> use the presence of this attribute to detect keyring support. That
+> is all it needs. For everything else, the description that
+> dhchap_secret shows for a pre-provisioned key is enough, because
+> the kernel accepts it on connect.
+> 
+> On the names: I would still prefer kxchap_key and kxchap_ctrl_key.
+> These attributes are new ABI. Base 2.4 renamed DH-HMAC-CHAP to
+> KX-HMAC-CHAP because the key exchange is no longer only
+> Diffie-Hellman (ML-KEM). The same key is used with any of these
+> key exchanges. Also, nvmet configfs already has a dhchap_key
+> attribute, and there it holds the secret. A host attribute with
+> the same name that shows a serial would be confusing. The
+> existing attributes keep their names.
+> 
+True; but I'd rather defer the naming change to a different
+patchset. Lumping it together with this one will get too
+confusing.
 
-Reject a reply that carries no DH value when a DH group was negotiated,
-mirroring the existing check that rejects a DH value when no group was
-negotiated.
+>> To honour you original request of not allowing to rotate
+>> pre-provisioned keys we could return -EBUSY (-EINVAL?)
+>> when someone writes to dhchap_secret / dhchap_ctrl_secret
+>> of a pre-provisioned key, and allow writes to dhchap_key /
+>> dhchap_ctrl_key for pre-provisioned keys.
+> 
+> My request was a little different. A pre-provisioned key should be
+> rotated in the keyring: keyctl update changes the payload, the
+> serial stays the same, and the next authentication uses the new
+> key. I would like that to be the only way to change such a key.
+> 
+Okay, we can do that.
 
-Fixes: 7a277c37d3522 ("nvmet-auth: Diffie-Hellman key exchange support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
----
+> So I would prefer kxchap_key and kxchap_ctrl_key to stay
+> read-only, as in v7. A write can be added later if someone needs
+> it. Once it is released, it cannot be removed.
+> 
+Okay.
 
-Reproduced in a QEMU/KVM guest with nvmet-tcp and DH-HMAC-CHAP. The
-target host is configured for ffdhe2048, so a non-null DH group is
-negotiated and ctrl->dh_tfm is set. A TEST-ONLY injection in the test
-host (not part of this patch) emulates a malicious host: it computes
-the reply response with an empty session key and sends the reply with
-dhvlen == 0, omitting the DH value entirely.
+Cheers,
 
-Unpatched: nvmet_auth_reply() skips nvmet_auth_ctrl_sesskey() because
-dhvlen is 0, leaving dhchap_skey NULL; the augmented challenge is built
-from an empty session key and matches the host's response, so
-authentication succeeds even though the negotiated DH exchange was
-never performed (controller reaches live, "authenticated ... dhgroup
-ffdhe2048"). Patched: the reply is rejected with INCORRECT_PAYLOAD
-(failure1) and authentication fails.
-
-Regression without the injection (host performs the real DH exchange):
-authentication succeeds.
- drivers/nvme/target/fabrics-cmd-auth.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index cfd6cdeab3c3..8b60065cbc2d 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -163,6 +163,8 @@ static u8 nvmet_auth_reply(struct nvmet_req *req, void *d, u32 tl)
- 		if (nvmet_auth_ctrl_sesskey(req, data->rval + 2 * data->hl,
- 					    dhvlen) < 0)
- 			return NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
-+	} else if (ctrl->dh_tfm) {
-+		return NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
- 	}
- 
- 	response = kmalloc(data->hl, GFP_KERNEL);
+Hannes
 -- 
-2.43.7
-
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
