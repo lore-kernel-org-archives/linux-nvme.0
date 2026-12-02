@@ -2,99 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93AF9606A69C
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 16:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F580606A329
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 17:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gb5EGshg;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ED84Rtm9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sRNsnctE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7JsCsjX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=; b=Gb5EGshgA5o7WsGlAIUL2iokBQ
-	KW9uz63dEKltOFasGqTjkLHzfMzwFEGFv+42SQN2JrAhUMo/cHy4o3peoRsvKivOijZPzoueEhCzk
-	c/FXnSK14paba4vRt3Rvlg4ofVn6meY57TX48PPVjtUt/mFdn8IY6hgJrMXmL3Z98l2yTXG22LmqY
-	39gxWyyxiLkJMewZIyaHI/0i2NZh8Elu+gO2/ZovzYbzWzOob3wma8Hv7rYMblFAKkkwTiN1WbSZp
-	G93UgeoU2YmWIcHlZA/Un8WzGs1ovrRX0+vnD+YIF7shjj4KDQgSSfDq1RoI8Dr7Mg++Ydlxm7bB/
-	iUFC+OFQ==;
+	bh=eVMK//c3Xu4sZQBF7PYuf64ovrK5XCdwBfCQEuxDaac=; b=sRNsnctEe2B0tdM+zD2qjlVqtj
+	rWDQjgRmj+P4MiKk3Dycx/ANo+yQy+kWkyn+EEYfLebsk2T6mjbcyhRWQ9szJ9frOeMTXAhkTjKwM
+	SeIUYf9Kk6zJC1NTaoewbrtokpCLHcD2L/5gvesMSJR+F03rNY7pxF4od8lPhi+FyUlEmM8Aum1an
+	UjJpZoZ930xufZ759ZjChfU1JQD7iwr5PBRo5K754i//U9EFXhlgFkD96RoS8vm3TtISiq1ymOr3A
+	kXH91CZxOphHP7rZvHSFdTJaEKE+TjC4dOZypnBLUJiNOwRQSF6OyBOqaPOoWkzZz0zkRN4aXU7Si
+	xMNZYMBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnWt-0000000CH9F-0vkK;
-	Wed, 02 Dec 2026 16:50:03 +0000
-Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833])
+	id 1xYnkf-0000000CJI1-0kit;
+	Wed, 02 Dec 2026 17:04:17 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnWp-0000000CH7X-1TER
+	id 1xYnke-0000000CJHp-0vMJ
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 16:50:02 +0000
-Received: by mail-qt1-x833.google.com with SMTP id d75a77b69052e-536c8f958d7so100864641cf.1
-        for <linux-nvme@lists.infradead.org>; Wed, 02 Dec 2026 08:49:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230198; x=1796834998; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=;
-        b=ED84Rtm9yP6pky6a2rmjx6nrqw/QltMnOKt0CxGbY+wpMr8qzj4RlHsTEaSiRtvs1h
-         2BQbVn3DmZXZNTPXBmLHgBXuVvIZ++t2ebXfm5Kh1a0eJCts115/T/fxes6WWe+uvZih
-         5LfjX60TAMnycx7acYWRuWS/RErzEwswdiwGBJ5Lc+vMt6hAkKNaRT6bM2G0x2YBlHjp
-         ZNBp3t8sU0TNLMGaY6Q7C88ytpPR9LQcjExCdsMiK8AMvrSn6G3YByXbfx3FfjZXBzav
-         kFyuiQEyzm5ecYEHWmYYPInstRV6M+FXiVGmNhjYClMFhpdTwTs4mc3utx16o5jttAAT
-         xlAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230198; x=1796834998;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=;
-        b=ac8SjLegJQehpotKEZgQQOWZYwfaDr0Lag5DT1mkBjSlBIaUogoq5L1lhLNVHcezJx
-         DylWQugOa930X1eCbImc8YYb80BE4UOheQ9VtLXRP32MLo7uZGTw1+3ytk5dmaYWch6P
-         1wJRN2p3E7JhX6UU6n5kXv1NFPBWJvio27nawyUxyT1ruDePFKq49rUxwUKTwukHSMvo
-         Sqf4zXm1txn7XKMRfIXNYdYUef2g191JYoNSN7d+00InMaJSlwEkrhpLWMMjwiyKXZvd
-         B4peHy8ft09QM304qoJR6oSjLx/1i+6Apg6gpNOXT3dmYEjbg1AO1IHei/qlhnT1Q9TY
-         g7RA==
-X-Forwarded-Encrypted: i=1; AL+hErHC9wg4NLUQLvWUTwZw9pr3NS0QdvJHpuniXmHU3QQ+BgqbC1vng3iwb2xG36MH7wHPt/loRbMFaLTU@lists.infradead.org
-X-Gm-Message-State: APuU4Z9yD7XXKgZdX5aUo1vi8OCYNyorjHOIse+D6K46KP8h+wt1b7Qy
-	veIstuBffZvMK/XS1AmGeZAbVDFkviW9+NdQ6nhUvTutM5Ctlcrvqsx+Z1ifT+lz2tw=
-X-Gm-Gg: AZFdTZfv7i4nCQyHHhH2m/5WXizQoBIGn/Ans4/Nsy5Jk8vBVOAYBg60/gYN+wXB+e6
-	ddlSTRkLN12l2DrAGJblueP9tOPktN/SMI93z/3RiDYYe9pE/X0sUHUFZc8uoertEMYdIAhSsAQ
-	DCXv9MHyWD9JxDn6FRtwMf468kAZJvUTlvJLQ7HtPk2otxgL8R8T+8m8PFmge7xu1AsMn+rKl4u
-	0xUaJFGsVW3/BMteaCQafG+cphEld0dcfHxRLjwSfdmpfp/4ta0nVuYaBmlTapQ+J+QrirjOPs1
-	1O0o9nxhQPrXI3Ddk8O2X1A8lCuJw7vShqFJhWMkAJ73C1KeM7SRR97A9tT/BUYT9d798/0vo8E
-	oDyhGcGHTnZk4xIIpQlR6EhUMU4nRjZuo5ZIwFrmWU6lkJCYl+fPpgs0YJrUMwvpr97+d/c0Yrv
-	0Lq4EcDr3z+0KnkkPWSDvapUH5d8ekaBORpiOCw2ao+B8se44zRd2tlzJO4TsT+/YjNUrtsAf+V
-	ABbNo4lEHEgrkjgHh3HSKLmqg0K3geExxBUGxn73VG5dY1m2WEejqlake0oMEJsWmxckY3q4TQl
-	uKnvTmYeuXtdUSaK7+VrWUvSg2AXQ+r8Ml2ZRWLr5Kgk26t4KRVOolofPdyE5e8OMJcKSsIUk26
-	B
-X-Received: by 2002:a05:622a:4891:b0:55d:25a1:72ae with SMTP id d75a77b69052e-55de6f3c3e9mr233453001cf.13.1796230197891;
-        Wed, 02 Dec 2026 08:49:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921cf3d306esm3160926d6.11.2026.12.02.08.49.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 08:49:57 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Keith Busch <kbusch@kernel.org>,
-	Christoph Hellwig <hch@lst.de>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Akinobu Mita <akinobu.mita@gmail.com>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvme-hwmon: clamp threshold input before Kelvin conversion
-Date: Wed,  2 Dec 2026 11:49:56 -0500
-Message-ID: <20261202164956.49925-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_084959_417026_7637543D 
-X-CRM114-Status: GOOD (  12.54  )
-X-Spam-Score: -1.9 (-)
+	Wed, 02 Dec 2026 17:04:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B04C341FC8;
+	Wed,  2 Dec 2026 17:04:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7051F00897;
+	Wed,  2 Dec 2026 17:04:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796231055;
+	bh=eVMK//c3Xu4sZQBF7PYuf64ovrK5XCdwBfCQEuxDaac=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R7JsCsjXmkRxdVUR0XGjI1GouzkUi2PFPluSbdlSPdlrEhXZuIDWB5HLM7nshoiPc
+	 8z8KGk0xBoQLUGEA6Fpt6h0QJX71600DnUWDlAbK78lpCo5zTXWARN/plcTDWNMCP9
+	 7h2PbgJyUFlVD4ZlmAxlS6u97SL2hFF5IkVvvM/7OtZcQdvr4nBpTQlz7mkyutvWUc
+	 jCSjm8E+SczKYr529VN1DJGOHsYl+4gXAtcLTl1bjvXVAKGtZyKX1gGGiABzRjTkXc
+	 tv+ueAnQIPS7eY0MF+R0AjCh2NfMosx+8q7WHdXm7T2DM0vOW+JbTVK/TLJprmr9qH
+	 dXZhyJmnsE/+Q==
+Message-ID: <sashiko-outbox-246284@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] nvme: requeue keep-alive work when a Keep Alive fails
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: linux-nvme@lists.infradead.org
+In-Reply-To: <20261202163728.48705-1-bugs@stellman-greene.com>
+References: <20261202163728.48705-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 17:04:14 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,52 +63,156 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] nvme: nvme_keep_alive_end_io() re-arms ka_work after
+  nvme_stop_keep_alive()
+- [High] nvme: 0-delay ka_work loop in nvme_keep_alive_end_io() on
+  unstarted rq
+- [High] nvme: TOCTOU race and early blk_mq_free_request() in
+  nvme_keep_alive_end_io()
+- [Medium] nvme: nvme_keep_alive_end_io() leaves comp_seen set on Keep
+  Alive error
+--
 
-nvme_set_temp_thresh() calls millicelsius_to_kelvin() before clamping
-the value. From reading the code, an input close to LONG_MAX
-overflows in that conversion, so the clamp then programs 0 K instead
-of the maximum.
+commit d4772f222149ed81b6c4ebef2863f8b28557e653
+Author: Andrew Stellman <astellman@stellman-greene.com>
 
-Clamp the millidegree input before converting it.
+nvme: requeue keep-alive work when a Keep Alive fails
 
-Fixes: 52deba0f02a9 ("nvme: hwmon: provide temperature min and max values for each sensor")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested on mainline 19cc08c1a6a6 (7.4.0-rc5) in arm64 QEMU with KASAN:
-writing 9223372036854775807 to temp1_max set 0 K without the patch and
-65535 K with it.
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook) running Claude Opus
-5.5; the fix was drafted with OpenAI GPT-6 (Codex).
-A reproducer is available on request.
+This commit requeues ctrl->ka_work in nvme_keep_alive_end_io() when a Keep
+Alive command completes with an error while the controller is in
+NVME_CTRL_LIVE or NVME_CTRL_CONNECTING.
 
- drivers/nvme/host/hwmon.c | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+> index f43582e5f6c4a..ca04ff0f437d6 100644
+> --- a/drivers/nvme/host/core.c
+> +++ b/drivers/nvme/host/core.c
+> @@ -1387,6 +1387,8 @@ static enum rq_end_io_ret nvme_keep_alive_end_io(st=
+ruct request *rq,
+>  		dev_err(ctrl->device,
+>  			"failed nvme_keep_alive_end_io error=3D%d\n",
+>  				status);
+> +		if (state =3D=3D NVME_CTRL_LIVE || state =3D=3D NVME_CTRL_CONNECTING)
+> +			queue_delayed_work(nvme_wq, &ctrl->ka_work, delay);
+>  		return RQ_END_IO_NONE;
+>  	}
+> =20
 
-diff --git a/drivers/nvme/host/hwmon.c b/drivers/nvme/host/hwmon.c
-index 406203d8b9ad..fd5aea5c5d9a 100644
---- a/drivers/nvme/host/hwmon.c
-+++ b/drivers/nvme/host/hwmon.c
-@@ -43,6 +43,8 @@ static int nvme_set_temp_thresh(struct nvme_ctrl *ctrl, int sensor, bool under,
- 	unsigned int threshold = sensor << NVME_TEMP_THRESH_SELECT_SHIFT;
- 	int ret;
- 
-+	temp = clamp_val(temp, ABSOLUTE_ZERO_MILLICELSIUS,
-+			 kelvin_to_millicelsius(NVME_TEMP_THRESH_MASK));
- 	temp = millicelsius_to_kelvin(temp);
- 	threshold |= clamp_val(temp, 0, NVME_TEMP_THRESH_MASK);
- 
--- 
-2.53.0
+[Severity: High]
+Can this re-arm ctrl->ka_work after nvme_stop_keep_alive() has already
+returned during admin queue teardown in NVME_CTRL_CONNECTING?
 
+nvme_init_ctrl_finish() starts keep-alive while ctrl->state is still
+NVME_CTRL_CONNECTING.  When nvme_keep_alive_work() runs, it submits the
+Keep Alive request on ctrl->admin_q via blk_execute_rq_nowait(), so
+ctrl->ka_work is not pending while the request is in flight.
+
+If controller setup subsequently tears down or restarts the admin queue in
+NVME_CTRL_CONNECTING (such as the destroy_admin and secure-concatenation
+paths in nvme_tcp_setup_ctrl()), it calls nvme_stop_keep_alive() and then
+nvme_tcp_teardown_admin_queue() -> nvme_cancel_admin_tagset():
+
+drivers/nvme/host/tcp.c:nvme_tcp_setup_ctrl() {
+    ...
+destroy_admin:
+	nvme_stop_keep_alive(ctrl);
+	nvme_tcp_teardown_admin_queue(ctrl, new);
+    ...
+}
+
+Because nvme_stop_keep_alive() only calls
+cancel_delayed_work_sync(&ctrl->ka_work), it does not wait for the
+in-flight Keep Alive request.  nvme_cancel_admin_tagset() then cancels that
+request via nvme_cancel_request() with NVME_SC_HOST_ABORTED_CMD and
+NVME_REQ_CANCELLED while ctrl->state is still NVME_CTRL_CONNECTING, and
+nvme_keep_alive_end_io() now queues ctrl->ka_work again after keep-alive
+was stopped and while the transport admin queue is being torn down.
+
+[Severity: High]
+Does this enter a zero-delay workqueue loop on nvme_wq when a Keep Alive
+request fails before blk_mq_start_request() sets rq->deadline?
+
+blk_mq_rq_ctx_init() initializes rq->deadline to 0, and rq->deadline is
+only populated when the transport ->queue_rq() callback calls
+nvme_start_request().  If the transport admin queue is not live while
+ctrl->admin_q is unquiesced in NVME_CTRL_CONNECTING (for example, after
+nvme_tcp_complete_timed_out() stops queue 0 on a Keep Alive timeout in
+NVME_CTRL_CONNECTING, or after nvme_fc_delete_association() unquiesces
+ctrl->admin_q), ->queue_rq() calls nvme_fail_nonready_command() before
+starting the request.
+
+Because nvme_init_request() sets REQ_FAILFAST_DRIVER on Keep Alive
+requests, nvme_fail_nonready_command() immediately completes rq via
+nvme_host_path_error() with rq->deadline still 0.  At the top of
+nvme_keep_alive_end_io(), rtt =3D jiffies - (rq->deadline - rq->timeout)
+evaluates to jiffies + rq->timeout > delay, logs a spurious long keepalive
+RTT warning, sets delay =3D 0, and now requeues ctrl->ka_work with a delay =
+of
+0 in a tight loop.
+
+[Severity: High]
+Can a concurrent controller reset or teardown finish stopping keep-alive
+between blk_mq_free_request(rq) and queue_delayed_work()?
+
+CPU0                                    CPU1
+nvme_keep_alive_end_io()
+  state =3D nvme_ctrl_state(ctrl)
+  /* state =3D=3D NVME_CTRL_LIVE */
+                                        nvme_change_ctrl_state(...,
+                                          NVME_CTRL_RESETTING)
+                                        nvme_stop_keep_alive(ctrl)
+                                        nvme_cancel_admin_tagset(ctrl)
+  blk_mq_free_request(rq)
+                                        /* tagset wait / queue destroy
+                                           completes once rq is freed */
+  dev_err(...)
+  if (state =3D=3D NVME_CTRL_LIVE ...)
+    queue_delayed_work(..., &ctrl->ka_work, ...)  <-- re-armed after stop
+
+nvme_keep_alive_end_io() snapshots ctrl->state at entry and calls
+blk_mq_free_request(rq) before dev_err() and queue_delayed_work().  Freeing
+rq drops the admin_tagset tag and admin_q usage reference that
+nvme_cancel_admin_tagset() and nvme_remove_admin_tag_set() wait on, so a
+concurrent reset or deletion can complete teardown while CPU0 is in
+dev_err(), after which CPU0 tests the stale state snapshot and re-queues
+ctrl->ka_work on a stopped or uninitialized controller.
+
+[Severity: Medium]
+Does returning before clearing ctrl->comp_seen cause the next
+nvme_keep_alive_work() run to skip sending a Keep Alive on controllers with
+Traffic-Based Keep Alive (NVME_CTRL_ATTR_TBKAS)?
+
+When the failed Keep Alive request completes through __nvme_complete_rq(),
+it sets ctrl->comp_seen =3D true:
+
+drivers/nvme/host/core.c:__nvme_complete_rq() {
+    ...
+	if (ctrl->kas &&
+	    req->deadline - req->timeout >=3D ctrl->ka_last_check_time)
+		ctrl->comp_seen =3D true;
+    ...
+}
+
+The success path in nvme_keep_alive_end_io() resets ctrl->comp_seen =3D fal=
+se
+and updates ctrl->ka_last_check_time =3D jiffies, but the error path returns
+early with comp_seen still set.  On the next run of nvme_keep_alive_work(),
+(ctrl->ctratt & NVME_CTRL_ATTR_TBKAS) && comp_seen is true, so it treats
+the failed Keep Alive itself as I/O traffic and defers the retry by another
+keep-alive work period, which can still let the target's KATO timer expire.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202163728.4870=
+5-1-bugs@stellman-greene.com?part=3D1
 
