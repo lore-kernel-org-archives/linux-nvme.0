@@ -2,86 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EACE606A322
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 16:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1021E606A322
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 16:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yuOeofEp;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=aOBuDFC7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LjbV+EsJ;
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OUZv1ao+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=; b=yuOeofEpX9Mcn7upQE5PvmEBCQ
-	VA58cLENVI2i5P3gpv6KZHbPOJIWtvZ42bNdeeZS7k+vEzm21merBHJgmtQ5R0Zw6yeL4K/eAZyKi
-	RvJn4BRr4uGN4pczZtSH6FjCa13/N3xsMLvDoJNarICPWxGIs+rFcCrXcFM7ySKEu3XYknl/0SC7Y
-	o7RfGp9YVbf+bmqinpif69Uk6p0R2mldscuttAM9zA2KxNSJCeJKhg664ayjvgtRxYO5TCwzKOM8D
-	FSnvdStESuaTnrZYuCTqLDhnpL6GFEbqq6gk98yf6L9t+VNoszwRtYkyJlaHV1uTcuX6UTTDV+X/A
-	+ssqokCQ==;
+	bh=VcUZtXBpZV3hq1xptmeqiTmPBPnOG37CB0gnMZjEpPQ=; b=LjbV+EsJojuSxYRvZFfGR063gS
+	tDsvrEDoydD/2u8xskNk/ff8h+tVr6cGfGFKGwLTuvVNFG0dHBBKKnoPpSreGXuTygT0RggDlGCLt
+	p+RIXBtKbvmNOKDyM/pxkSkxvjjGM/cRUuhBMmtkSeARUEM1QN6lvb0SGKzPESgx4t9LCfRkXv16b
+	ax2+dhgOkuJfYFzGEE9LF/c9TirvNN0UkcaXL7s9yhRk0CSoawUNkt3W2iLmZJsxA9QldJqNisPUd
+	aC6QVJ/Ygcdh1OUKiS65cRidcIm0DR3jO4lUbqabCPCqWUqQnAv7aequO4BONIcgBVDRFd/SZ2GeV
+	QEgb4b4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmqG-0000000C597-06hL;
+	id 1xYmqG-0000000C59Z-2dNM;
 	Wed, 02 Dec 2026 16:06:00 +0000
-Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
+Received: from mail-qt1-x82f.google.com ([2607:f8b0:4864:20::82f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQcr-00000008ieH-1HxP
+	id 1xYZBG-00000009sOq-09WM
 	for linux-nvme@lists.infradead.org;
-	Tue, 01 Dec 2026 16:22:44 +0000
-Received: by mail-qt1-x829.google.com with SMTP id d75a77b69052e-5366ae57896so121319781cf.3
-        for <linux-nvme@lists.infradead.org>; Tue, 01 Dec 2026 08:22:40 -0800 (PST)
+	Wed, 02 Dec 2026 01:30:47 +0000
+Received: by mail-qt1-x82f.google.com with SMTP id d75a77b69052e-55d2d380f6aso132169241cf.2
+        for <linux-nvme@lists.infradead.org>; Tue, 01 Dec 2026 17:30:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796142160; x=1796746960; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-        b=aOBuDFC716RGT9hNAkTXaK3Vnfo3xzv9BXRprcHTp9ZAYvf+H2kXX5ExU/bdm2mNud
-         Hl9rundOc2wCALWoQ4FK3I6CZ5bvfdqB9a2k4aFtxdw2EJ49sZeX/VVjPgc5N59jEQMg
-         xlJuHbgviqvprCdEMVt/HbAR5chXLhovdtCwCswfQ7bwLNxHM81Brh3PyOiWbdqD1jDU
-         280xOrSpvD4uaDrGD5kAI0ZccUh2zMhBy4EhB1dV73iOFX4/H09T8gw797RrfkbL8D1m
-         oYF3ZmqUltn7S9Ksj7z6G6cRGIQwCCMdMGVDdS3jgiW0mLQoEdJLtm6ei7P5h9RD8Ea7
-         5NuQ==
+        d=ziepe.ca; s=google; t=1796175044; x=1796779844; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VcUZtXBpZV3hq1xptmeqiTmPBPnOG37CB0gnMZjEpPQ=;
+        b=OUZv1ao+X5EKzQkhpsg95PoBwBRbR6JE6m3WXNkdLtCmSXzbOUKpBYwF1e5v+Nv13f
+         JJAcLUc5F4JTzDxNGAhbTZaBN1RpbnJxesq72ppaghONxjUMH+lVlvLleRxIZQ6pue6y
+         MenF543QvjILJ+M8G1IojdQ1PqzMBpCgLNXApEEsjCGwoO42tZ4CdAZEsgaSlowHm1vL
+         Yf0TYzRbPcgDx9Y5cwvkSI74nnyTTA5KEbDaYdYU5BlEY/JLDlxjPr1gBf/v7XMjvi1o
+         zeLJgPn9Cso3T3Y0Q/MeCTNK6RlqWigm9OOgLERveiUg8ncqCMK+hQxXXxiWfW5CFja0
+         l/NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142160; x=1796746960;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-        b=2OyuWl5Eodsq5IFOs3cnlgs9DBTpSuyQBvQGZYgAqW1+SajEyrvgnuvXQ8gLM7aYGH
-         rAgO84KfOIzzzgVQLAzNAqhyxus5yYoYJhl34dhIhLjuWZo+m5zvgqcGH11cWQ7l4RLE
-         2o4ti1EzgwCp46AwqoK4Avr3Wqeu09lBGLuYN/sOUUIUS6GMrpRUq+jKYeYrJfG5AmWK
-         23I3HGxcRTwiQch3MT3Nh6P0U18/v7yD1fyzBdCgefXvc+0uooLd2RpDWeNIaVzxNxkE
-         pFLDjAoWp2KzSpvOdMrpG7XCbyv1d9fsZyjI7KeARmB0BNfwWK471wF61a++R97zOE0u
-         e7TA==
-X-Forwarded-Encrypted: i=1; AL+hErFcRr7zKv2+FxM8bLKu3/BoA9WbiFaDTwJUppZTgX9PNkYmSpmazDPwFu3zKfBrxFq/eNgDzodyp+EB@lists.infradead.org
-X-Gm-Message-State: APuU4Z9lqHziZLmzU5G4vXVcZA2W6s74eVyR38LGLx14oMWhZM3DH0bP
-	Vn+WVypVgV9KmS8pJ+KyBvfzWGkjMgqemfS3HAYk1gFcFgW7vPPlHM2+ulEafO69e20=
-X-Gm-Gg: AZFdTZcJXYUduvc8bZlBk0vd15pKUx2GpbFvKBPF3U8ZaAsnaPuI1JsFc/qOzCbIHgZ
-	n00yuoh998kluVeU23VAO76wIqSy6TdyZIXzthtcmglU93k/mKOvCpD0MQtHhD206x060yjXV+9
-	1KEw5M7xebt5rQgWdlziG4+y1OVGGybEXfTh05Ns5KpzP34WmzBsjrA5yVSidQ/unKy1SDxmBxx
-	sWcvE6I+rP9fj6s1c7u5oymuhjSMy/p7iuLyzYQM/e2Jo1QRljfShucnHhtzeJqWsuAelDGXqrV
-	GtnhsFLW7gdhenax9Ml7zyeVPdQzlISyTPuDrwNKs/MUi9gqkTNsdYfDTRpTs/xxsUzcDgtVKg+
-	KKOCGvIfg0QlHow/WWvEP60C0FFEMQhWOdJean8Ebhylo87yadqxOUHMxbz7DYgZTZ5ciZfHIyf
-	UyBSk+EUvGLlkuoSrzzM8kdOSJnUPkQQZRY5sX862wg+SwkZEl6+l74JjskkwIlNeHgKo1yRn1O
-	OrtAmbUOGywflaTA8kyCnXTt31ZlQvuIbNuOkZsHy6kaezIwqFydzg8T5BlmPc7tVtn4YL0Cdj2
-	93XH75Gl/vF5grdpBI483OOByw==
-X-Received: by 2002:ac8:5a46:0:b0:533:2ef6:d98a with SMTP id d75a77b69052e-55d76a518c8mr735735561cf.29.1796142159801;
-        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796175044; x=1796779844;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VcUZtXBpZV3hq1xptmeqiTmPBPnOG37CB0gnMZjEpPQ=;
+        b=H5yOg56XIuKOZ9JIfxrbfkZUlKzXpSAPqI5pSfpLYQVzywbwWutZz4rMgCoBVdWEhh
+         PbhUevyuyMTN280NgTaDXrNvn0tbic+KvVZQIf9WxkutsMqwLJn+FWVR7jpkxikx7Z6W
+         6WkRZUXY5gwtg4ttgvIic5T5bvG1cW2meDFUw+v5SUAlku6Eaa3aa8e8e07VyP9xk5PJ
+         9C03l8kCAtjjnH22Sx6fSxGwkNYMWV9f6q4229/7Rno9D1K5CikUDNoZ9kEp9QOIAtM0
+         0DJ8vYpYtCZuu2Rfb0bwqH4EZxg+Nbf+i+DU3GMSi350Fww9kuL62rVULFl2kPptYQN5
+         jzqA==
+X-Forwarded-Encrypted: i=1; AL+hErF/GSNZrfH4kz0ssSTyEPKm1z9EssRFTY5+7pmM1ff2BV6riNcJgp5JJ89tbqQ9E5Gu4YGfOkYCxSIS@lists.infradead.org
+X-Gm-Message-State: APuU4Z+X3OHUZI7McWHnjPVnFbNa3XJTmOPiAV206vXOatl6XkoncMlC
+	ywD3hCuEXYVKeqOvN310kHO7QX/nRjSXK7lU/tMUX+r8uLBdklVvai7LT6I9VYq7qpA=
+X-Gm-Gg: AZFdTZftn5fIhikwQZ3tGHmF2KKobpGe5QIL4KrvBILwcPKUDdwQuQ4/1qVoqx/6omb
+	2NqTtfNiXYD/Sg5E1+RimD6VBo2Kv7TW6PYmW6ZbqKxLD5K33rkEH59CKrxJUcCpo8DhBcTZ+C+
+	ezzf/4IzVFwrjgQ+ZO0xC8pwuJcq3fRct7ltt4TTSfnQ8OZ/hC75RpADS/i7SNFqqdZHEMMo7ro
+	1XlnxmF2V9jVrYfWCWgiLY4ttayaFavElKSWjOM7aKmaOGH/7m3e55DqfJ+4XBFlZvKl2D+QxpA
+	WdlN5sbSrZH38IuYO2idLiybK7kExQn6im8V0B3xQ5BhlFhpZRMQxMHdIit91O5jrqsAf/McV1J
+	wrrE7Uvf0zLrUBOOyjs8BNlHOxOgs1oZRpfea2rC5GpoeAqelyNbQExO9y7AT0jxfAfsUcgWCyN
+	mJvzTT1MnR85EpMT3DOg7bC2EX2ZJKM+y5DXzhprhmsN7vLYsjoqGpI54sfgF6+gX2fEw1oNrDU
+	irl74LbWdgTtA6phKlJzfZNPuLbMdj+1KU//BUD/bzs9rYE84heCDkPLwwQ7wjp2Un8OtbNEGXd
+	9v+qeqnbKzTzNAF8MhWuyU2Dsg==
+X-Received: by 2002:a05:622a:ab0a:10b0:55d:bd82:16b3 with SMTP id d75a77b69052e-55dbd821b79mr299151141cf.77.1796175044341;
+        Tue, 01 Dec 2026 17:30:44 -0800 (PST)
 Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884c35dsm309236071cf.16.2026.12.01.08.22.39
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217efd0637sm181779596d6.42.2026.12.01.17.30.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
+        Tue, 01 Dec 2026 17:30:43 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xYQco-000000019hR-2jDf;
-	Tue, 01 Dec 2026 12:22:38 -0400
-Date: Tue, 1 Dec 2026 12:22:38 -0400
+	id 1xYZBD-00000002Dzt-0J13;
+	Tue, 01 Dec 2026 21:30:43 -0400
+Date: Tue, 1 Dec 2026 21:30:43 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Cc: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
+To: Dave Airlie <airlied@gmail.com>
+Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Alistair Popple <apopple@nvidia.com>,
 	Sumit Semwal <sumit.semwal@linaro.org>,
 	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Simona Vetter <simona.vetter@ffwll.ch>,
@@ -110,9 +111,8 @@ Cc: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
 	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
 	Leon Romanovsky <leon@kernel.org>
 Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261201162238.GJ1856591@ziepe.ca>
-References: <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
- <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+Message-ID: <20261202013043.GC351887@ziepe.ca>
+References: <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
  <20261127125753.GS246011@ziepe.ca>
  <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
  <aw1S9_aGYflXPzjU@nvdebian.thelocal>
@@ -121,15 +121,15 @@ References: <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
  <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
  <aw6MunWRlt-_MIke@nvdebian.thelocal>
  <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+In-Reply-To: <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_082242_811514_56331B5C 
-X-CRM114-Status: GOOD (  13.07  )
+X-CRM114-CacheID: sfid-20261201_173046_383369_439DD09B 
+X-CRM114-Status: GOOD (  30.95  )
 X-Spam-Score: -2.1 (--)
 X-Mailman-Approved-At: Wed, 02 Dec 2026 08:05:58 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -149,22 +149,79 @@ X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 02:24:49PM +0100, Christian König wrote:
+On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
 
-> First of all a physical address is only what the CPU can see, but
-> there are a lot of use cases where you need to access resources the
-> CPU can't reach. For example hidden device memory or even system
-> memory where the CPU intentionally has no address for because of
-> digital rights management reasons etc... Taking a look at all the
-> use cases I have seen I would say that DMA-buf actually contains
-> more non CPU accessible resources than CPU accessible ones.
+> I think this is clearly where the divide is. I'm with Christian here,
+> the exporter allocate the resource, then it owns the lifetime of the
+> resource. In order for it to have complete ownership of the lifetime
+> of the resource it needs the ability to remove the resource from other
+> users (i.e. importers). If the exporter wasn't to free some pages, it
+> should have all the information necessary to do so but traversing a
+> list of places the object has been imported and a method to forcible
+> unlink it from that side.
 
-I think these cases are the private interconnect like "XGMI,
-GDS/GWS/OA, I2C, I2S" you mentioned.
+If you change iommu mappings without telling the driver you will
+create data corruption as new mappings can fall to places the device
+is still doing DMA.
 
-It is really clear any solution needs something for DMA API users that
-must be phys_addr_t based, and something to negotiate the universe of
-botique interconnects that cannot use the DMA API.
+The driver MUST be involved in any reclaim/move/revoke process and
+DMABUF already has APIs for that. Managing this lifetime is one of the
+main things it does.
+
+I don't like this notion we can trust one side more than the other, it
+isn't like the exporter drivers are amazing clean things either. There
+is a reasonable level of nannying..
+
+Importers are expected to unmap. I think we have to consider any one
+that doesn't to be broken. You can't fix broken with more broken
+things like force DMA unmapping and hoping that there is an iommu,
+then hoping no corruption happens to crash the system.
+
+> This directly conflicts with Jason's idea that I'm not giving
+> exporters the importers iommu_domain. I think we have to break this
+> deadlock to move forward.
+
+I just saw someone in drivers/media do the most insane thing with the
+new DMA API, unbelievable. No matter what we build someone will find a
+creative way to abuse it.
+
+We need to have a 3rd party "Switzerland" if you want to keep this
+direction that limits the exposure of either side to the details.
+
+> I think I'm still with Christian though. I think you need to export a
+> "dma-buf" with a list of supported both platform and device specific
+> types that it can be imported into.
+
+This was the entire idea behind the mapping type series, it came out
+of Intel asking for support for ualink.
+ 
+> for dma-buf the import meta-data is the struct device, the output
+> meta-data is a mapped sg for  that device.
+> for PCI P2P, import meta-data might be just the PCI address of the
+> importer, snooping, atomic access?, maybe we validate it can be
+> reached, but then we return PCI BAR + offset/length lists.
+
+No, the output is always a dma_addr_t, the dma api natively supports
+P2P. You have to decorate it in a special flow to make it work.
+
+Also nothing uses PCI BAR + offset/length. If you want to make that
+you can in your own "Switzerland" <shrug> but it is an unnatural
+interface in practice.
+
+Even the P2P permitted placement selection shouldn't be open coded in
+drivers, this is a bit tricky to do well and none of the DRM drivers
+get there.
+
+> for iommufd, import meta-data is the iommu_domain, the exporter maps,
+> and hands back the correct table of addresses
+
+FWIW it is a huge pita to make things work like this inside iommufd
+and if it gets messed up then iommufd will explode in a bad way.
+It is so much easier to feed through phys_addr_t since we already have
+this infrastructure.
+
+But if that end up being the only thing that we disagree on then fine,
+but no giving it directly to any DRM drivers.
 
 Jason
 
