@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4DA606A31A
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 03:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06F6606A325
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 03:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H2+r3e2C;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aSsC9AKa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RI3fmymj;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yrV9Cn8/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qD4u5h3HbjS1UbhPBrrHkDZxy9TrlKXIAJjuC52ZE5I=; b=H2+r3e2C/d+Qux
-	Z+PI/6r3Bmb+kRugse7VogVv83KLtmxFEn2P1OAcdDp6PS+uUJ3JBSUoq2q405PYhRQkd/fOWOIUo
-	H04CRI9/oL415wPBhdvB6Knhd6Ib6da3B22sHwzDMn597vZoq3Kvgrp2Ds2wRmmf0SpbkgpmAodWK
-	tiCZFwuJr3o0x2qvWGDyjS0fSCXRcr12qB3eSubZ4hqEUSEf8v1ul0TnpBcoJcbDbiYSBbSnNYP3D
-	UGxtK2+LcC4TGyJV1uCmjAaVnv7bXzIo+CKfBNOOAnqxIt0nCtVJx0OjjoRmiX4eB4NcXUVUJkvGd
-	C4cPMLqjA6+1fSOwS9qQ==;
+	List-Owner; bh=JfzzfYUsj9lQA9KxEoo6gLLTze3sodw854RAu5JuiSs=; b=RI3fmymjOvotnj
+	A9877vAYSLdUp8ZcSUbvmdofPWD970R5f5EkaS8v13HmWEzdaduRYREju2vm9EAf/RixQEomXjp3h
+	johriMUgHk6rLXsiL5SbwpWLwpIasZCiK/Svdqxsxx8hSt8Z+yu9P9gHcqcEk8W7gcunAdkQECWPu
+	O0QQ1KY1LqIbfyv1fDyS/xUj4s3F71c14H5K22aTvBlmy0IS9uxYW4S7TELTjOQYzdYAIhGHOJAkU
+	H2WS4Z/YIxb2P/4I0uhJkVZvLIfzTbBX9+44TuI4kCyg5JmeFLLeiMEg4D7du5EKT40MwNGGcaer/
+	iel3u03xl2l8Pf//TqpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbJT-0000000A7oO-1tE9;
-	Wed, 02 Dec 2026 03:47:23 +0000
-Received: from out30-118.freemail.mail.aliyun.com ([115.124.30.118])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbJP-0000000A7k8-19q4
-	for linux-nvme@lists.infradead.org;
+	id 1xYbJR-0000000A7lb-0hU4;
 	Wed, 02 Dec 2026 03:47:21 +0000
+Received: from out30-110.freemail.mail.aliyun.com ([115.124.30.110])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYbJN-0000000A7jA-2gyg
+	for linux-nvme@lists.infradead.org;
+	Wed, 02 Dec 2026 03:47:19 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796183237; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=qD4u5h3HbjS1UbhPBrrHkDZxy9TrlKXIAJjuC52ZE5I=;
-	b=aSsC9AKaij0HdFgs3ciQ5Giaq6FAs/HgbRuWHovIWK3ljUZbq1SHudwLiFHtC2q9VLAH8Ym1/A+dvnVP5JBTr/FhVpZ44NiJMti2+7ggd0dN1+IPeFTo8PT1TWGV+SmkRCOGfcIVC1UJiQYTgcvypLDxE2YUoef6C3WXU8GLIEo=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R251e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG5ywSC_1796183235;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG5ywSC_1796183235 cluster:ay36)
+	t=1796183235; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=JfzzfYUsj9lQA9KxEoo6gLLTze3sodw854RAu5JuiSs=;
+	b=yrV9Cn8/tDOfFU+zBmHORtQPyFZtRwobbS6KnmqgpWxTknOeaiQ6xb8U392eHSE9H+T1O8n3opbvojKdVaLY2fqAC5RSk4zwDYmRKd5f1PHVP9QTIV1PMyj5cqEXfiUCz7AGKgYkL7tiwEBnpGtvS3z8g7BqORfsyzKcdhdFmDU=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R901e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG6F2g9_1796183234;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG6F2g9_1796183234 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 11:47:16 +0800
+          Wed, 02 Dec 2026 11:47:15 +0800
 From: Guixin Liu <kanie@linux.alibaba.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -46,9 +46,9 @@ To: Keith Busch <kbusch@kernel.org>,
 	Daniel Wagner <dwagner@suse.de>,
 	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH 4/4] nvmet-auth: select the configured DH group from the host's list
-Date: Wed,  2 Dec 2026 11:47:07 +0800
-Message-ID: <20261202034707.3844378-5-kanie@linux.alibaba.com>
+Subject: [PATCH 3/4] nvmet: snapshot the passthru command before completing the request
+Date: Wed,  2 Dec 2026 11:47:06 +0800
+Message-ID: <20261202034707.3844378-4-kanie@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261202034707.3844378-1-kanie@linux.alibaba.com>
 References: <20261202034707.3844378-1-kanie@linux.alibaba.com>
@@ -56,8 +56,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_194719_498600_2B275BD7 
-X-CRM114-Status: GOOD (  17.97  )
+X-CRM114-CacheID: sfid-20261201_194717_880869_A643115F 
+X-CRM114-Status: GOOD (  15.65  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,87 +78,82 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DH group negotiation loop adopts the first offered group that
-differs from the configured one and never assigns it, so the
-configured group is kept even when the host did not offer it, against
-the negotiation rule that the controller select from the host's list.
-The fallback path is only reached for entries equal to the configured
-group, which defeats its purpose.
+nvmet_passthru_execute_cmd_work() reads req->cmd in nvme_passthru_end()
+after nvmet_req_complete(). With the loop transport the nvmet_req is
+embedded in the host request's pdu, and the submitter can free that
+request as soon as the completion wakes it, racing the work's
+post-completion read of req->cmd into a use-after-free.
 
-Mirror the hash negotiation loop: record the first usable offered
-group as the fallback, then adopt the configured group when the host
-offers it. When falling back, regenerate the DH context with
-nvmet_setup_dhgroup(), as the key pair was set up for the configured
-group at controller initialization. Treat the NULL DH group as usable
-like the configfs dhgroup store does, and guard against unknown group
-ids.
+The effects handling cannot simply move before completion: completing
+first is what avoids deadlocking against a concurrent reset that
+quiesces the admin queue while the scan work flush is pending. Copy
+the command onto the stack before completion and pass the copy to
+nvme_passthru_end() instead.
 
-Fixes: 7a277c37d3522 ("nvmet-auth: Diffie-Hellman key exchange support")
+Fixes: bc8fb906b0ff9 ("nvme: handle effects after freeing the request")
 Cc: stable@vger.kernel.org
 Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 ---
 
-Reproduced in a QEMU/KVM guest with nvmet-tcp and DH-HMAC-CHAP
-authentication. The target host is configured for ffdhe2048; a
-TEST-ONLY injection in the test host (not part of this patch) makes it
-offer only ffdhe3072.
+Reproduced in a QEMU/KVM guest with nvme-loop and nvmet passthru to a
+QEMU nvme backend. Identify Controller takes the passthru work path
+(use_workqueue) with non-zero command effects, so nvme_passthru_end()
+runs after nvmet_req_complete(). A TEST-ONLY msleep after completion
+(not part of this patch) widens the window.
 
-Unpatched: the target keeps ffdhe2048, a group the host did not offer
-(observed via the selected-DH-group print). Patched: the target falls
-back to the offered ffdhe3072, regenerates the DH context, and
-authentication succeeds. An intermediate version that changed the
-group without regenerating the DH key pair failed authentication
-(host response mismatch); regenerating with nvmet_setup_dhgroup()
-fixes that.
+Address tracking shows the host loop request, whose pdu embeds the
+nvmet_req, is freed by the submitter ~0.6ms after the completion wakes
+it, while the work reads req->cmd ~100ms later (stale opcode returned).
+This is a use-after-free. KASAN does not print a splat for this access
+in the test kernel (a known module-side detection gap, also seen
+elsewhere); the free/read ordering of the same object is the evidence.
 
-Regression without the injection (host offers the full group list):
-authentication with the configured group succeeds.
- drivers/nvme/target/fabrics-cmd-auth.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Patched: the command is snapshotted onto the stack before completion
+and nvme_passthru_end() uses the copy; after completion only the stack
+copy is read and the freed request is no longer dereferenced.
 
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 34c2e14d0bd9..96765add5e4d 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -118,17 +118,21 @@ static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
- 	fallback_dhgid = -1;
- 	for (i = 0; i < data->auth_protocol[0].dhchap.dhlen; i++) {
- 		int tmp_dhgid = data->auth_protocol[0].dhchap.idlist[i + 30];
-+		const char *kpp;
+The effects handling stays after completion on purpose: moving it
+before completion reintroduces the reset deadlock fixed by commit
+bc8fb906b0ff9.
+
+Regression without the injection: identify and I/O over loop passthru
+work, no use-after-free.
+ drivers/nvme/target/passthru.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+index 2d1aeb84637c..4ed3929011dd 100644
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -231,6 +231,7 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
+ 	struct request *rq = req->p.rq;
+ 	struct nvme_ctrl *ctrl = nvme_req(rq)->ctrl;
+ 	struct nvme_ns *ns = rq->q->queuedata;
++	struct nvme_command cmd;
+ 	u32 effects;
+ 	int status;
  
--		if (tmp_dhgid != ctrl->dh_gid) {
--			dhgid = tmp_dhgid;
--			break;
--		}
- 		if (fallback_dhgid < 0) {
--			const char *kpp = nvme_auth_dhgroup_kpp(tmp_dhgid);
--
--			if (crypto_has_kpp(kpp, 0, 0))
-+			if (tmp_dhgid == NVME_AUTH_DHGROUP_NULL) {
- 				fallback_dhgid = tmp_dhgid;
-+			} else {
-+				kpp = nvme_auth_dhgroup_kpp(tmp_dhgid);
-+				if (kpp && crypto_has_kpp(kpp, 0, 0))
-+					fallback_dhgid = tmp_dhgid;
-+			}
- 		}
-+		if (tmp_dhgid != ctrl->dh_gid)
-+			continue;
-+		dhgid = tmp_dhgid;
-+		break;
- 	}
- 	if (dhgid < 0) {
- 		if (fallback_dhgid < 0) {
-@@ -139,7 +143,8 @@ static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
- 		pr_debug("%s: ctrl %d qid %d: configured DH group %s not found\n",
- 			 __func__, ctrl->cntlid, req->sq->qid,
- 			 nvme_auth_dhgroup_name(fallback_dhgid));
--		ctrl->dh_gid = fallback_dhgid;
-+		if (nvmet_setup_dhgroup(ctrl, fallback_dhgid) < 0)
-+			return NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
- 	}
- 	if (ctrl->dh_gid == NVME_AUTH_DHGROUP_NULL && ctrl->concat) {
- 		pr_debug("%s: ctrl %d qid %d: NULL DH group invalid "
+@@ -252,12 +253,19 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
+ 	} else if (status < 0)
+ 		status = NVME_SC_INTERNAL;
+ 
++	/*
++	 * nvmet_req_complete() may free req synchronously (e.g. the loop
++	 * transport), so snapshot the command for nvme_passthru_end(),
++	 * which must run after completion to avoid deadlocking against a
++	 * concurrent reset.
++	 */
++	cmd = *req->cmd;
+ 	req->cqe->result = nvme_req(rq)->result;
+ 	nvmet_req_complete(req, status);
+ 	blk_mq_free_request(rq);
+ 
+ 	if (effects)
+-		nvme_passthru_end(ctrl, ns, effects, req->cmd, status);
++		nvme_passthru_end(ctrl, ns, effects, &cmd, status);
+ }
+ 
+ static enum rq_end_io_ret nvmet_passthru_req_done(struct request *rq,
 -- 
 2.43.7
 
