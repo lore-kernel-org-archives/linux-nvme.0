@@ -2,62 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F30606A31A
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 06:27:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28B8606A31A
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 06:31:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c9WzMuKO;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d435d5aO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K00riGQh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6Dfb4f46t8v617Gwbu/yehx50x4NiGgOpldrwerJpBc=; b=c9WzMuKO3UafLi
-	5rIRATFNTfed7Q2PF5E+eygMYl5TSDBvp7+/7oNUTTSOxThr7v5QCwZua+SDYc24O2TjLNnG/xmdV
-	KbZZeyKzHJ6RgtzXth7W6iuFose6DhM/knFTqC6BsVqwY5LhL4uhAZFwQMvCmfMoXhl1YBA3brFdG
-	ionSLTyiI9ohwIEj/+sOoZcjAAIwWSMAJuF2rwsoW7S7jLV4Ov9eCCwFSemJrtRVmZJ+nQQ1aSXZQ
-	WMnOAWi5pSgjtJSP+eSQ91/i7c/2JiZCPW+Wl+pLPBXkXpcGeM2b7qC2Ww9thl85/Kf3fUy/zg6q6
-	3XoAjQPe7IfEmMMv/4jA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=K00riGQhTwF4490jUWT86CzR5l
+	MFiqdm0hlGCd34MFjodzu4bne99V31ZJ55NIB/KyhyxCZl+M5lirO29HnOmkkcO5vPAc+B2adhE8u
+	fdjTssqo2/Y+9k0EWp3qkyzlDMm5xQ/QWbHSVkbYKPbGW91mtDZRbQsJ8lz5DrxZuppzx1xAVDZpt
+	GxdR92MCttgOFz8zhXoWBOp3H69T/bqxGIVX2ontpkUbJODlTSHqMPMpTXnK8ZfkguUdVbDyRceBC
+	PlxY/tKcC3jSfJnESLyYE1CeT8Iiv9wzdFXe1eXtezC1dcIjC4PTl2LOxT/7HRmjk+wICxOmZXReI
+	oFmSG+QA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdon-0000000AONZ-0NFt;
-	Wed, 02 Dec 2026 06:27:53 +0000
-Received: from out30-110.freemail.mail.aliyun.com ([115.124.30.110])
+	id 1xYdsG-0000000AOvr-2Jd6;
+	Wed, 02 Dec 2026 06:31:28 +0000
+Received: from verein.lst.de ([213.95.11.211])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdok-0000000AOMn-2SXz
+	id 1xYdsD-0000000AOvK-0jDy
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 06:27:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796192866; h=Message-ID:Date:MIME-Version:Subject:From:To:Content-Type;
-	bh=6Dfb4f46t8v617Gwbu/yehx50x4NiGgOpldrwerJpBc=;
-	b=d435d5aOErkN5n150huVDwWY0k2GM1W4pPGbd1VBj4e4d0RZEg22Qm8DMjm12Wz4gOwpSG72JynksE3kJkHtyXhjOvi1MF/YTuEEJBfcVM1y3cfLzXAPlz9BhYXrg21mUi8a8qC4ZxDVHIVZe3BUHaRJnAxz2Ouu0LZcUtghW/Q=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R401e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG7coQb_1796192864;
-Received: from 30.178.67.223(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG7coQb_1796192864 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 14:27:46 +0800
-Message-ID: <7223859a-de86-4a9e-88fd-55d88692ed42@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 14:27:44 +0800
+	Wed, 02 Dec 2026 06:31:27 +0000
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 60DE468BFE; Wed,  2 Dec 2026 07:31:13 +0100 (CET)
+Date: Wed, 2 Dec 2026 07:31:13 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Lin Tzu Yang <rongh7426@gmail.com>
+Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>, linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] nvmet: use scnprintf() in the passthru device_path show
+Message-ID: <20261202063112.GB3125@lst.de>
+References: <20261201110448.893469-1-rongh7426@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] nvmet: Synchronize the TLS key debugfs read with admin
- queue teardown
-From: Guixin Liu <kanie@linux.alibaba.com>
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Nilay Shroff <nilay@linux.ibm.com>, Daniel Wagner <dwagner@suse.de>,
- Hannes Reinecke <hare@suse.de>
-Cc: linux-nvme@lists.infradead.org
-References: <20261116075447.1713255-1-kanie@linux.alibaba.com>
-In-Reply-To: <20261116075447.1713255-1-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201110448.893469-1-rongh7426@gmail.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_222750_964174_AAEE1373 
-X-CRM114-Status: GOOD (  21.89  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261201_223125_359086_924A298D 
+X-CRM114-Status: UNSURE (   9.76  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,95 +60,15 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Looks good:
 
-
-在 2026/11/16 15:54, Guixin Liu 写道:
-> nvmet_ctrl_tls_key_show() dereferences ctrl->sqs[0] and its tls_key
-> without any synchronization.  The admin queue may not be installed
-> yet or be destroyed concurrently, and nvmet_sq_put_tls_key() can drop
-> the key reference while a reader is looking at it, leading to NULL or
-> use-after-free dereferences.
->
-> Take the admin queue's percpu reference for the duration of the read
-> so the queue cannot be torn down, and use ctrl->lock to serialize with
-> nvmet_sq_put_tls_key() so the key cannot be dropped mid-read.
->
-> Fixes: 316dabe6089fe ("nvmet: add tls_concat and tls_key debugfs entries")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-> ---
->
-> Changes since v2:
-> - Take the admin queue's percpu reference during the read and use
->   ctrl->lock to serialize with nvmet_sq_put_tls_key(), so the queue
->   and its key cannot go away mid-read (Christoph Hellwig)
-> Link: https://lore.kernel.org/all/20261029034306.3626274-1-kanie@linux.alibaba.com/
->
-> Changes since v1:
-> - Simply return 0 when the admin queue is absent in
->   nvmet_queue_tls_keyid() instead of dereferencing it, covering the
->   not-yet-created and already-destroyed windows (Hannes Reinecke)
-> Link: https://lore.kernel.org/all/20261028064417.548948-1-kanie@linux.alibaba.com/
->  drivers/nvme/target/debugfs.c | 15 +++++++++++++--
->  drivers/nvme/target/nvmet.h   |  4 ++++
->  2 files changed, 17 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/nvme/target/debugfs.c b/drivers/nvme/target/debugfs.c
-> index e85fe1d4c9f8..cc451e25ea1d 100644
-> --- a/drivers/nvme/target/debugfs.c
-> +++ b/drivers/nvme/target/debugfs.c
-> @@ -136,8 +136,19 @@ NVMET_DEBUGFS_ATTR(nvmet_ctrl_host_traddr);
->  static int nvmet_ctrl_tls_key_show(struct seq_file *m, void *p)
->  {
->  	struct nvmet_ctrl *ctrl = m->private;
-> -	key_serial_t keyid = nvmet_queue_tls_keyid(ctrl->sqs[0]);
-> -
-> +	struct nvmet_sq *sq = ctrl->sqs[0];
-> +	key_serial_t keyid = 0;
-> +
-> +	/*
-> +	 * Pin the admin queue against teardown, and serialize with
-> +	 * nvmet_sq_put_tls_key() so the key cannot be dropped mid-read.
-> +	 */
-> +	if (sq && percpu_ref_tryget_live(&sq->ref)) {
-> +		mutex_lock(&ctrl->lock);
-> +		keyid = nvmet_queue_tls_keyid(sq);
-> +		mutex_unlock(&ctrl->lock);
-> +		percpu_ref_put(&sq->ref);
-> +	}
->  	seq_printf(m, "%08x\n", keyid);
->  	return 0;
->  }
-> diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-> index e315f1c24e73..24df9e4a1e1c 100644
-> --- a/drivers/nvme/target/nvmet.h
-> +++ b/drivers/nvme/target/nvmet.h
-> @@ -957,13 +957,17 @@ static inline void nvmet_req_bio_put(struct nvmet_req *req, struct bio *bio)
->  #ifdef CONFIG_NVME_TARGET_TCP_TLS
->  static inline key_serial_t nvmet_queue_tls_keyid(struct nvmet_sq *sq)
->  {
-> +	if (!sq)
-> +		return 0;
->  	return sq->tls_key ? key_serial(sq->tls_key) : 0;
->  }
->  static inline void nvmet_sq_put_tls_key(struct nvmet_sq *sq)
->  {
->  	if (sq->tls_key) {
-> +		mutex_lock(&sq->ctrl->lock);
->  		key_put(sq->tls_key);
->  		sq->tls_key = NULL;
-> +		mutex_unlock(&sq->ctrl->lock);
->  	}
->  }
->  #else
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
 
