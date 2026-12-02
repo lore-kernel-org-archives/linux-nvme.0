@@ -2,62 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA6A606A696
-	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 08:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E0DB606A322
+	for <linux-nvme@archiver.kernel.org>; Wed,  2 Dec 2026 09:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IJHRl6DS;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yb9ne/m4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U2fv4uMS;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=IyIQGrW1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wVGlho/cbj9wAXD2u8RKh757jb45C+JTd5rJRhDBLS0=; b=IJHRl6DSdC17KdgHaBli6AgMfP
-	aOmd4kFNZUyUR/IHQ4Ak9A3ISP+xgviLHMjr63gGjEMuVnr7JdTMwzZFID3FWMBhqyXxOByvC3SL+
-	+7J9SONcwpIv4nYq2SDk3uR2Bm3Ahk3lQ98zmcqWYpqrvCe0n0qqztTKQMAmjzFoVMXpEYQRM1JZF
-	CsuIPKj1bgUukQU1N6tMbYHl0NwlqrRGHuROCP++LWahEqHQSNUqDEbMoXmwJgMy7DE3vVyWAym56
-	oKOW5CcG7jsKnUXf88ZB7QVqSUnDB1pny9gtevgQTc5kMagv8Hy8cPgO6XSHxhuOsjc+OwUqgBngZ
-	ugaTCFsg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:In-Reply-To:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Pt/hOrK87cGwnA8HS77V6uKKmSs+LtupsB8Lf9IJcUA=; b=U2fv4uMSY6d0s2
+	VQONsjkfICvt3OpA6Eva3xV7hW6175eyjDCcQ7AI9vBWjZCGT+urkbSOksAXidJ2/wDb/+PKUHS7U
+	g3rI0FmVXnTo7QNUGFDU+8WJ+NrGvWCXVwKxV2JWuC8psr5s4FHBrqiA6fKyPHJ0HHU7EE570FtKv
+	AbP+bMtHe3e4Mwzu5LLG4RbF3VnY+SjEa9L97uQVMmMESVqtCfKmrrAqgtevkRWE/zI9pY490XF2a
+	67mfbhDAx9nPfShwvnCGv3djJWOUjZlSamK6MXLAlFoZVmDrVP7g1t09MkTWjeCH8TToNFJHsU3hw
+	SpI9nHKv+ScZRABP8JAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3v-0000000AiVF-0l9v;
-	Wed, 02 Dec 2026 08:51:39 +0000
-Received: from out30-131.freemail.mail.aliyun.com ([115.124.30.131])
+	id 1xYgng-0000000Asl1-38Jt;
+	Wed, 02 Dec 2026 09:38:56 +0000
+Received: from mailout2.samsung.com ([203.254.224.25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3r-0000000AiPq-21Xm
+	id 1xYgnc-0000000AsiI-1A5S
 	for linux-nvme@lists.infradead.org;
-	Wed, 02 Dec 2026 08:51:37 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796201489; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=wVGlho/cbj9wAXD2u8RKh757jb45C+JTd5rJRhDBLS0=;
-	b=yb9ne/m4LU8YVsBd3Wb7lT8C7BqAkpxxrbOqc7N4pL+BHJfRTVkoz+h6Ett/sN4MRT2dBd54yNkm6OFrkL0QpkRz3VkrdHdKl8vNNTpsHyQHp+wasgslxTHJoeOL7iRaqepASXxdKXUS2f0sTwPHYGQUo/y/EZEe3viMWuAhHjY=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R441e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG8XKfT_1796201488;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG8XKfT_1796201488 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:51:29 +0800
-From: Guixin Liu <kanie@linux.alibaba.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Daniel Wagner <dwagner@suse.de>,
-	Hannes Reinecke <hare@suse.de>
-Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH v4] nvme-multipath: serialize ana_log_buf lifecycle with ana_lock
-Date: Wed,  2 Dec 2026 16:51:24 +0800
-Message-ID: <20261202085124.1252825-1-kanie@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+	Wed, 02 Dec 2026 09:38:55 +0000
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261202093845epoutp0252facb07fb6af735d21abe97aa7b4220~tZlFG1uwJ2703527035epoutp028
+	for <linux-nvme@lists.infradead.org>; Wed,  2 Dec 2026 09:38:45 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261202093845epoutp0252facb07fb6af735d21abe97aa7b4220~tZlFG1uwJ2703527035epoutp028
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796204325;
+	bh=Pt/hOrK87cGwnA8HS77V6uKKmSs+LtupsB8Lf9IJcUA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=IyIQGrW1mLbNbWY7PJ4wCmRgVvj4hdrUoguIKtZoRYFSXpAtnrDYIscBb3fu/iM6H
+	 NKZxqbuGXuCUd97dyFyh/+a0Iiw+pTCuPUiLapl3EP+5jyQNSfitX1NmqXGchWfcRu
+	 klb547VUf4slsXLCIPQUJ7f6j4RaHjuKqh7ylxro=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261202093845epcas5p11504e66027de6bca10cfe59f171071b2~tZlE0LEik0239102391epcas5p1Y;
+	Wed,  2 Dec 2026 09:38:45 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.95]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jfXkr4SJ2z3hhTB; Wed,  2 Dec
+	2026 09:38:44 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
+	20261202085207epcas5p4bd64d4fb3c067775c2070f01750e8d49~tY8XVOf2J1174211742epcas5p4e;
+	Wed,  2 Dec 2026 08:52:07 +0000 (GMT)
+Received: from localhost.localdomain (unknown [107.99.41.245]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261202085206epsmtip1dc668e57ef8b2c8313626a2e634e722b~tY8WCHPp_1505015050epsmtip1J;
+	Wed,  2 Dec 2026 08:52:06 +0000 (GMT)
+From: Anuj Gupta <anuj20.g@samsung.com>
+To: axboe@kernel.dk, asml.silence@gmail.com, kbusch@kernel.org, hch@lst.de,
+	sagi@grimberg.me
+Cc: io-uring@vger.kernel.org, linux-nvme@lists.infradead.org,
+	linux-block@vger.kernel.org, joshi.k@samsung.com, anuj20.g@samsung.com
+Subject: [PATCH v5 1/4] io_uring/rsrc: pass import flags to
+ io_import_reg_buf()
+Date: Wed,  2 Dec 2026 14:21:03 +0530
+Message-Id: <20261202085106.2566419-2-anuj20.g@samsung.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261202085106.2566419-1-anuj20.g@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261202085207epcas5p4bd64d4fb3c067775c2070f01750e8d49
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261202085207epcas5p4bd64d4fb3c067775c2070f01750e8d49
+References: <20261202085106.2566419-1-anuj20.g@samsung.com>
+	<CGME20261202085207epcas5p4bd64d4fb3c067775c2070f01750e8d49@epcas5p4.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_005135_737817_C380DBE9 
-X-CRM114-Status: GOOD (  23.86  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261202_013853_768838_2C3708C5 
+X-CRM114-Status: GOOD (  15.68  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,247 +92,137 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvme_parse_ana_log() reads ctrl->ana_log_buf and ctrl->ana_log_size
-under ctrl->ana_lock, but the buffer lifecycle is not fully serialized
-against it:
+Give io_import_reg_buf() the import flags argument and drop the
+__io_import_reg_buf() variant, which only existed to pass them.
 
- - nvme_mpath_uninit() frees the buffer without ana_lock, so a
-   concurrent parser in nvme_mpath_add_disk() can use freed memory.
- - nvme_mpath_init_identify() reallocates the buffer and updates
-   ana_log_size outside ana_lock. nvme_mpath_add_disk() tests
-   nvme_ctrl_use_ana() before taking the lock, so it can pass the check
-   and then dereference a NULL buffer after nvme_mpath_uninit() cleared
-   it; and the freshly allocated buffer can be parsed before
-   nvme_read_ana_log() populates it, reading uninitialized memory.
- - The shrink path leaves the old log in place while shrinking
-   ana_log_size, and anagrpmax is updated outside ana_lock, so a
-   concurrent parser validates stale descriptors against the new
-   limits and trips WARN_ON_ONCE().
- - After nvme_mpath_uninit() clears the buffer, nvme_read_ana_log()
-   calls nvme_get_log() with a NULL buffer and size 0, and
-   nvme_bytes_to_numd(0) underflows to 0xffffffff.
- - nvme_mpath_add_disk() tests nvme_ctrl_use_ana() outside ana_lock.
-   If ANA is disabled while it waits for the lock, the NULL-buffer bail
-   in nvme_parse_ana_log() leaves desc.state == 0, so the namespace is
-   marked NVME_NS_ANA_PENDING and ana_work is queued instead of taking
-   the non-ANA path, stuck once ANA is gone.
+No functional change.
 
-Take ana_lock around the buffer release in nvme_mpath_uninit() and
-around the reallocation in nvme_mpath_init_identify(), updating
-ana_log_buf, ana_log_size and anagrpmax together so a parser never
-observes a freed or NULL buffer or stale limits. Allocate the new
-buffer outside the lock and zero it, and clear ngrps on the shrink
-path, so a parser running before nvme_read_ana_log() populates the log
-sees ngrps == 0. nvme_parse_ana_log() and nvme_read_ana_log() bail out
-when the buffer is NULL. Test nvme_ctrl_use_ana() under ana_lock in
-nvme_mpath_add_disk() so it falls back to the non-ANA path if ANA was
-disabled while it waited for the lock. Keep the ana_work drain outside
-the lock: ana_work itself takes ana_lock, so cancelling it under the
-lock would deadlock.
-
-Fixes: 0d0b660f214d ("nvme: add ANA support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Suggested-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
 ---
-Reported by Sashiko AI review as a pre-existing issue. Confirmed by
-source analysis and reproduced in a KASAN guest with nvmet-tcp loopback
-and ANA enabled (test-only delays + forced ANA-log size changes).
+ io_uring/net.c       |  6 +++---
+ io_uring/rsrc.c      |  6 +++---
+ io_uring/rsrc.h      | 13 +++----------
+ io_uring/rw.c        |  5 +++--
+ io_uring/uring_cmd.c |  2 +-
+ 5 files changed, 13 insertions(+), 19 deletions(-)
 
-The buffer lifecycle is not serialized against nvme_parse_ana_log(),
-which reads ana_log_buf/ana_log_size under ana_lock: the free in
-nvme_mpath_uninit() and the reallocation in nvme_mpath_init_identify()
-run outside the lock, so a concurrent nvme_mpath_add_disk() parser can
-use freed memory, dereference a NULL buffer, or read uninitialized or
-stale descriptors. The FROZEN guard does not close the window: a tcp
-reset runs nvme_init_identify() before nvme_start_freeze() and does not
-flush scan_work.
-
-With the fix the buffer pointer, ana_log_size and anagrpmax are updated
-atomically under ana_lock, the new buffer is zeroed (and ngrps cleared
-on the shrink path) so a parser before nvme_read_ana_log() populates the
-log sees ngrps == 0, nvme_parse_ana_log() and nvme_read_ana_log() bail
-out on a NULL buffer, and nvme_mpath_add_disk() tests nvme_ctrl_use_ana()
-under ana_lock so it falls back to the non-ANA path if ANA was disabled
-while it waited for the lock. ANA change/optimized transitions and
-multipath I/O remain unaffected.
-
-The descriptor publication into ns->ana_grpid/ana_state deliberately
-stays outside ana_lock. nvme_update_ns_ana_state() calls
-nvme_mpath_set_live(), which for a zoned namespace runs synchronous
-report-zones I/O via nvme_mpath_revalidate_zones(). Holding ana_lock
-across that I/O would deadlock scan_work against reset_work: reset does
-not flush scan_work before nvme_mpath_init_identify() takes ana_lock,
-while a request inserted after nvme_dev_disable() quiesced the queues
-never completes. ana_work can publish under ana_lock because reset
-cancels it in nvme_stop_ctrl() first; scan_work has no such drain. The
-resulting race where a stale add_disk snapshot overwrites a fresher
-ana_work state is pre-existing and recoverable (the failing I/O queues
-ana_work via nvme_failover_req()), so it is left as is rather than
-serialized at the cost of the deadlock.
-
-Changes since v3:
- - test nvme_ctrl_use_ana() under ana_lock in nvme_mpath_add_disk():
-   the unlocked check raced with nvme_mpath_uninit() clearing the
-   buffer, and the NULL-buffer bail in nvme_parse_ana_log() left
-   desc.state == 0, marking the namespace NVME_NS_ANA_PENDING and
-   queuing ana_work instead of taking the non-ANA path, stuck once ANA
-   was disabled (Sashiko AI review)
-
-Changes since v2:
- - bail out of nvme_read_ana_log() when ana_log_buf is NULL, avoiding
-   nvme_get_log() with a NULL buffer and size 0 where
-   nvme_bytes_to_numd(0) underflows to 0xffffffff (Sashiko AI review)
- - update anagrpmax under ana_lock and clear ngrps on the shrink path,
-   so a concurrent parser does not validate stale pre-reset descriptors
-   against the shrunk ana_log_size/anagrpmax and trip WARN_ON_ONCE()
-   (Sashiko AI review)
-
-Changes since v1:
- - serialize the reallocation swap (buffer pointer and ana_log_size)
-   under ana_lock, allocating the new buffer outside the lock; bail out
-   of nvme_parse_ana_log() when ana_log_buf is NULL and zero the
-   reallocated buffer. v1 only serialized the free, leaving a NULL
-   dereference window and an uninitialized-memory read (Sashiko AI
-   review)
-
-v3: https://lore.kernel.org/all/20261201074919.1051448-1-kanie@linux.alibaba.com/
-v2: https://lore.kernel.org/all/20261125122446.1122253-1-kanie@linux.alibaba.com/
-v1: https://lore.kernel.org/all/20261125060153.206699-1-kanie@linux.alibaba.com/
-
- drivers/nvme/host/multipath.c | 66 ++++++++++++++++++++++++-----------
- 1 file changed, 45 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
-index bd27a5355bab..9fb88e32e5d4 100644
---- a/drivers/nvme/host/multipath.c
-+++ b/drivers/nvme/host/multipath.c
-@@ -889,6 +889,9 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl, void *data,
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 0cd3368b76e2..e9747e471458 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -661,7 +661,7 @@ int io_send(struct io_kiocb *req, unsigned int issue_flags)
+ 	if (req->flags & REQ_F_IMPORT_BUFFER) {
+ 		ret = io_import_reg_buf(req, &kmsg->msg.msg_iter,
+ 					(u64)(uintptr_t)sr->buf, sr->len,
+-					ITER_SOURCE, issue_flags);
++					ITER_SOURCE, issue_flags, 0);
+ 		if (unlikely(ret))
+ 			return ret;
+ 		io_req_clear_flags(req, REQ_F_IMPORT_BUFFER);
+@@ -1252,7 +1252,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
+ 	if (req->flags & REQ_F_IMPORT_BUFFER) {
+ 		ret = io_import_reg_buf(req, &kmsg->msg.msg_iter,
+ 					(u64)(uintptr_t)sr->buf, sr->len,
+-					ITER_DEST, issue_flags);
++					ITER_DEST, issue_flags, 0);
+ 		if (unlikely(ret)) {
+ 			kmsg->msg.msg_inq = -1;
+ 			sel.buf_list = NULL;
+@@ -1551,7 +1551,7 @@ static int io_send_zc_import(struct io_kiocb *req,
+ 	if (!(sr->flags & IORING_SEND_VECTORIZED)) {
+ 		ret = io_import_reg_buf(notif, &kmsg->msg.msg_iter,
+ 					(u64)(uintptr_t)sr->buf, sr->len,
+-					ITER_SOURCE, issue_flags);
++					ITER_SOURCE, issue_flags, 0);
+ 	} else {
+ 		unsigned uvec_segs = kmsg->msg.msg_iter.nr_segs;
  
- 	lockdep_assert_held(&ctrl->ana_lock);
+diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
+index b51cdf8178fc..4875facd4a12 100644
+--- a/io_uring/rsrc.c
++++ b/io_uring/rsrc.c
+@@ -1374,9 +1374,9 @@ inline struct io_rsrc_node *io_find_buf_node(struct io_kiocb *req,
+ 	return NULL;
+ }
  
-+	if (!ctrl->ana_log_buf)
-+		return 0;
-+
- 	for (i = 0; i < le16_to_cpu(ctrl->ana_log_buf->ngrps); i++) {
- 		struct nvme_ana_group_desc *desc = base + offset;
- 		u32 nr_nsids;
-@@ -1008,6 +1011,10 @@ static int nvme_read_ana_log(struct nvme_ctrl *ctrl)
- 	int error;
- 
- 	mutex_lock(&ctrl->ana_lock);
-+	if (!ctrl->ana_log_buf) {
-+		error = 0;
-+		goto out_unlock;
-+	}
- 	error = nvme_get_log(ctrl, NVME_NSID_ALL, NVME_LOG_ANA, 0, NVME_CSI_NVM,
- 			ctrl->ana_log_buf, ctrl->ana_log_size, 0);
- 	if (error) {
-@@ -1505,27 +1512,30 @@ void nvme_mpath_remove_sysfs_link(struct nvme_ns *ns)
- 
- void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
+-int __io_import_reg_buf(struct io_kiocb *req, struct iov_iter *iter,
+-			u64 buf_addr, size_t len, int ddir,
+-			unsigned issue_flags, unsigned import_flags)
++int io_import_reg_buf(struct io_kiocb *req, struct iov_iter *iter,
++		      u64 buf_addr, size_t len, int ddir,
++		      unsigned issue_flags, unsigned import_flags)
  {
--	if (nvme_ctrl_use_ana(ns->ctrl)) {
--		struct nvme_ana_group_desc desc = {
--			.grpid = anagrpid,
--			.state = 0,
--		};
-+	struct nvme_ana_group_desc desc = {
-+		.grpid = anagrpid,
-+		.state = 0,
-+	};
-+	bool use_ana;
+ 	struct io_rsrc_node *node;
  
--		mutex_lock(&ns->ctrl->ana_lock);
-+	mutex_lock(&ns->ctrl->ana_lock);
-+	use_ana = nvme_ctrl_use_ana(ns->ctrl);
-+	if (use_ana) {
- 		ns->ana_grpid = le32_to_cpu(anagrpid);
- 		nvme_parse_ana_log(ns->ctrl, &desc, nvme_lookup_ana_group_desc);
--		mutex_unlock(&ns->ctrl->ana_lock);
--		if (desc.state) {
--			/* found the group desc: update */
--			nvme_update_ns_ana_state(&desc, ns);
--		} else {
--			/* group desc not found: trigger a re-read */
--			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
--			queue_work(nvme_wq, &ns->ctrl->ana_work);
--		}
--	} else {
-+	}
-+	mutex_unlock(&ns->ctrl->ana_lock);
-+
-+	if (!use_ana) {
- 		ns->ana_state = NVME_ANA_OPTIMIZED;
- 		nvme_mpath_set_live(ns);
-+	} else if (desc.state) {
-+		/* found the group desc: update */
-+		nvme_update_ns_ana_state(&desc, ns);
-+	} else {
-+		/* group desc not found: trigger a re-read */
-+		set_bit(NVME_NS_ANA_PENDING, &ns->flags);
-+		queue_work(nvme_wq, &ns->ctrl->ana_work);
- 	}
+diff --git a/io_uring/rsrc.h b/io_uring/rsrc.h
+index edbfe8174f6c..4120873d6ed4 100644
+--- a/io_uring/rsrc.h
++++ b/io_uring/rsrc.h
+@@ -67,21 +67,14 @@ int io_rsrc_data_alloc(struct io_rsrc_data *data, unsigned nr);
  
+ struct io_rsrc_node *io_find_buf_node(struct io_kiocb *req,
+ 				      unsigned issue_flags);
+-int __io_import_reg_buf(struct io_kiocb *req, struct iov_iter *iter,
+-			u64 buf_addr, size_t len, int ddir,
+-			unsigned issue_flags, unsigned import_flags);
++int io_import_reg_buf(struct io_kiocb *req, struct iov_iter *iter,
++		      u64 buf_addr, size_t len, int ddir,
++		      unsigned issue_flags, unsigned import_flags);
+ int __io_import_reg_vec(int ddir, struct iov_iter *iter,
+ 			struct io_kiocb *req, struct iou_vec *vec,
+ 			unsigned nr_iovs, unsigned issue_flags,
+ 			unsigned import_flags);
+ 
+-static inline int io_import_reg_buf(struct io_kiocb *req, struct iov_iter *iter,
+-				    u64 buf_addr, size_t len, int ddir,
+-				    unsigned issue_flags)
+-{
+-	return __io_import_reg_buf(req, iter, buf_addr, len, ddir, issue_flags, 0);
+-}
+-
+ static inline int io_import_reg_vec(int ddir, struct iov_iter *iter,
+ 				    struct io_kiocb *req, struct iou_vec *vec,
+ 				    unsigned nr_iovs, unsigned issue_flags)
+diff --git a/io_uring/rw.c b/io_uring/rw.c
+index 3ecb842147a4..22b0a763febd 100644
+--- a/io_uring/rw.c
++++ b/io_uring/rw.c
+@@ -360,8 +360,9 @@ static int io_init_rw_fixed(struct io_kiocb *req, unsigned int issue_flags,
+ 	int ret;
+ 
+ 	if (!io->bytes_done) {
+-		ret = __io_import_reg_buf(req, &io->iter, rw->addr, rw->len, ddir,
+-					  issue_flags, IO_REGBUF_IMPORT_ALLOW_DMABUF);
++		ret = io_import_reg_buf(req, &io->iter, rw->addr, rw->len, ddir,
++					issue_flags,
++					IO_REGBUF_IMPORT_ALLOW_DMABUF);
+ 		if (ret)
+ 			return ret;
+ 		iov_iter_save_state(&io->iter, &io->iter_state);
+diff --git a/io_uring/uring_cmd.c b/io_uring/uring_cmd.c
+index 1972d52bce9d..cdf499f2c343 100644
+--- a/io_uring/uring_cmd.c
++++ b/io_uring/uring_cmd.c
+@@ -277,7 +277,7 @@ int io_uring_cmd_import_fixed(u64 ubuf, unsigned long len, int rw,
+ 	if (WARN_ON_ONCE(!(ioucmd->flags & IORING_URING_CMD_FIXED)))
+ 		return -EINVAL;
+ 
+-	return io_import_reg_buf(req, iter, ubuf, len, rw, issue_flags);
++	return io_import_reg_buf(req, iter, ubuf, len, rw, issue_flags, 0);
  }
-@@ -1609,7 +1619,6 @@ int nvme_mpath_init_identify(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 	ctrl->anacap = id->anacap;
- 	ctrl->anatt = id->anatt;
- 	ctrl->nanagrpid = le32_to_cpu(id->nanagrpid);
--	ctrl->anagrpmax = le32_to_cpu(id->anagrpmax);
+ EXPORT_SYMBOL_GPL(io_uring_cmd_import_fixed);
  
- 	ana_log_size = sizeof(struct nvme_ana_rsp_hdr) +
- 		ctrl->nanagrpid * sizeof(struct nvme_ana_group_desc) +
-@@ -1622,13 +1631,26 @@ int nvme_mpath_init_identify(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 		goto out_uninit;
- 	}
- 	if (ana_log_size > ctrl->ana_log_size) {
-+		void *buf;
-+
- 		nvme_mpath_stop(ctrl);
--		nvme_mpath_uninit(ctrl);
--		ctrl->ana_log_buf = kvmalloc(ana_log_size, GFP_KERNEL);
--		if (!ctrl->ana_log_buf)
-+		buf = kvzalloc(ana_log_size, GFP_KERNEL);
-+		if (!buf)
- 			return -ENOMEM;
-+		mutex_lock(&ctrl->ana_lock);
-+		kvfree(ctrl->ana_log_buf);
-+		ctrl->ana_log_buf = buf;
-+		ctrl->ana_log_size = ana_log_size;
-+		ctrl->anagrpmax = le32_to_cpu(id->anagrpmax);
-+		mutex_unlock(&ctrl->ana_lock);
-+	} else {
-+		mutex_lock(&ctrl->ana_lock);
-+		ctrl->ana_log_size = ana_log_size;
-+		ctrl->anagrpmax = le32_to_cpu(id->anagrpmax);
-+		if (ctrl->ana_log_buf)
-+			ctrl->ana_log_buf->ngrps = 0;
-+		mutex_unlock(&ctrl->ana_lock);
- 	}
--	ctrl->ana_log_size = ana_log_size;
- 	error = nvme_read_ana_log(ctrl);
- 	if (error)
- 		goto out_uninit;
-@@ -1649,7 +1671,9 @@ void nvme_mpath_uninit(struct nvme_ctrl *ctrl)
- 	cancel_work_sync(&ctrl->ana_work);
- 	timer_delete_sync(&ctrl->anatt_timer);
- 
-+	mutex_lock(&ctrl->ana_lock);
- 	kvfree(ctrl->ana_log_buf);
- 	ctrl->ana_log_buf = NULL;
- 	ctrl->ana_log_size = 0;
-+	mutex_unlock(&ctrl->ana_lock);
- }
 -- 
-2.43.7
+2.25.1
 
 
