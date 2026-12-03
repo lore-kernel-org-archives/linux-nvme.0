@@ -2,63 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86339606A333
-	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 08:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F158606A322
+	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 08:52:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J0QMXeOk;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CNjLyru+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h/dTWAFM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z5ptFw92
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Message-Id:From:
-	In-Reply-To:Content-Transfer-Encoding:Content-Type:Cc:Mime-Version:Date:
-	Subject:To:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B1GInJO+XmaionNcdgbGl1ITUY6UWg/iVmRmXAG80xg=; b=J0QMXeOk2tsU6Y
-	UFc4eJ0pR4t+a89R3iESd40vQGlTCwpNGp9KjnDcqb0CSCL6w2ZcdXtGQ4B+BCj75Vp3iMp3+QsQ7
-	d433wgUtucg1ov4uMcqIH7j3rb2WGfMV+kBKXMBTOb9A7lB/msLZjjXj5zW5yoDt5sTlM6dFUt0CE
-	CBRhtOWv3rw9wkrgwfFdMG8F+LynbY4MZ8goXjOMS1GkoijlRl2nUzZ/PgBpmjmL6bi938uL6aIIb
-	0JzRNHyfMQmu5SuHtF8jE4JtSZ+aFXDv8DKXPAQDnzOjIl54JxGkOaGsUuErY09Rq3O1JyXFO93Ls
-	X783bB6OebINLa6btFKw==;
+	List-Owner; bh=afSaqYRKpQpL/y4dJQvHbDav+qzCUaNjpzfyweArD0g=; b=h/dTWAFM4WobAM
+	C0CWkOl7wUpXOMBDVuHBAQyCWzNhCjjrWaeSzOGO+VAhVyuLGc/NRP8+TnwwsDaovJ+v194ccbC3N
+	uzP7Ja6J97bNfSPB5bxr8F3rnma7wK9GN7bkTbJUxZrMLbN0f/Mmx4rsjDB7RqK8A/ABaA3Jz/FXP
+	L66+qtv9x7oLtWaWgmCVY8AXAbNQm+r3+A3+CvQJb5FejtgD5s44f/xH6AeGsDlK65cf6EMSmaXV3
+	SosMo2A6MVTiVnd7iJ1Dm4vgDc9lReEn7EmQDkOMLsB/5wASFlB/KrNITYYwvSFa30kIe17kvhfwg
+	tNgxjCVj0tL/GibuAOFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1y9-0000000DoRH-0t8E;
-	Thu, 03 Dec 2026 08:15:09 +0000
-Received: from va-1-115.ptr.blmpb.com ([209.127.230.115])
+	id 1xZ2YE-0000000DuMj-3Ibd;
+	Thu, 03 Dec 2026 08:52:26 +0000
+Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1y6-0000000DoPx-2JYq
+	id 1xZ2YB-0000000DuMM-1fBK
 	for linux-nvme@lists.infradead.org;
-	Thu, 03 Dec 2026 08:15:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796285691; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=B1GInJO+XmaionNcdgbGl1ITUY6UWg/iVmRmXAG80xg=;
- b=CNjLyru+gisfa3vgynVd9BFQHWcBmt4TJUOpAij0pv1cGLrhUjm3BSsvVeB0OV2hT+tZAI
- t+AIbOcSc7GaFBacAJ9xMqsvrD0+M2d37tZKugJAFdbuOQtLUs/B41AhkE+KQWxQuwJ5Cc
- JAj3FK17+QCHFEW4mMBhhN7YryrjJdI0MiHQFskVDICvKWw7bveW7kDS2O7Rqvc2JL3ryQ
- Ozeaajat65HEdMk0JJAFyORgZBqw8Ct0kk2NbDcLkP+PoMuSv9r11QGZd2uJVatlyj3toF
- kBjDc3NvKxVaeJAjeeCBtYKrZIDb1V7tsOCfIZukAy+Ry1TMHecOCJBbdDRF7w==
-To: "Christoph Hellwig" <hch@lst.de>
-Subject: Re: [RFC PATCH 0/3] nvme-pci: dynamic interrupt moderation
-Date: Thu, 3 Dec 2026 16:14:36 +0800
+	Thu, 03 Dec 2026 08:52:24 +0000
+Received: by mail-pf1-x42e.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so5610060b3a.1
+        for <linux-nvme@lists.infradead.org>; Thu, 03 Dec 2026 00:52:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796287942; x=1796892742; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=afSaqYRKpQpL/y4dJQvHbDav+qzCUaNjpzfyweArD0g=;
+        b=z5ptFw92Lmke1d2FIs4vIDCLF8zpb3GaD2lg2Lxj7pU4AzvUDrz7vm5VbM8yuh658B
+         rBtSEbGmXM5L0+aeCAp3D58zC0gnMX76xbKWzEdOMrjHQYybIT2Fwk+P6T3yzSlZpmAP
+         OgxXgk/mfsIh2U+nxYdEorT2UsCft6kSBADKMFtxgX7FDkue9Us3fw8aYvv2eXP8DbHk
+         0d0/ygvJtAKi4tfV8Q8fuyor78YaS9E3JckZMmYsbipB8C+mzL3th028QsGWYHATEH/p
+         RswnN4fc00j8dDp4SY2SKyEN2n+966L/8LsNRUi96kHZXSPCv6/+oQmazzG6k8yz4vNU
+         jqEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796287942; x=1796892742;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=afSaqYRKpQpL/y4dJQvHbDav+qzCUaNjpzfyweArD0g=;
+        b=sgtyvXc56/u0NiA5NRtwFkgcrm/IMiMPZrxAc2WHZXXPYOtnJw11dcF4UPEKYRwEB3
+         BVSRceNHdbFuPIyUgJHAisuguDy7vGuHm+A0p41+Mm+m/OKrGxD5MafEzkyqr7/xjqan
+         dFz69n6vKMwWFlm6CJySxk36jv0vDodrfEuCmxujlirJSCfb+OzmOlGYSGy6uwRPqwYA
+         h9d+cjIz+MXlVF7/TZjxx2TBj4fd1BnrjkIyk9Z5lQeg8D2mw+PIWPkYWNKBQq7ks7r4
+         N5HT2canQGu/vkLmweAY/sOWocl6rGQWonaHUxWzvbB5jBL8UJ1WQHJFEHjVPERqetgX
+         QpkA==
+X-Forwarded-Encrypted: i=1; AL+hErENb65RHXrf7d4FD3e5vYJJJV7fudqj29f6M8pwkmGJs2bbxkHdUQtthTCSo0s7iJAk5hE0quXRcwog@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Z+3lpktTI0T2nZSd55YZMiwuOo9RSAwiRq/HALCgCBkoxsXyD
+	0IwLH60ecnJIvtTw7OKmtKNxnGGmWO3EJNoV2avT0wiF7Nv0kYSWAeSg
+X-Gm-Gg: AZFdTZcnqKxGOBbIBpuo5EBwBj1UBn8hMiYK5RKzCOeEP4IVkaVZRVEKit9tBsTVs+i
+	EnkXBEVZj+DWvCbW6d+fnGQJhkiLHtZSrHHKFr1IX+tTh6MFpqBfet1JU3/4fhVbwEu9qS5jQ4y
+	xjihwGUqck/UVEYYaNdMm6vhZwSBFXZxs5Ly/VuKYA9Xg7IMd7EzmWK0TjdsemsIri0ZNCc5IfQ
+	7sKfb5MV0f2tns+UAkJ/G7z0fzk7998dplRBlfTSy600o5p/UoQuZ3G30j8dMLDmX3GABhJMP7a
+	az+S94u9T69C3ZyKHbadyhl+sPG97o+wpcsgnUU72pmlu1Doe0oMAReJ80GguAR/Dp/eEz6FKLx
+	vXwiTS3OITMEzXCRhptyhSG7igAGg+s7TVVm/bFuPDguWb/7ud4i23zk+lnRCGYP/npNCHplEu2
+	BUiVM5WwbxP9K/unqbEa84K8SBo715bcBLaYHC3FR//Ch4lanrMVj8mN/cKdhxD8rqIxGRQrXE/
+	P58gW+6OFPq9PsY3ieDxPYzf6cp4XfGflPuD7FTJXyZdhnQ2gYgGAliFMT+bINH3qfIOWd70j+B
+	s/v4+wCQRf/Ia4SSmrOp81SrvTQ+k12j786fA1kx5R7rvlnmJNKt14vAvc8ZC6jHLR/Ltq0P16i
+	fkW7uTLeDU7IBGlqreBdH7fj4g5QZmCmXdVM02gfGpCYcMQMLI7Su8VNbuGuhF3mgd2J27+56hQ
+	sn2tSkcdUji6IB+M4RBtvWdtK199naB+n6iJYFZVdCOoT1
+X-Received: by 2002:a05:6a20:ce49:b0:3f9:9897:4ac with SMTP id adf61e73a8af0-4014d964b2amr41085960637.60.1796287942089;
+        Thu, 03 Dec 2026 00:52:22 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net (ec2-52-12-158-62.us-west-2.compute.amazonaws.com. [52.12.158.62])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4d7basm22744688b3a.21.2026.12.03.00.52.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:52:21 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	linux-nvme@lists.infradead.org
+Subject: [PATCH 6.6.y] nvme: stop asynchronous event work before ANA teardown
+Date: Thu,  3 Dec 2026 16:52:16 +0800
+Message-Id: <20261203085216.2391532-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026120251-gaming-frenzied-7095@gregkh>
+References: <2026120251-gaming-frenzied-7095@gregkh>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Cc: "Keith Busch" <kbusch@kernel.org>, "Keith Busch" <kbusch@meta.com>, 
-	<linux-nvme@lists.infradead.org>, <linux-pci@vger.kernel.org>, 
-	<tglx@kernel.org>, <namjain@linux.microsoft.com>
-X-Lms-Return-Path: <lba+26b1124f9+549dd8+lists.infradead.org+changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261203080045.GB29002@lst.de>
-X-Original-From: Fengnan <changfengnan@bytedance.com>
-From: "Fengnan" <changfengnan@bytedance.com>
-Message-Id: <c41a71ff-1011-4049-a674-25a083045266@bytedance.com>
-References: <20261013223543.395054-1-kbusch@meta.com> <16e8bc03-42c2-4bc8-bce9-dab49aad66b8@bytedance.com> <20261028150712.GA16374@lst.de> <auIRf1QATQjVDtkH@kbusch-mbp> <d9210bcdf73fbe1ac8b6ec132865609a3ed68688.9ea1a2e5.340e.41d7.bbaa.69129ddcead9@bytedance.com> <8d42a690-79f7-4431-bffb-73decfc97dad@bytedance.com> <e5de8bb4-6605-47f0-98f0-d7246602e566@bytedance.com> <20261203080045.GB29002@lst.de>
-User-Agent: Mozilla Thunderbird
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_001506_959030_F0B2FC22 
-X-CRM114-Status: GOOD (  17.80  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_005223_462574_66B67171 
+X-CRM114-Status: GOOD (  13.56  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,128 +104,90 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For me, I hope Keith will choose a direction: DIM or non-DIM, and then
-I=E2=80=99ll move forward in that direction. DIM is fine with me, too.
+commit 9b657c565984f28976b1e471e3ce2f81cc269238 upstream.
 
-=E5=9C=A8 03/12/26 16:00, Christoph Hellwig =E5=86=99=E9=81=93:
-> Where are we with this?  Just waiting for Keith' PCI core bits to land
-> before doing a resend after that is pulled into the nvme tree?
->=20
-> On Thu, Nov 19, 2026 at 11:31:50AM +0800, Fengnan wrote:
->> =E5=9C=A8 02/11/26 20:22, Fengnan =E5=86=99=E9=81=93:
->>
->> Hi Keith:
->>
->> Any comments?
->>
->>>
->>>
->>> =E5=9C=A8 29/10/26 10:14, changfengnan =E5=86=99=E9=81=93:
->>>>
->>>>> From: "Keith Busch"<kbusch@kernel.org>
->>>>> Date:=C2=A0 Wed, Oct 28, 2026, 23:15
->>>>> Subject:=C2=A0 Re: [RFC PATCH 0/3] nvme-pci: dynamic interrupt modera=
-tion
->>>>> To: "Christoph Hellwig"<hch@lst.de>
->>>>> Cc: "Fengnan"<changfengnan@bytedance.com>, "Keith Busch"<kbusch@meta.=
-com>, <linux-nvme@lists.infradead.org>, <linux-pci@vger.kernel.org>, <tglx@=
-kernel.org>, <namjain@linux.microsoft.com>
->>>>> On Wed, Oct 28, 2026 at 04:07:12PM +0100, Christoph Hellwig wrote:
->>>>>> On Thu, Oct 22, 2026 at 05:43:54PM +0800, Fengnan wrote:
->>>>>>> Hi Keith:
->>>>>>> =C2=A0
->>>>>>> I made some modifications to DIM and then implemented a solution
->>>>>>> using the DIM framework.=C2=A0
->>>>>>> Based on current testing, the results are now comparable to those o=
-f
->>>>>>> the previous patch.
->>>>>>> Here are the preliminary test results:
->>>>>>> https://docs.google.com/spreadsheets/d/1e8LQPnaDhmv50XlAM3XxI0TMQkh=
-bk0bTZwlJP1Hzzdk/edit?gid=3D188992110#gid=3D188992110
->>>>>>> =C2=A0
->>>>>>> If you agree with this approach, I=E2=80=99ll continue testing and =
-optimizing.
->>>>>> =C2=A0
->>>>>> =D0=86 can't speak for Keith, but I'd really love to see this going =
-forward!
->>>>> =C2=A0
->>>>> Same! This is a great problem to solve, but I'm just sorry I don't ha=
-ve
->>>>> more cycles to work on the cause. I can quickly respin the msix noflu=
-sh
->>>>> pre-patches to address the naming issues tglx mentioned, and we can t=
-ake
->>>>> nvme in whichever direction has the best performance.
->>>>> =C2=A0
->>>>
->>>> That sounds good.
->>>> I'm currently working on continuously optimizing and testing both
->>>> approaches (using DIM and not using DIM).=C2=A0
->>>> I plan to update the code and add new data again next Monday.
->>>>
->>>> Thanks.
->>>
->>>
->>> Hi Keith and Christoph,
->>>
->>> I've prepared two implementations of adaptive IRQ polling: one reusing
->>> the DIM tuning state machine and one using an NVMe-specific policy.
->>>
->>> I tested both with a 158-case fio matrix and additional latency and
->>> CPU-contention tests. The results show broadly similar throughput gains
->>> over their respective OFF baselines in the tested workloads.
->>>
->>> Test data:
->>> [1] Non-DIM version:
->>> https://docs.google.com/spreadsheets/d/17kmXH9Zkr2jrN-19BwaInSx53HwOdRP=
-JFrZ-Hjlk0_Y/edit?gid=3D300100#gid=3D300100
->>>
->>> [2] DIM version:
->>> https://docs.google.com/spreadsheets/d/18JADnBXWAGkffY_3LsPJ6ftA9DGH6qp=
-NbKvP-lQWLnE/edit?gid=3D300200#gid=3D300200
->>>
->>> Both implementations are opt-in and choose between IRQ completion and
->>> timer-driven polling per I/O queue. They evaluate samples of at least
->>> 32,768 completions and use a target polling interval of 10 us. A pollin=
-g
->>> trial must improve the completion rate by more than 1%. Once successful=
-,
->>> polling can continue while its rate stays within roughly 1% of the save=
-d
->>> IRQ baseline, subject to a completion-progress guard.
->>>
->>> Neither implementation uses I/O latency as a tuning metric.
->>>
->>> The non-DIM implementation uses explicit rules inside the NVMe driver.
->>> It admits polling trials at an IRQ completion rate of about 100k
->>> completions/s per queue and applies a fixed completion-count backoff
->>> after three consecutive failures.
->>>
->>> The DIM implementation uses IRQ and POLL as two profiles. It explores
->>> polling without that fixed admission threshold and requires a trial
->>> to gain more than both 1% and one completion/ms. While parked on IRQ,
->>> it increases the wait between trials from 1 to 2, 4, 8 and then 16 vali=
-d
->>> IRQ samples. It also discards stale samples and stops the polling timer
->>> when the queue drains.
->>>
->>> During development, I felt that the version with `dim` required more
->>> rules to achieve a similar effect. So, I still prefer the version
->>> without `dim` because it=E2=80=99s simpler, easier to understand, and e=
-asier
->>> to maintain.
->>>
->>> Which approach would you prefer?
->>>
->>>
->>> All the patches are in the attachment.
-> ---end quoted text---
+NVMe ANA work has several producers, including ANA AER completion,
+namespace scanning and failover processing.
+
+An AER completion can queue ana_work for an ANA notice and can
+separately queue async_event_work, which sends the AEN uevent and
+submits the next asynchronous event request.  These work items access
+controller-owned state during asynchronous processing.
+
+This issue was investigated and the fix was developed with AI
+assistance (ZCode/GLM-4).
+
+Fixes: 0d0b660f214dc ("nvme: add ANA support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[Yaohan: resolved context conflict in nvme_uninit_ctrl() because commit
+ a54a93d0e359 ("nvme: move stopping keep-alive into nvme_uninit_ctrl()")
+ is not present in 6.6.y; nvme_stop_keep_alive() still runs earlier in
+ nvme_stop_ctrl().]
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+---
+Hi Greg, Sasha,
+
+Here is the manual backport for linux-6.6.y.  The only conflict was in
+nvme_uninit_ctrl() because 6.6.y does not have commit a54a93d0e359
+("nvme: move stopping keep-alive into nvme_uninit_ctrl()").
+
+Build-tested and stress-tested on 6.6.163 (KASAN + PROVE_LOCKING) over
+25 nvme-loop connect/disconnect rounds with concurrent ANA state
+transitions (4,649 successful transitions, 0 KASAN/lockdep warnings).
+
+ drivers/nvme/host/core.c      | 8 ++++++++
+ drivers/nvme/host/multipath.c | 7 +++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 17f511362..730476b37 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4484,6 +4484,14 @@ EXPORT_SYMBOL_GPL(nvme_start_ctrl);
+ 
+ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
+ {
++	/*
++	 * An AER completion can queue async_event_work; drain it before the
++	 * controller's final release.  Note that ana_work has additional
++	 * producers (namespace scanning via nvme_scan_work, and the failover
++	 * path in nvme_failover_req), which is why nvme_mpath_uninit()
++	 * separately cancels ana_work after this point.
++	 */
++	cancel_work_sync(&ctrl->async_event_work);
+ 	nvme_hwmon_exit(ctrl);
+ 	nvme_fault_inject_fini(&ctrl->fault_inject);
+ 	dev_pm_qos_hide_latency_tolerance(ctrl->device);
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index 923c00c04..26af8a75b 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -1107,6 +1107,13 @@ int nvme_mpath_init_identify(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
+ 
+ void nvme_mpath_uninit(struct nvme_ctrl *ctrl)
+ {
++	/*
++	 * ANA work can be queued by nvme_handle_aen_notice, nvme_scan_work,
++	 * and nvme_failover_req. Drain remaining work before releasing the ANA
++	 * resources.
++	 */
++	cancel_work_sync(&ctrl->ana_work);
++
+ 	kvfree(ctrl->ana_log_buf);
+ 	ctrl->ana_log_buf = NULL;
+ 	ctrl->ana_log_size = 0;
+-- 
+2.34.1
+
 
