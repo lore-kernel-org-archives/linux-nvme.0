@@ -2,61 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FB6606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EF7606A330
 	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 18:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zHfz2tC0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeBaKaVT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ArGMTxDm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Geh9wRHU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=QW4oSw5koudLPNkTxIny55ZBHNkqCjPvlG2jszAm/To=; b=zHfz2tC01VNg0lHQs0ydeaV7pO
-	nUdUG8ICEHIpCSLGiSMhLowjf2wuN/Jgj0XW2By0l5Ii5P8AESvV2D+4IeVkVL7rsnNhAs+XuV+wI
-	qB+ynmy1iUJGHws5BcGwGXTtKV6VWD2aJK+6o8ldvSIgjP7oG6dLbS1htk23HueZTHOC8mB/5CeO0
-	2673Q/7FWkNr1ZeBAkY4hiX92PnjS+GmVlcMot4tJj1l+a+1VCfzqkUFZ7/xXInbKaaV13mOzJTz9
-	DDv3hw2KcnOUUqTAF15hstt0518Ih1Jb540WG3oSaMi87823mP1POORCW3DcdjmDkbexM/apiBCph
-	+cNxZIWg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Nm7JsAK7lAltY5C3eAyUJONJDsGMlpMi50QVbyJKOxY=; b=ArGMTxDmyJSueD
+	eBEG0d6kS9un1EWOC0LcigpwgsLDezMe2N1TFH1QUj+0tzhHnULF0KJ4fK9EWLZpEgjKjUxUpxfhc
+	SGpAAs1qaV7e0RlgoYOpR+ddXrg5UJ3g3mgSzZdBK0eKOYMIg0xPapywBd4aeDazAm5J4wvfcZ+lb
+	T6UP0BykztA5HaJzFQu1g/7uGfElGYWvKA81yucp7y8FU5Cnn5hk5UHs/xNaf+yxSXGUa1EHwqElK
+	JHdYbxoz4CKz5b15Knu0QFAgYjvZ9QFAoCGJEBG+bIE0B+voij3KjjDO8+vKEegL+3ie9k/jv4bZA
+	qLFMF4bFf2N8n77csJlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZC0H-0000000FfPo-3htl;
-	Thu, 03 Dec 2026 18:58:01 +0000
+	id 1xZC0K-0000000FfQn-09u7;
+	Thu, 03 Dec 2026 18:58:04 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZC0F-0000000FfOg-3dO4
+	id 1xZC0I-0000000FfPp-0zF3
 	for linux-nvme@lists.infradead.org;
-	Thu, 03 Dec 2026 18:57:59 +0000
+	Thu, 03 Dec 2026 18:58:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E369B60E2B;
+	by tor.source.kernel.org (Postfix) with ESMTP id A84E6614B0;
+	Thu,  3 Dec 2026 18:58:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 102F61F00896;
 	Thu,  3 Dec 2026 18:57:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD681F00898;
-	Thu,  3 Dec 2026 18:57:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324278;
-	bh=QW4oSw5koudLPNkTxIny55ZBHNkqCjPvlG2jszAm/To=;
-	h=From:Subject:Date:To:Cc;
-	b=LeBaKaVT1wzoTuG4gpeSYJJcz752qXesJ1eULFjScaTOGhOf0R+dwKBDtlXJltPDd
-	 7I5rHxEapMNCH20qManxzOYBxRLCqIxw7f3kDrm0xbXUs6bt7FR0y8yhQpLiP4PdaO
-	 MnjLvvX3oWZEMEHQjzkrb69CsH8ND61LN9FJOjrL+XuZoDsgwgGBPT19DinwANLIIC
-	 TFwqG/366x/P9OPSXCykGgSyJWeOiJrGmXICMHEUUCf3lNdqFosPhjt7dfLJwuftx4
-	 NGQQuwwdWjF1uDdgUfPWMoGYCMhaFcK3jQ5unZtI0E7PTgst7S9OrjTyNE+Ru0Tf5S
-	 2m4qdakFK35eg==
+	s=k20260515; t=1796324281;
+	bh=Nm7JsAK7lAltY5C3eAyUJONJDsGMlpMi50QVbyJKOxY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Geh9wRHUGJcb063pNjO0TnASfWHPCiEO1/eA+WFmA26+01tl0c3c4sJwWsmuc7I77
+	 2RVPDEumcqb8GKf0dWAGqvAkh1Hpbvu0VJVzAAGDKPbI3CnC7imi20gXXAg3aw7tAH
+	 Phf2Nnp1CoGj3GDTunvR6fVm19Z6wkvyvsrQDvVh8X9s6hVJYYzezTCTLOpdMtli6/
+	 oFAiP9yZN2ElcCm6ds9L1hxZNMUPZYCZIIp2Awy3BX5QSSZ6wZul/upsJGsa2TUMNe
+	 L2xSlSgSo1uWFsekAkAYdnGCDMK4KL3UcQXLfHCGH1/ym1zkxBlbxrrR+6yJgRNI2R
+	 SEHE5sqzuettw==
 From: Daniel Gomez <da.gomez@kernel.org>
-Subject: [PATCH 0/2] Support for Multiple Atomicity Mode
-Date: Thu, 03 Dec 2026 19:56:19 +0100
-Message-Id: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
+Date: Thu, 03 Dec 2026 19:56:20 +0100
+Subject: [PATCH 1/2] block: add BLK_FEAT_ATOMIC_WRITE_MULTI
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbU1bjIgr72FY0OkANWkhHWg0h
- LtLcevyJe+/vwJTdMRwL1aIlBy7MeygTgXg0IaehLM7g5b6Kmtdi5A8Cd96Iauy02RVaSzCrk+
- ROvc+Us/mx7yYF+Gc99kYHM9j/BxfSWXvTzYpIcXlZtFQVSMhPbj1vIT+jKOHZtu2L/JANXm0A
- AAA
-X-Change-ID: 20260929-nvme-mam-073f2ed13bdc
+Message-Id: <20261203-nvme-mam-v1-1-edad0281b1f7@samsung.com>
+References: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
+In-Reply-To: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
 To: Jens Axboe <axboe@kernel.dk>, Keith Busch <kbusch@kernel.org>, 
  Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
 Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -66,11 +62,11 @@ Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
  Daniel Gomez <da.gomez@kernel.org>, GOST <gost.dev@samsung.com>, 
  Daniel Gomez <da.gomez@samsung.com>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796324276; l=5415;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796324276; l=7342;
  i=da.gomez@samsung.com; s=20240621; h=from:subject:message-id;
- bh=9XFTbrh3RBCKfjx5LAnqLKo9zvd1UMG3mWWDHHk72tI=;
- b=fFOfG8Cbp0nq594Zoel/fIuOEgalqnJBnMc4ktlnTKPyDdcM5cO+E6a0dNTm5HXFoHOTooXkn
- Xo1pb6g/ztuCO+nWpUX05Fcl8H09ocO0fSOTGLXVdBFtzVNtBFDeDIq
+ bh=9bjN9kFFis6VxeWYuc/Dt/wrhUiH+7lL8lCZ5M9LVd8=;
+ b=Wx4x3hPHFx2TcrD5RUuqmOWYQrLCBE4w7JR0HAfLsfmmbcBRtHtA7PLT+F6Ao2n2PnF1Gq+S9
+ d2PxR0TcWeTD14CWDYVRNW2Ayamn/KKEwdPWXgASEvDQwl2aTCM4L4Y
 X-Developer-Key: i=da.gomez@samsung.com; a=ed25519;
  pk=BqYk31UHkmv0WZShES6pIZcdmPPGay5LbzifAdZ2Ia4=
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -91,131 +87,184 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-NVMe has 2 atomic modes: Single Atomicity Mode (SAM) and Multiple
-Atomicity Mode (MAM). In SAM mode, as per spec, commands that cross
-the atomic boundaries may or may not be guaranteed to be atomic. In MAM
-mode, commands that cross the atomic boundaries will be guaranteed to
-be atomic at the LBA subrange atomic boundaries, resulting in multiple
-atomic operations.
+From: Daniel Gomez <da.gomez@samsung.com>
 
-This series adds a new block layer feature BLK_FEAT_ATOMIC_WRITE_MULTI
-that gets enabled when an NVMe controller exposes MAM guarantees. In
-this case, and when the block IO requests are SAM compliant, allow
-the block layer to merge atomic command requests that are contiguous
-in the LBA ranges, leveraging block plug-merge infra, and effectively
-increasing the size of the command up to the maximum hardware
-capabilities. The merged command is not atomic as a whole, so it becomes
-a carrier of multiple atomic commands. This is possible because the
-RWF_ATOMIC that the user has requested is honored at the LBA subrange
-later at the controller side when the carrier command is split at the
-atomic boundaries.
+Add a feature flag that allows the block layer to merge atomic write
+commands into larger ones that are not atomic as a whole but are later
+divided by the device at the atomic write boundaries, with each subrange
+treated as atomic. NVMe calls this Multiple Atomicity Mode (MAM).
 
-MAM QEMU NVMe series [1] covers emulation functionality for testing.
+When the flag is set, stop limiting merged atomic writes at
+the atomic write boundary and cap them at max(max_sectors,
+atomic_write_max_sectors). Each individual atomic write still fits one
+boundary window and every window is written atomically by the device, so
+each merged write stays untorn.
 
-How to expose MAM to users is left as follow-up. Early suggestions can
-be found in the RFC [2].
+The feature flag can only be enabled when an atomic write boundary
+is set.
 
-I've also tested on hardware with MAM support, with fio sequential
-atomic writes of 16 KiB through io_uring:
+Show it as queue/atomic_write_multi, so users can tell whether atomic
+writes merge across the boundary.
 
-fio --name=atomic-write-max --filename=/dev/nvme0n1 \
-  --rw=write --bs=16k \
-  --ioengine=io_uring \
-  --iodepth=$((16 * D)) --iodepth_batch_submit=16 \
-  --iodepth_batch_complete_min=16 \
-  --atomic=1 --direct=1 \
-  --time_based --ramp_time=10 --runtime=120 \
-  --numjobs=N
-
-* Merged atomics have now parity with plain writes: throughput, latency
-and command count.
-* Fewer commands for the same amount of data. E.g. 16x with 256 KiB
-commands.
-* +1.6% throughput when the link is not saturated (1 job, 2 CPUs).
-* Up to +0.6% throughput when the link is saturated (48 jobs).
-* p99 latency at least 2.3x lower at queue depth 4 and up.
-* 36% less CPU time at queue depth 16, mostly from interrupt handling.
-* No change for plain writes, or for atomic writes that do not merge.
-
-Command line logs covering functionality with nvme-cli, fio and
-blktrace:
-
-nvme id-ns -H /dev/nvme0n1
-NVME Identify Namespace 1:
-{..}
-nsfeat  : 0x76
-  [7:7] : 0     NPRG, NPRA and NORS are Not Supported
-  [6:6] : 0x1   Multiple Atomicity Mode applies to write operations
-  [5:4] : 0x3   NPWG, NPWA, NPDG, NPDGL, NPDA, and NOWS are Supported
-{..}
-
-Sequential atomic write workflows can benefit from the block layer
-plug-merge as the following fio atomic write workload:
-
-fio --name=atomic-merge --filename=/dev/nvme0n1 \
-  --rw=write --bs=16k --size=64k \
-  --ioengine=io_uring \
-  --iodepth=4 --iodepth_batch_submit=4 \
-  --atomic=1 --direct=1
-
-The output below from btrace confirms the merging results into one
-single command:
-
-btrace /dev/nvme0n1
-259,2    3        1     0.000000000  2725  Q  WS 0 + 32 [fio]
-259,2    3        2     0.000003450  2725  G  WS 0 + 32 [fio]
-259,2    3        3     0.000004250  2725  P   N [fio]
-259,2    3        4     0.000005440  2725  Q  WS 32 + 32 [fio]
-259,2    3        5     0.000006400  2725  M  WS 32 + 32 [fio]
-259,2    3        6     0.000007360  2725  Q  WS 64 + 32 [fio]
-259,2    3        7     0.000007490  2725  M  WS 64 + 32 [fio]
-259,2    3        8     0.000008340  2725  Q  WS 96 + 32 [fio]
-259,2    3        9     0.000008460  2725  M  WS 96 + 32 [fio]
-259,2    3       10     0.000009270  2725  U   N [fio] 1
-259,2    3       11     0.000013460  2725  D  WS 0 + 128 [fio]
-259,2    3       12     0.000239642     0  C  WS 0 + 128 [0]
-
-Also tested with QEMU [1], with and without multipath. Under multipath,
-the four writes of the fio atomic-merge job above reach one path as a
-single command, as on a single-path namespace:
-
-  /sys/block/nvme2c2n1/stat writes=1 merges=3
-
-Link: https://lore.kernel.org/all/20260825-nvme-mam-v1-0-afc38ac713ef@samsung.com/ [1]
+No consumer yet, so no behavior changes.
 
 Signed-off-by: Daniel Gomez <da.gomez@samsung.com>
 ---
-Changes in v1:
-- Drop RFC and update cover letter as well as commit messages.
-- block: say what REQ_ATOMIC means on a merged request (Arthur).
-- block: add queue/atomic_write_multi (Arthur).
-- nvme: set the flag on the multipath head.
-- nvme: validate each bio of a merged request (Arthur).
-- nvme: require NABSN, NAWUN, NABSPF and NAWUPF alike (Arthur).
-- nvme: warn for each namespace, with the four values (Arthur).
-- Link to RFC: https://patch.msgid.link/20260929-nvme-mam-v1-0-48dcbe79cece@samsung.com [2]
-
----
-Daniel Gomez (2):
-      block: add BLK_FEAT_ATOMIC_WRITE_MULTI
-      nvme: enable multiple atomicity mode
-
- Documentation/ABI/stable/sysfs-block | 13 ++++++-
- block/blk-merge.c                    |  9 ++++-
- block/blk-settings.c                 |  5 +++
- block/blk-sysfs.c                    |  3 ++
- block/blk.h                          |  6 ++-
- drivers/nvme/host/core.c             | 74 ++++++++++++++++++++++++++++++------
+ Documentation/ABI/stable/sysfs-block | 13 ++++++++++++-
+ block/blk-merge.c                    |  9 ++++++++-
+ block/blk-settings.c                 |  5 +++++
+ block/blk-sysfs.c                    |  3 +++
+ block/blk.h                          |  6 +++++-
  include/linux/blk_types.h            |  2 +-
- include/linux/blkdev.h               |  7 ++++
- include/linux/nvme.h                 |  1 +
- 9 files changed, 104 insertions(+), 16 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20260929-nvme-mam-073f2ed13bdc
+ include/linux/blkdev.h               |  7 +++++++
+ 7 files changed, 41 insertions(+), 4 deletions(-)
 
-Best regards,
---  
-Daniel Gomez <da.gomez@samsung.com>
+diff --git a/Documentation/ABI/stable/sysfs-block b/Documentation/ABI/stable/sysfs-block
+index 900b3fc4c72d0..19d9c250371f2 100644
+--- a/Documentation/ABI/stable/sysfs-block
++++ b/Documentation/ABI/stable/sysfs-block
+@@ -72,7 +72,18 @@ Description:
+ 		power-of-two and at least the size as in
+ 		atomic_write_unit_max_bytes.
+ 		Any attempt to merge atomic write I/Os must not result in a
+-		merged I/O which crosses this boundary (if any).
++		merged I/O which crosses this boundary (if any), unless
++		atomic_write_multi is 1.
++
++
++What:		/sys/block/<disk>/queue/atomic_write_multi
++Date:		November 2026
++Contact:	Daniel Gomez <da.gomez@samsung.com>
++Description:
++		[RO] 1 if the device writes each atomic write boundary window
++		of an I/O atomically. Contiguous atomic writes may then be
++		merged across atomic_write_boundary_bytes. Each write remains
++		atomic, but the merged I/O as a whole does not. 0 otherwise.
+ 
+ 
+ What:		/sys/block/<disk>/diskseq
+diff --git a/block/blk-merge.c b/block/blk-merge.c
+index 501ddc01c4499..30c5845dbe558 100644
+--- a/block/blk-merge.c
++++ b/block/blk-merge.c
+@@ -575,7 +575,14 @@ static inline unsigned int blk_rq_get_max_sectors(struct request *rq,
+ 	struct request_queue *q = rq->q;
+ 	struct queue_limits *lim = &q->limits;
+ 	unsigned int max_sectors, boundary_sectors;
+-	bool is_atomic = rq->cmd_flags & REQ_ATOMIC;
++	/*
++	 * The merged command is itself one atomic write and must not cross the
++	 * atomic write boundary. But in the BLK_FEAT_ATOMIC_WRITE_MULTI case,
++	 * the device writes each boundary window atomically, so its merged
++	 * commands are not atomic as a whole and may cross the boundary.
++	 */
++	bool is_atomic = (rq->cmd_flags & REQ_ATOMIC) &&
++			 !(lim->features & BLK_FEAT_ATOMIC_WRITE_MULTI);
+ 
+ 	if (blk_rq_is_passthrough(rq))
+ 		return q->limits.max_hw_sectors;
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+index 1f5ee2453269f..f0488dedb0b80 100644
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -309,6 +309,10 @@ static void blk_validate_atomic_write_limits(struct queue_limits *lim)
+ 
+ 	boundary_sectors = lim->atomic_write_hw_boundary >> SECTOR_SHIFT;
+ 
++	if (WARN_ON_ONCE((lim->features & BLK_FEAT_ATOMIC_WRITE_MULTI) &&
++			 !boundary_sectors))
++		lim->features &= ~BLK_FEAT_ATOMIC_WRITE_MULTI;
++
+ 	if (boundary_sectors) {
+ 		if (WARN_ON_ONCE(lim->atomic_write_hw_max >
+ 				 lim->atomic_write_hw_boundary))
+@@ -333,6 +337,7 @@ static void blk_validate_atomic_write_limits(struct queue_limits *lim)
+ 	return;
+ 
+ unsupported:
++	lim->features &= ~BLK_FEAT_ATOMIC_WRITE_MULTI;
+ 	lim->atomic_write_max_sectors = 0;
+ 	lim->atomic_write_boundary_sectors = 0;
+ 	lim->atomic_write_unit_min = 0;
+diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
+index 520972676ab46..f92de9ad86ec5 100644
+--- a/block/blk-sysfs.c
++++ b/block/blk-sysfs.c
+@@ -369,6 +369,7 @@ static ssize_t queue_##_name##_show(struct gendisk *disk, char *page)	\
+ 
+ QUEUE_SYSFS_FEATURE_SHOW(fua, BLK_FEAT_FUA);
+ QUEUE_SYSFS_FEATURE_SHOW(dax, BLK_FEAT_DAX);
++QUEUE_SYSFS_FEATURE_SHOW(atomic_write_multi, BLK_FEAT_ATOMIC_WRITE_MULTI);
+ 
+ static ssize_t queue_poll_show(struct gendisk *disk, char *page)
+ {
+@@ -637,6 +638,7 @@ QUEUE_LIM_RO_ENTRY(queue_atomic_write_boundary_sectors,
+ 		"atomic_write_boundary_bytes");
+ QUEUE_LIM_RO_ENTRY(queue_atomic_write_unit_max, "atomic_write_unit_max_bytes");
+ QUEUE_LIM_RO_ENTRY(queue_atomic_write_unit_min, "atomic_write_unit_min_bytes");
++QUEUE_LIM_RO_ENTRY(queue_atomic_write_multi, "atomic_write_multi");
+ 
+ QUEUE_RO_ENTRY(queue_write_same_max, "write_same_max_bytes");
+ QUEUE_LIM_RO_ENTRY(queue_max_write_zeroes_sectors, "write_zeroes_max_bytes");
+@@ -757,6 +759,7 @@ static const struct attribute *const queue_attrs[] = {
+ 	&queue_atomic_write_boundary_sectors_entry.attr,
+ 	&queue_atomic_write_unit_min_entry.attr,
+ 	&queue_atomic_write_unit_max_entry.attr,
++	&queue_atomic_write_multi_entry.attr,
+ 	&queue_max_write_zeroes_sectors_entry.attr,
+ 	&queue_max_hw_wzeroes_unmap_sectors_entry.attr,
+ 	&queue_max_wzeroes_unmap_sectors_entry.attr,
+diff --git a/block/blk.h b/block/blk.h
+index 105fff157bfbd..61e3f918114e8 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -241,8 +241,12 @@ static inline unsigned int blk_queue_get_max_sectors(struct request *rq)
+ 	if (unlikely(op == REQ_OP_WRITE_ZEROES))
+ 		return q->limits.max_write_zeroes_sectors;
+ 
+-	if (rq->cmd_flags & REQ_ATOMIC)
++	if (rq->cmd_flags & REQ_ATOMIC) {
++		if (q->limits.features & BLK_FEAT_ATOMIC_WRITE_MULTI)
++			return max(q->limits.max_sectors,
++				   q->limits.atomic_write_max_sectors);
+ 		return q->limits.atomic_write_max_sectors;
++	}
+ 
+ 	return q->limits.max_sectors;
+ }
+diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
+index 1a5812fa40529..2a006f759dd3b 100644
+--- a/include/linux/blk_types.h
++++ b/include/linux/blk_types.h
+@@ -407,7 +407,7 @@ enum req_flag_bits {
+ 	__REQ_SWAP,		/* swap I/O */
+ 	__REQ_DRV,		/* for driver use */
+ 	__REQ_FS_PRIVATE,	/* for file system (submitter) use */
+-	__REQ_ATOMIC,		/* for atomic write operations */
++	__REQ_ATOMIC,		/* for atomic write operations or carriers */
+ 	__REQ_DMABUF,		/* Using premmaped dma buffers */
+ 	/*
+ 	 * Command specific flags, keep last:
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 215753171cef0..6c6b445bfa381 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -360,6 +360,13 @@ typedef unsigned int __bitwise blk_features_t;
+ #define BLK_FEAT_RAID_PARTIAL_STRIPES_EXPENSIVE \
+ 	((__force blk_features_t)(1u << 15))
+ 
++/*
++ * Device writes each atomic write boundary window of a command atomically. A
++ * merged REQ_ATOMIC request is then an atomic carrier command: one atomic write
++ * per bio, not atomic as a whole. Needs a non-zero atomic_write_hw_boundary.
++ */
++#define BLK_FEAT_ATOMIC_WRITE_MULTI	((__force blk_features_t)(1u << 16))
++
+ /*
+  * Flags automatically inherited when stacking limits.
+  */
+
+-- 
+2.56.1
 
 
