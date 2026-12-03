@@ -2,58 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4644606A322
-	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 21:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EF6606A322
+	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 21:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ub3Dbcxb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aiyO6Q9G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jCihpIso;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjpOwi9j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NvP+I0mCWPX+9oSBGdXLhQZrc5c9oPSXnHO0bMxUcAo=; b=ub3Dbcxb76+Pc+UMBYT8POkWul
-	HNE2mNg53wUC3FJHgGPQJ+m7m9pK0zZt2G4p6gox4GOVRAwoRZSFeyPS/ZlvIKwNsf/SfsLWFhWKu
-	yuka+xiVhcMAb5PtZYVAsfw9YLfCB1+ueNU6JFFDVjM+B/YkqN9mQ0tZxgb/dyDmGehNp4wQQUugc
-	jOVmunt9aJTh0J6iyethK6NBLR2blSEMTtVVw0G4ukroUPiRyNFgCaAy7tkCTKnT5EzK3DjiolpLQ
-	1tOiSFaiBL3osLqf+W5oKY9uA+N6/gB3k8hjyXbtP6vjZFOe6kUXMcxZO4BZAQYoNLbunGBwwMb01
-	M+xFcuHA==;
+	bh=3/LLGXj/xVaypXB5W1DgAQ1Al+kAqJmI0Rdm+jCOFVE=; b=jCihpIsosqSmtGUmPVOWyradrs
+	y7wrRx4THT3E2AdLKtn3+kfUr1KTJAlMKNs2uJy/Bh71u3/4HxKvplO3KYWDOfxlqNWoNmrO5RBGj
+	/Z0yVYAmVDo1DPwS/ouaOwsP590eCvx0aFE1Hlg1bqjCV1SczbOhdexFm43p0F0Ccw9UVUk1Rt+Fx
+	bRGUsgeIH81FAzBMpK2qriEE/16MUbEo91pe5upOOSSIz3Fw2lrESuUQtolFZJCQCFeiyJvNRiQrc
+	9ngn585smeOLvmX3e00e4su2Hi4Ojvp1DrXRIVjsrMcWuZlJC5jUnPjkBcjg/v7cebL0M8HJuSJA4
+	+hnmBJbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZELo-0000000G0ra-32WK;
-	Thu, 03 Dec 2026 21:28:24 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZEgF-0000000G2JO-3dbD;
+	Thu, 03 Dec 2026 21:49:33 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZELo-0000000G0rU-083k
+	id 1xZEgD-0000000G2JA-1SrX
 	for linux-nvme@lists.infradead.org;
-	Thu, 03 Dec 2026 21:28:24 +0000
+	Thu, 03 Dec 2026 21:49:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 21E1761EFB;
-	Thu,  3 Dec 2026 21:28:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05371F000CE;
-	Thu,  3 Dec 2026 21:28:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C7B2060CE1;
+	Thu,  3 Dec 2026 21:49:28 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796334568;
+	b=Ap7yVxldDTEy1dTpmXX4XMmdzHAJ9xpQXb98PrPsZB0kYmVdZZ+yVDLH11sP7zr85URj
+	 LHME3OkDPb9OyOxOvrrirymmu61Z6FDpaEGVnsXWzovwPQYbRRERmhPBH65MLt0wd+R7c
+	 Cvf4gzio3/iRQx3RFXKOPNecZA03gY0er5SVg4s+vfgR20RyHLn4EMUtB+Xiba7vZa9eN
+	 xihpklq/snVoTZHsZRRUZJwJDGNabJ0Xw09RsKxRVVnOVJSNdF7sTrRfncKrQmhePO3XJ
+	 yxP0QoXBhYx81ETj1q5uxpmfCiQLJGrrtF3keFGLwVODUnNRjxkUJFma8t2SgDOAsmg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796334568;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3/LLGXj/xVaypXB5W1DgAQ1Al+kAqJmI0Rdm+jCOFVE=;
+	b=ux81Kv0nlU+tHZfhRuD5Ay/HSUdbKr+WLVJcZlOb2Ts/7dPz0snGTF8uICjmb2pXAhOj
+	 xYSIFDvrvOJVLAEm2DJ+GA1UxORawqgSR2xfreQtYuBm4x1T/l/Y9bOG6zfvK+2dssYzz
+	 Xzd2l99ElIUcKOxjtCyjVO1rc8qHJYk0Orrjl+8OgqIZNp+xw1q/suNNvBP4wPiRxZHvo
+	 whqVQksYD4589003Cd/eAfkQZftAjdYBKJUaCoX/9JFmsA28KmbNxNzlWzZtsxSYi8wzM
+	 7DhYW+MpzwD4j5dlIqyk8xD8Pbne5W2UYeoJ62Lj+JNmq2n/zP7kUDsZL0HtQQn57JQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0A2EE1F000C2;
+	Thu,  3 Dec 2026 21:49:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796333302;
-	bh=NvP+I0mCWPX+9oSBGdXLhQZrc5c9oPSXnHO0bMxUcAo=;
-	h=Date:From:To:Cc:Subject;
-	b=aiyO6Q9GSi3dXyIhq2tjoGyE6I1e1VdZd9jrq0vyKInxY68QpWX93PimdTJe3UmD6
-	 QrX+tvCkzjHYiIRKvlEoNbEStcAkF/cgAQMtaDa5u692tlLYa5DB5T9IkVYviS2yOF
-	 1mchncBa7uRENu3YhyTEiFidL5uue5PhfWYsm6r6nQ1Dtw+so6MxbjGTNLWmaU6N84
-	 aH15nWqVZmT5cCc1VH1Z1LEMzbI3zwgxNG6vFbMZp4u10WNHOO/nAQIupUiOP5B97r
-	 S7W3cnGYV32XsD4hfjSYHrDg5xwfNp5HAMK9yUiOIQ9IEc5TIaZjRcyZaTM80qbo4x
-	 cpDXRj99zNxSA==
-Date: Thu, 3 Dec 2026 14:28:21 -0700
-From: Keith Busch <kbusch@kernel.org>
-To: axboe@kernel.dk
-Cc: hch@lst.de, linux-nvme@lists.infradead.org
-Subject: [GIT PULL] nvme fixes for Linux 7.4
-Message-ID: <axHe9XzdY9nOR5ok@kbusch-mbp>
+	s=k20260515; t=1796334568;
+	bh=3/LLGXj/xVaypXB5W1DgAQ1Al+kAqJmI0Rdm+jCOFVE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=EjpOwi9jvPPBq5gkwnt6D8V5eKYN17CtmOnqtb//cpOmrq0w4nArXudDaqIHwzrSh
+	 08kDf5bJsGcUMWGGTguCuiVCIloWdDGpqoeQ7zLG3LYKWTNwWEjxPZ+6XthcrpBrJL
+	 YepiX0RDHn/Gnhv3K05z5fOQEnCsEWTYaxmS57NA3PQCbnzQW112nOVvyfuttKCruV
+	 K+YO5Uva2CKIUaEqCoSbWc4STNOG7BFDlIXardlSA8NrwmC5KsQQXXQ57GiGF8cCDB
+	 359pdzPGetcQq5ulD0dpVINw7aKqNPv/Ip/XeVg75ksTmISi27Aov2mN3zocHjchXN
+	 2yDRgj8VWmEqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8BD774FB22;
+	Thu,  3 Dec 2026 21:49:27 +0000 (UTC)
+From: Daniel Scheller via B4 Relay <devnull+d.scheller.gmx.net@kernel.org>
+Date: Thu, 03 Dec 2026 22:49:10 +0100
+Subject: [PATCH] nvme-pci: add NVME_QUIRK_NO_FUA for Kingston KC3000
+ w/Phison E18 controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-nvme-kc3000-nofua-v1-1-6639a5aadcf1@gmx.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB2YJKDFq5QuYjKx02IsiYog3
+ t1Ul2/x/w6Zk3CGrtoh8SpZplig6grc28aBUXwxaNKN0mQwriPj1xkiwjiFxWLvmlZ5G7x5BCj
+ dL3GQ7Xo+X7fz0n/Yzf8RHMcJjIw6P3UAAAA=
+X-Change-ID: 20261203-nvme-kc3000-nofua-bc671dafd38f
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-nvme@lists.infradead.org, Daniel Scheller <d.scheller@gmx.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796334567; l=3083;
+ i=d.scheller@gmx.net; s=20261129; h=from:subject:message-id;
+ bh=+SGs8eF7ejyTBA2Oa9ziEt3Ud2X3bsUcoH8XLuhqrcQ=;
+ b=EpJsEHNfawm173hxk1xT8ljm5GKk3192zv+BFs4YnZz6a450HLjRzgbud7zSvet5jGuWVPja8
+ jjCJifmVkusC7IPLw/AzOSqtHDEZET40v75SAXtepRdR1CUE3g0r3fz
+X-Developer-Key: i=d.scheller@gmx.net; a=ed25519;
+ pk=2LcH+xQ4VWOYJQT3ZdSU/QHVsQ0fbgmqrzjNQvHryDw=
+X-Endpoint-Received: by B4 Relay for d.scheller@gmx.net/20261129 with
+ auth_id=1685
+X-Original-From: Daniel Scheller <d.scheller@gmx.net>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,149 +109,88 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: d.scheller@gmx.net
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following changes since commit 68099cf27253a8c89d703a282d3d811446d9453b:
+From: Daniel Scheller <d.scheller@gmx.net>
 
-  nvme-fabrics: use kfree_sensitive() for the old DH-HMAC-CHAP secret (2026-11-16 07:42:49 -0800)
+Reports indicate that newer Kingston KC3000 variants using the Phison E18
+controller and firmware EIFK51.2 fail to enter low-power states after FUA
+writes, resulting in increased idle power consumption and temperatures.
 
-are available in the Git repository at:
+Disabling FUA has been reported to work around this issue.
 
-  git://git.infradead.org/nvme.git tags/nvme-7.4-2026-12-03
+Apply the existing NVME_QUIRK_NO_FUA quirk for these devices.
 
-for you to fetch changes up to d647c9807cc0b0d3ae6fc4258ee473bb326603a7:
+Also, add a note to the NVME_QUIRK_NO_FUA definition that FUA may also
+cause other issues besides high latency.
 
-  nvme-hwmon: clamp threshold input before Kelvin conversion (2026-12-03 13:22:02 -0800)
+Link: https://bugs.launchpad.net/ubuntu/+source/nvme-cli/+bug/2064042
+Link: https://unix.stackexchange.com/questions/793790/how-do-i-debug-nvme-ssd-heating-while-idle-when-booting-from-it
+Signed-off-by: Daniel Scheller <d.scheller@gmx.net>
+---
+I personally have three such NVMe drives in use (two 2TB variants running
+in a homelab server, one 1TB variant on a Raspberry Pi 5). All three have
+firmware EIFK51.2 installed, and all exhibited the same overheating
+behavior without NO_FUA:
 
-----------------------------------------------------------------
-nvme fixes for Linux 7.4
+* After the initial drive initialization and completion of those initial
+  write workloads, temperatures remained at 70 degrees Celsius or higher
+  even while the drives were idle.
+* After applying the NVME_QUIRK_NO_FUA quirk to the KC3000 PCI ID, idle
+  temperatures settled at around 30-33 degrees Celsius.
+* Temperatures increase normally on disk load but return to normal idle
+  levels afterwards.
+---
+ drivers/nvme/host/nvme.h | 5 +++--
+ drivers/nvme/host/pci.c  | 3 ++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
- - PCIe quirks for Micron 2100AI/AT and UMIS AM6B0
- - Fix PCIe resume when MMIO is slow to come back
- - Fix a missed doorbell write after passthrough requests
- - Validate dma-buf size and scatterlist bounds
- - Fix nvme-tcp socket use-after-release in polling, R2T length
-   overflow, and target connect header digest handling
- - Fibre Channel host, target and fcloop fixes for reconnect, teardown
-   and error paths
- - Multipath fixes for ANA timer teardown, delayed removal and path
-   activation latency
- - Bound fabrics timeout options against overflow
- - Serialize DH-HMAC-CHAP secret updates and validate DH value lengths
- - Reservation report fixes for retry bounds, report tail data and
-   legacy fallback
- - Target fixes for zone append size, passthrough LBA formats, CRTO,
-   configfs and debugfs output
- - Limit Write Zeroes to 65536 logical blocks
- - Reject a controller type change on reinitialization
- - Misc fixes for tracing, hwmon thresholds and string handling
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 2543e52d6358..6843d033e3bd 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -194,8 +194,9 @@ enum nvme_quirks {
+ 	NVME_QUIRK_ADMIN_PAGE_ALIGN		= (1 << 23),
+ 
+ 	/*
+-	 * The device is extremely slow on FUA writes but fast on Flush;
+-	 * do not advertise FUA so the block layer emulates it.
++	 * The device is extremely slow on FUA writes but fast on Flush, or
++	 * causes other unwanted behavior; do not advertise FUA so the block
++	 * layer emulates it.
+ 	 */
+ 	NVME_QUIRK_NO_FUA			= (1 << 24),
+ };
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index 076603df01ab..951f65afd3fe 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -4449,7 +4449,8 @@ static const struct pci_device_id nvme_id_table[] = {
+ 	{ PCI_DEVICE(0x2646, 0x2263),   /* KINGSTON A2000 NVMe SSD  */
+ 		.driver_data = NVME_QUIRK_NO_DEEPEST_PS, },
+ 	{ PCI_DEVICE(0x2646, 0x5013),   /* Kingston KC3000, Kingston FURY Renegade */
+-		.driver_data = NVME_QUIRK_NO_SECONDARY_TEMP_THRESH, },
++		.driver_data = NVME_QUIRK_NO_SECONDARY_TEMP_THRESH |
++				NVME_QUIRK_NO_FUA, },
+ 	{ PCI_DEVICE(0x2646, 0x5018),   /* KINGSTON OM8SFP4xxxxP OS21012 NVMe SSD */
+ 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
+ 	{ PCI_DEVICE(0x2646, 0x5016),   /* KINGSTON OM3PGP4xxxxP OS21011 NVMe SSD */
 
-----------------------------------------------------------------
-Andrew Stellman (3):
-      nvme-auth: validate DH value length when reusing a group
-      nvme-fc: initialize result on transport failure
-      nvme-hwmon: clamp threshold input before Kelvin conversion
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-nvme-kc3000-nofua-bc671dafd38f
 
-Ankit Gupta (1):
-      nvme: limit Write Zeroes to 65536 logical blocks
+Best regards,
+--  
+Daniel Scheller <d.scheller@gmx.net>
 
-Artem Novak (1):
-      nvme-pci: add missing newline to pci-dmabuf.h
-
-Bean Huo (1):
-      nvme-pci: add NVME_QUIRK_APST_BUF_512 for Micron 2100AI/AT
-
-Bilal Hashim (1):
-      nvme-pci: validate dmabuf size and sg_table bounds in nvme_dma_buf_io_map()
-
-Bin Luo (1):
-      nvmet-fc: put queue ref after FCP IOD cleanup
-
-Guixin Liu (11):
-      nvmet-fc: skip hostport handling when the LLDD provides no hosthandle
-      nvme-fc: fix use-after-free in nvme_fc_match_disconn_ls()
-      nvme-multipath: delete the ANATT timer after draining ana_work
-      nvmet: zero the reservation report tail beyond NUMD
-      nvmet: bound zone append to BIO_MAX_VECS segments
-      nvme: guard nvme_strlen() against all-space strings
-      nvme: trace the Set Features Save bit from the right position
-      nvmet-fc: clear the DMA address of the fod that failed mapping
-      nvme-fcloop: initialize port structures before publishing them
-      nvme: mask the status before checking for Host Identifier Inconsistent
-      nvmet: read CRTO from the capability register
-
-Hou Tao (1):
-      nvme-pci: handle the missed doorbell write due to passthrough req
-
-Lin Tzu Yang (2):
-      nvmet: fix one-byte overflow in configfs string show callbacks
-      nvmet: use scnprintf() in the passthru device_path show
-
-Luke Macken (1):
-      nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for UMIS AM6B0
-
-Martin George (4):
-      nvme-sysfs: serialize DH-HMAC-CHAP secret updates
-      nvme-fabrics: bound reconnect_delay to avoid overflow
-      nvme-fabrics: bound keep_alive_tmo to avoid overflow
-      nvme-fabrics: bound fast_io_fail_tmo to avoid overflow
-
-Moritz Hiller (1):
-      nvme-pci: wait for MMIO to come back after resume from suspend
-
-Qiliang Yuan (3):
-      nvme-multipath: keep a large delayed_removal_secs from wrapping around
-      nvme-multipath: apply delayed_removal_secs changes to a pending removal
-      nvme-multipath: don't wait for a grace period in nvme_mpath_set_live()
-
-Seiji Nishikawa (1):
-      nvme-tcp: fix use of a released socket in nvme_tcp_poll()
-
-Shao Mingyin (4):
-      nvme-fc: initialize I/O queues added during reconnect
-      nvmet: fix the CSTS state iteration in debugfs
-      nvmet: validate the LBA format count of a passthrough namespace
-      nvme: bound the reservation report retry loop
-
-Weiming Shi (1):
-      nvmet-tcp: reserve connect header digest and align PDUs
-
-Yehyeong Lee (1):
-      nvme: reject a controller type change on reinitialization
-
-Zhenwen Liang (1):
-      nvme-tcp: avoid overflow in the R2T length check
-
- drivers/nvme/host/auth.c          | 13 ++++++++++
- drivers/nvme/host/core.c          | 46 +++++++++++++++++++++++++++++----
- drivers/nvme/host/fabrics.c       | 10 +++++---
- drivers/nvme/host/fc.c            | 28 ++++++++++++---------
- drivers/nvme/host/hwmon.c         |  2 ++
- drivers/nvme/host/multipath.c     | 40 ++++++++++++++++++++++++++---
- drivers/nvme/host/nvme.h          | 10 +++++++-
- drivers/nvme/host/pci-dmabuf.c    | 16 ++++++++++--
- drivers/nvme/host/pci-dmabuf.h    |  2 +-
- drivers/nvme/host/pci.c           | 53 +++++++++++++++++++++++++++++++++++----
- drivers/nvme/host/pr.c            |  6 +++--
- drivers/nvme/host/sysfs.c         | 38 +++++++++++++++++++++-------
- drivers/nvme/host/tcp.c           | 24 ++++++++++++++----
- drivers/nvme/host/trace.c         |  2 +-
- drivers/nvme/target/configfs.c    | 13 +++++-----
- drivers/nvme/target/debugfs.c     |  9 ++++---
- drivers/nvme/target/fabrics-cmd.c |  2 +-
- drivers/nvme/target/fc.c          | 23 ++++++++++-------
- drivers/nvme/target/fcloop.c      | 28 +++++++++++++--------
- drivers/nvme/target/passthru.c    |  5 ++++
- drivers/nvme/target/pr.c          |  3 +++
- drivers/nvme/target/tcp.c         | 15 +++++++----
- drivers/nvme/target/zns.c         | 13 +++++++++-
- 23 files changed, 316 insertions(+), 85 deletions(-)
 
 
