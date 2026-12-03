@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70516606A322
-	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 17:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EA4606A32D
+	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 17:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MiBQ/U9u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ph+C5L2l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -13,74 +13,75 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DQ7AHwZ7ofBIFr40kk4gmsE621wch5CLl4e7aPh77lo=; b=MiBQ/U9u5WU/Ac3E1zPTc5QiF9
-	lqWTWE7bDM7pYHZj9pqlr3wf9YQdZ+Tw65Em2y+W+gmGqMQRy6rewXHdJEcu8kx5eY2XZMDwpLLOD
-	z5Q9SSJcLHRiX2lTjFbn2r9jbiEWMWVgXndJaFc40H4iHtwOVLB2OX/wpxveQTUiewsctqpMiALcS
-	B9IqlipKJJlWvQ0/xGJzbjsK+9Oh6D7cnWSZgjlFS/5UVqMT7MBscdjmfBeHpkracwk7jo/45omNZ
-	AX2iLIuOA7SGg45myDNzhdsQhmSkYiydbaGhs/Y2BC11c7OCoo+NQ0mbebZtsIsGo1UoNP0RykBmj
-	/62KKPuA==;
+	bh=UiAY1AsW16kxfe0HB/NNPItmFNt8ZKPS/MIOq0kxkfA=; b=Ph+C5L2lEv8pgyB2JYdV/q78L6
+	blN9qeyRkBMTidZkEIlPZp+i+Lycwgz9AVWR9XLnaXSIg7TB82DeRfI9I5yuc8ihyLKWLIcXaZEM6
+	3OLIBlrcDRFzHzoqKwJvWQQ1fJ6fnps6ACAtiNrAEGgfZ21qT3aKlvjJCmetm/eYO+OkFgvVFMA4x
+	BMx8Dd6CNs6+GnyvMDeC/a97zi7H3Sx2tcxqmE7zUcSkESCMEo4Tg6UZz0PDE+0qesDGMXjZ1Je6X
+	BBhNxInATe2DyUv0oGPyGh08jdme1A03nOBJINRuGzSr5/0wxu+b0foQhx4eBwtZZqzRXQ3yKNsBN
+	piiJTBMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAw9-0000000FUiR-0qnR;
-	Thu, 03 Dec 2026 17:49:41 +0000
-Received: from mail-vk1-f174.google.com ([209.85.221.174])
+	id 1xZAw8-0000000FUi1-0CHm;
+	Thu, 03 Dec 2026 17:49:40 +0000
+Received: from mail-ua1-f54.google.com ([209.85.222.54])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAw2-0000000FUgZ-1MHt
+	id 1xZAw5-0000000FUh6-0tK0
 	for linux-nvme@lists.infradead.org;
 	Thu, 03 Dec 2026 17:49:39 +0000
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5ee2ad94713so8958227e0c.0
-        for <linux-nvme@lists.infradead.org>; Thu, 03 Dec 2026 09:49:33 -0800 (PST)
+Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-9906870a9baso6982806241.0
+        for <linux-nvme@lists.infradead.org>; Thu, 03 Dec 2026 09:49:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320173; x=1796924973;
+        d=1e100.net; s=20260707; t=1796320176; x=1796924976;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DQ7AHwZ7ofBIFr40kk4gmsE621wch5CLl4e7aPh77lo=;
-        b=TCx62Ez6aw6BvbdJrywd+hTZ2ot1PqcWbEncLIdGKN08OTALwi5vvFmLnpbF9HwFbf
-         EdBx16eRsGODEAPQjBZDDDk1ri5qEBuUDotjoZ3mKixgrPDDL/2NST0t7VkkSJYkipqx
-         ukyVhk2SKt59uX3XZ0B3ascc82r8Ft5Koir8q5gMq51LagmBCvXVyQNnlrfJBRPffXkl
-         1WoVl9dxnw+Agq+nw4/v0Fe+VMPzasP+7+BihAQagyioSZ+Uf57fe50/2ppUxLXzQItQ
-         i3BeEkRqJdELXsqTfLI3NRttUKNQp4E+jjTu9EATdOq64ebs+Q1QsbHvA7TmgORlobwu
-         Y2lA==
-X-Forwarded-Encrypted: i=1; AL+hErFFU6l83CoO6diEObAUxMwEAPNvGR3sd2jAs97mx3XdE/TZiH5tCRUXYam6lYRv7gVlY0OD3cVT1cg0@lists.infradead.org
-X-Gm-Message-State: APuU4Z/7L1Ro9Nmny3mQEehJGM/m6PA2sBXpg0BZ5acbUrDX9HaKs7nE
-	Aq3kVy5m5PCPYmzH+39B6yXHGSV2QmupftzbjQgdJcjMhxK18A0UQhCMrZPtSH8Ow3g=
-X-Gm-Gg: AZFdTZfn+mryMaDbVkenQJFv+zCD8lbrxCcEC8oommCxGaK0yR1d0Z/zqQuuX5MZarZ
-	66HdEKEy532Q+XHm3vYkucH626UYf0JeN1uHejN6URVOKoS5W2wTmc+grTR5bTNDHooN50WLoAK
-	ku3pjiMM5jdxy+q0YUizewpEQZsx+40cONF0k3J7K14Kr6JyRlBz9jlQqlezLzRZkeJII5cCxFK
-	I1MWkGku5eWP1tiyUES8cpK/WIc7XMd34LnkCxcCH9O/KspLIlwYwzw9JltMXlWjg6kC7OzIIGj
-	zmU6Pm+6HHK1Z4ETmf3qz+LSxLeEo1FUOvhReNYoYr+9acPA7ABoK4uthzFnVOD1Vyyb77c2jIo
-	jQZHN6JFRJtLHUwiIf8QG38ZW9nGkBjgaofeGBWT4dRyDIX2cuWjn/pVqR8a7VGIa5hocwckWFT
-	jeEnWabDu6xcq6guW+zmErBYiMDIRdLKQDEFsBCIbxDqF7MBXiutUTI3X1SPYz/0KCOdiljvvUD
-	ZoqJ4Ih3QttgfJ4WtpnFG0H0yBFK2k6ltH0Z7cZdPTN8CPDCfhbTd8bFcL0LK9nEZPQeAg3Gq/W
-	2gRC4+rwUwUVJoRs12BkrNWZ9zLQgZhS/J66BR83H7h8TTQ46V9gmlga3YAcolHh4MZjnWFy1ZV
-	9Cn/ege0R
-X-Received: by 2002:a05:6122:2224:b0:5ea:d03c:f0cb with SMTP id 71dfb90a1353d-5ee8ad120d0mr30964252e0c.0.1796320172950;
-        Thu, 03 Dec 2026 09:49:32 -0800 (PST)
+        bh=UiAY1AsW16kxfe0HB/NNPItmFNt8ZKPS/MIOq0kxkfA=;
+        b=BmbOlQxYK4vi01nsWEmE0hrtVGoMJU40bRdyjBIzbdPMuCl2TtB4PLoDJC6ZjRVkAe
+         zfLiOlhV+u6tC1rMEQqzrQtYRc00VKXuC2ju9tbfyfiJu/ASwuGd4OE9E6SkjUP5m61r
+         swUJ3dyDkMeeh6x8U4x4Q9K91FfLxqGCZfNmOAQnKmV961neAseFo5uWhLDP9UUuVFP/
+         8mJx9ElAHTb22IkVGMn+ZGEw27RdiAnMPYaEPB2MZNkaVaS+28gFnP1HalxDCQBhBKwR
+         GwDKdiDjF8VKPok/gqpdsCQEdDSUPQnC9hRfHGR08jzDlTcGxSxGe34jiwtefKH59kUH
+         w6lg==
+X-Forwarded-Encrypted: i=1; AL+hErEEMEvAi2aw1OIsvHAS+RooQJfR7HHLnegZcQH2DCo23Xt/p877trVexwwoZp45qV7WcNG+WmgQBtFD@lists.infradead.org
+X-Gm-Message-State: APuU4Z/ZC7v2OgsmyWQ4z7WfxPGSd8ihCPAMLn9foyDAlZKuxYV+lM1V
+	9IEzVLODS0WuMzwY0PyjmhjCo0VqcEqPYpG0OKRCq4zPaimVW1Z0BBAGjYy+GK5AJJ0=
+X-Gm-Gg: AZFdTZdvXiNNXJ7Wn1uVctPQHx6gyzWCgfDTNN+3wufhvSI0tvx/9jJDmEv04LvcFTz
+	hPDaRgJuVqnSdqu45ve2ja0N/0SPib8cuhZpxOz/oCLpVW87J34EV/rGwqxgskwwPEg7yRSltkV
+	DYivvRdBz3gRrgYNHM7kD4NoGzaqLioQQInlpG23ecsmTHMSMF5Ze+ZYu0eaz+uia1yYUCW8Sgh
+	x9XF2wKmHT4OjEednzAKR924H43eo9un4KVBxTsreudoaxbjr8xBa1I6J7qpaigo/6BeIGdt/FO
+	Lpx5/RRXr7bC4HrGuC6/esDhVDwj0OSoKQIx+R3xlvYr71hdwGdM2OLJ1qtsiQYwHRwAxU7vSGz
+	m34FBzgkEcCaVunXxJLzC6Rs/MWETAJvsaJij6LNM+FM0Xr3GVq378NGtq0Huz/CpBnRX2U+rjw
+	GY+/6taB4a3D8NxvU6csBvVolLuB/BYFR7peq5siNGMeRkQcYCbGspnuIBW8RPwUUAaz/ZN0izj
+	6kXcZ9o+S9QViBrM/DsOYByIbdRWfYNFwbYviW/izI3E+pCoj4qzsrUBPubzVKFfvB1GvufsyXZ
+	xjeKSMM4dt1wQHbMP6ZXvf/QD8Tyfb199TJZLR0J8ngxFqoURlSDn3dQ4Iew6eykeR1fg+OqClI
+	0QZV/l1mw
+X-Received: by 2002:a05:6102:448b:b0:7c1:7ca9:94bf with SMTP id ada2fe7eead31-7d739462bc5mr33336583137.19.1796320175923;
+        Thu, 03 Dec 2026 09:49:35 -0800 (PST)
 Received: from [190.160.10.70] (ip-59-153-47-212.alfanet.net.ec. [59.153.47.212])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5eff2c9b4c5sm10430879e0c.10.2026.12.03.09.49.31
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e033aafsm43828106241.7.2026.12.03.09.49.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:49:32 -0800 (PST)
+        Thu, 03 Dec 2026 09:49:35 -0800 (PST)
 From: Ing. Alfonso Kuen Arroyo <gerencia@idkmanager.com>
 To: Kenta Akagi <kenta.akagi@linecorp.com>
 Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
  Chaitanya Kulkarni <kch@nvidia.com>, Ibrahim Hashimov <security@auditcode.ai>,
  Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
  linux-kernel@vger.kernel.org, mlombard@arkamax.eu,
- Kenta Akagi <kenta.akagi@linecorp.com>
-Subject: Re: [PATCH 1/2] nvmet-tcp: match the MAXH2CDATA comment to its byte value
-Date: Thu, 03 Dec 2026 12:49:30 -0500
-Message-ID: <179632017073.66064.10837154566890371388@idkmanager.com>
-In-Reply-To: <CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com>
-References: <CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com>
+ Kenta Akagi <kenta.akagi@linecorp.com>, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
+Date: Thu, 03 Dec 2026 12:49:34 -0500
+Message-ID: <179632017423.66064.3687495030163187024@idkmanager.com>
+In-Reply-To: <CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com>
+References: CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com
+ <CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_094934_383479_FAB056ED 
-X-CRM114-Status: UNSURE (   6.83  )
+X-CRM114-CacheID: sfid-20261203_094937_411431_F60C2B0A 
+X-CRM114-Status: UNSURE (   8.38  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -101,8 +102,18 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, Dec 03, 2026, Kenta Akagi wrote:
-> NVMET_TCP_MAXH2CDATA is 0x400000, or 4 MiB. Update its comment to match
-> the existing value. The constant and its users are unchanged.
+> Provide an nvmet-tcp get_mdts callback returning NVMET_TCP_MAX_MDTS,
+> set to 10. With the current CAP.MPSMIN of zero, this advertises 4 MiB.
+
+Thanks for sending this.
+
+One thing for the stable backport: 2/2 is Cc stable but 1/2 is not,
+and the hunk here uses the comment line changed by 1/2 as context
+("4 MiB arbitrary limit"). Applied alone to a stable tree it will not
+apply cleanly. Either Cc stable on 1/2 as well, or swap the order so
+the fix comes first and the comment cleanup follows.
+
+With that sorted:
 
 Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
 
