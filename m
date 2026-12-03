@@ -2,88 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EA4606A32D
-	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 17:49:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FB6606A693
+	for <linux-nvme@archiver.kernel.org>; Thu,  3 Dec 2026 18:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ph+C5L2l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zHfz2tC0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeBaKaVT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UiAY1AsW16kxfe0HB/NNPItmFNt8ZKPS/MIOq0kxkfA=; b=Ph+C5L2lEv8pgyB2JYdV/q78L6
-	blN9qeyRkBMTidZkEIlPZp+i+Lycwgz9AVWR9XLnaXSIg7TB82DeRfI9I5yuc8ihyLKWLIcXaZEM6
-	3OLIBlrcDRFzHzoqKwJvWQQ1fJ6fnps6ACAtiNrAEGgfZ21qT3aKlvjJCmetm/eYO+OkFgvVFMA4x
-	BMx8Dd6CNs6+GnyvMDeC/a97zi7H3Sx2tcxqmE7zUcSkESCMEo4Tg6UZz0PDE+0qesDGMXjZ1Je6X
-	BBhNxInATe2DyUv0oGPyGh08jdme1A03nOBJINRuGzSr5/0wxu+b0foQhx4eBwtZZqzRXQ3yKNsBN
-	piiJTBMA==;
+	bh=QW4oSw5koudLPNkTxIny55ZBHNkqCjPvlG2jszAm/To=; b=zHfz2tC01VNg0lHQs0ydeaV7pO
+	nUdUG8ICEHIpCSLGiSMhLowjf2wuN/Jgj0XW2By0l5Ii5P8AESvV2D+4IeVkVL7rsnNhAs+XuV+wI
+	qB+ynmy1iUJGHws5BcGwGXTtKV6VWD2aJK+6o8ldvSIgjP7oG6dLbS1htk23HueZTHOC8mB/5CeO0
+	2673Q/7FWkNr1ZeBAkY4hiX92PnjS+GmVlcMot4tJj1l+a+1VCfzqkUFZ7/xXInbKaaV13mOzJTz9
+	DDv3hw2KcnOUUqTAF15hstt0518Ih1Jb540WG3oSaMi87823mP1POORCW3DcdjmDkbexM/apiBCph
+	+cNxZIWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAw8-0000000FUi1-0CHm;
-	Thu, 03 Dec 2026 17:49:40 +0000
-Received: from mail-ua1-f54.google.com ([209.85.222.54])
+	id 1xZC0H-0000000FfPo-3htl;
+	Thu, 03 Dec 2026 18:58:01 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAw5-0000000FUh6-0tK0
+	id 1xZC0F-0000000FfOg-3dO4
 	for linux-nvme@lists.infradead.org;
-	Thu, 03 Dec 2026 17:49:39 +0000
-Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-9906870a9baso6982806241.0
-        for <linux-nvme@lists.infradead.org>; Thu, 03 Dec 2026 09:49:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320176; x=1796924976;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UiAY1AsW16kxfe0HB/NNPItmFNt8ZKPS/MIOq0kxkfA=;
-        b=BmbOlQxYK4vi01nsWEmE0hrtVGoMJU40bRdyjBIzbdPMuCl2TtB4PLoDJC6ZjRVkAe
-         zfLiOlhV+u6tC1rMEQqzrQtYRc00VKXuC2ju9tbfyfiJu/ASwuGd4OE9E6SkjUP5m61r
-         swUJ3dyDkMeeh6x8U4x4Q9K91FfLxqGCZfNmOAQnKmV961neAseFo5uWhLDP9UUuVFP/
-         8mJx9ElAHTb22IkVGMn+ZGEw27RdiAnMPYaEPB2MZNkaVaS+28gFnP1HalxDCQBhBKwR
-         GwDKdiDjF8VKPok/gqpdsCQEdDSUPQnC9hRfHGR08jzDlTcGxSxGe34jiwtefKH59kUH
-         w6lg==
-X-Forwarded-Encrypted: i=1; AL+hErEEMEvAi2aw1OIsvHAS+RooQJfR7HHLnegZcQH2DCo23Xt/p877trVexwwoZp45qV7WcNG+WmgQBtFD@lists.infradead.org
-X-Gm-Message-State: APuU4Z/ZC7v2OgsmyWQ4z7WfxPGSd8ihCPAMLn9foyDAlZKuxYV+lM1V
-	9IEzVLODS0WuMzwY0PyjmhjCo0VqcEqPYpG0OKRCq4zPaimVW1Z0BBAGjYy+GK5AJJ0=
-X-Gm-Gg: AZFdTZdvXiNNXJ7Wn1uVctPQHx6gyzWCgfDTNN+3wufhvSI0tvx/9jJDmEv04LvcFTz
-	hPDaRgJuVqnSdqu45ve2ja0N/0SPib8cuhZpxOz/oCLpVW87J34EV/rGwqxgskwwPEg7yRSltkV
-	DYivvRdBz3gRrgYNHM7kD4NoGzaqLioQQInlpG23ecsmTHMSMF5Ze+ZYu0eaz+uia1yYUCW8Sgh
-	x9XF2wKmHT4OjEednzAKR924H43eo9un4KVBxTsreudoaxbjr8xBa1I6J7qpaigo/6BeIGdt/FO
-	Lpx5/RRXr7bC4HrGuC6/esDhVDwj0OSoKQIx+R3xlvYr71hdwGdM2OLJ1qtsiQYwHRwAxU7vSGz
-	m34FBzgkEcCaVunXxJLzC6Rs/MWETAJvsaJij6LNM+FM0Xr3GVq378NGtq0Huz/CpBnRX2U+rjw
-	GY+/6taB4a3D8NxvU6csBvVolLuB/BYFR7peq5siNGMeRkQcYCbGspnuIBW8RPwUUAaz/ZN0izj
-	6kXcZ9o+S9QViBrM/DsOYByIbdRWfYNFwbYviW/izI3E+pCoj4qzsrUBPubzVKFfvB1GvufsyXZ
-	xjeKSMM4dt1wQHbMP6ZXvf/QD8Tyfb199TJZLR0J8ngxFqoURlSDn3dQ4Iew6eykeR1fg+OqClI
-	0QZV/l1mw
-X-Received: by 2002:a05:6102:448b:b0:7c1:7ca9:94bf with SMTP id ada2fe7eead31-7d739462bc5mr33336583137.19.1796320175923;
-        Thu, 03 Dec 2026 09:49:35 -0800 (PST)
-Received: from [190.160.10.70] (ip-59-153-47-212.alfanet.net.ec. [59.153.47.212])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e033aafsm43828106241.7.2026.12.03.09.49.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:49:35 -0800 (PST)
-From: Ing. Alfonso Kuen Arroyo <gerencia@idkmanager.com>
-To: Kenta Akagi <kenta.akagi@linecorp.com>
-Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Ibrahim Hashimov <security@auditcode.ai>,
- Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
- linux-kernel@vger.kernel.org, mlombard@arkamax.eu,
- Kenta Akagi <kenta.akagi@linecorp.com>, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
-Date: Thu, 03 Dec 2026 12:49:34 -0500
-Message-ID: <179632017423.66064.3687495030163187024@idkmanager.com>
-In-Reply-To: <CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com>
-References: CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com
- <CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	Thu, 03 Dec 2026 18:57:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E369B60E2B;
+	Thu,  3 Dec 2026 18:57:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD681F00898;
+	Thu,  3 Dec 2026 18:57:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796324278;
+	bh=QW4oSw5koudLPNkTxIny55ZBHNkqCjPvlG2jszAm/To=;
+	h=From:Subject:Date:To:Cc;
+	b=LeBaKaVT1wzoTuG4gpeSYJJcz752qXesJ1eULFjScaTOGhOf0R+dwKBDtlXJltPDd
+	 7I5rHxEapMNCH20qManxzOYBxRLCqIxw7f3kDrm0xbXUs6bt7FR0y8yhQpLiP4PdaO
+	 MnjLvvX3oWZEMEHQjzkrb69CsH8ND61LN9FJOjrL+XuZoDsgwgGBPT19DinwANLIIC
+	 TFwqG/366x/P9OPSXCykGgSyJWeOiJrGmXICMHEUUCf3lNdqFosPhjt7dfLJwuftx4
+	 NGQQuwwdWjF1uDdgUfPWMoGYCMhaFcK3jQ5unZtI0E7PTgst7S9OrjTyNE+Ru0Tf5S
+	 2m4qdakFK35eg==
+From: Daniel Gomez <da.gomez@kernel.org>
+Subject: [PATCH 0/2] Support for Multiple Atomicity Mode
+Date: Thu, 03 Dec 2026 19:56:19 +0100
+Message-Id: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_094937_411431_F60C2B0A 
-X-CRM114-Status: UNSURE (   8.38  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbU1bjIgr72FY0OkANWkhHWg0h
+ LtLcevyJe+/vwJTdMRwL1aIlBy7MeygTgXg0IaehLM7g5b6Kmtdi5A8Cd96Iauy02RVaSzCrk+
+ ROvc+Us/mx7yYF+Gc99kYHM9j/BxfSWXvTzYpIcXlZtFQVSMhPbj1vIT+jKOHZtu2L/JANXm0A
+ AAA
+X-Change-ID: 20260929-nvme-mam-073f2ed13bdc
+To: Jens Axboe <axboe@kernel.dk>, Keith Busch <kbusch@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-nvme@lists.infradead.org, Andres Freund <andres@anarazel.de>, 
+ Pankaj Raghav <pankaj.raghav@linux.dev>, 
+ Arthur Simchaev <arthur.simchaev@sandisk.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, GOST <gost.dev@samsung.com>, 
+ Daniel Gomez <da.gomez@samsung.com>
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796324276; l=5415;
+ i=da.gomez@samsung.com; s=20240621; h=from:subject:message-id;
+ bh=9XFTbrh3RBCKfjx5LAnqLKo9zvd1UMG3mWWDHHk72tI=;
+ b=fFOfG8Cbp0nq594Zoel/fIuOEgalqnJBnMc4ktlnTKPyDdcM5cO+E6a0dNTm5HXFoHOTooXkn
+ Xo1pb6g/ztuCO+nWpUX05Fcl8H09ocO0fSOTGLXVdBFtzVNtBFDeDIq
+X-Developer-Key: i=da.gomez@samsung.com; a=ed25519;
+ pk=BqYk31UHkmv0WZShES6pIZcdmPPGay5LbzifAdZ2Ia4=
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,26 +83,139 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026, Kenta Akagi wrote:
-> Provide an nvmet-tcp get_mdts callback returning NVMET_TCP_MAX_MDTS,
-> set to 10. With the current CAP.MPSMIN of zero, this advertises 4 MiB.
+NVMe has 2 atomic modes: Single Atomicity Mode (SAM) and Multiple
+Atomicity Mode (MAM). In SAM mode, as per spec, commands that cross
+the atomic boundaries may or may not be guaranteed to be atomic. In MAM
+mode, commands that cross the atomic boundaries will be guaranteed to
+be atomic at the LBA subrange atomic boundaries, resulting in multiple
+atomic operations.
 
-Thanks for sending this.
+This series adds a new block layer feature BLK_FEAT_ATOMIC_WRITE_MULTI
+that gets enabled when an NVMe controller exposes MAM guarantees. In
+this case, and when the block IO requests are SAM compliant, allow
+the block layer to merge atomic command requests that are contiguous
+in the LBA ranges, leveraging block plug-merge infra, and effectively
+increasing the size of the command up to the maximum hardware
+capabilities. The merged command is not atomic as a whole, so it becomes
+a carrier of multiple atomic commands. This is possible because the
+RWF_ATOMIC that the user has requested is honored at the LBA subrange
+later at the controller side when the carrier command is split at the
+atomic boundaries.
 
-One thing for the stable backport: 2/2 is Cc stable but 1/2 is not,
-and the hunk here uses the comment line changed by 1/2 as context
-("4 MiB arbitrary limit"). Applied alone to a stable tree it will not
-apply cleanly. Either Cc stable on 1/2 as well, or swap the order so
-the fix comes first and the comment cleanup follows.
+MAM QEMU NVMe series [1] covers emulation functionality for testing.
 
-With that sorted:
+How to expose MAM to users is left as follow-up. Early suggestions can
+be found in the RFC [2].
 
-Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
+I've also tested on hardware with MAM support, with fio sequential
+atomic writes of 16 KiB through io_uring:
+
+fio --name=atomic-write-max --filename=/dev/nvme0n1 \
+  --rw=write --bs=16k \
+  --ioengine=io_uring \
+  --iodepth=$((16 * D)) --iodepth_batch_submit=16 \
+  --iodepth_batch_complete_min=16 \
+  --atomic=1 --direct=1 \
+  --time_based --ramp_time=10 --runtime=120 \
+  --numjobs=N
+
+* Merged atomics have now parity with plain writes: throughput, latency
+and command count.
+* Fewer commands for the same amount of data. E.g. 16x with 256 KiB
+commands.
+* +1.6% throughput when the link is not saturated (1 job, 2 CPUs).
+* Up to +0.6% throughput when the link is saturated (48 jobs).
+* p99 latency at least 2.3x lower at queue depth 4 and up.
+* 36% less CPU time at queue depth 16, mostly from interrupt handling.
+* No change for plain writes, or for atomic writes that do not merge.
+
+Command line logs covering functionality with nvme-cli, fio and
+blktrace:
+
+nvme id-ns -H /dev/nvme0n1
+NVME Identify Namespace 1:
+{..}
+nsfeat  : 0x76
+  [7:7] : 0     NPRG, NPRA and NORS are Not Supported
+  [6:6] : 0x1   Multiple Atomicity Mode applies to write operations
+  [5:4] : 0x3   NPWG, NPWA, NPDG, NPDGL, NPDA, and NOWS are Supported
+{..}
+
+Sequential atomic write workflows can benefit from the block layer
+plug-merge as the following fio atomic write workload:
+
+fio --name=atomic-merge --filename=/dev/nvme0n1 \
+  --rw=write --bs=16k --size=64k \
+  --ioengine=io_uring \
+  --iodepth=4 --iodepth_batch_submit=4 \
+  --atomic=1 --direct=1
+
+The output below from btrace confirms the merging results into one
+single command:
+
+btrace /dev/nvme0n1
+259,2    3        1     0.000000000  2725  Q  WS 0 + 32 [fio]
+259,2    3        2     0.000003450  2725  G  WS 0 + 32 [fio]
+259,2    3        3     0.000004250  2725  P   N [fio]
+259,2    3        4     0.000005440  2725  Q  WS 32 + 32 [fio]
+259,2    3        5     0.000006400  2725  M  WS 32 + 32 [fio]
+259,2    3        6     0.000007360  2725  Q  WS 64 + 32 [fio]
+259,2    3        7     0.000007490  2725  M  WS 64 + 32 [fio]
+259,2    3        8     0.000008340  2725  Q  WS 96 + 32 [fio]
+259,2    3        9     0.000008460  2725  M  WS 96 + 32 [fio]
+259,2    3       10     0.000009270  2725  U   N [fio] 1
+259,2    3       11     0.000013460  2725  D  WS 0 + 128 [fio]
+259,2    3       12     0.000239642     0  C  WS 0 + 128 [0]
+
+Also tested with QEMU [1], with and without multipath. Under multipath,
+the four writes of the fio atomic-merge job above reach one path as a
+single command, as on a single-path namespace:
+
+  /sys/block/nvme2c2n1/stat writes=1 merges=3
+
+Link: https://lore.kernel.org/all/20260825-nvme-mam-v1-0-afc38ac713ef@samsung.com/ [1]
+
+Signed-off-by: Daniel Gomez <da.gomez@samsung.com>
+---
+Changes in v1:
+- Drop RFC and update cover letter as well as commit messages.
+- block: say what REQ_ATOMIC means on a merged request (Arthur).
+- block: add queue/atomic_write_multi (Arthur).
+- nvme: set the flag on the multipath head.
+- nvme: validate each bio of a merged request (Arthur).
+- nvme: require NABSN, NAWUN, NABSPF and NAWUPF alike (Arthur).
+- nvme: warn for each namespace, with the four values (Arthur).
+- Link to RFC: https://patch.msgid.link/20260929-nvme-mam-v1-0-48dcbe79cece@samsung.com [2]
+
+---
+Daniel Gomez (2):
+      block: add BLK_FEAT_ATOMIC_WRITE_MULTI
+      nvme: enable multiple atomicity mode
+
+ Documentation/ABI/stable/sysfs-block | 13 ++++++-
+ block/blk-merge.c                    |  9 ++++-
+ block/blk-settings.c                 |  5 +++
+ block/blk-sysfs.c                    |  3 ++
+ block/blk.h                          |  6 ++-
+ drivers/nvme/host/core.c             | 74 ++++++++++++++++++++++++++++++------
+ include/linux/blk_types.h            |  2 +-
+ include/linux/blkdev.h               |  7 ++++
+ include/linux/nvme.h                 |  1 +
+ 9 files changed, 104 insertions(+), 16 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20260929-nvme-mam-073f2ed13bdc
+
+Best regards,
+--  
+Daniel Gomez <da.gomez@samsung.com>
+
 
