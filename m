@@ -2,82 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC18606A691
-	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 21:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE709606A322
+	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 21:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T2/Kr/CB;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rQQigtOo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XJ049NQS;
+	dkim=pass (2048-bit key, unprotected) header.d=hudson-trading.com header.i=@hudson-trading.com header.a=rsa-sha256 header.s=google-20201111 header.b=NhXXe1Vm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iB6grsXujF9hQfwuNmli29/PBIdsmSZx87bLIbCYVgs=; b=T2/Kr/CBhpf9zB
-	pRQd/etX/LPeW7EIyoo23hEMXzGLxpTRfoUh0mrvzLGDILp2QcbeJ7nqWsMntyNCYlmlb7jmWLnp5
-	BUW7uXGXS15eusJDLHHe6D1Dw2Q8ZgtXziR/zXNqD/I6SJ0fGRRxKOqwBYyn+HNdh95iaIvjbKLYi
-	Te6bG5nk6bf8XC8zV6eIgGb6M5BITMkOmw7cyNXf5TJwIb+uJ2tBTGs9nQpdKvBrb0qp4kBTjV2EK
-	m2sWJgftDK/Dvt52XnBsNeyoT5ScXW4z8CmQDr9dIfkIskQYNVVmc8WRKgYrkWCqczvS+Xtwu5eeB
-	B7KmmKCpPjpJErfBC/XA==;
+	List-Owner; bh=+feYT04Hr60AIDeLRLtlXMKUTi6ycAROt3gBeffYJUo=; b=XJ049NQSs4T/T6
+	0TlVbjkhcu+5MXL3frFKkNvtpk2re73r2rtqxoZFVakdnyBQw0SA9z7lj6cs2Js853uqwIee70WU8
+	5IfPBChUTIwMGulOBKT4zye45387DoIn9HJTNDm3qMsFIAFKFWDUxi6xl+u6DfAEFPKkU71ejg8Aa
+	WkXXN3yTUGa50UYDByAqSU0LlBMCVbFidJDaH3Bc1+iJccJ6R5EX8VyB+4QS+Cl55/QkXOORvD58e
+	g8guCLeAIihKAcTyQ8ovO/L8HQ4Lto+JmWAIe+YYL9CLv7OKOQWpuHRRzuI+Pf2HdZHTZm9tK8hHg
+	NGrWa6e1qJ30mq/1aLFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaj7-00000001Wc8-4A4O;
-	Fri, 04 Dec 2026 21:21:57 +0000
-Received: from 011.lax.mailroute.net ([199.89.1.14])
+	id 1xZb0B-00000001ZXw-01Cz;
+	Fri, 04 Dec 2026 21:39:37 +0000
+Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaj0-00000001WbK-1JNC
+	id 1xZb06-00000001ZXS-1bxX
 	for linux-nvme@lists.infradead.org;
-	Fri, 04 Dec 2026 21:21:52 +0000
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jh4F85srsz1XM30n;
-	Fri,  4 Dec 2026 21:21:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796419305; x=1799011306; bh=iB6grsXujF9hQfwuNmli29/P
-	BIdsmSZx87bLIbCYVgs=; b=rQQigtOo3haIKwXmFSGw5OuSrhkTId1TgifnwMO2
-	52SERLNyZkrAF/McLhrwmt2aKui2vzS3rfrEtZj/OaY1V3AzSK/2uv8svwn/X1CB
-	bw4ilQzpytEh8n8DD/9fYrwKFS/ZslRzPAQjctpMW4VucTu3u2tpBdsGunIDfGXf
-	rtwmwEV0Dzjkq4ZBZDXHsBTIo+ZMaZycO8f+ccp9PUvGh30YDLnef7utsxF+3T49
-	+gVzc8C6wYNzwSofwrnwQBmQjv7NAd6HctFS4wRrHeXxY0BtzcR0JmLTIMyUhFu3
-	GFfuCQn3GOxbhAcfzuzOj7YRfU4NZj7t19ddsnbLVM5Vtw==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id zCocTkxPoqLy; Fri,  4 Dec 2026 21:21:45 +0000 (UTC)
-Received: from [100.80.227.187] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jh4F52D2Lz1XM30w;
-	Fri,  4 Dec 2026 21:21:45 +0000 (UTC)
-Message-ID: <0e959677-7907-4cc3-a15d-b6f5e4a0aca1@acm.org>
-Date: Fri, 4 Dec 2026 13:21:44 -0800
+	Fri, 04 Dec 2026 21:39:32 +0000
+Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso629907a12.3
+        for <linux-nvme@lists.infradead.org>; Fri, 04 Dec 2026 13:39:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796420369; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YjT4iAbDVQ9bG7noKji/lk3I1QUm+LsCmjNC+SKiPkb6pOEcoU+0V8FGq61OpDOM1/
+         ft2rg2L8qd1Q7D/KuJzLOVok7kMboc5065NMuycxbVlhxoY0R0rxVIAFbTRdkSAos4LY
+         9nlNS/11qxRA56lISN1XMKaADcN2ou55D2b+s0ok9cw21XPcAItT8r6uUJELtNodLclw
+         kZecb8UBGt9JYgmvOPuzq4ywANbzVQ49BjMmG2O+WawAyCUc20lzvl8NOR7yOoOvaCX2
+         CvtoeZWZpTbdcnEVlzNS0SaYVbjon0DExJ1OoXtmP87aEPFpiONeGwgdabsAp5wDw7c8
+         92AA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+feYT04Hr60AIDeLRLtlXMKUTi6ycAROt3gBeffYJUo=;
+        fh=Y7mxnwS4HlBH/Zi2+naJNpbLG5w0hUxiXNj03/Fp4kg=;
+        b=RHdnahioKZw4587nSzj9TQuWkCugVnEMpgYnpjdWU5dO9pSAOf5vrMFX9Z/mLK3ft7
+         acwQJzhAelc27I0HHXG5P9e17wlNK9c7QvrWjgKojrY/tJHqEci6Gs9r8iNBGq+zqvS/
+         kXaYKzLAgm+p2b5QVv/1PCpxNHr9CeM7Rj0MEpt69qX88ZbwZlZg6IL18DapVUuAtIDn
+         mV4SOy5RVsC2grZXBqXzaO3MBSUm+4uQOtLBWiR4K58G0S2YxNR+ZCTauACx2DK+EvWc
+         xTe7ZMgONb9IEric3Lhs3a90WAxomeyn/50afnERko68LhwuzxiOWcctbSSJaT+oZTNO
+         nUgw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hudson-trading.com; s=google-20201111; t=1796420369; x=1797025169; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+feYT04Hr60AIDeLRLtlXMKUTi6ycAROt3gBeffYJUo=;
+        b=NhXXe1VmbOFPqOraL58g16HLainvjNVcMsDTUQ7neVaTnMT4a22s/3LJvYFrBKhRSq
+         07diW9MzPgJ3fcVvXpU35COJrxpCDCPEk9Mm/p18p1AWPhJxpTsrD9WX+UpwintP9+gy
+         BwfiJ7W0pxolRJtaWbe+D2ZuOP3pRTdMdiGUVJe/ct/qMjyiTQpvTgGuSO52zF/s14OF
+         cN6QOJiCJxaObnPs7szV//YyV6xUsxGaOBSnypeQyNMJKnpnmzJc6J+A9EuB/ioa9Q3P
+         uMD4U53qwgfntdXJROQk6BL3Z4QJ4p1mnzh17pCEH2fnY33phesbBhKtqV4CQa35z+xn
+         mcRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796420369; x=1797025169;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+feYT04Hr60AIDeLRLtlXMKUTi6ycAROt3gBeffYJUo=;
+        b=UoftlERMDyVgpriBC/v4//uCKul8JlrbLCYdO0NzkPfPuBH3ptJrVSP3EGTvPe4Vmp
+         mycqlOK0iZUkIAI22of2dNs+pb94DkPymW5S2tPRyTZRMxTM1Ia+9MDPeZCaSytR/VE1
+         AhMsVaFJ7mysp04jKIMvP/qfVeEjFDKXQidRAHBYG5KVfvFCX7A7fhxitLlGKfWsxC0G
+         EThdoOWF22dM6pSMOQEXwBLkDcYdQI9p2yE16gFFtBo3RClhXF/nog5jGJOsmfyjyXzC
+         CXLIC8qoh7tn8/w4fTdmyYg+TlTsQojN5aGkRuRUGm8Tin2cbRYcSt75s9MC5SodZIHD
+         j8Rw==
+X-Forwarded-Encrypted: i=1; AL+hErGfTN1BZvwY/HDrH8D4gNpXYnQLrJz2L6wnTag9grgUa+qg0lczZrKygCL4hN1pzSQ6rO8ojEt1gc8D@lists.infradead.org
+X-Gm-Message-State: AB4q+uHIb0yk20ZgrFtptzFmoEK7XmUEYMRXRJoFO+ZZ0TBd166OKodF
+	O88rAq6RfPdONX8a8ZltIrOT3Jd1zVrTxk8eI0DCxFk4vA/BHnIjdMdP3gFvPcwGCld8E8prnqq
+	amX0bK4Apq8RwfP+Uu72WwcbOpjnavSAaNRhEUVHj
+X-Gm-Gg: AZFdTZeYwffgrLtEAyOw9y/bPmmFm+egbNwMVuS7UGoFQal5NkQ1eHWn/ng3bXHkWwA
+	bwfwMLVbLQvflpU4759UwQwI9AvJcvlPVYSrrj1I4U2x5YX4UE8kfG71r42Gobact3goNPsMLJZ
+	ooCZ3czEbXJo6u3LWcWgpnyt9YiFrZeRp9/Jf0kOrNPJATYD+ZsUxFvS2OGHeiQ3KA9AoWiYXTV
+	B6kZ8Z2/JYTpi1YBaZNUpf/EI88/6kpvcqEXUrlz72Dyhp6XBDHJ/d/Moffsxb4DySNdtpcqteL
+	gBcXlJl08QhOYzJ1zVbCMq7VIeFHfm/1wAhAfOFqvj03BgVkbZwaPQG/uS7762ELh0jq/FQATt4
+	e7eORvj1GBccFpbh5zqRRtaJ0DSxdcZ/f0+tHhMQ=
+X-Received: by 2002:a17:90b:1650:b0:3ac:c98e:345e with SMTP id
+ 98e67ed59e1d1-3b5e064624amr2201069a91.45.1796420369472; Fri, 04 Dec 2026
+ 13:39:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 01/22] nvmet: add context annotation for nvmet_ns::bdev
-To: Nilay Shroff <nilay@linux.ibm.com>, kbusch@kernel.org, hch@lst.de,
- sagi@grimberg.me, axboe@kernel.dk, chaitanyak@nvidia.com
-Cc: gjoyce@linux.ibm.com, elver@google.com, linux-nvme@lists.infradead.org
-References: <20261118073505.288910-1-nilay@linux.ibm.com>
- <20261118073505.288910-2-nilay@linux.ibm.com>
- <23016086-7d09-4a42-94d4-3270caee36e8@acm.org>
- <5c756c41-9db2-4c30-90f9-1e170621d552@linux.ibm.com>
- <acebc852-60f7-4479-b53d-139015d3f722@linux.ibm.com>
- <68b7b365-0e6e-4cbd-bdad-38981c664bdc@linux.ibm.com>
- <a59d25c7-a9a9-4dc0-9d47-303a2e366207@acm.org>
- <4af6478a-33bf-453f-9e01-0d8895222622@linux.ibm.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <4af6478a-33bf-453f-9e01-0d8895222622@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261112210105.992764-1-sthiell@hudson-trading.com>
+ <63f323c5-53bf-475f-808a-b6819b187bb0@nvidia.com> <20261120175832.GA1726@lst.de>
+In-Reply-To: <20261120175832.GA1726@lst.de>
+From: =?UTF-8?Q?St=C3=A9phane_Thiell?= <sthiell@hudson-trading.com>
+Date: Fri, 4 Dec 2026 16:39:18 -0500
+X-Gm-Features: Aa3M54rYKcMisoemI72-jD46ETR25R5qFoXk2bkxLDDXo5MwB4VHgdP_vX5pNKU
+Message-ID: <CADtAQO6NPNN5o3B4Z4GZtz895AnJhBCio6Vuv-WLObkeZqbYdg@mail.gmail.com>
+Subject: Re: [PATCH v2] nvme-rdma: add a module parameter to disable T10-PI offload
+To: Christoph Hellwig <hch@lst.de>
+Cc: Max Gurtovoy <mgurtovoy@nvidia.com>, linux-nvme@lists.infradead.org, kbusch@kernel.org, 
+	sagi@grimberg.me, axboe@kernel.dk
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_132151_564901_F1DDA7D3 
-X-CRM114-Status: GOOD (  12.78  )
+X-CRM114-CacheID: sfid-20261204_133930_464346_4E7D0CB3 
+X-CRM114-Status: GOOD (  13.00  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,49 +118,33 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 10:54 AM, Nilay Shroff wrote:
- > Therefore, although annotating the I/O handlers is more restrictive than
- > using NVMET_NS_ACCESSOR(), we still rely on the runtime guarantee that
- > the namespace reference is held whenever an I/O handler is invoked
- > through req->execute.
- >
- > Are you comfortable with relying on this assumption for the indirect
- > callback path?
+On Fri, Nov 20, 2026 at 12:58=E2=80=AFPM Christoph Hellwig <hch@lst.de> wro=
+te:
+>
+>
+> > Later (Jan 2024) I proposed a per-connect option, nvme connect
+> > --disallow_pi, together with uniform metadata settings for the ns head.
+> > Some of the code for NS settings was merged in a separate patcheset tha=
+t
+> > didn't include the connect param.
+> > I believe we can also merge the connect cmdline param (better call it
+> > enable_pi and set default to 1 as suggested by the community).
+> >
+> > I'll check the status of the old patches internally and update.
+>
+> Yeah, let's get the rest of this merged.
 
-Hi Nilay,
+A per-connect enable_pi option works for us. Max, I'm happy to test
+your series on mlx5 with many controllers and report connect times.
+If you'd rather I picked it up, I can rework this patch as a connect
+option instead? Let me know.
 
-Yes. Not tracking capabilities across indirect function pointer calls is
-an inherent limitation of Clang's context analysis.
-
-Annotating the I/O handlers with __must_hold_shared(nvmet_ns_ref) is
-still much better than NVMET_NS_ACCESSOR():
-- it makes the precondition explicit at the callback entry points
-   instead of hiding __assume_shared_ctx_lock() in an accessor that any
-   unannotated caller could invoke,
-- Clang still checks all direct calls within the I/O path (and any
-   direct callers of those handlers) and ensures they only read the
-   guarded fields, and
-- it lets the handlers access req->ns->bdev (and the other guarded
-   fields) directly without accessor macro boilerplate.
-
- > One more point: shall we add lockdep_assert(req->ns != NULL) for each
- > indirect I/O handler so that at runtime lockdep could validate that
- > while that I/O handler is invoked, req->ns is not null?
-
-This is not necessary. Dereferencing req->ns inside the handler would
-immediately trigger a NULL pointer dereference anyway. The typical style
-in the Linux kernel is no explicit checks for pointers that shouldn't be
-NULL.
-
-Thanks,
-
-Bart.
+St=C3=A9phane
 
