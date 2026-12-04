@@ -2,133 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C73606A322
-	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 11:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1EB606A339
+	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 11:56:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=luCcedgr;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wvaKR8vq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=T/YgNE4g;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wvaKR8vq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=T/YgNE4g
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vmi8T2rF;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rS+G9SGi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HWJ5CpDo89ZWX9/iWlwieEbtAcD9h65xGMJ/tIAWNoQ=; b=luCcedgra+Wxof
-	Nnrkrgqnic/6y7oVXFRKjnfsKEeVf7PzsDSST6IcRKgubN3qN+omY1qhS18Fo641zRiCNBisuU1e8
-	iMVJa4Y2vFgtIdP8EaHiWqDdunpv47FXhF61FsnlBTBIgDE3wQoT5v1/jUZDueiUKyhQGFzBau4yc
-	tpQHgFal3TwEvy/fiz3+4MLZSD2AHDLI9/n5MnAsnZ5l0fZoXdBksaXg62aTnPmeZ+DLtwientpKt
-	Uk+g/EBDc5tZ1MVa8074hIfbpfcn9c4LZmIHDAq6RIzus3QC9sPzuEiorRhMflh4xdger/9E/loR0
-	mHch8XwuNPi67rdkiBAg==;
+	List-Owner; bh=eSnmrmpbDiTirS0ClAJcTlH1dVO42P05pXzzQMM8Ul0=; b=vmi8T2rFNaa+lz
+	7wRJqgbCvLtBP4pyrcT6c6eWo7YwrmueQZl/WI29yxcz12+x9zy/8BBr4TFCPNGiUEAfCG/u8XiIG
+	5FZn7OFQM1frusmJ1Pzl095u79cUjDbXdlnJEcy8kFl/2o2cdJYsT07xr08r2Te813LVAuGzC4Z7V
+	VnjW7N02jebRPESTHDg2ojs64tMVRRWs6IxRTZq3rcIi/cEpIdArBpRq/gGbpiuWHydUhR0xBsJRI
+	zjXiF/xGvHQ5ShEmkXR9jH85GGDGTaPPaw5MskNMA2pOvmsiuIl8MnyZJuKzcR8CPyrFAYzOjdSWc
+	F4I7GaYVpP9CxlOeN8rA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRN9-000000008Zd-1dXR;
-	Fri, 04 Dec 2026 11:22:39 +0000
-Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
+	id 1xZRtL-00000000CGD-3Zyr;
+	Fri, 04 Dec 2026 11:55:55 +0000
+Received: from mail-24430.protonmail.ch ([109.224.244.30])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRN6-000000008YR-1fRF
+	id 1xZRtF-00000000CF5-1aEg
 	for linux-nvme@lists.infradead.org;
-	Fri, 04 Dec 2026 11:22:37 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 212495D3AB;
-	Fri,  4 Dec 2026 11:22:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796383351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HWJ5CpDo89ZWX9/iWlwieEbtAcD9h65xGMJ/tIAWNoQ=;
-	b=wvaKR8vqUqxgFzjXZqAAkHFjrFsXA9xFQnZiNFv4DOeUydQGPQo54VNnLZC8Jas2YO3jNi
-	LDXAPF+ZLckITCOwArL1F0fG+TeyL18b9xd6Nky2YYOMVYH6Q/AodHZk8Bz+wfLC3jAQbQ
-	93XuTLWtyBTjx1rS6SNzUsILjsBPqFc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796383351;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HWJ5CpDo89ZWX9/iWlwieEbtAcD9h65xGMJ/tIAWNoQ=;
-	b=T/YgNE4g3JCvwh10lahmNuv0cHYDUS10D1HI/rm7dKL+/LX40k0CBM9GtOLwJnvomDp7Ic
-	wPOiSUEVK3vJbKDA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796383351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HWJ5CpDo89ZWX9/iWlwieEbtAcD9h65xGMJ/tIAWNoQ=;
-	b=wvaKR8vqUqxgFzjXZqAAkHFjrFsXA9xFQnZiNFv4DOeUydQGPQo54VNnLZC8Jas2YO3jNi
-	LDXAPF+ZLckITCOwArL1F0fG+TeyL18b9xd6Nky2YYOMVYH6Q/AodHZk8Bz+wfLC3jAQbQ
-	93XuTLWtyBTjx1rS6SNzUsILjsBPqFc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796383351;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HWJ5CpDo89ZWX9/iWlwieEbtAcD9h65xGMJ/tIAWNoQ=;
-	b=T/YgNE4g3JCvwh10lahmNuv0cHYDUS10D1HI/rm7dKL+/LX40k0CBM9GtOLwJnvomDp7Ic
-	wPOiSUEVK3vJbKDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7E67A1352B;
-	Fri,  4 Dec 2026 11:22:30 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id l4vdBnaiEmtsCQAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 04 Dec 2026 11:22:30 +0000
-Message-ID: <66592372-af49-4c74-a384-da3f86296fdd@suse.de>
-Date: Fri, 4 Dec 2026 12:22:29 +0100
+	Fri, 04 Dec 2026 11:55:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796385346; x=1796644546;
+	bh=eSnmrmpbDiTirS0ClAJcTlH1dVO42P05pXzzQMM8Ul0=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rS+G9SGif7T1kj78fYJnyHATRrpZOm72p7A+F5uop3MKSWplZs08cZ888q8mCYyfo
+	 aW8JFFCaVy5jgRsEHrV2AA+TO5KmW67CPjZVzPZBjRKkERJXi4MzN3p3gL9z77HX39
+	 UBDsCk5Adx/GsMTVlnKSTTCr/Lj4n7VH6dh83WIYLnHWD0LXJiBthsLxhhCmuT56fz
+	 sgzAP29CdcTv3e4aiKUUR/95QCxWqGSNFTiF8Uby94XBOFzHOAT/Bc4gyKx9VMe6lv
+	 MOhjXePFeU2Eb78kWKaJ0ZZtiuYCXcKYqVKdoYC/9biRPTyBLyCikWrbBUzn5cfpeM
+	 tk0kfye4YJLUQ==
+Date: Fri, 04 Dec 2026 11:55:42 +0000
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>
+From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
+Cc: Keith Busch <kbusch@kernel.org>, Max Gurtovoy <mgurtovoy@nvidia.com>, "linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>
+Subject: [PATCH v2] nvmet: bound the admin queue size of a Connect
+Message-ID: <20261204115532.59548-1-kq5y@proton.me>
+In-Reply-To: <20261204064802.42918-1-kq5y@proton.me>
+References: <20261204064802.42918-1-kq5y@proton.me>
+Feedback-ID: 166749768:user:proton
+X-Pm-Message-ID: 2b0daa1ae266b3fa9c809b64ab3f690161f316c6
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] nvme-multipath: serialize ana_log_buf lifecycle with
- ana_lock
-To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Nilay Shroff <nilay@linux.ibm.com>,
- Daniel Wagner <dwagner@suse.de>
-Cc: linux-nvme@lists.infradead.org
-References: <20261204070041.3602839-1-kanie@linux.alibaba.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261204070041.3602839-1-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Level: 
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.998];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -13.29
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_032236_583230_C3B97226 
-X-CRM114-Status: GOOD (  20.89  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_035552_010417_3755412D 
+X-CRM114-Status: UNSURE (   9.12  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -139,91 +69,72 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/4/26 8:00 AM, Guixin Liu wrote:
-> nvme_parse_ana_log() reads ana_log_buf and ana_log_size under ana_lock,
-> but the buffer is freed in nvme_mpath_uninit() and reallocated in
-> nvme_mpath_init_identify() outside the lock. A concurrent parser in
-> nvme_mpath_add_disk() can then use freed memory, dereference a NULL
-> buffer, read a freshly allocated buffer before nvme_read_ana_log()
-> populates it, or validate stale descriptors against shrunk limits
-> (WARN_ON_ONCE). Once the buffer is NULL, nvme_read_ana_log() calls
-> nvme_get_log() with size 0, where nvme_bytes_to_numd(0) underflows to
-> 0xffffffff, and the NULL-buffer bail in nvme_parse_ana_log() leaves
-> desc.state == 0 so the namespace is stuck NVME_NS_ANA_PENDING and never
-> goes live.
-> 
-> Take ana_lock around the buffer release and reallocation, updating
-> ana_log_buf, ana_log_size and anagrpmax together. Allocate the new
-> buffer outside the lock and zero it, and clear ngrps on the shrink path,
-> so an early parser sees ngrps == 0. nvme_read_ana_log() bails on a NULL
-> buffer and nvme_parse_ana_log() returns -ENOENT in that case.
-> nvme_mpath_add_disk() keeps the lockless nvme_ctrl_use_ana() feature test
-> and, on -ENOENT, clears any pending bit and falls back to the non-ANA
-> path so the namespace goes live even if ANA was disabled while it
-> parsed. The ana_work drain stays outside the lock since ana_work itself
-> takes ana_lock.
-> 
-> Fixes: 0d0b660f214d ("nvme: add ANA support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-> ---
-> Originally reported by Sashiko AI review as pre-existing issues,
-> confirmed by source analysis and reproduced in a KASAN guest.
-> 
-> Tested on 7.4.0-rc1 (KASAN, nvmet-tcp loopback, ANA enabled). A test-only
-> parameter clears ana_log_buf before nvme_mpath_add_disk() takes ana_lock:
-> without the fix the namespace stays NVME_NS_ANA_PENDING and /dev/nvme0n2
-> never appears; with the fix it goes optimized and live and 4K reads pass.
-> Normal ANA path, multipath fio (err=0) and controller reset are clean.
-> 
-> The ns->ana_grpid/ana_state publication stays outside ana_lock on
-> purpose: nvme_mpath_set_live() runs synchronous report-zones I/O for
-> zoned namespaces, and holding ana_lock across it deadlocks scan_work
-> against reset_work (reset takes ana_lock in nvme_mpath_init_identify()
-> without flushing scan_work). The stale-snapshot race this leaves is
-> pre-existing and recoverable via failover. An already-pending namespace
-> stranded when ANA is disabled (nvme_mpath_update() returns early on a
-> NULL buffer) is a separate pre-existing gap left for a follow-up.
-> 
-> Changes since v4:
->   - revert the under-lock nvme_ctrl_use_ana() test, keep it lockless;
->     nvme_parse_ana_log() returns -ENOENT for a NULL buffer and add_disk
->     falls back to the non-ANA path (clearing pending) on that error
->     (Nilay Shroff)
-> 
-> Changes since v3:
->   - move the nvme_ctrl_use_ana() test under ana_lock so add_disk takes
->     the non-ANA path if ANA was disabled while it waited (Sashiko)
-> 
-> Changes since v2:
->   - bail out of nvme_read_ana_log() on a NULL buffer (numd underflow);
->     update anagrpmax under ana_lock and clear ngrps on shrink (Sashiko)
-> 
-> Changes since v1:
->   - serialize the realloc swap under ana_lock, allocate/zero outside the
->     lock, bail out of nvme_parse_ana_log() on a NULL buffer (Sashiko)
-> 
-> v4: https://lore.kernel.org/all/20261202085124.1252825-1-kanie@linux.alibaba.com/
-> v3: https://lore.kernel.org/all/20261201074919.1051448-1-kanie@linux.alibaba.com/
-> v2: https://lore.kernel.org/all/20261125122446.1122253-1-kanie@linux.alibaba.com/
-> v1: https://lore.kernel.org/all/20261125060153.206699-1-kanie@linux.alibaba.com/
-> 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
 
-Cheers,
+Since commit 143667ee9a9c ("nvmet: compare mqes and sqsize only for IO
+SQ") nvmet_install_queue() accepts any non-zero sqsize for the admin
+queue. Transports size per-queue resources from it, and nvmet-tcp can
+allocate an excessive amount of memory for one connection.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+The discovery subsystem can be reached without authenticating to a data
+subsystem on ports that permit plaintext connections. An oversized admin
+queue can therefore exhaust target memory before access to a data
+subsystem is checked.
+
+Discovery entries advertise NVME_AQ_DEPTH as the admin submission queue
+size. Reject larger admin queues before allocating a controller, report
+sqsize as the invalid Connect parameter, and rate-limit the diagnostic
+because it is reachable from an unauthenticated peer.
+
+This issue and fix were identified with AI assistance.
+
+Fixes: 143667ee9a9c ("nvmet: compare mqes and sqsize only for IO SQ")
+Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+---
+Changes in v2:
+- Preserve the full author attribution with an in-body From header.
+- Add Christoph Hellwig's Reviewed-by tag.
+- No code changes.
+
+Link: https://lore.kernel.org/linux-nvme/20261204064802.42918-1-kq5y@proton=
+.me/
+
+ drivers/nvme/target/fabrics-cmd.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabric=
+s-cmd.c
+index 6f0fc695e649..e65a5f0374c5 100644
+--- a/drivers/nvme/target/fabrics-cmd.c
++++ b/drivers/nvme/target/fabrics-cmd.c
+@@ -312,6 +312,15 @@ static void nvmet_execute_admin_connect(struct nvmet_r=
+eq *req)
+ =09=09goto out;
+ =09}
+=20
++=09if (le16_to_cpu(c->sqsize) >=3D NVME_AQ_DEPTH) {
++=09=09pr_warn_ratelimited("admin sqsize %u is larger than %u\n",
++=09=09=09=09    le16_to_cpu(c->sqsize), NVME_AQ_DEPTH - 1);
++=09=09args.status =3D NVME_SC_CONNECT_INVALID_PARAM | NVME_STATUS_DNR;
++=09=09args.error_loc =3D offsetof(struct nvmf_connect_command, sqsize);
++=09=09args.result =3D IPO_IATTR_CONNECT_SQE(sqsize);
++=09=09goto out;
++=09}
++
+ =09d->subsysnqn[NVMF_NQN_FIELD_LEN - 1] =3D '\0';
+ =09d->hostnqn[NVMF_NQN_FIELD_LEN - 1] =3D '\0';
+=20
+--=20
+2.56.0
+
+
 
