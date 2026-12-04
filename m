@@ -2,107 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1F9606A33D
-	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 13:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A113A606A684
+	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 14:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AeZgy3uq;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=acjc2QBZ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cAzt/0H8;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UD3a2s1z;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DO7w91JA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VjFRHchI;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xkL4IeSa;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YUCga7Yh;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xkL4IeSa;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YUCga7Yh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3NS2+qGL9TYj7bXJ4GqWoa2fEV9reorrHEL3b1cEN70=; b=AeZgy3uqRUEB4U
-	bL61KP4eYsKoL2S88HL6aj8yiURNUY2qxLZXfchQHfpHQ0HJ302jsIIGw6ZyAXCOFVJmVVO20X5TD
-	OZBfEKKk5U54IRC0N2wgR+qJKW7cNaG+Z5h+ylFG22BuPQ4cnA/Amg0pe9qnnGdBBdSMKNGOaVMeX
-	AJnATmQjU+v1hmlm6SqbsfBcvlQPEoDo8IGA2bzZGzRAo1qOn9a8qS4nXU9qqHMvKGnyXq26TwehR
-	IA62rPeMDPQ/mp2YbiO5EjGjgPBFqhW8hfDGTRXc4CU/EXj8DuXvXtFPfoit5pGich9s73vLAPskB
-	mEMTZ+FlAIEAKd1lO3/A==;
+	List-Owner; bh=H690WEXXf6/gpeut38qy+9OcG1ZAbIbg22VLcHb9//g=; b=VjFRHchIm5/z7Z
+	kX+/X3oj/FvJanNl7nVyAS5ItkroclZ8U3D3qTm8Bq1pd7S+cZtsMOiyROWx8FqppPzdYCwaITb0h
+	Xp45wyOe2IkHyaMzvuPXZYNdbCJgM8VRqA1KhOw0Gki7avLWg/3Mrke7eoUcbmPTQKuWbL/o6RQlP
+	zphhjUjP2CV46iQyFB5OPwERZ4oZ36u/xHS6lauG3rgOuRTlZHcVkkp2gHgzKqtW6qwa8sRbKo1lB
+	uO48FvxUoOQXaEsT/KOnn7qkWujKj6ywFn8QX6L+VGJyUZxCSGfzIGfOSeGe4T6ti6KtBtYTBzTfJ
+	RrjCsrYdNCpQb2fenR0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTpJ-00000000VWR-2g28;
-	Fri, 04 Dec 2026 13:59:53 +0000
-Received: from smtp-out2.suse.de ([195.135.223.131])
+	id 1xZTq7-00000000VhR-18Vc;
+	Fri, 04 Dec 2026 14:00:43 +0000
+Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTpD-00000000VTR-2WFW
+	id 1xZTpd-00000000VbR-2XEw
 	for linux-nvme@lists.infradead.org;
-	Fri, 04 Dec 2026 13:59:51 +0000
+	Fri, 04 Dec 2026 14:00:42 +0000
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id A88441F8AF;
-	Fri,  4 Dec 2026 13:59:44 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 8636F1FC24;
+	Fri,  4 Dec 2026 14:00:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796392785; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796392811; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3NS2+qGL9TYj7bXJ4GqWoa2fEV9reorrHEL3b1cEN70=;
-	b=acjc2QBZiH7cNnIhYinhttER4MUD6scr3DTh0uas5EWFDUmf3xuFhHp6Fw6ibBtDDXDj9A
-	R62vQd/bwNb2VY5g8mAn+tMFS69wWmnj7JomrvXZkWrnbCbrPc3q4kDjsZ5iMdgRpqt/Eq
-	JV5X9IL5sPMxja7R6aXFQAsSnCNB1RI=
+	bh=H690WEXXf6/gpeut38qy+9OcG1ZAbIbg22VLcHb9//g=;
+	b=xkL4IeSa3ODMyFOBIoV8aWF5PWv39mVYnoKhKA+9xP3x2ipYh0+DEnMwjSGbJ46X/KrkV5
+	SS11gC9whf9E6ZbLMqpMd8yjipRj3SdooVSSffShyNkP3k5hw3ZXDCIs+jcbGL9/fwBUhA
+	YtEeTIMCMkUFk3KSzll59NqjPg2dlBw=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796392785;
+	s=susede2_ed25519; t=1796392811;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3NS2+qGL9TYj7bXJ4GqWoa2fEV9reorrHEL3b1cEN70=;
-	b=cAzt/0H8b+PZlgMPCxtmkfRbuUstCn/ExGLgDJPMTSWdb/Kt23YbeZZc0ezTQemifYhgVW
-	BMQA6ajbBhs1wXAw==
+	bh=H690WEXXf6/gpeut38qy+9OcG1ZAbIbg22VLcHb9//g=;
+	b=YUCga7YhnNpCZjx0vzAKyafq3TkNGXLSOett5Zm/rmvqgZIONwbTQgqtCjr4or0a7JvTvD
+	0GEF6cIixVJ8q1Cg==
 Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796392784; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796392811; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3NS2+qGL9TYj7bXJ4GqWoa2fEV9reorrHEL3b1cEN70=;
-	b=UD3a2s1zb1L+XOKqrUfQto6rtJuMyHub5/EJ6fCNSD+CJaIo25RTSdZ5215sChAA7eeCyX
-	9dlby2VZ32kEB+ayeM/Si/orjr8Acy0BU/hOH732LClhnHMVtDpyWAuavwXS+PHnRUDlM9
-	ANE+H2dneLE3YIc50SHxLsTwxJp4yvw=
+	bh=H690WEXXf6/gpeut38qy+9OcG1ZAbIbg22VLcHb9//g=;
+	b=xkL4IeSa3ODMyFOBIoV8aWF5PWv39mVYnoKhKA+9xP3x2ipYh0+DEnMwjSGbJ46X/KrkV5
+	SS11gC9whf9E6ZbLMqpMd8yjipRj3SdooVSSffShyNkP3k5hw3ZXDCIs+jcbGL9/fwBUhA
+	YtEeTIMCMkUFk3KSzll59NqjPg2dlBw=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796392784;
+	s=susede2_ed25519; t=1796392811;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3NS2+qGL9TYj7bXJ4GqWoa2fEV9reorrHEL3b1cEN70=;
-	b=DO7w91JAvpCBnkk/oOreICVON3hj1HsUSIDTDKCwEYm9L9OUw4WhLEpwY4ZImMf4QwnW5y
-	Hhhb6rc4gupbXSCQ==
+	bh=H690WEXXf6/gpeut38qy+9OcG1ZAbIbg22VLcHb9//g=;
+	b=YUCga7YhnNpCZjx0vzAKyafq3TkNGXLSOett5Zm/rmvqgZIONwbTQgqtCjr4or0a7JvTvD
+	0GEF6cIixVJ8q1Cg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 742281352B;
-	Fri,  4 Dec 2026 13:59:44 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4D5DD1352B;
+	Fri,  4 Dec 2026 14:00:11 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id mQ4zElDHEmuCKQAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 04 Dec 2026 13:59:44 +0000
-Message-ID: <137c1125-28ac-4ef7-a967-f466fd6fbe21@suse.de>
-Date: Fri, 4 Dec 2026 14:59:44 +0100
+	id 47bZCGvHEmuzKQAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 04 Dec 2026 14:00:11 +0000
+Message-ID: <f6f666c1-736a-49a7-af93-47321d7c0b6f@suse.de>
+Date: Fri, 4 Dec 2026 15:00:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/5] nvmet: read CRTO from the capability register
+Subject: Re: [PATCH v2 3/5] nvmet: complete the passthru request after
+ applying command effects
 To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
  Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
  Sagi Grimberg <sagi@grimberg.me>, Nilay Shroff <nilay@linux.ibm.com>,
  Daniel Wagner <dwagner@suse.de>
 Cc: linux-nvme@lists.infradead.org
 References: <20261202115856.2235187-1-kanie@linux.alibaba.com>
- <20261202115856.2235187-3-kanie@linux.alibaba.com>
+ <20261202115856.2235187-4-kanie@linux.alibaba.com>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261202115856.2235187-3-kanie@linux.alibaba.com>
+In-Reply-To: <20261202115856.2235187-4-kanie@linux.alibaba.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Spam-Level: 
 X-Spamd-Result: default: False [-13.29 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -110,26 +112,24 @@ X-Spamd-Result: default: False [-13.29 / 50.00];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	XM_UA_NO_VERSION(0.01)[];
-	URIBL_BLOCKED(0.00)[suse.de:email,alibaba.com:email,imap1.dmz-prg2.suse.org:helo,cap.to:url];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
 	FROM_HAS_DN(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
 	TO_DN_SOME(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	RCPT_COUNT_SEVEN(0.00)[8];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[alibaba.com:email,imap1.dmz-prg2.suse.org:helo,suse.de:email,cap.to:url]
+	MID_RHS_MATCH_FROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[alibaba.com:email,suse.de:email,imap1.dmz-prg2.suse.org:helo]
 X-Spam-Score: -13.29
-X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_055948_546644_7D497DFD 
-X-CRM114-Status: GOOD (  18.34  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261204_060025_738129_B559557D 
+X-CRM114-Status: GOOD (  25.96  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,39 +149,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/2/26 12:58 PM, Guixin Liu wrote:
-> The CRTO property reports the controller ready timeout, which lives in
-> the CAP register. nvmet_execute_prop_get() extracts it from CSTS
-> instead, where only the low bits are defined, so the property always
-> reads zero. Any host or tool that reads CRTO directly then gets 0
-> rather than the advertised CAP.TO.
+> nvmet_passthru_execute_cmd_work() completes the target request before
+> applying the command effects. With the loop transport the nvmet_req is
+> embedded in the host request's pdu, and completing it lets the submitter
+> free that request, so the subsequent nvme_passthru_end() read of
+> req->cmd is a use-after-free. Completing early also drops the passthru
+> reference that keeps the backend controller alive across
+> nvme_passthru_end().
 > 
-> Read NVME_CAP_TIMEOUT() from ctrl->cap.
+> Apply the effects before completing the target request. The backend
+> request is still freed first, so it is idle before nvme_passthru_end()
+> flushes scan_work and the reset deadlock does not return.
 > 
-> Fixes: 1e058089d28f5 ("nvmet: implement crto property")
+> Fixes: bc8fb906b0ff9 ("nvme: handle effects after freeing the request")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 > ---
 > 
-> Reproduced in a QEMU/KVM guest with nvmet-tcp loopback by issuing a
-> fabrics Property Get for CRTO (offset 0x68) and CAP via
-> NVME_IOCTL_ADMIN_CMD. Unpatched: CRTO reads 0 while CAP.TO is 15.
-> Patched: CRTO reads 15, matching CAP.TO. No injection needed.
->   drivers/nvme/target/fabrics-cmd.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+> Reproduced in a QEMU/KVM guest with nvme-loop and nvmet passthru to a
+> QEMU nvme backend. Identify Controller takes the passthru work path
+> (use_workqueue) with non-zero command effects, so nvme_passthru_end()
+> runs after nvmet_req_complete(). A TEST-ONLY msleep after completion
+> (not part of this patch) widens the window.
 > 
-> diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
-> index 6f0fc695e649..35d8c2abfcaf 100644
-> --- a/drivers/nvme/target/fabrics-cmd.c
-> +++ b/drivers/nvme/target/fabrics-cmd.c
-> @@ -69,7 +69,7 @@ static void nvmet_execute_prop_get(struct nvmet_req *req)
->   			val = ctrl->csts;
->   			break;
->   		case NVME_REG_CRTO:
-> -			val = NVME_CAP_TIMEOUT(ctrl->csts);
-> +			val = NVME_CAP_TIMEOUT(ctrl->cap);
->   			break;
->   		default:
->   			status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
+> Address tracking shows the host loop request, whose pdu embeds the
+> nvmet_req, is freed by the submitter ~0.6ms after the completion wakes
+> it, while the work reads req->cmd ~100ms later (stale opcode returned).
+> This is a use-after-free. KASAN does not print a splat for this access
+> in the test kernel (a known module-side detection gap, also seen
+> elsewhere); the free/read ordering of the same object is the evidence.
+> 
+> Patched: the effects are applied and req->cmd is read before
+> nvmet_req_complete(), so the request is still alive; the backend
+> request is freed first to keep the reset deadlock fix intact.
+> 
+> Regression: identify and I/O over loop passthru work, and eight rounds
+> of backend controller reset concurrent with passthru identify complete
+> without deadlock or use-after-free.
+> 
+> Changes since v1:
+> - Apply the effects before completing the target request instead of
+>    snapshotting req->cmd onto the stack. This also keeps the passthru
+>    reference alive across nvme_passthru_end(), avoiding a use-after-free
+>    on the backend controller (Sashiko).
+>   drivers/nvme/target/passthru.c | 10 +++++++++-
+>   1 file changed, 9 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+> index 2d1aeb84637c..26d16f4e0df2 100644
+> --- a/drivers/nvme/target/passthru.c
+> +++ b/drivers/nvme/target/passthru.c
+> @@ -253,11 +253,19 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
+>   		status = NVME_SC_INTERNAL;
+>   
+>   	req->cqe->result = nvme_req(rq)->result;
+> -	nvmet_req_complete(req, status);
+>   	blk_mq_free_request(rq);
+>   
+> +	/*
+> +	 * Apply the command effects before completing the target request:
+> +	 * nvmet_req_complete() may free req (the loop transport embeds it in
+> +	 * the host request pdu) and drops the passthru reference keeping ctrl
+> +	 * alive. Free the backend request first so it is idle before
+> +	 * nvme_passthru_end() flushes scan_work, or a concurrent reset of ctrl
+> +	 * deadlocks.
+> +	 */
+>   	if (effects)
+>   		nvme_passthru_end(ctrl, ns, effects, req->cmd, status);
+> +	nvmet_req_complete(req, status);
+>   }
+>   
+>   static enum rq_end_io_ret nvmet_passthru_req_done(struct request *rq,
 
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
