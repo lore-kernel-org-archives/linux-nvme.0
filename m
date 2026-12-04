@@ -2,97 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F9F606A322
-	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 00:13:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73AFA606A337
+	for <linux-nvme@archiver.kernel.org>; Fri,  4 Dec 2026 00:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LIkXh6Hs;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=daxjxA6d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GoSpLU8T;
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=MK6n2niq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NCH6sZYozN/RvhxoKlEl+sDFEvOpWgr9BeHxMHvy+iw=; b=LIkXh6Hs3Z8Ufm
-	gTtCuMSgg7FBsaRL6nlQjjWifWsCgODlJK4P5NxzxK15aRzyISHgROtdCSTlXqif2zlFwCDO4FF0Q
-	zjDwuGM/SQmrqMoZNpNJHZOep48vsmvqknxRdS7AvCgQD6ehbIpppD/7g8BaKiKhCOrWxp13DpQI8
-	naIk593POzMluRnB3Jhb62MEOhbUIBhAhPMpujJ/s/VWTFIoS24W6vGsEhiUqcGsa8xh57tWy/ydf
-	APW37YP2DAbnIUtLAOTCSbabL0hwmd42RmLhHT1NNjNfilfSPJ40aBZwhmgT32rz0QQNwlcmPb+/U
-	qEBDvmlD/n6vV1CEbvcQ==;
+	List-Owner; bh=DeFHlu8bFneJPuBuI33NjBpv1bEohlOLJUCDKPS9jWQ=; b=GoSpLU8T6QIqH9
+	loSzCh5B6845ttmV8aA33L9SNYmNwQMHkXntZS2OccEL7nxGgwFgDCVkOh6LL9wywaxfdX+rdpdeC
+	2lbW/1nE0bTUYghx7y4nBE34Eyj1hZIj6I83xweOwa2WnTCFEL8ollEN6GB2R5tGMzDzr9Y/lF+mc
+	w4StJ/nlsLkobkyp+424SFH/2R5xENdMV7uCiTEJ4/Ov3GfujHz7RN1WtrH39SUJtaCC1/H6IdABI
+	/tgsYlPiNtlUaPUjPm/3nGVWJkI8SAih/QZM3/r2Rk377y/6ag2oNmobu9iYqIFsxHmQzEPtz/ELu
+	T0j863xydqqISey7KEJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGvJ-0000000GDRM-2cM9;
-	Fri, 04 Dec 2026 00:13:13 +0000
-Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
+	id 1xZH3v-0000000GFvl-1Iqy;
+	Fri, 04 Dec 2026 00:22:07 +0000
+Received: from 013.lax.mailroute.net ([199.89.1.16])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGvG-0000000GDQo-2W7a
+	id 1xZH3p-0000000GFv1-1MWY
 	for linux-nvme@lists.infradead.org;
-	Fri, 04 Dec 2026 00:13:13 +0000
-Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-38431138772so471092eec.1
-        for <linux-nvme@lists.infradead.org>; Thu, 03 Dec 2026 16:13:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796343187; x=1796947987; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NCH6sZYozN/RvhxoKlEl+sDFEvOpWgr9BeHxMHvy+iw=;
-        b=daxjxA6d13WjdyuBgXytuS+L8AgJBEFmLdhU1sDmb80gAY0doEb4JDdAa0mnymfjs3
-         5xHXzhsboCwUdKAKOqSLVsdeTlVEOArebsxvJ+P4V/IFxfl8RZVYA7ORxTW4dcbJRMDQ
-         0dMy3ScgUfQnae7Mb8x0eM5b/DExyFwfNvvQ93inJdUN2ZhCX0/gnUrpuaTZ2BOrYzSx
-         TBRgNFOp1+fQRjAt0X2L+wL7S+dnGU7utVBtYxnAjw+NA0yVj2gZp1wJQ/pXzFS0Zu20
-         TaroyF8kNN6abGguS3e715CSv67I8UUyxcmxBfNXVJvESbscMaBba0Xno4G5iPl/lB5u
-         RWDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796343187; x=1796947987;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NCH6sZYozN/RvhxoKlEl+sDFEvOpWgr9BeHxMHvy+iw=;
-        b=155usakGI1K5LI9OPkWFm13+09bv32aKGdGBxfBkCz7XEENRFjBgnDwixQ7pgQVONp
-         Q5xwB3AEYUqty9VDzg/Uthp9dh7z3PVMNbnL/91qg6FqaCRAzBDxwYmR/qeT7XQdCE5k
-         NUueETvqtOpLXIz/3K6qpe31duvA1o2cBhVQE1E/dh0QovKBYB9h5i7703qZKYOtR5nj
-         DI1PmcyGExj/PkXCF2CxQyUJSoKIruE5gZB91gvApevwBhRyRynrpZfbk7wpw8nx6i1H
-         2qo8KzS3Bmg8kHroTs6SE6cXIsvLrKOzk8tagIJWJEYhvQXMCr9PKMETZLTaiSUfAVxe
-         rfww==
-X-Forwarded-Encrypted: i=1; AL+hErGtqnM+vxpgSy/iOm6wxi1hI6kUzrzazcOVv67Ko4mLWUZ1jPbkifKME2uYVOvBVHeuHSpaUOUYfmFt@lists.infradead.org
-X-Gm-Message-State: APuU4Z94IkM0SvxoHfZshVa09KaKibA228VUcTRzJpXs5pQeLRlnjscs
-	NKwK+Bxn2/zvzzCK+XpOjGdWR+dpf5a16PsvMR9Xb1S9Kut52jF3LgxysXtEBq8ed5jC7aJLQKU
-	DwrhgFPc=
-X-Gm-Gg: AZFdTZeTBbx25Az2j095kohn1hhKTM0DFYaj92aeF2F970Sz+JoR5v1m4Q6eM5R/CGW
-	mafFzZpydfpHVtrjZ4SlZe6zajNTYK23a/bh3kSDSB0Q/1CGUywHHR7I9j+YtLzpF+VntreBhjj
-	BEfxdUSZ41aocehnikoURHSxZOunWLBUu9nHTWNiIt2KpqSAmRPJEsuWk7DFHMjlteJI0fNCxUY
-	3ZnGMcFhP1dlmDPAPhLzatiO3s5P6BqitQCqbQi8Zf6mLdAI35cUHSlycORKMTg89RLhjn8lMtm
-	0Yyz5PFToMLkXO21fjWhL3ZabgOL9PuMU3sPyOIeKxhwVpi1WTpgyjSe63fn7XQoXCkEx/DxAOl
-	a88YfK3h2PNQH9rV3Y9O1swYPJ4byJ1v6s2rwKYyEwsQ2XS26UGnnpcai25Jy4y79xaSdD1OdpT
-	Ne32oRnWbf5X4ylKOQTd2IEgLMxugFVp9mXdzGgiv0lc/hKONhcvtI6OTTYNU7D4OTNdpPG9LTO
-	WDINFg2tDxz1N88FLjLSeOUKpURjcQHgiGCk36d2NER0uTExkkVEOfe/+cUnkPIikp+w0+em+6l
-	mG3j6p2Z6VFsFjAFYPCiY0qhdojawrHlmpRKZoY3KWAWT8kTNVfyrVikyHPcIOYQ185QcrOh3dd
-	KQC1+9jGtlUzE1Aa9hLS/CpLnqG0YqZGiabkLDygkUb1xF/0=
-X-Received: by 2002:a05:7301:42a:b0:387:3203:ace4 with SMTP id 5a478bee46e88-3875218b801mr396992eec.18.1796343187127;
-        Thu, 03 Dec 2026 16:13:07 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm1289925eec.14.2026.12.03.16.13.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 16:13:06 -0800 (PST)
-Message-ID: <cf57e131-9b80-412d-b82c-3697f30775f2@kernel.dk>
-Date: Thu, 3 Dec 2026 17:13:05 -0700
+	Fri, 04 Dec 2026 00:22:02 +0000
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jgXHP0719zlfvq6;
+	Fri,  4 Dec 2026 00:21:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796343707; x=1798935708; bh=DeFHlu8bFneJPuBuI33NjBpv
+	1bEohlOLJUCDKPS9jWQ=; b=MK6n2niqCk4u7Ibg+sS6JzDTvVvqw6bHVsvg9Bee
+	zdP8fVfK0/TammDDnqVikGlLKuAWjjtzn9tD+OzlEIMeIfkrf99kaYi9vkprsA2t
+	2ITkhFZ849EBvdM+De0CAYdwy+065dBzGyBp53oeWxbs2Aka6TcSUV7z1MoT85SJ
+	z2ulpAeL8RwqpC5OydncsN991eFQvBiJ5910kO1Dd8nm/uNJ7eKan9nYlY+wqdWQ
+	p4VWvtz1RpQ0ew9D0qZeskx1OgynsNlpwlqvZnJastRviiFHuRjL5TK3RQPhDtZL
+	uageH9pSag84Mux0cTsMEBQCv1Q+33sIRgNmJg1bPGuJmQ==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id JAENSycuGiLt; Fri,  4 Dec 2026 00:21:47 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jgXHH3h3nzlfvq4;
+	Fri,  4 Dec 2026 00:21:47 +0000 (UTC)
+Message-ID: <a59d25c7-a9a9-4dc0-9d47-303a2e366207@acm.org>
+Date: Thu, 3 Dec 2026 16:21:47 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] nvme fixes for Linux 7.4
-To: Keith Busch <kbusch@kernel.org>
-Cc: hch@lst.de, linux-nvme@lists.infradead.org
-References: <axHe9XzdY9nOR5ok@kbusch-mbp>
+Subject: Re: [PATCH v2 01/22] nvmet: add context annotation for nvmet_ns::bdev
+To: Nilay Shroff <nilay@linux.ibm.com>, kbusch@kernel.org, hch@lst.de,
+ sagi@grimberg.me, axboe@kernel.dk, chaitanyak@nvidia.com
+Cc: gjoyce@linux.ibm.com, elver@google.com, linux-nvme@lists.infradead.org
+References: <20261118073505.288910-1-nilay@linux.ibm.com>
+ <20261118073505.288910-2-nilay@linux.ibm.com>
+ <23016086-7d09-4a42-94d4-3270caee36e8@acm.org>
+ <5c756c41-9db2-4c30-90f9-1e170621d552@linux.ibm.com>
+ <acebc852-60f7-4479-b53d-139015d3f722@linux.ibm.com>
+ <68b7b365-0e6e-4cbd-bdad-38981c664bdc@linux.ibm.com>
 Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <axHe9XzdY9nOR5ok@kbusch-mbp>
-Content-Type: text/plain; charset=UTF-8
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <68b7b365-0e6e-4cbd-bdad-38981c664bdc@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_161311_520002_3A8C0B1B 
-X-CRM114-Status: GOOD (  13.37  )
+X-CRM114-CacheID: sfid-20261203_162201_394870_E2DA61DC 
+X-CRM114-Status: GOOD (  13.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,56 +87,106 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 2:28 PM, Keith Busch wrote:
-> The following changes since commit 68099cf27253a8c89d703a282d3d811446d9453b:
-> 
->   nvme-fabrics: use kfree_sensitive() for the old DH-HMAC-CHAP secret (2026-11-16 07:42:49 -0800)
-> 
-> are available in the Git repository at:
-> 
->   git://git.infradead.org/nvme.git tags/nvme-7.4-2026-12-03
-> 
-> for you to fetch changes up to d647c9807cc0b0d3ae6fc4258ee473bb326603a7:
-> 
->   nvme-hwmon: clamp threshold input before Kelvin conversion (2026-12-03 13:22:02 -0800)
-> 
-> ----------------------------------------------------------------
-> nvme fixes for Linux 7.4
-> 
->  - PCIe quirks for Micron 2100AI/AT and UMIS AM6B0
->  - Fix PCIe resume when MMIO is slow to come back
->  - Fix a missed doorbell write after passthrough requests
->  - Validate dma-buf size and scatterlist bounds
->  - Fix nvme-tcp socket use-after-release in polling, R2T length
->    overflow, and target connect header digest handling
->  - Fibre Channel host, target and fcloop fixes for reconnect, teardown
->    and error paths
->  - Multipath fixes for ANA timer teardown, delayed removal and path
->    activation latency
->  - Bound fabrics timeout options against overflow
->  - Serialize DH-HMAC-CHAP secret updates and validate DH value lengths
->  - Reservation report fixes for retry bounds, report tail data and
->    legacy fallback
->  - Target fixes for zone append size, passthrough LBA formats, CRTO,
->    configfs and debugfs output
->  - Limit Write Zeroes to 65536 logical blocks
->  - Reject a controller type change on reinitialization
->  - Misc fixes for tracing, hwmon thresholds and string handling
+On 12/2/26 9:40 AM, Nilay Shroff wrote:
+> On 11/23/26 2:25 PM, Nilay Shroff wrote:
+ > > [ ... ]
+> Do you have any feedback for using token_context_lock() as I have
+> outlined in this thread?
+Hi Nilay,
 
-I pulled it, but this is getting way too large for 7.4. 90% or more
-of this is AI findings, most/all of that can go to 7.5 at this
-point. If it's not fixing 7.4 issues, then it really should go to
-7.5. I'm assuming this has seen all the testing etc?
+ >> static inline void nvmet_subsys_lock(struct nvmet_subsys *subsys)
+ >> 	__acquires(&subsys->lock)
+ >> 	__acquires(nvmet_ns_ref)
+ >> {
+ >> 	mutex_lock(&subsys->lock);
+ >> 	__acquire(nvmet_ns_ref);
+ >> }
 
--- 
-Jens Axboe
+Holding subsys->lock does not guarantee exclusive ownership of
+nvmet_ns_ref (i.e. that no namespace references are held). Several
+control paths acquire subsys->lock while namespaces are enabled and
+have live I/O references, e.g. nvmet_ns_disable() before
+percpu_ref_kill() / wait_for_completion(), nvmet_get_smart_log_all(),
+nvmet_alloc_ctrl(), nvmet_ns_revalidate(),
+nvmet_set_feat_write_protect(), and configfs *_show() callbacks. Even
+nvmet_ns_enable() still holds subsys->lock after setting
+NVMET_NS_IO_LIVE, and other namespaces in the same subsystem may
+already be live.
 
+Unconditionally acquiring nvmet_ns_ref in nvmet_subsys_lock() tells
+Clang that any holder of subsys->lock may modify fields annotated with
+__guarded_by(&subsys->lock, nvmet_ns_ref), even while I/O is in flight.
+That defeats the write-side checking that nvmet_ns_ref is supposed to
+provide.
+
+Exclusive nvmet_ns_ref should only be acquired when subsys->lock is
+held and the namespace is guaranteed to have no live references:
+- in configfs *_store() handlers after verifying !ns->enabled (e.g. via
+   a helper annotated with __cond_acquires(true, &ns->subsys->lock) and
+   __cond_acquires(true, nvmet_ns_ref)),
+- in nvmet_ns_enable() between checking ns->enabled and setting
+   NVMET_NS_IO_LIVE, and
+- in nvmet_ns_disable() only in the second subsys->lock critical
+   section after percpu_ref_kill(&ns->ref) and wait_for_completion().
+
+Control-path readers can keep using mutex_lock(&subsys->lock), which
+with __guarded_by(&subsys->lock, nvmet_ns_ref) permits reads while
+preventing accidental writes.
+
+ >> #define NVMET_NS_ACCESSOR(_type, _name)					    \
+ >> static inline _type nvmet_ns_##_name(struct nvmet_req *req)		    \
+ >> {									    \
+ >> 	lockdep_assert(req->ns != NULL);				    \
+ >> 	__assume_shared_ctx_lock(nvmet_ns_ref);				    \
+ >> 	return req->ns->_name;						    \
+ >> }
+
+Because nvmet_ns_<name>() does not require
+__must_hold_shared(nvmet_ns_ref) and calls
+__assume_shared_ctx_lock(nvmet_ns_ref) unconditionally, any caller can
+invoke it without holding either subsys->lock or a namespace reference
+and Clang will not warn. In practice this is functionally equivalent to
+__context_unsafe().
+
+ >> This also avoids having to propagate the namespace-reference token 
+through the
+ >> common req->execute callback and deal with the different 
+reference-ownership
+ >> requirements of I/O, Fabrics and admin commands.
+
+Clang's context analysis does not propagate capability annotations
+across function pointer assignments, so req->execute does not need to
+be split or annotated. I/O command handlers (nvmet_bdev_execute_rw(),
+etc.), their work/bio completion callbacks, and the helpers they call
+can be annotated directly with __must_hold_shared(nvmet_ns_ref). They
+can then access req->ns->bdev (and the other immutable-while-enabled
+fields) directly without NVMET_NS_ACCESSOR(), while Clang checks all
+direct calls within the I/O path.
+
+With nvmet_req_find_ns() annotated as
+__cond_acquires_shared(0, nvmet_ns_ref):
+- self-completing admin handlers can complete directly on the
+   nvmet_req_find_ns() failure path and use a small inline wrapper (e.g.
+   nvmet_req_complete_ns() annotated with
+   __releases_shared(nvmet_ns_ref)) on the path where a namespace
+   reference is held;
+- functions that hand off req->ns to later completion (such as
+   nvmet_parse_io_cmd() and nvmet_set_feat_write_protect()) can release
+   the token at handoff; and
+- only the few sites that check req->ns dynamically after ownership was
+   stored in struct nvmet_req (such as nvmet_io_cmd_transfer_len() and
+   __assign_req_name() in trace.h) need an explicit
+   __assume_shared_ctx_lock(nvmet_ns_ref) after checking req->ns != NULL.
+
+Thanks,
+
+Bart.
 
