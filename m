@@ -2,51 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E98606A31F
-	for <linux-nvme@archiver.kernel.org>; Sun,  6 Dec 2026 18:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A67606A31F
+	for <linux-nvme@archiver.kernel.org>; Sun,  6 Dec 2026 18:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BfigaMZc;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TxeXTrWa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=seLzYwka;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b1SSf++i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=feo/szvbtNsyouQllFrdWY4PErvIR9xY7LcbofLQPoE=; b=BfigaMZc4OKWSx
-	XPf/RUGFM+I0XbG8i1lsCNag09M6GIckCBzxzbA6768wck0q2R4lnCUqALTKvVMxO9teuE4B1qhXX
-	ZDBhzRZfvwOXrDJ88wc4mnsGkwti85rGfKQblpS0ciaRulO++xGzCDRJh+N+1Dd8tyzYvidq9cI5U
-	KZov8g4pYI1gNfwqrOtFaaNspeTmxyCIQsZ+n3nA4gCCir96QdWLgm01WOSxvl2wwj/ThstfIRMYO
-	MhsqXSRR5T/GrpCziW2pi328qWntNW8h3/xb/YDok9ly5OauF7bu6sSPiI9Uaiob8YC6ERnrZuyTX
-	moD6/+qVhikmCzoM/VUQ==;
+	List-Owner; bh=/Gazphe/PImmTNSB1595WAiwpIg6lDNEiXV7/0ZyICg=; b=seLzYwkadZ/Pce
+	v6/+IcplPwp/1bH87tdOMj6imieIa8zoaxqnHcSZXHwgVuVmOxUUN8xgHa311go3UdohaHdPEjKEH
+	AnQvt5686mi0uIUuC1VHAhufdMDj1JCPnCJK6Y4Fy+GwaaHNTepxN2ZtMXHNLXE/3q77mJ3mc5XEs
+	gW20hRv457UruhadlWQsaJplKbsbJM4V9Cj199ZQ1zCpw1SWEQRMBumYve8p/at9Jb3rZZCOAhNWl
+	oeHSegvobkooMpAc//49oo8DyNOaWYVIxQ6TtuHE7jBkmiPB6uLv0+fWqhvfZG0yaia7/On+Ztk4J
+	nhhWC7aZk5O9ETsmE0Zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaGYR-00000003uhM-0hkU;
-	Sun, 06 Dec 2026 18:01:43 +0000
-Received: from out-112.mta0.migadu.com ([2001:41d0:1004:224b::70] helo=mta0.migadu.com)
+	id 1xaGee-00000003us4-3g3U;
+	Sun, 06 Dec 2026 18:08:08 +0000
+Received: from out-1.mta1.migadu.com ([2001:41d0:203:375::1] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaGYO-00000003ugy-3Vvy
+	id 1xaGec-00000003urh-1K9x
 	for linux-nvme@lists.infradead.org;
-	Sun, 06 Dec 2026 18:01:42 +0000
+	Sun, 06 Dec 2026 18:08:07 +0000
 X-Envelope-To: linux-nvme@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=YpjyXjoX7NdosF8DnAbSeNY3AyHD2Hgcl9H/r1PFZGU=;
+DKIM-Signature: a=rsa-sha256; bh=aDSAy4xl7mHgRZZLEkqTjakL/lIZmmvixL4NE5iFhQI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796580098; v=1; x=1797184898;
- b=TxeXTrWa3wSQY87p8Q7Q57omNOo56PtGatiUwwgtE5pPHbS3TfURadyakmerqRqmJh5usnAF
- Dqi4S6ntRarVGEP7Nx5DG++cm1pfR1iDfgOzOiuFPv/XXeSkIguyshM6XhX8FiIddvVt78LBIrQ
- K/ga+QieczGodMJ843yLqmCQ=
+ t=1796580484; v=1; x=1797185284;
+ b=b1SSf++it9K1JDEztMm9MgV8mmJe++rdD3hRYgvgKcLPbVj+LIVilv9UpC6bWctjYbDEQP+h
+ 5Keh7KxicnuxkLlpBHEio/H0sKCBDWgq8juFDQb1wNoTf69lvdkmisZQH+Gfavuynv1pJ4moZCX
+ xXaw7Gt+dT12aGo7K3lSgtuY=
 X-Envelope-To: linux-nvme@lists.infradead.org
-Received: by mta11.migadu.com with ESMTPS id f2197fcbb3a6ffc6;
-	Sun, 06 Dec 2026 18:01:38 +0000
-X-Mizu-Trace-ID: f2197fcbb3a6ffc6
+Received: by mta11.migadu.com with ESMTPS id f4c488507ad829dd;
+	Sun, 06 Dec 2026 18:08:04 +0000
+X-Mizu-Trace-ID: f4c488507ad829dd
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <6806ade7-3135-43fa-9958-07406ea39e2b@linux.dev>
-Date: Sun, 6 Dec 2026 18:01:33 +0000
+Message-ID: <6b30981b-10b4-4614-bccf-ccb0fc79d8ab@linux.dev>
+Date: Sun, 6 Dec 2026 18:08:03 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 09/29] libmultipath: Add support for block device IOCTL
+Subject: Re: [PATCH v9 12/29] scsi-multipath: introduce basic SCSI device
+ support
 To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
  mkp@kernel.org
 Cc: hare@suse.com, linux-nvme@lists.infradead.org,
@@ -54,16 +55,16 @@ Cc: hare@suse.com, linux-nvme@lists.infradead.org,
  bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
  michael.christie@oracle.com
 References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-10-john.garry@linux.dev>
- <sashiko-outbox-204063@kernel.org>
+ <20261108204733.557995-13-john.garry@linux.dev>
+ <sashiko-outbox-204045@kernel.org>
 Content-Language: en-US
 From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204063@kernel.org>
+In-Reply-To: <sashiko-outbox-204045@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_100141_094916_50457FD7 
-X-CRM114-Status: GOOD (  20.56  )
+X-CRM114-CacheID: sfid-20261206_100806_526232_373D5E5B 
+X-CRM114-Status: GOOD (  21.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,101 +84,116 @@ X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/8/26 21:09, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] libmultipath: deadlock in mpath_bdev_ioctl() holding SRCU lock
->    across ioctl
+On 11/8/26 21:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] scsi: CONFIG_SCSI_MULTIPATH depends on SCSI_MOD instead of SCSI
+> - [Low] scsi: duplicate MODULE_DESCRIPTION and MODULE_LICENSE in
+>    scsi_multipath.c
+> - [Low] scsi-multipath: off-by-one truncation check in
+>    scsi_mpath_unique_lun_id()
 > --
 > 
-> commit df75a2df3968a2931d7f98024b2fce55905a7703
+> commit 006413118882829d81f9e30417cb6f7346390426
 > Author: John Garry <john.garry@linux.dev>
 > 
-> libmultipath: Add support for block device IOCTL
+> scsi-multipath: introduce basic SCSI device support
 > 
-> This commit adds mpath_bdev_ioctl() and wires up .ioctl and .compat_ioctl
-> in mpath_ops to forward block device ioctls to an active path's gendisk.
+> This commit introduces struct scsi_mpath_device, the scsi_mod.multipath
+> module parameter, and per-device multipath allocation and release hooks
+> during SCSI LUN scanning and device teardown.
 > 
->> diff --git a/lib/multipath.c b/lib/multipath.c
->> index ae5a73d570b33..d59d7ba81087f 100644
->> --- a/lib/multipath.c
->> +++ b/lib/multipath.c
->> @@ -455,11 +455,53 @@ static void mpath_bdev_release(struct gendisk *disk)
->>   	mpath_put_head(mpath_head);
->>   }
+>> diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
+>> index 90b65bebec703..2491fdf6f563e 100644
+>> --- a/drivers/scsi/Kconfig
+>> +++ b/drivers/scsi/Kconfig
+>> @@ -76,6 +76,16 @@ config SCSI_LIB_KUNIT_TEST
 >>   
->> +static int mpath_bdev_ioctl(struct block_device *bdev, blk_mode_t mode,
->> +		    unsigned int cmd, unsigned long arg)
+>>   	  If unsure say N.
+>>   
+>> +config SCSI_MULTIPATH
+>> +	bool "SCSI multipath support (EXPERIMENTAL)"
+>> +	depends on SCSI_MOD
+>> +	select LIBMULTIPATH
+>> +	help
+>> +	  This option enables support for native SCSI multipath support for
+>> +	  SCSI host.
+>> +
+>> +	  If unsure say N.
+>> +
+> 
+> [Severity: Low]
+> Should SCSI_MULTIPATH depend on SCSI instead of SCSI_MOD?
+> 
+> SCSI_MOD defaults to y when SCSI=n and BLOCK=y:
+> 
+> drivers/scsi/Kconfig:
+>      config SCSI_MOD
+>      	tristate
+>      	default y if SCSI=n || SCSI=y
+>      	default m if SCSI=m
+>      	depends on BLOCK
+> 
+> When CONFIG_SCSI=n and CONFIG_BLOCK=y, CONFIG_SCSI_MULTIPATH=y can be
+> enabled, which selects CONFIG_LIBMULTIPATH=y while skipping scsi_mod.o and
+> drivers/scsi/scsi_multipath.o.
+
+ok, if you think so :)
+
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
+>> new file mode 100644
+>> index 0000000000000..97f7513b47122
+>> --- /dev/null
+>> +++ b/drivers/scsi/scsi_multipath.c
+>> @@ -0,0 +1,150 @@
+> 
+> [ ... ]
+> 
+>> +static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
 >> +{
->> +	struct gendisk *disk = bdev->bd_disk;
->> +	struct mpath_head *mpath_head = mpath_gendisk_to_head(disk);
->> +	struct mpath_device *mpath_device;
->> +	int srcu_idx, err;
+>> +	struct scsi_mpath_device *scsi_mpath_dev = sdev->scsi_mpath_dev;
+>> +	int ret;
 >> +
->> +	/*
->> +	 * This check is duplicated from sd_ioctl() as we don't pass the
->> +	 * partition bdev to fops->ioctl. That is not yet possible as the
->> +	 * per-path disk is hidden and, as such, does not have partitions
->> +	 * scanned.
->> +	 */
->> +	if (bdev_is_partition(bdev) && !capable(CAP_SYS_RAWIO))
->> +		return -ENOIOCTLCMD;
+>> +	ret = scsi_vpd_lun_id(sdev, scsi_mpath_dev->device_id_str,
+>> +				SCSI_MPATH_DEVICE_ID_LEN);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +	else if (ret == 0)
+>> +		return -EINVAL;
+>> +	else if (ret > SCSI_MPATH_DEVICE_ID_LEN)
+>> +		return -EINVAL;
 >> +
->> +	srcu_idx = srcu_read_lock(&mpath_head->srcu);
->> +	mpath_device = mpath_find_path(mpath_head);
->> +	if (!mpath_device) {
->> +		err = -EWOULDBLOCK;
->> +		goto out_unlock;
->> +	}
->> +
->> +	if (!mpath_device->disk->fops->ioctl) {
->> +		err = -ENOTTY;
->> +		goto out_unlock;
->> +	}
->> +
->> +	err = mpath_device->disk->fops->ioctl(
->> +			mpath_device->disk->part0, mode, cmd, arg);
->> +out_unlock:
->> +	srcu_read_unlock(&mpath_head->srcu, srcu_idx);
->> +	return err;
+>> +	return 0;
 >> +}
 > 
-> [Severity: High]
-> Can holding mpath_head->srcu across fops->ioctl() self-deadlock when the
-> underlying ioctl synchronously blocks or removes the path?
+> [Severity: Low]
+> Should the truncation check test ret >= SCSI_MPATH_DEVICE_ID_LEN instead of
+> ret > SCSI_MPATH_DEVICE_ID_LEN?
 > 
-> For example, when fops->ioctl() dispatches to sd_ioctl() -> scsi_ioctl(), a
-> host reset ioctl (SG_SCSI_RESET) on ib_srp or a host rescan ioctl on
-> pqi/hpsa can synchronously block or remove the SCSI device in the same
-> task:
+> In scsi_vpd_lun_id(), a T10 Vendor ID designator with 252 or more bytes is
+> clamped to id_len - 4 (252) and formatted with snprintf(id, id_len,
+> "t10.%*pE", ...), which truncates device_id_str at 255 characters plus the
+> NUL terminator and returns 256 (SCSI_MPATH_DEVICE_ID_LEN). Testing
+> ret > SCSI_MPATH_DEVICE_ID_LEN accepts that truncated identifier.
 > 
-> mpath_bdev_ioctl()
->    srcu_read_lock(&mpath_head->srcu)
->    sd_ioctl()
->      scsi_ioctl()
->        scsi_ioctl_reset()
->          ...
->            srp_reset_host()
->              srp_reconnect_rport()
->                scsi_block_targets()
->                  ...
->                    scsi_device_block()
->                      scsi_mpath_dev_clear_path()
->                        mpath_synchronize()
->                          synchronize_srcu(&mpath_head->srcu)  <-- deadlocks
-> 
-> Waiting for the mpath_head->srcu grace period while the same task holds
-> srcu_read_lock(&mpath_head->srcu) hangs the caller in uninterruptible sleep
-> and blocks subsequent path removals and state transitions on mpath_head.
 
-So previously I was getting report of a deadlock if a device is removed 
-(in the ioctl context), and this should not happen in the SCSI ioctl. 
-Indeed NVMe does deal with this by dropping the SRCU read lock in 
-certain paths - see nvme_ns_head_ctrl_ioctl().
+ok, I can address
 
-I am going to have to check further viability of report above, and maybe 
-we need to handle like NVMe does, but similar handling is pretty messy 
-in libmultipath/SCSI case.
+> [ ... ]
+> 
+>> +MODULE_LICENSE("GPL");
+>> +MODULE_DESCRIPTION("scsi_multipath");
+> 
+> [Severity: Low]
+> Does linking scsi_multipath.o into scsi_mod.o emit duplicate MODULE_LICENSE
+> and conflicting MODULE_DESCRIPTION entries in scsi_mod's .modinfo section?
+> drivers/scsi/scsi.c already defines MODULE_DESCRIPTION("SCSI core") and
+> MODULE_LICENSE("GPL") for scsi_mod.
+
+I have never seen an error, but I can check this.
 
 > 
 
