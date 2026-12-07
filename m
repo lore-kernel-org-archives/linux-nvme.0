@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6E4606A69F
-	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 14:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3705B606A680
+	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 14:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=do304hpa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovj/Py3Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aSJ5E3hQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBvLWXDH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2CYX3V7orDSHwgDhVG58g61GTEnZSmwcJUPPGIuU0K4=; b=do304hpaYO+x0+
-	/9veFV8DrjKcnx9DDSjysewJ4FnYx9lne4EWiCw3ZqDSFVR9/3o/N5LP3E07zspi61MpaXtVwCk+o
-	uhXCsY7bAlYjW5rJoJ76OUEUW0FAuadA4UoBREufcwgIfrz6dCHCsNKB7hxjUZxV13dPAgofm51BK
-	0dp5muz7T+P88GJtJe4FTh4sD2cRUmbh56xVaRuM8BYDLiiI5gi5TFfs3gCIcoGCS4K/qCimJkVnY
-	7AqMRyQMv3Ovgqi8Ye5VvZvBdx/zM3W+rWqdgJrBnJgn+X7ujW1RdH/8ablZvEoCMaD03rRMY7rAR
-	/qGzPFB54vH87JqKIJig==;
+	List-Owner; bh=9iwqH2Anuu933Y9yBKu1dTsvByLWh5zcXfvBDjr4W7w=; b=aSJ5E3hQThOFLp
+	2WjpKpu7/CEMxl1iv3V8+fScTYj097a3G6bug9gNO0x/eBv3UvvT+GIcrTfcnSMTDqmqjE7hk8ogk
+	PxdWc7PRPq8Du3gO/3E1t8t+8eDM2Ejy+um6uWWIlLVbvfJQpy9pfFQ4UMjWqaoVzhvhBNb8P5Im4
+	l079ejv8JoyFgfyZksei5jwrfdYny3kPxJ57iqgD0fgdiPidX0EgakwX/Emyuax5M5bF+7od6tq6z
+	2KRAG5c6tj+5UP2AJ5dN2fRkDiiVGzVmG7SKDPOILwnNsUZZ9fb5mLdzYKrCk4biatsuKSrL9txMh
+	QSAutKvWpBw5pPih0a1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa72-000000064SI-2s1p;
-	Mon, 07 Dec 2026 14:54:44 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaa78-000000064Vy-3M8i;
+	Mon, 07 Dec 2026 14:54:50 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa71-000000064Rd-1riX
+	id 1xaa77-000000064Um-3pH5
 	for linux-nvme@lists.infradead.org;
-	Mon, 07 Dec 2026 14:54:43 +0000
+	Mon, 07 Dec 2026 14:54:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DE3D3621AD;
-	Mon,  7 Dec 2026 14:54:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8531F00936;
-	Mon,  7 Dec 2026 14:54:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A8C634023B;
+	Mon,  7 Dec 2026 14:54:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 936AF1F00936;
+	Mon,  7 Dec 2026 14:54:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655282;
-	bh=2CYX3V7orDSHwgDhVG58g61GTEnZSmwcJUPPGIuU0K4=;
+	s=k20260515; t=1796655289;
+	bh=9iwqH2Anuu933Y9yBKu1dTsvByLWh5zcXfvBDjr4W7w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ovj/Py3ZnO/kbx7HXy1P1Ool1H4Uta0TwAKPtPdULv5PBFrJ4ht3X0ci6zND7AO+K
-	 wCvXZIpIvjRWzaGNr/HcqkgJaOt0Fbxebm6afJOS4qwN98gLNWEQZN7MWLm1w8+xIE
-	 5gX++7cGR1xI4q94LSnhHNZB3KUrEsJ0nBDP7uAuueUotWQw8lQmV91sMtGTRHUg7O
-	 tLKmpnWJn1zyMGHcqgPrRL5NTFcF07gJbG5Kn2WD5C2yCk9fqjr/NDS3NLqHY8obwb
-	 JVydz3dnIGa0PY9LwcE8edwaS/TOzA7qAug/V87TqRmLKk/x/4qtLHTRuyErWCI2tZ
-	 6L352xOyIA1bg==
+	b=dBvLWXDH5RGaVuG6Km/u7c++KA/F5ogSjbXjtBT2L7Y6xPsnvIchzClZ9rT5twiv8
+	 Jq6YphuCZgqG6I8ms1NQmiP3i9+2U5kD7xC2B9PWxGi2Nux1HV9D5WqYk+6g3zM8AM
+	 YsEk6gfp/oUVLVrEPhpRGA4rHjwlGs1C3alFNY6SkA/raZhd6fvRyYUk+xhMmgbD2O
+	 QkLKzDvKRFMXl1H5TtWY/iP3InQ/zLSf5sxFxGtUhBiCD8/Ry4tjJyOOBeFtWbUeV0
+	 R36e+x3frk2Z2mt+U2Zs+Q8w+usoCkEx2g9K5ts2Yq10Tyov61SwhNnpBz42e7QgwI
+	 /eeYsDxdIvo2w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Justin Tee <justin.tee@broadcom.com>,
@@ -51,15 +51,15 @@ To: lee@kernel.org,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
-	Jay Freyensee <james_p_freyensee@linux.intel.com>,
-	Johannes Thumshirn <jthumshirn@suse.de>,
 	James Smart <jsmart2021@gmail.com>,
+	Johannes Thumshirn <jthumshirn@suse.de>,
+	Jay Freyensee <james_p_freyensee@linux.intel.com>,
 	linux-nvme@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 03/10] nvmet-fc: Preserve SG count and handle DMA map failure in alloc_tgt_pgs
-Date: Mon,  7 Dec 2026 14:53:23 +0000
-Message-ID: <20261207145416.3697979-4-lee@kernel.org>
+Subject: [PATCH 04/10] nvmet-fc: Fix use-after-free in nvmet_fc_delete_ctrl()
+Date: Mon,  7 Dec 2026 14:53:24 +0000
+Message-ID: <20261207145416.3697979-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207145416.3697979-1-lee@kernel.org>
 References: <20261207145416.3697979-1-lee@kernel.org>
@@ -84,48 +84,74 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvmet_fc_alloc_tgt_pgs() overwrites fod->data_sg_cnt with the return
-value of fc_dma_map_sg().  Both fc_dma_unmap_sg() and target backends
-expect the original CPU scatterlist entry count nent rather than the
-IOMMU-coalesced count.  In addition, when fc_dma_map_sg() fails and
-returns 0, the error is ignored and the allocated scatterlist is leaked.
+nvmet_fc_delete_ctrl() iterates nvmet_fc_target_list with
+list_for_each_entry_safe() while dropping nvmet_fc_tgtlock on every
+iteration.  A concurrent nvmet_fc_unregister_targetport() can remove and
+free the cached next entry while the lock is dropped, causing a
+use-after-free on the next iteration.
 
-Check the return value of fc_dma_map_sg(), free the scatterlist on
-failure, and keep fod->data_sg_cnt set to nent.
+Since assoc_list traversal now runs under rcu_read_lock() and
+nvmet_fc_schedule_delete_assoc() does not sleep or acquire
+tgtport->lock, hold nvmet_fc_tgtlock across the entire list traversal.
 
 Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
-Closes: https://sashiko.dev/#/bug/linux-889bf776-c221-4785-b491-3f60434425f4
+Closes: https://sashiko.dev/#/bug/linux-65b46c2d-ac67-49bb-8262-b05ddf6f6dd6
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvme/target/fc.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/nvme/target/fc.c | 23 +++++------------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
-index 2b7dc3f03912..8530c18054f4 100644
+index 8530c18054f4..4ccd4a2af8e5 100644
 --- a/drivers/nvme/target/fc.c
 +++ b/drivers/nvme/target/fc.c
-@@ -2104,12 +2104,16 @@ nvmet_fc_alloc_tgt_pgs(struct nvmet_fc_fcp_iod *fod)
- 	if (!sg)
- 		goto out;
+@@ -1549,20 +1549,13 @@ EXPORT_SYMBOL_GPL(nvmet_fc_invalidate_host);
+ static void
+ nvmet_fc_delete_ctrl(struct nvmet_ctrl *ctrl)
+ {
+-	struct nvmet_fc_tgtport *tgtport, *next;
++	struct nvmet_fc_tgtport *tgtport;
+ 	struct nvmet_fc_tgt_assoc *assoc;
+ 	struct nvmet_fc_tgt_queue *queue;
+ 	unsigned long flags;
+-	bool found_ctrl = false;
  
-+	/* note: write from initiator perspective */
-+	if (!fc_dma_map_sg(fod->tgtport->dev, sg, nent,
-+			   fod->io_dir == NVMET_FCP_WRITE ?
-+				DMA_FROM_DEVICE : DMA_TO_DEVICE)) {
-+		sgl_free(sg);
-+		goto out;
-+	}
-+
- 	fod->data_sg = sg;
- 	fod->data_sg_cnt = nent;
--	fod->data_sg_cnt = fc_dma_map_sg(fod->tgtport->dev, sg, nent,
--				((fod->io_dir == NVMET_FCP_WRITE) ?
--					DMA_FROM_DEVICE : DMA_TO_DEVICE));
--				/* note: write from initiator perspective */
- 	fod->next_sg = fod->data_sg;
+-	/* this is a bit ugly, but don't want to make locks layered */
+ 	spin_lock_irqsave(&nvmet_fc_tgtlock, flags);
+-	list_for_each_entry_safe(tgtport, next, &nvmet_fc_target_list,
+-			tgt_list) {
+-		if (!nvmet_fc_tgtport_get(tgtport))
+-			continue;
+-		spin_unlock_irqrestore(&nvmet_fc_tgtlock, flags);
+-
++	list_for_each_entry(tgtport, &nvmet_fc_target_list, tgt_list) {
+ 		rcu_read_lock();
+ 		list_for_each_entry_rcu(assoc, &tgtport->assoc_list, a_list) {
+ 			queue = assoc->queues[0];
+@@ -1574,19 +1567,13 @@ nvmet_fc_delete_ctrl(struct nvmet_ctrl *ctrl)
+ 				 * RCU keeps the assoc alive until unlock.
+ 				 */
+ 				nvmet_fc_schedule_delete_assoc(assoc);
+-				found_ctrl = true;
+-				break;
++				rcu_read_unlock();
++				goto out_unlock;
+ 			}
+ 		}
+ 		rcu_read_unlock();
+-
+-		nvmet_fc_tgtport_put(tgtport);
+-
+-		if (found_ctrl)
+-			return;
+-
+-		spin_lock_irqsave(&nvmet_fc_tgtlock, flags);
+ 	}
++out_unlock:
+ 	spin_unlock_irqrestore(&nvmet_fc_tgtlock, flags);
+ }
  
- 	return 0;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
