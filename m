@@ -2,63 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7135606A686
-	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 14:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6E4606A69F
+	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 14:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X0qIIBXe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmTC8YXY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=do304hpa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovj/Py3Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Lhn0YLPdY/7gMrS4y8fF3wus+DIyPBXvUJOFHp7jqbM=; b=X0qIIBXepZtPdl
-	94sxk+TYwnQyfGnEbjDfdBCWfpXZr+LU4K/pAG8VTfxWeuf/01xC4NElfZByEkYQqfcFVUz5PxjVm
-	dVWaKt8/o+aS9Y36WgtoMvaQUa5a0uDYQvLdDQbKNdtSVnJqGHXULs4kGJDlEM78bHlfI9Z7+qiUr
-	bir2Ycz1t8EfU4k7TuB4CHSemOI2k7BmIW0yNu/E56kEScoY1f+rScpF6EAs+Kr1GQ9bU56xt/oF7
-	cMcVfM16ZbRwGw4Ot3YgMnGfYRZRYL5IXvr4q+LirDavVm8o57tW9f+/jPAWCNxngC2TwI4SGB/Hj
-	ZrdsLj6y2SsJFBHwyQxA==;
+	List-Owner; bh=2CYX3V7orDSHwgDhVG58g61GTEnZSmwcJUPPGIuU0K4=; b=do304hpaYO+x0+
+	/9veFV8DrjKcnx9DDSjysewJ4FnYx9lne4EWiCw3ZqDSFVR9/3o/N5LP3E07zspi61MpaXtVwCk+o
+	uhXCsY7bAlYjW5rJoJ76OUEUW0FAuadA4UoBREufcwgIfrz6dCHCsNKB7hxjUZxV13dPAgofm51BK
+	0dp5muz7T+P88GJtJe4FTh4sD2cRUmbh56xVaRuM8BYDLiiI5gi5TFfs3gCIcoGCS4K/qCimJkVnY
+	7AqMRyQMv3Ovgqi8Ye5VvZvBdx/zM3W+rWqdgJrBnJgn+X7ujW1RdH/8ablZvEoCMaD03rRMY7rAR
+	/qGzPFB54vH87JqKIJig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa6v-000000064PF-2OEc;
-	Mon, 07 Dec 2026 14:54:37 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaa72-000000064SI-2s1p;
+	Mon, 07 Dec 2026 14:54:44 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa6u-000000064Oo-1wR0
+	id 1xaa71-000000064Rd-1riX
 	for linux-nvme@lists.infradead.org;
-	Mon, 07 Dec 2026 14:54:36 +0000
+	Mon, 07 Dec 2026 14:54:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E152F6219D;
-	Mon,  7 Dec 2026 14:54:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B342F1F00936;
-	Mon,  7 Dec 2026 14:54:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DE3D3621AD;
+	Mon,  7 Dec 2026 14:54:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8531F00936;
+	Mon,  7 Dec 2026 14:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655275;
-	bh=Lhn0YLPdY/7gMrS4y8fF3wus+DIyPBXvUJOFHp7jqbM=;
+	s=k20260515; t=1796655282;
+	bh=2CYX3V7orDSHwgDhVG58g61GTEnZSmwcJUPPGIuU0K4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gmTC8YXY+8Ujdat7p1W6gs4pnnd7WCBe4isTY8MVRTIms4rx9tkvTrh/L9fuuPPZm
-	 BYLU6GpR6Nrn/FA1h6Xj8RD0sqYidx/jamB9qhTIQaGLnZSnkeNBFp2yUK3dCZ44PC
-	 HcDcqcZiiX05VCdtIzwYgkmxyyH3LbYkglb2aV8gJj9T+nSY7OeiYLDGe5uk7wlK0n
-	 9SebxId6sDCxA5Zs3uWiXsV4w+KXajWF4MSB3v7rJW9ykV9tM00daUydg809hMKv+q
-	 b1JCOWnQm0W4Zb5qGb84FAIQGkP0Mdqm/eu8hpqZQv0iWci769PEaR0VRFU8Ndh5uO
-	 TUbwjPimKriHQ==
+	b=ovj/Py3ZnO/kbx7HXy1P1Ool1H4Uta0TwAKPtPdULv5PBFrJ4ht3X0ci6zND7AO+K
+	 wCvXZIpIvjRWzaGNr/HcqkgJaOt0Fbxebm6afJOS4qwN98gLNWEQZN7MWLm1w8+xIE
+	 5gX++7cGR1xI4q94LSnhHNZB3KUrEsJ0nBDP7uAuueUotWQw8lQmV91sMtGTRHUg7O
+	 tLKmpnWJn1zyMGHcqgPrRL5NTFcF07gJbG5Kn2WD5C2yCk9fqjr/NDS3NLqHY8obwb
+	 JVydz3dnIGa0PY9LwcE8edwaS/TOzA7qAug/V87TqRmLKk/x/4qtLHTRuyErWCI2tZ
+	 6L352xOyIA1bg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Justin Tee <justin.tee@broadcom.com>,
+	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
+	Paul Ely <paul.ely@broadcom.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
-	Rick Wertenbroek <rick.wertenbroek@gmail.com>,
-	Le Moal <dlemoal@kernel.org>,
-	Keith Busch <kbusch@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
+	Jay Freyensee <james_p_freyensee@linux.intel.com>,
+	Johannes Thumshirn <jthumshirn@suse.de>,
+	James Smart <jsmart2021@gmail.com>,
 	linux-nvme@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/10] nvmet-pci-epf: Handle ring wrap-around in CQ full check
-Date: Mon,  7 Dec 2026 14:53:22 +0000
-Message-ID: <20261207145416.3697979-3-lee@kernel.org>
+Subject: [PATCH 03/10] nvmet-fc: Preserve SG count and handle DMA map failure in alloc_tgt_pgs
+Date: Mon,  7 Dec 2026 14:53:23 +0000
+Message-ID: <20261207145416.3697979-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207145416.3697979-1-lee@kernel.org>
 References: <20261207145416.3697979-1-lee@kernel.org>
@@ -83,35 +84,48 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvmet_pci_epf_cq_work() tests cq->head == cq->tail + 1 to detect a full
-completion queue.  When cq->tail is at cq->depth - 1 and cq->head is 0,
-the check fails to detect wrap-around, allowing memcpy_toio() to
-overwrite an unconsumed completion queue entry.
+nvmet_fc_alloc_tgt_pgs() overwrites fod->data_sg_cnt with the return
+value of fc_dma_map_sg().  Both fc_dma_unmap_sg() and target backends
+expect the original CPU scatterlist entry count nent rather than the
+IOMMU-coalesced count.  In addition, when fc_dma_map_sg() fails and
+returns 0, the error is ignored and the allocated scatterlist is leaked.
 
-Use (cq->tail + 1) % cq->depth when checking whether the completion
-queue is full.
+Check the return value of fc_dma_map_sg(), free the scatterlist on
+failure, and keep fod->data_sg_cnt set to nent.
 
-Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
-Closes: https://sashiko.dev/#/bug/linux-73e81766-2ff4-47c0-b6ab-aac7fdf1f66b
+Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
+Closes: https://sashiko.dev/#/bug/linux-889bf776-c221-4785-b491-3f60434425f4
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvme/target/pci-epf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/target/fc.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-index cd97f77d7d16..1732a3f8e516 100644
---- a/drivers/nvme/target/pci-epf.c
-+++ b/drivers/nvme/target/pci-epf.c
-@@ -1772,7 +1772,7 @@ static void nvmet_pci_epf_cq_work(struct work_struct *work)
+diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
+index 2b7dc3f03912..8530c18054f4 100644
+--- a/drivers/nvme/target/fc.c
++++ b/drivers/nvme/target/fc.c
+@@ -2104,12 +2104,16 @@ nvmet_fc_alloc_tgt_pgs(struct nvmet_fc_fcp_iod *fod)
+ 	if (!sg)
+ 		goto out;
  
- 		/* Check that the CQ is not full. */
- 		cq->head = nvmet_pci_epf_bar_read32(ctrl, cq->db);
--		if (cq->head == cq->tail + 1) {
-+		if (cq->head == (cq->tail + 1) % cq->depth) {
- 			ret = -EAGAIN;
- 			break;
- 		}
++	/* note: write from initiator perspective */
++	if (!fc_dma_map_sg(fod->tgtport->dev, sg, nent,
++			   fod->io_dir == NVMET_FCP_WRITE ?
++				DMA_FROM_DEVICE : DMA_TO_DEVICE)) {
++		sgl_free(sg);
++		goto out;
++	}
++
+ 	fod->data_sg = sg;
+ 	fod->data_sg_cnt = nent;
+-	fod->data_sg_cnt = fc_dma_map_sg(fod->tgtport->dev, sg, nent,
+-				((fod->io_dir == NVMET_FCP_WRITE) ?
+-					DMA_FROM_DEVICE : DMA_TO_DEVICE));
+-				/* note: write from initiator perspective */
+ 	fod->next_sg = fod->data_sg;
+ 
+ 	return 0;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
