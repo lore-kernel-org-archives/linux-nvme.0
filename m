@@ -2,59 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE11606A31D
-	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 09:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C05C606A31D
+	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 10:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zHMkrjGM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaKnRac9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mlm663+u;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YN/JYh11
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yxhRZ6/GR9QomQz97BkqzPKkP8Y5w814FetGT4mzoKg=; b=zHMkrjGMuydYdWz/VfzDQWWohA
-	6nP9ERoKWHibWrThB8aVCj5UL581EGdqyxHqFV41GHqzYIjKZ0rmF1k5RizvRfQjkFmT1p+Z98j7K
-	PkjWiZx4sxthoH4E2RG2G8+7FDh7/Flyt/F4dGOyuN/yJU2PLoQHnG1mLLIzuFvWHtLbNJRMTbmKb
-	Zj5T3iPo4itTpeIAMTdFzMMcMY2TZHOhbNhr3+QSho73Tg2dFyZuepR0QWd8JnuNp26rNrwQC9nVg
-	rbWo97H0rox1Wl5U7G2WEZLfRVLr2HufhhkqxonHZ9QXhvKL2eWy+z4dG9GWD7JFtmna5EZZsVkIw
-	ie5HhZFQ==;
+	bh=wyj0Cws/uio0sc6dLvlEjBEialSsYzFXjlmXWqB55bw=; b=mlm663+uNb/ne0aOCS/4lJIfRi
+	fFCiRMB6C/6fy+f/FnMa/2oM+xnl193vqZzGMxpFc/OF3ienRqo0Hw6UdL5hbg2TdCQDKjLFn3eBg
+	M8H3Ws3j/n/avsGG//Kl5djULPz8dh37NC2RVwOrYnCtvEMzXZqzuDfgcw5iarJfQHfnq3EEe4iPi
+	JNyYD3XA1VqJzGR6nlzfzkbkgbmDpx4mO8I9NxzobIrpyzLHHVKbR6fPX7WyJcEeX+/P8l5PgtSOL
+	N5MQX7GmAiX2ZoftUCI+rV4/vemkvbm8jqvXIkGl1Z5E5WRkEM/eZRyaMAysQG7fRYmxuj8+F63pt
+	8w3JbYfg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVUz-00000005Afe-0EJs;
-	Mon, 07 Dec 2026 09:59:09 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaVf8-00000005CGG-37Wp;
+	Mon, 07 Dec 2026 10:09:38 +0000
+Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVUx-00000005AfR-2aC5
+	id 1xaVf6-00000005CFu-0Khf
 	for linux-nvme@lists.infradead.org;
-	Mon, 07 Dec 2026 09:59:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BB20560F08;
-	Mon,  7 Dec 2026 09:59:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6557D1F00936;
-	Mon,  7 Dec 2026 09:59:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637546;
-	bh=yxhRZ6/GR9QomQz97BkqzPKkP8Y5w814FetGT4mzoKg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IaKnRac9FjxfJ3Gpsduh32HFLwU/JSIrUJZvWnUFLEQYDRzcDg5tNc53LmREhWgmo
-	 42TSyDw1JuOFAJjR1EOpXnnDw5ZOw37BXXgSRsbnesEz1hWZp6goswuVuX7WPgGHOQ
-	 cVicLFc+hi6UQijgdwyb/7Jp2iQ4vGLMmYgV5uMDr2KY1xTavPEWil4ErYEJNt1s1t
-	 bcIN2YTGLjjQS09wncTh7b9PKqJdYZ3M/Tw/E+V6bIYJtUELr2qyJ4XZJvRqfTqybl
-	 edTnlAGJwRb/NJfR8Ti8piZC65LL0lcntMypb0P+NtvNwG3We7iDXdOgaGPwUk/3BV
-	 jwFf6MdRBqYgg==
-Message-ID: <sashiko-outbox-253745@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] nvme: round physical block size down to a power of
- two
-To: "Li Youhong" <dayou5941@163.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261207094206.3060084-1-dayou5941@163.com>
-References: <20261207094206.3060084-1-dayou5941@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:59:06 +0000
+	Mon, 07 Dec 2026 10:09:38 +0000
+Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so777670b3a.1
+        for <linux-nvme@lists.infradead.org>; Mon, 07 Dec 2026 02:09:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796638175; x=1797242975; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wyj0Cws/uio0sc6dLvlEjBEialSsYzFXjlmXWqB55bw=;
+        b=YN/JYh11rHeWNt91Rm52OI5LzdTq0gQ+t349cZH8P6JI4R7LIIsTEHOWytp9qjU7Te
+         ulqktL/S16XuQgBtWEtTiooiJgMkik6JEbUN9FUTInIKFwHjE5QwZZtXlnpKNG726jNR
+         VzVHJyG/OSeDa1tk1Pa36+zVTyikA4UhRlid+8BI+I1vL3zGfN///satpsKiGTLYPQ4X
+         9nWosZ56iurnY7OlIphh3nRYfRv4e+1+z9xsfE83UUTgzsLAkCSlgpa8XZX9qV/wUd7w
+         oEb95+oqkO6sbopMkhgwm/PpREQzuq5WuKBsjkHFAD1iZ0IthfYVhKHij6RQsuhKCO8z
+         ARYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796638175; x=1797242975;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wyj0Cws/uio0sc6dLvlEjBEialSsYzFXjlmXWqB55bw=;
+        b=FQmKtvRqm4KUY+fCPXivcJGoUBqFvpT40sB1BW0MzWlVJGh+1VEbvvnuTi0KqGOpZh
+         Gk52OiD7MohQcsU8Caeyu1TKWHGDkuUvZ/WZ3qJr8TqG/WbL1H7vNNlNDy/6IhPhXR0P
+         jOFhW3hZne885qWawXtAPPgdKMTk51vPdypb7CMeFWA4myW1RtxE192rpHZqrsOH0DIz
+         fWksZzBtubX1BqfEeQdidHZ3YyPTe//ONnRa1IyZcI3KyLQfFNWlHqQ7BFJFD/PAKhel
+         QnNyyGzUdj4XnC2JIsxF6ncHe5LYajD5pg/atxzX8FQ5MsgarStHX4FBycSto5C9BAxZ
+         e00Q==
+X-Gm-Message-State: AB4q+uFQpS5xS1gemPzYONcadJbv7lqcGO/UEzVlxr/4EUHtdeYdbdqA
+	YMldGQ8Nx1AEB7P6nlGx9OO5Kj4njZO0ZvwOWDqddqbRYXqchdtJ08qIm2vHmcEC8hU=
+X-Gm-Gg: AZFdTZc1T8zLQwaVV+EEeh7U5aer/mP1Jnfw6F+PTjL742Q1V3MCCNr/WEX88FbAbXa
+	GmysVQYTF5OjTf0CF4QIRbj/lLsXOH+y6fPcod6mOiqkTtCfscgnSSFX4h5WF9qYdNSTX9pNYNp
+	Ja7sVDgqD9LkoxZo1b+aex8XzbUKy0QUGOchCZy9Tbmf8k0mmMxkD/sUzD4/AsaylybqoEz16+j
+	W5a2We8X3kT3LcLqvoyfVaruDArSggIhtORUfuPCcQnMp3ajmwbZtGG9GV2FrXvNoWCVCvvN7Q8
+	NFx5RwtnkfS+UnVjMRCl2DO/rrKXRNUSOj5wvWTJHSblBa1S3USEFxHH3na19fnoN5EZj0Uw0DZ
+	2kfYkaS9HG8AhVrkJbZolH7OQ3ORCKMDi5CCqM29I28a9gYruEcTFCj9i+UfwyvP7SWBeItkiTA
+	j1cilVYd9Mv3tR1AsxpTDE3q6XfhnvEW6GROYcb/HXeWrKhrxZkoUgi7hsJxXzcHug46+bOEAFH
+	aqt9p6UBTWqRyYarXcT3+dHejxdeWGxEUNJWe4zYtSePcwXNXIEkoJwNgy98q7jGO4uxthGUETx
+	7q0HdiPZ2bMBze1T7S3SG7xBCh4czmGhFs33aHOvRKvt+oxrtwg=
+X-Received: by 2002:a17:90a:d2cf:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b5e0692d36mr9210811a91.18.1796638174706;
+        Mon, 07 Dec 2026 02:09:34 -0800 (PST)
+Received: from Ubuntu.netapp.com ([136.226.242.194])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc7157dsm15967241a91.15.2026.12.07.02.09.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:09:34 -0800 (PST)
+From: Martin George <martinus.gpy@gmail.com>
+X-Google-Original-From: Martin George <marting@netapp.com>
+To: linux-nvme@lists.infradead.org
+Cc: hch@lst.de,
+	kbusch@kernel.org,
+	sagi@grimberg.me
+Subject: [PATCH] nvme-fabrics: avoid reviving a nvme_host on reuse
+Date: Mon,  7 Dec 2026 15:38:45 +0530
+Message-ID: <20261207100845.9637-1-marting@netapp.com>
+X-Mailer: git-send-email 2.53.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_020936_119339_BDF12698 
+X-CRM114-Status: GOOD (  13.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,96 +97,52 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] nvme: rounddown_pow_of_two(0) UB in nvme_update_disk_info()
-- [Medium] nvme: nvme_update_disk_info() rounds physical_block_size to
-  non-divisor
---
+nvmf_host_add() reuses a matching host from nvmf_hosts with kref_get().
+But nvmf_host_destroy() drops the last reference before taking
+nvmf_hosts_mutex to unlink the host, leaving a window where the host is
+still on the list with a zero refcount. A concurrent nvmf_host_add() can
+then kref_get() that dying host and use it after it is freed
+(use-after-free).
 
-commit b36f4e51d8f028da6ec9ad0765b3f268db382b2e
-Author: Li Youhong <liyouhong@kylinos.cn>
+Use kref_get_unless_zero() instead and skip such a host, as
+__nvme_find_get_subsystem() already does for the identical
+nvme_subsystem lookup.
 
-nvme: round physical block size down to a power of two
+Signed-off-by: Martin George <marting@netapp.com>
+---
+ drivers/nvme/host/fabrics.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-This commit guards the NPWG byte-size multiplication in
-nvme_update_disk_info() against overflow and rounds physical_block_size
-down to a power of two while leaving io_min set to the NPWG-derived value.
+diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+index 3d7ad86c1955..b7bde7476a4d 100644
+--- a/drivers/nvme/host/fabrics.c
++++ b/drivers/nvme/host/fabrics.c
+@@ -54,7 +54,14 @@ static struct nvmf_host *nvmf_host_add(const char *hostnqn, uuid_t *id)
+ 		bool same_hostid = uuid_equal(&host->id, id);
+ 
+ 		if (same_hostnqn && same_hostid) {
+-			kref_get(&host->ref);
++			/*
++			 * Skip a host that is being freed: its last reference
++			 * was dropped and nvmf_host_destroy() is waiting for
++			 * nvmf_hosts_mutex to unlink it. Taking a new reference
++			 * would revive a doomed structure.
++			 */
++			if (!kref_get_unless_zero(&host->ref))
++				continue;
+ 			goto out_unlock;
+ 		}
+ 		if (same_hostnqn) {
+-- 
+2.53.0
 
-> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-> index d602425e05295..e9591c426d843 100644
-> --- a/drivers/nvme/host/core.c
-> +++ b/drivers/nvme/host/core.c
-
-[ ... ]
-
-> @@ -2147,6 +2153,14 @@ static bool nvme_update_disk_info(struct nvme_ns *=
-ns, struct nvme_id_ns *id,
->  	 */
->  	lim->logical_block_size =3D bs;
->  	lim->physical_block_size =3D min(phys_bs, atomic_bs);
-> +	/*
-> +	 * NPWG is only a preferred write granularity and need not yield a
-> +	 * power-of-two size (e.g. LBA=3D512, NPWG=3D2 -> 1536). The block layer
-> +	 * requires physical_block_size to be a power of two.
-> +	 */
-> +	if (!is_power_of_2(lim->physical_block_size))
-> +		lim->physical_block_size =3D
-> +			rounddown_pow_of_two(lim->physical_block_size);
-
-[Severity: Medium]
-Can this call rounddown_pow_of_two(0) when atomic_bs overflows?
-
-nvme_configure_atomic_write() computes (1 + le16_to_cpu(id->nawupf)) * bs
-without checking for 32-bit overflow.  With a 64 KiB logical block size
-and id->nawupf =3D=3D 0xffff, atomic_bs wraps to 0 and makes
-lim->physical_block_size 0.
-
-Because is_power_of_2(0) is false, rounddown_pow_of_two(0) evaluates
-1UL << (fls_long(0) - 1).  That triggers shift-out-of-bounds undefined
-behavior (and yields 0x80000000 on 32-bit modulo-shift CPUs) instead of
-letting blk_validate_limits() clamp 0 to logical_block_size as before.
-
-Checking for zero before rounding, or guarding the multiplication in
-nvme_configure_atomic_write() with check_mul_overflow(), avoids this.
-
->  	lim->io_min =3D phys_bs;
->  	lim->io_opt =3D io_opt;
-
-[Severity: Medium]
-Does rounding physical_block_size down to a non-divisor of phys_bs break
-io_min and alignment_offset on stacked and multipath disks?
-
-Whenever phys_bs is not a power of two and phys_bs <=3D atomic_bs (such as
-1536 for 512-byte LBAs with NPWG=3D2), rounddown_pow_of_two() yields a
-power of two strictly between phys_bs / 2 and phys_bs (1024), which can
-never divide phys_bs.
-
-Native multipath stacks path limits in nvme_update_ns_info() via
-queue_limits_stack_bdev() -> blk_stack_limits().  There, io_min not being
-a multiple of physical_block_size resets io_min to physical_block_size,
-sets BLK_FLAG_MISALIGNED (alignment_offset becomes -1), and logs a notice.
-
-Even on single-path disks, blk_validate_limits() rounds io_opt down to a
-multiple of physical_block_size, truncating odd multiples of NPWG (for
-example NOWS=3D2 yields io_opt 1024 < io_min 1536).
-
-Using the largest power-of-two divisor of phys_bs capped by the atomic
-limit (e.g. min(phys_bs & -phys_bs, rounddown_pow_of_two(atomic_bs)))
-keeps physical_block_size a power of two that divides phys_bs and
-NPWG-aligned io_opt.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207094206.3060=
-084-1-dayou5941@163.com?part=3D1
 
