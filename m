@@ -2,156 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAE6606A31D
-	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 11:38:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1313D606A338
+	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 13:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MQLfyksj;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JmoshpyR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a1zLRebi;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rDGlH9Jj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:References:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=by7DIxq01pBqPqOwJlSQWjYTevpoYSRb1UITvYUoFFU=; b=MQLfyksj1/Of9m
-	KZ3uW9Tmn0EnYP7IZwBDU6IfZk8p+sqshFgutG1dhT21hTKJN45ZNUejSMHiVHYXcdG93yMV5gGjQ
-	GAABczDSuetc+BXHVVRZhhggFXSJlQNwFg/nDKCDXmKsyD4iANSFlpHb6iRV7qrqBPPKUFCsAx+nP
-	y8hL/lsx2Wnefz9VJ12xhNl+bDXZy2FQNA/+/VACUSwGZ85P/+K9aovCRG+MzAG/JMIG2IGYtkEuA
-	RbOP2uk0NFulJ4FCgDGbcJt31rAbtgNAEDTrE3qZmKrO6aUI2icCg+gpvXRiTGE9HCxpN0fNNQUSC
-	0/3is5La9DBK+NlTPrIg==;
+	List-Owner; bh=GvhOEQ42fZtHSDH6h6yaM0kP9LMOJOQWLvq2bf4OSPw=; b=a1zLRebiilYcuI
+	ZPC4HgVaoYBF++xRmH8PRLxq0uzi60SVLGwxjjZv5n9aWN5i0mSA/ek7fbwx6VJAQaVAbdWHvfKFd
+	1lGN6d0o4MO85H4m3RxkO61eRoIdjdVHk6F+N7dhONa8dKhS3orrut61WHjwktKOCeZypDvdqAmco
+	dcWZhdCNnyNi9W2jk2KbEGMce/NhSpppLLx9e9RYiXSa/+/z61CPVL+DBtIrlMl/p5Nmya8yZAwK8
+	FB2+WDFnO/gMMyJi1EniW23Ts2GbDNCjqVjTlFpPfq6hDsKleZL27IEo5slwVm7BAzyQLXe/kr/vY
+	IuATFxJo/L5rSUpdp+aQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaX2l-00000005OvG-0HJV;
-	Mon, 07 Dec 2026 11:38:07 +0000
-Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
+	id 1xaZ64-00000005rXL-3ob5;
+	Mon, 07 Dec 2026 13:49:40 +0000
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWhD-00000005M1s-0T0I
+	id 1xaZ61-00000005rWU-0zwt
 	for linux-nvme@lists.infradead.org;
-	Mon, 07 Dec 2026 11:15:52 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WK0/RuQY7Tys2nQEl71KoqeRw3YlS6wAgqz2Adt1pqNKgogYWzHD0LLNOUVjTraygQfeqimgH/jk5cbKk5jGv5Vb4NHgGNete/sI4pQujjQCnn55+vdNQcK5tRqXWPHPOCb/Og9bqtJTRp/C4XlCOFg4tatkJbU+EiMa/M4TW+S5OQLrkvZ6Yu2ANZqDJWkH0qHor2VVdA3sHAbOKUVS2PIJCplokECeoxOaMCI+7u5dgEhezETSiUSUTifi2sc8az7+qUYlXb2xHvWRIevq66y7Isc8Q8JMOq7v40H2GtSBqzck4bK5QYcRRv3eddG0EqT8W6fLb+Oyyi/OZ9PwcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v7Z5CcV7+nVfxFjrdN00m7O7MKBahWZi6McXvRuVMOk=;
- b=mkkbHpjCx3midh/C2RpgaGze1+jWdJTWIvq8xFjeQ25fiicTHxcfC6Kwn1JI0/ix0SB+nnRP5qrV5G0GsGiTgaAYqL25Dd1pTllVPqmwUcCrQjL3uyZZrfmujSDrRI/URXDI03wU+ZitdSKGENnsoEJKoTv2zajWdJFJ0tWDK3D6CoKANQBfzbvvBD/2PQttLsU8pnE55XUfRCYHaZpeNQGgL8YnZdBWAyMcvPaJUu5neFY7BB/dLmxggU0BqFIVU1ECcqx6ePLSeK5j6Yq2zNbcu2AtIAIxPNOlcIt0hjNonwIBZsErZKYzdrDFPH6PMi1q2JbleAaS3MFYvkDfpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v7Z5CcV7+nVfxFjrdN00m7O7MKBahWZi6McXvRuVMOk=;
- b=JmoshpyRMhkai6J8U8aVg00LPTIeGWUqkIJbB12QTrzTJSOK5mOYHGvLFFqvR2/mIzPtXEIn1uqlekypHZp8J9LJsCQ8JgCKHAxAODUfKmJHjWAijk8bfs5cp8BT/b0SRFAgQZwpAbE1LinDG7jSNr5iOEkQsHfdW0NZpxhr1jqFTaAqzl7KbhxNbyeJvgGNJ4/Yx9el9+mH9fCpQzvBmKM5i9D6Ea0Em12mOCILktzpiauTd0BqzmSt1pgdNyMU0qjnbSwmi3ehAy+hd2X68UfgyonW/+FoDtSfGIQv/VkPy7eFiFA88iFDV4OPfKrQ3EmLYtXgCiahf47wBsctig==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by DS2PR12MB425616.namprd12.prod.outlook.com
- (2603:10b6:8:401::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 11:15:39 +0000
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 11:15:39 +0000
-Date: Mon, 7 Dec 2026 22:15:33 +1100
-From: Alistair Popple <apopple@nvidia.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Dave Airlie <airlied@gmail.com>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, 
-	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Simona Vetter <simona.vetter@ffwll.ch>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, 
-	Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
-	Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>, 
-	Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
-	amd-gfx@lists.freedesktop.org, linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	linux-rdma@vger.kernel.org, iommu@lists.linux.dev, Keith Busch <kbusch@kernel.org>, 
-	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
-	linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, Alexey Kardashevskiy <aik@amd.com>, 
-	zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com, 
-	Leon Romanovsky <leon@kernel.org>, dkrummrich@nvidia.com
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <axaQtmrJfVrVCQsJ@nvdebian.thelocal>
-References: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal>
- <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
- <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
- <c9fbf0f7-bc4b-44ed-a1dd-093f43bf1f70@amd.com>
- <20261204130114.GI1074888@ziepe.ca>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204130114.GI1074888@ziepe.ca>
-X-ClientProxiedBy: SY5P282CA0053.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:20a::12) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
+	Mon, 07 Dec 2026 13:49:39 +0000
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUauf633100;
+	Mon, 7 Dec 2026 13:49:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=GvhOEQ
+	42fZtHSDH6h6yaM0kP9LMOJOQWLvq2bf4OSPw=; b=rDGlH9JjmT6n+buXznTGPv
+	bD0co3JsyzbAGUqePqjj41A+nVj44marbyHNu7QI77E/lSNkwfd18IzL/2qWwXCF
+	ElSi/SsJu2ANQeromipaML14JxhIH01KZYP5SX+4XKwtNSEEfcaRYMD6m2iwRQl7
+	x+CbsJFps49cxRkVmtsjgy9kACD/2UVrO3Opmqw71lpF/qEOYK0uXrfyLyGAgPaC
+	RsZ4VEQkJcpKGab1hGiwW0QbyRKizQYVxMYWa6Idf8Nt19q8qmr7xWqbVw3zTr2n
+	fCrEFfUSXs4+W7u9hhpGUTE5sHF0Ha/7F0JM3uzlwz8s0z22FIBk1MnGcHkdSKHg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7e47n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 13:49:12 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYHf63471717;
+	Mon, 7 Dec 2026 13:49:12 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh57qw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 13:49:12 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7DnBx562980532
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 13:49:11 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8E56D5804E;
+	Mon,  7 Dec 2026 13:49:11 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B6BB95803F;
+	Mon,  7 Dec 2026 13:49:07 +0000 (GMT)
+Received: from [9.61.25.125] (unknown [9.61.25.125])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 13:49:07 +0000 (GMT)
+Message-ID: <d35bcabb-217a-495a-9a09-6ea596266e12@linux.ibm.com>
+Date: Mon, 7 Dec 2026 19:19:06 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS2PR12MB425616:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5cff45cd-38f7-428d-0672-08df54536cf6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|18002099003|22082099003|10067099003|261102123227099003|56012099006|261102130727099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021135927099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: Vm418dVlB4ea0kRjN7CinSTx/CfEB/iLwz89HMcKbiHIaIKXQQQq/CkdGnHij3MHlAOlDAak/U5UEANzSOMpoG39Omu86LwPPgCGAOgv7+XFpWNUhXPyVSovWOaFZRmpVcoC9+55oq9oDuIRzloJKgTU99XtTCy5BqPQpo4zLjC/9wrgFXhnfRnyWNRAsQElFEg4TP4dxc/wJGXyCC7fi8QT9gPO8DYPdCR93Jn9zDSh6PfvlOGTHFRYlmBIVYlwcCNn+8AqvNeq56nyQpqcLP0YtfBYYe4n1NCMYtwz5JJTiprtbHWBYBE+cbRUqjD9ZZZKTL6NOFJ9q6Xd94BXKVDjH1XmNsuRw4r1FGyCc5IXIEMeefHw+/KFMntMp7Vp0REeJ3F1oNHLw6nVGHZRTcw5ZeGFdCSt8xAae3Yl5fSB4Qb6+hU9+amtxHhRY0kXrY1XKbayUysUQloS27YmSPa+rceyLRj8bzh78J8Hbo5I8baHcN47BnzHMEuOMV6QOfozpE6ao3dVdrN3WtvT2vNpRtkQo5PEzGbN+hXDNzkW25HowyGJ5le6BbnqX77Z0EgOrw0KlOWKnouRlj6EO4qU/zTl/93cwQsfjiaIZGny9ffrq5ZKvMwRZ5MRsU8f/mkZGUqSxbZjhCHBCFfl4WMT84DOMWhmxfts8xwKULc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261102130727099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021135927099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?VfBNB8guDUlASduvoEDr7aIooYiPRZxmuSBlnVlzhzULUV4rBMqOo/zlNA?=
- =?iso-8859-1?Q?x+Cx1KXvGuPYFYIenRhdJvHoZ51SZNgKszRULTphpHcEIXZc33KkecZ2J6?=
- =?iso-8859-1?Q?HdLPalrabIvYhmr67rouqM7vjVDmlCo1cFITB7OpCYFvoabvxUJ+H/4oI8?=
- =?iso-8859-1?Q?kEC5ibTaia+W9aQlzqN8PWQ9aURqK8P/qt6OM+H8vqUgrzcheQttwCIAP1?=
- =?iso-8859-1?Q?KPu3fbrtDXYfuXWteKv/nRgRbiEmME5uLHlJR+0bZRxYa/Yx0gYpYxZA7Y?=
- =?iso-8859-1?Q?1ZTc8rwAuNSPdJAKMtuHD08c9I1x0Jclf7Yy1Pgog0XV9T3setKZIQg9xs?=
- =?iso-8859-1?Q?GyBLLYB3MfQHRfXgrxKJHi7dKaMasnnUBfrbNgW0Z3E0m4QnZyt1RcsRKB?=
- =?iso-8859-1?Q?m3E9AwAwWX1rczMNzd5YlkVsTPZ6tuu0iUDHTNCOruTHqnkoCD0cDrCA5B?=
- =?iso-8859-1?Q?gIXGIPsNtgfegaXuzR3BseCWuLR3GJWK5JjuSFCuFLeHRgjifNz76daX6e?=
- =?iso-8859-1?Q?M3xfs1cX4AMPpS1d5UbHCj63FSA7D1P5rJLe6rGmE50+A57RQ1b0jsUe5R?=
- =?iso-8859-1?Q?kn/KTywc/4+GKyxRcvOMWZQLTdczvMmlIuMipgOecSp654ihAy+ASBo0iU?=
- =?iso-8859-1?Q?JjmCpHUfNfmk7QQ3s8ooj8LDeJDkpbGYkK8HH/zhMTpdSew2Oyg05R9dwj?=
- =?iso-8859-1?Q?k5Pzm5cOSgTFqj8hNRHdamI3XDdVWglcS23JyTc4tzctwztCOaNvtDFdcT?=
- =?iso-8859-1?Q?vavT0lCnuCTXoldSQqgM1mvdRAoMND1fLpYZyoqqfCgWkcaxq2qy68Z5mu?=
- =?iso-8859-1?Q?uh/qMUt4aLAORWayPipg6boqiIhxMdZjDPm7pt5VRcoU8SwSOsqNxPtpjF?=
- =?iso-8859-1?Q?5jMO/btDUrO8kE1kEpJZXhp+0TRUEiSa0xo1kgdsjop9regWcOxXFky2Jj?=
- =?iso-8859-1?Q?BEKoY2NY76Prv9avwGFBo5Wxkowuod8QihQFzYe233DOg6jiaLA95SuCDs?=
- =?iso-8859-1?Q?KsQG9GOePixVht6flBv0ms/74IH8GlealISQSeYLm1ARz5wdWTUy7yYb5Z?=
- =?iso-8859-1?Q?7YrAufuXUR1QpYDejt8D26H6VI0wWc5pRo7iGGycrPlKMaxtXtTDKtuMIQ?=
- =?iso-8859-1?Q?KYmLHfD8gQ8RVBaGi/eDL9ol2t6+PFHUzdwQE0OHGLNtQEZoB7Gn66dbXf?=
- =?iso-8859-1?Q?DO+/H/Dt4+P8om6lKgwAFirsn8JkPyR5pVE/ZV+kYf73JzJVbmFmfP3e0b?=
- =?iso-8859-1?Q?DkZajGwjW1tb84PLcZ8Ga2D/OzQipoozHN542fKK7xPZUFBECqV10YEwlY?=
- =?iso-8859-1?Q?PqjLxXIfwEz4fW4QIA9nEpajI85rjgQeLzweIM7Q4gAJY7KO+eRipejpqD?=
- =?iso-8859-1?Q?CPBPM/E8TE3aFaSV1++qlxfHDga7LEZWsSzz39cnT6LmRNZODL12O0A2DV?=
- =?iso-8859-1?Q?ExQkNEEIygCEyXR4isIiiXql/DN+ubrcTV5lpYb2E+3n0hZOT+biLqSUXF?=
- =?iso-8859-1?Q?CXf0DtsiPkwCX7VNWgpeon7BhdttiCTUtxkLeSn9NHLSK/CPl6WCMjijlv?=
- =?iso-8859-1?Q?9cr3aHK+yov2F1+BFdepL8D+efosdFoSnVgYXqko6gQpCOvSGUWIjlbl+g?=
- =?iso-8859-1?Q?DdDZ0bQt1U2aQw1O4pkbEPBYlePQUqTb2HYwDwoCIoJBXD/FdGGnF+B0xn?=
- =?iso-8859-1?Q?tK3SDqW2MC38tY4kCKm8vzv0+ou3yxYNNUIgoCovBhZHszAVZSUaVxFtUw?=
- =?iso-8859-1?Q?AMYDWCxidLZo8SfkmtRv28TOvk8subeCymrDZg/DueF0gtXq5TQoscAGUL?=
- =?iso-8859-1?Q?AQ2Y11B0Yg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5cff45cd-38f7-428d-0672-08df54536cf6
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:15:39.8113
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ro3Ep1kudDo9vzoNzE/5ntN8oBidatHoHg/nH02yEIXwZ0/X1tPe6xeUC96XhELCReyCfc2hYoEWzeZK40ZL7Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB425616
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 01/22] nvmet: add context annotation for nvmet_ns::bdev
+To: Bart Van Assche <bvanassche@acm.org>, kbusch@kernel.org, hch@lst.de,
+        sagi@grimberg.me, axboe@kernel.dk, chaitanyak@nvidia.com
+Cc: gjoyce@linux.ibm.com, elver@google.com, linux-nvme@lists.infradead.org
+References: <20261118073505.288910-1-nilay@linux.ibm.com>
+ <20261118073505.288910-2-nilay@linux.ibm.com>
+ <23016086-7d09-4a42-94d4-3270caee36e8@acm.org>
+ <5c756c41-9db2-4c30-90f9-1e170621d552@linux.ibm.com>
+ <acebc852-60f7-4479-b53d-139015d3f722@linux.ibm.com>
+ <68b7b365-0e6e-4cbd-bdad-38981c664bdc@linux.ibm.com>
+ <a59d25c7-a9a9-4dc0-9d47-303a2e366207@acm.org>
+ <4af6478a-33bf-453f-9e01-0d8895222622@linux.ibm.com>
+ <0e959677-7907-4cc3-a15d-b6f5e4a0aca1@acm.org>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <0e959677-7907-4cc3-a15d-b6f5e4a0aca1@acm.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MyBTYWx0ZWRfX6lO0Qd0RYGD+
+ 0Jsv+bcOEQeMTncG2hExBYT30rkHaWZOzHSZR0psP8TOzHhLFk3CDQ9RQGAhhXSh/sCirKwcJnZ
+ LWD1O8cUrBMCpzNELK+Xw+Zdp0aju/7xQwB7n0E3HbLmbVmAQ4inbWtI775ZJeYcToI7W/2ELg+
+ q8C15GwtLB8giKNYyRPWcoo2EiJjvN3q320Dm+knIZYQ38B4qOTHGwd5Q6mQkrPrqSCV2KfpOE2
+ TAEWinsJGnRy6gBJjoKYWo+3HaJNeFvbcmmeLONHKNDR/Wss/CtEUJ/45c5dudDM0MUps+6dvVa
+ 4b87qmHjRo0Eqm4LfYybH58hjJiPKbC7Y1xJt7/W+c3XcwYwOq/Bbbvylf1811kGnp1bTzaLNZ8
+ kFgQVH/gLqrXLo8rU9mCVT5725ge9yij+Eq2f20o3z7EuxYS5ufmNVme8EfidAC4i2YOK8afqAG
+ +SaZweK87y5Lddr7MeQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MyBTYWx0ZWRfX6OAcNbRHX0qj
+ 6dXsRhRVJzkia/fJ8lg4rp1L4wYgjwAp0Uow+mrW2mj/dYo/PXyMvy+pRnpiiDamRHMgqXms/sh
+ pKkgKUHdCVsPVuVI16i/VcMb6UxVAvU=
+X-Proofpoint-GUID: qEvi_EBIvFBXeCSvPtL9V24wixy9NceK
+X-Proofpoint-ORIG-GUID: sgW_HlfGwy-9aiya9YMNhSjdIjy55O-0
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b16b959 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=BMFwAoVOcGdfHVBt1HQA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070043
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_031551_263111_CD0BDA0F 
-X-CRM114-Status: GOOD (  17.03  )
-X-Spam-Score: -1.7 (-)
-X-Mailman-Approved-At: Mon, 07 Dec 2026 03:38:05 -0800
+X-CRM114-CacheID: sfid-20261207_054937_722847_79343347 
+X-CRM114-Status: GOOD (  21.34  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,49 +130,51 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-05 at 00:01 +1100, Jason Gunthorpe <jgg@ziepe.ca> wrote...
-> On Fri, Dec 04, 2026 at 11:29:13AM +0100, Christian K�nig wrote:
+On 12/5/26 2:51 AM, Bart Van Assche wrote:
+> On 12/4/26 10:54 AM, Nilay Shroff wrote:
+>  > Therefore, although annotating the I/O handlers is more restrictive than
+>  > using NVMET_NS_ACCESSOR(), we still rely on the runtime guarantee that
+>  > the namespace reference is held whenever an I/O handler is invoked
+>  > through req->execute.
+>  >
+>  > Are you comfortable with relying on this assumption for the indirect
+>  > callback path?
 > 
-> > In the meantime we had a call with a couple of people and that
-> > helped quite a bit to exchange the different views.
+> Hi Nilay,
 > 
-> Personally I hope we are close to a breakthrough, everyone has put in
-> a lot of effort to understand each position in this last few weeks, so
-> thanks to all for that
+> Yes. Not tracking capabilities across indirect function pointer calls is
+> an inherent limitation of Clang's context analysis.
+> 
+> Annotating the I/O handlers with __must_hold_shared(nvmet_ns_ref) is
+> still much better than NVMET_NS_ACCESSOR():
+> - it makes the precondition explicit at the callback entry points
+>    instead of hiding __assume_shared_ctx_lock() in an accessor that any
+>    unannotated caller could invoke,
+> - Clang still checks all direct calls within the I/O path (and any
+>    direct callers of those handlers) and ensures they only read the
+>    guarded fields, and
+> - it lets the handlers access req->ns->bdev (and the other guarded
+>    fields) directly without accessor macro boilerplate.
+> 
+>  > One more point: shall we add lockdep_assert(req->ns != NULL) for each
+>  > indirect I/O handler so that at runtime lockdep could validate that
+>  > while that I/O handler is invoked, req->ns is not null?
+> 
+> This is not necessary. Dereferencing req->ns inside the handler would
+> immediately trigger a NULL pointer dereference anyway. The typical style
+> in the Linux kernel is no explicit checks for pointers that shouldn't be
+> NULL.
 
-Appreciate the effort from everyone over the last few weeks. I think we figured
-out a path forward. In the end I think most of the issues revolved around code
-organisation and what bit of the stack does what.
+Thanks Bart! Sounds good! I will spin a new version of this series
+based on our discussion and send it upstream for review.
 
-Specifically Dave and Christian wanted to avoid any middle layers as this has
-been problematic for DRM previously. So this will require helper libraries to
-be called by exporters to decode an opaque importer context/type and map it.
-Exporters will need to be updated to support each specific type, but this was
-largely seen as a feature.
-
-Things like physical addresses and IOMMU domains will be isolated from
-importers/exporters by way of the helper libraries.
-
-In terms of where the helpers live this wasn't fully settled, although Christian
-indicated he'd be willing to consider putting them in drivers/dma-buf so long as the
-appropriate experts for each type were listed in MAINTAINERS.
-
-> Waiting to hear the readout from the call..
-
-Hopefully I captured everything accurately, but Dave/Christian if I didn't or if
-I missed something please don't hesitate to add corrections. The next steps are
-for me to post a new revision of the series that implements what was discussed.
-
-Thanks.
-
- - Alistair
-
-> Jason
+Thanks,
+--Nilay
 
