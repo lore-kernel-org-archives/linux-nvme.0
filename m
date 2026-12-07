@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C05C606A31D
-	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 10:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44F4606A32F
+	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 10:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mlm663+u;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YN/JYh11
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h/nQk+TL;
+	dkim=pass (1024-bit key) header.d=linecorp.com header.i=@linecorp.com header.a=rsa-sha256 header.s=google header.b=RplCbK8i;
+	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=LXUlLOuG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,80 +15,100 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wyj0Cws/uio0sc6dLvlEjBEialSsYzFXjlmXWqB55bw=; b=mlm663+uNb/ne0aOCS/4lJIfRi
-	fFCiRMB6C/6fy+f/FnMa/2oM+xnl193vqZzGMxpFc/OF3ienRqo0Hw6UdL5hbg2TdCQDKjLFn3eBg
-	M8H3Ws3j/n/avsGG//Kl5djULPz8dh37NC2RVwOrYnCtvEMzXZqzuDfgcw5iarJfQHfnq3EEe4iPi
-	JNyYD3XA1VqJzGR6nlzfzkbkgbmDpx4mO8I9NxzobIrpyzLHHVKbR6fPX7WyJcEeX+/P8l5PgtSOL
-	N5MQX7GmAiX2ZoftUCI+rV4/vemkvbm8jqvXIkGl1Z5E5WRkEM/eZRyaMAysQG7fRYmxuj8+F63pt
-	8w3JbYfg==;
+	bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=; b=h/nQk+TL24wUU+VXwC4LUGk3rq
+	/SGCHdNms4cqFk7sLmg0/g1SvepYzOFF6EgThCJiRbaHb/RFCT+LPgsIksxvV4IlAcm7FddhqV6qV
+	JWt/mSY6VWU3nyJ2UQizd/FNxT7I8cst0zhbQkHP+t7q84xrp9E83NXHFRxkfggghKGaEouzySJxD
+	TRMWFArerLMi35vCdvwhCcWbiaqIKbdqnuyC28JZspYauvGxqxOU3KWnoJoAY3H35ihmVmWnjKsWl
+	nUmoKZQKgqLiKCPhAnfS4hkHbI3VRhnx53vDCdAVSF1x2JIxT70p/b23TcCfjiGp7ddJyFs8NTS6d
+	LaT8oRAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVf8-00000005CGG-37Wp;
-	Mon, 07 Dec 2026 10:09:38 +0000
-Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
+	id 1xaVqv-00000005E8h-4BoV;
+	Mon, 07 Dec 2026 10:21:50 +0000
+Received: from cluster-r.mailcontrol.com ([116.50.60.190])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVf6-00000005CFu-0Khf
+	id 1xaVqr-00000005E7i-0jjI
 	for linux-nvme@lists.infradead.org;
-	Mon, 07 Dec 2026 10:09:38 +0000
-Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so777670b3a.1
-        for <linux-nvme@lists.infradead.org>; Mon, 07 Dec 2026 02:09:35 -0800 (PST)
+	Mon, 07 Dec 2026 10:21:48 +0000
+Received: (from mailcontrol@localhost)
+	by rly06r.srv.mailcontrol.com (MailControl) with ESMTP id 6B7ALgQr355206
+	for linux-nvme@lists.infradead.org; Mon, 7 Dec 2026 10:21:42 GMT
+Received: from rly06r.srv.mailcontrol.com (localhost [127.0.0.1])
+	by localhost (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B7ALYhf354238
+	(TLS bits=256 verify=OK)
+	for linux-nvme@lists.infradead.org; Mon, 07 Dec 2026 10:21:42 +0000 (UTC)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by rly06r.srv.mailcontrol.com (MailControl) id 6B7ALYA2354232
+	for linux-nvme@lists.infradead.org; Mon, 7 Dec 2026 10:21:34 GMT
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by [10.82.0.116] (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B7ALWWG353935
+	(TLS bits=256 verify=OK)
+	for linux-nvme@lists.infradead.org; Mon, 07 Dec 2026 10:21:34 +0000 (UTC)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3869865a304so9740633eec.0
+        for <linux-nvme@lists.infradead.org>; Mon, 07 Dec 2026 02:21:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796638175; x=1797242975; darn=lists.infradead.org;
+        d=linecorp.com; s=google; t=1796638892; x=1797243692; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wyj0Cws/uio0sc6dLvlEjBEialSsYzFXjlmXWqB55bw=;
-        b=YN/JYh11rHeWNt91Rm52OI5LzdTq0gQ+t349cZH8P6JI4R7LIIsTEHOWytp9qjU7Te
-         ulqktL/S16XuQgBtWEtTiooiJgMkik6JEbUN9FUTInIKFwHjE5QwZZtXlnpKNG726jNR
-         VzVHJyG/OSeDa1tk1Pa36+zVTyikA4UhRlid+8BI+I1vL3zGfN///satpsKiGTLYPQ4X
-         9nWosZ56iurnY7OlIphh3nRYfRv4e+1+z9xsfE83UUTgzsLAkCSlgpa8XZX9qV/wUd7w
-         oEb95+oqkO6sbopMkhgwm/PpREQzuq5WuKBsjkHFAD1iZ0IthfYVhKHij6RQsuhKCO8z
-         ARYQ==
+        bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=;
+        b=RplCbK8iHaEtGXXkhs35xVcYQ6T7RS3Nw6rz6TUBUgmyWk+SOIzAbNOFYf/1MNgWz8
+         o7fpfrpJB40bTlXN4BdLtHnM3VPbuCZYxuezhZ9aBwbLF+LlYwJro8E32AI9mxpCt9Ii
+         9ScZ0Ezu/62AFKd3z5q/Lboq5JhPCVbfvJJQw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638175; x=1797242975;
+        d=1e100.net; s=20260707; t=1796638892; x=1797243692;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wyj0Cws/uio0sc6dLvlEjBEialSsYzFXjlmXWqB55bw=;
-        b=FQmKtvRqm4KUY+fCPXivcJGoUBqFvpT40sB1BW0MzWlVJGh+1VEbvvnuTi0KqGOpZh
-         Gk52OiD7MohQcsU8Caeyu1TKWHGDkuUvZ/WZ3qJr8TqG/WbL1H7vNNlNDy/6IhPhXR0P
-         jOFhW3hZne885qWawXtAPPgdKMTk51vPdypb7CMeFWA4myW1RtxE192rpHZqrsOH0DIz
-         fWksZzBtubX1BqfEeQdidHZ3YyPTe//ONnRa1IyZcI3KyLQfFNWlHqQ7BFJFD/PAKhel
-         QnNyyGzUdj4XnC2JIsxF6ncHe5LYajD5pg/atxzX8FQ5MsgarStHX4FBycSto5C9BAxZ
-         e00Q==
-X-Gm-Message-State: AB4q+uFQpS5xS1gemPzYONcadJbv7lqcGO/UEzVlxr/4EUHtdeYdbdqA
-	YMldGQ8Nx1AEB7P6nlGx9OO5Kj4njZO0ZvwOWDqddqbRYXqchdtJ08qIm2vHmcEC8hU=
-X-Gm-Gg: AZFdTZc1T8zLQwaVV+EEeh7U5aer/mP1Jnfw6F+PTjL742Q1V3MCCNr/WEX88FbAbXa
-	GmysVQYTF5OjTf0CF4QIRbj/lLsXOH+y6fPcod6mOiqkTtCfscgnSSFX4h5WF9qYdNSTX9pNYNp
-	Ja7sVDgqD9LkoxZo1b+aex8XzbUKy0QUGOchCZy9Tbmf8k0mmMxkD/sUzD4/AsaylybqoEz16+j
-	W5a2We8X3kT3LcLqvoyfVaruDArSggIhtORUfuPCcQnMp3ajmwbZtGG9GV2FrXvNoWCVCvvN7Q8
-	NFx5RwtnkfS+UnVjMRCl2DO/rrKXRNUSOj5wvWTJHSblBa1S3USEFxHH3na19fnoN5EZj0Uw0DZ
-	2kfYkaS9HG8AhVrkJbZolH7OQ3ORCKMDi5CCqM29I28a9gYruEcTFCj9i+UfwyvP7SWBeItkiTA
-	j1cilVYd9Mv3tR1AsxpTDE3q6XfhnvEW6GROYcb/HXeWrKhrxZkoUgi7hsJxXzcHug46+bOEAFH
-	aqt9p6UBTWqRyYarXcT3+dHejxdeWGxEUNJWe4zYtSePcwXNXIEkoJwNgy98q7jGO4uxthGUETx
-	7q0HdiPZ2bMBze1T7S3SG7xBCh4czmGhFs33aHOvRKvt+oxrtwg=
-X-Received: by 2002:a17:90a:d2cf:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b5e0692d36mr9210811a91.18.1796638174706;
-        Mon, 07 Dec 2026 02:09:34 -0800 (PST)
-Received: from Ubuntu.netapp.com ([136.226.242.194])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc7157dsm15967241a91.15.2026.12.07.02.09.32
+        bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=;
+        b=XF1nkM4Qt1oPXdEmPPMh5gGviRw3PvTqcMN0ZWIeerTBN5v8qDJ/tjMvuqJx9Dw9oJ
+         l1G+hEMPz1j4i43xrbWfBWIAp/CoAYc7x0PNoXUtRIv874AUKAYlA088OLN2T8k4SaLv
+         LXJxHTaxRLguWzBaf5SvWdmrXA/e03Sq29bQuuDGVi9nh45N0EXuN5yosGJn0MB2M8mh
+         A1kcSAm4XPOO8ZUp1QJ9s8CM85wFmKmg9r7oZebfXyd6KMhyAKdZ5et0RFG9BLc3ps+U
+         IRdCVsC6sUMrjv8sKB0FYZCG+gVdCpawXH9HcISRFySrC4Qr4wdWZQgE3ICeLskWgxbs
+         yy6Q==
+X-Gm-Message-State: AB4q+uHUhSFFRKqQnpFDSj3obpTw4Ic7tr+dPbFghZ3zNfTrUdUBu5LS
+	OUTuQW188Qchi9ddyFOosleNz5GDIXqgDvT/CC/A9P5KRhhGBUtSkXuX+ubNeYFTOZx93HsAdZu
+	jAUrtZkPLUig9UB8UgQbOTprbTk19OomuRRsmd+xnyybAsAh7e+UjkRRGz3Qule/jfNw11bATk1
+	3MePawKYVryvspdErbVWc=
+X-Gm-Gg: AZFdTZeVDfGLtPHTwloW5MbNhgSf5aXQJ+dN0X4J4+cUvL0kPxZw/IvYrmeP+4AYhd2
+	rqVdbvzObtFMF3bO2eVzjVxLSEFpb87XVqG5qpVlOEnkAhAmrEmu1uVQzIjEwnPyjUrq9mWMDby
+	0otxaIJGBOy42cpl6SUyz7AtJ+9j/IcddNC4g52bsG7cwciFTTAL4HDIfiVLTX636i83y45RxLH
+	FffTp8EiWWi4pnmaCUXdCOB+1e7Ac4za5iuF1/P2qbPbyt7YAAOgfmhpNKbns8khwJ5jDvUhtOo
+	3LBI79poV/ANR0qXL9R7KnbYKt4tNvTNl/2vSX7L9pzDqohsjZgWpnMaCQyJOtnyv3u+eUpMA1e
+	cHOZoS2HCjU+f6MbkiZlvtZL2IvjupqO1KH36gGIAKtUGLwGNZcg5GLolx2U8nFw=
+X-Received: by 2002:a05:7301:a28:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38752126cb5mr10321224eec.19.1796638891882;
+        Mon, 07 Dec 2026 02:21:31 -0800 (PST)
+X-Received: by 2002:a05:7301:a28:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38752126cb5mr10321193eec.19.1796638891129;
+        Mon, 07 Dec 2026 02:21:31 -0800 (PST)
+Received: from [127.0.0.1] ([103.2.246.228])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm39036027eec.9.2026.12.07.02.21.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:09:34 -0800 (PST)
-From: Martin George <martinus.gpy@gmail.com>
-X-Google-Original-From: Martin George <marting@netapp.com>
-To: linux-nvme@lists.infradead.org
-Cc: hch@lst.de,
-	kbusch@kernel.org,
-	sagi@grimberg.me
-Subject: [PATCH] nvme-fabrics: avoid reviving a nvme_host on reuse
-Date: Mon,  7 Dec 2026 15:38:45 +0530
-Message-ID: <20261207100845.9637-1-marting@netapp.com>
-X-Mailer: git-send-email 2.53.0
+        Mon, 07 Dec 2026 02:21:30 -0800 (PST)
+From: Kenta Akagi <kenta.akagi@linecorp.com>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>,
+        Ibrahim Hashimov <security@auditcode.ai>,
+        Keith Busch <kbusch@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+        gerencia@idkmanager.com, mlombard@arkamax.eu,
+        Kenta Akagi <kenta.akagi@linecorp.com>, stable@vger.kernel.org
+Subject: [PATCH v2 1/2] nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA
+Date: Mon,  7 Dec 2026 19:21:15 +0900
+Message-ID: <20261207102116.70518-1-kenta.akagi@linecorp.com>
+X-Mailer: git-send-email 2.51.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-MailControlDKIMCheck: cGFzcyBsaW5lY29ycC5jb20gW3Bhc3Nd
+X-Forcepoint-DLP-Email: DLP-Accept
+X-MailControl-OutInfo: MTc5NjYzODkwMjpGUEtleTEucHJpdjpVLy3c5hh1NdGZP19hr3hgEucGk1ZTH205cfLgc/R1E3qldjTFxYEOTu+3Rir7z3HIxojmZZw+rULJhxjM1h1FNdPYBx1Q/160I6m4rHsvO9ujvHBfsO5m0fLC7SEf87rfgm6uGxfSdaMaghPgERysuMRw85lJuBFPU+UCA9WZFHOsb7gA+V2WqV9QSiy8tQP0q6B2UwiCnlkrNkjCm5V5NUaCaYoy+wMMBpPEHC0H8KCxzC3Sk60RrxHJUK97Jbqt7Rcsm6p66oNOTQ5XTjATcadkUKdQ9T87u5xWHIabWQIvIzkmPEQeX27jl5kiS3P0a6PvLNk3MtgUeOMDQrdg
+X-Scanned-By: MailControl 20261030100711 (www.mailcontrol.com) on 74.125.82.198
+X-Mailcontrol-Refers-To: 6B7ALYhf354238
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lycorp.co.jp; h=from:to:cc:subject:date:message-id:mime-version:content-transfer-encoding; s=fpkey82084-1; bh=PuV9VsS0ed6f9dh+hkRHQh/FQZJE6N/rmal+fjumlTg=; b=LXUlLOuGMLApRvmXMWX74Xxhu7aLEhXOBlAONn/FIR6K+OY6iJ7CmVCXo/LK7y6IGuWvLA2ocSB+yJaqFJfrm+uKvVbQ3ip5tqrOe8evrh9ak3ZCm0j+Q7vZvg3LfmdpPsW1svaqhrA28/yCsW38QiKBzI4HrEHhQO01lBvZ/cgoVSsoDKCbqdjqH13vCJDTEq1ns/R4FwlaDUhD+XVeLmRXa+UHbPzN8V3KK/x3oxmLbQ8c2yK1Bkqy9KgUKZoMTZxgMKIK6WfVaBVyxSPWTKOTy894TjnbJ2+v0aqYVafRASUjP5SRq3jzlM+/XISvbJTEJsG8wRpGBYy8er0meQ==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_020936_119339_BDF12698 
-X-CRM114-Status: GOOD (  13.53  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_022146_164400_88AC6179 
+X-CRM114-Status: GOOD (  16.78  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,51 +119,58 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvmf_host_add() reuses a matching host from nvmf_hosts with kref_get().
-But nvmf_host_destroy() drops the last reference before taking
-nvmf_hosts_mutex to unlink the host, leaving a window where the host is
-still on the list with a zero refcount. A concurrent nvmf_host_add() can
-then kref_get() that dying host and use it after it is freed
-(use-after-free).
+The constant is 0x400000, 4 MiB, but the comment next to it said 16M.
+Use SZ_4M instead of a value and a comment that can drift out of sync
+with each other.
 
-Use kref_get_unless_zero() instead and skip such a host, as
-__nvme_find_get_subsystem() already does for the identical
-nvme_subsystem lookup.
+The limit is unchanged at 4 MiB.
 
-Signed-off-by: Martin George <marting@netapp.com>
+Cc: stable@vger.kernel.org
+Link: http://patch.msgid.link/179013720383.9364.11263428288753603011@idkmanager.com
+Suggested-by: Alfonso Kuen <gerencia@idkmanager.com>
+Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
 ---
- drivers/nvme/host/fabrics.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+v1: https://lore.kernel.org/linux-nvme/CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com/
+Changes from v1:
+- Use SZ_4M based on review comments.
+  - This is mostly a resend of Alfonso's work, except the include placement has
+    been adjusted so it can be backported cleanly to v6.12 and earlier.
+- Cc'ing stable for context on the subsequent commit.
+---
+ drivers/nvme/target/tcp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-index 3d7ad86c1955..b7bde7476a4d 100644
---- a/drivers/nvme/host/fabrics.c
-+++ b/drivers/nvme/host/fabrics.c
-@@ -54,7 +54,14 @@ static struct nvmf_host *nvmf_host_add(const char *hostnqn, uuid_t *id)
- 		bool same_hostid = uuid_equal(&host->id, id);
+diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+index 8a2e0e056131..b649eb61cb7b 100644
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -5,6 +5,7 @@
+  */
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ #include <linux/module.h>
++#include <linux/sizes.h>
+ #include <linux/init.h>
+ #include <linux/jiffies.h>
+ #include <linux/slab.h>
+@@ -24,7 +25,7 @@
+ #include "nvmet.h"
  
- 		if (same_hostnqn && same_hostid) {
--			kref_get(&host->ref);
-+			/*
-+			 * Skip a host that is being freed: its last reference
-+			 * was dropped and nvmf_host_destroy() is waiting for
-+			 * nvmf_hosts_mutex to unlink it. Taking a new reference
-+			 * would revive a doomed structure.
-+			 */
-+			if (!kref_get_unless_zero(&host->ref))
-+				continue;
- 			goto out_unlock;
- 		}
- 		if (same_hostnqn) {
+ #define NVMET_TCP_DEF_INLINE_DATA_SIZE	(4 * PAGE_SIZE)
+-#define NVMET_TCP_MAXH2CDATA		0x400000 /* 16M arbitrary limit */
++#define NVMET_TCP_MAXH2CDATA		SZ_4M
+ #define NVMET_TCP_BACKLOG 128
+ 
+ static int param_store_val(const char *str, int *val, int min, int max)
 -- 
-2.53.0
+2.51.2
+
 
 
