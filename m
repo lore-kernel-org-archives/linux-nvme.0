@@ -2,136 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23122606A31F
-	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 02:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D30606A324
+	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 03:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3hBrG8I6;
-	dkim=pass (2048-bit key) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=google header.b=WC1h05m+;
-	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=kWV5e0uq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jr9KTcTD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne3EVh9x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6HHzLJaChLX34gp2Ifxa1Un8KZsbWGbyw2A9Zw0utL4=; b=3hBrG8I6uwZtfH
-	+ZEVy3yIOagfZWIKxDRqMtK7NGaEKNzmlCoGZO7Q4iWEZzglxaVuvifG595JDnaNRSa329rprSQzw
-	T75VFSNmtl7EW5VuCXFojyU6BnWy7K505DZzvwAg5b09ufBkfq5/stCE8hGzTc0IZ0IYw2uLYVrdC
-	qaptoYZzZ+CMLumQMAXnunuAb7mabEkv58iIOKo76cmS1WaLPq9oY/cRSvdP47WviIMhm9jr/WwcQ
-	RBBykBB9fGOOlyYl/V4GsAg+yz9aLuSLOCugo4qYMqad7CTbfxr7q7L1ilEui7bnNaETECQ73cFSm
-	GtG7XB4fw+ouzdIi5apg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wKd3GWdLn03ZUL+v8lSK8t0UjyHAYS/8ZI0iVhYtnHA=; b=jr9KTcTDGy1+CC7kNwTMt3bkd2
+	cacW3rwGmoUoujrm4+XqLFaeFWntvOb8xHX7dbxinJE6PFeY3XMrUbSjJQh+XHiJqiSCiJos+jrUI
+	HNEGv8elgL7GO4UVm9pjy2Xl1me4xnMq5XuK4ukOv1sHkcIj6zdxUuL8xhtAxgSRohxTdhu6L5oAj
+	AzvWPmwG00r4c2p8EQTBUtY3j/9HqP4Iha2/MDVI6aa18WihmojTb7DgGELjznvjTRQHQoEpsLBf5
+	gAL1xBnJRZWw+0QB3mQ8H9OmNL5RARrSemrx79G4N+SAbFkFWgGW/nPPEWK/ssYrfOffDKQU3Zs22
+	j0yynJ8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOQY-00000004PgZ-0JBF;
-	Mon, 07 Dec 2026 02:26:06 +0000
-Received: from cluster-r.mailcontrol.com ([116.50.60.190])
+	id 1xaP5S-00000004WHh-1vqU;
+	Mon, 07 Dec 2026 03:08:22 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOQL-00000004Pcj-3h0n
+	id 1xaP5R-00000004WHa-0UhV
 	for linux-nvme@lists.infradead.org;
-	Mon, 07 Dec 2026 02:26:04 +0000
-Received: (from mailcontrol@localhost)
-	by rly07r.srv.mailcontrol.com (MailControl) with ESMTP id 6B72PmSu330593
-	for linux-nvme@lists.infradead.org; Mon, 7 Dec 2026 02:25:48 GMT
-Received: from rly07r.srv.mailcontrol.com (localhost [127.0.0.1])
-	by localhost (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B72Pfu9330196
-	(TLS bits=256 verify=OK)
-	for linux-nvme@lists.infradead.org; Mon, 07 Dec 2026 02:25:48 +0000 (UTC)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by rly07r.srv.mailcontrol.com (MailControl) id 6B72PfLT330193
-	for linux-nvme@lists.infradead.org; Mon, 7 Dec 2026 02:25:41 GMT
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by [10.82.0.117] (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B72Pd4q330057
-	(TLS bits=256 verify=OK)
-	for linux-nvme@lists.infradead.org; Mon, 07 Dec 2026 02:25:41 +0000 (UTC)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so24152465ad.0
-        for <linux-nvme@lists.infradead.org>; Sun, 06 Dec 2026 18:25:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796610339; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hwtZqebFau9vYIxrU3CCppg7N88Okji9byJ+0J+6+FzcFXpnfLFpBzFxIqbhqKhxc4
-         hbYv9qcOTZ4Ht7dcdutb4yE2CCvUJuFAg4Sc8sHneNV6nFTbHMRjNXcLi3O9FGePAJ5O
-         ++Yp2cotb4pw8bIpN2Cs6G01SXo3rps9tWzAOUKUqE5q2UUVmGnvlbyKP8npBH1Yrh6x
-         lTDdjQeAsMLMe8dI6qSsU7bAVAPRaOJWTyPms8kPRoz/JRuHJrbj75OR7WgRsQcdPZRq
-         NVGumkCvslvBRTHBmwt3UYcikl/sJnfpzrSm9d0XcAb/06GIATIec2jQFcEJ1/TN6IHT
-         6tyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6HHzLJaChLX34gp2Ifxa1Un8KZsbWGbyw2A9Zw0utL4=;
-        fh=sQ2BNE9eeEhJAZdYW8FZgxroW2jVJszZK4tNAXxzIU0=;
-        b=TM/5bUsHwFtKitsTw8lOXPQvNUxS02amAG1dHNH16ZuYLYNyDd84GPrrx1bMfpICgH
-         tWiFrvt9/HwzmmheNJKkZJl7d82zkHZ4rDSx89SPHAioQp2bTWu9kUskBXa+s4o1Sfn0
-         oLNXrmNN65EC0KLerHuO/cqBqXO+D8b5j2iDozTpYtVzKoy7dAgJqNi9l/GojlbLdov0
-         UhhfEX1Lvw14rcqIsZT+oMCgXqsMiwuF+otfyslmaPbU7Y7XnRpIE61OncSR30pqGZm+
-         eqU/nM6DAyxVgvJLhG2glS1AWa9ZSdImy/qhNCHkDxHQHEqVv3YMWyM9cHZzU3iGaGID
-         5TTw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lycorp.co.jp; s=google; t=1796610339; x=1797215139; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6HHzLJaChLX34gp2Ifxa1Un8KZsbWGbyw2A9Zw0utL4=;
-        b=WC1h05m+E13QVOareDKXNAVoD0GlJ+ckibNMQZBVN/mZNK0Jiy8o+w48JIODohCR/L
-         maYOyczUmaUVmNl+AlmEjcoVPIyf2/CbgWqZVjw7474vqEd0sEBGARudydVpF4UlBtAc
-         +ZDimaToYcHJtga3d/qqa3Ji8IjK/XetZmu56bNHNFsNUMQA8XxJwx05jHx8orbKvs6c
-         ygCXT5PeyM32ZMMWjPtqh+VSdkWTac+Ze4MLBswn4gclo3GFX88ckPk+lduudeSqibXW
-         2ADvVtsMEsFXDI1pC+Bql1bNBjrZ75UIgzBfzASb6LgVMawwP7QOZE+ije9oEHqYjrQI
-         TINw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796610339; x=1797215139;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6HHzLJaChLX34gp2Ifxa1Un8KZsbWGbyw2A9Zw0utL4=;
-        b=MJPYmOMwaEw/pV20qNQcGgGYcYVshS0sfm+DvjEvwtgmy7Yutn8BFedvTQPQoi0AIu
-         duCO6+tdy3iZVGyTrMDQsl8kOJplbyO5zTPyXzIGY2OyWdQyhkmgYua+kcu8RUvUnd2B
-         W9S3UAvwtUownDeMkOlZ1iR3HYEOhKwZs0/FU0DuETqvXukjLAoeoZwyFBx4HyMoGjHb
-         u19evWyt5Jldi/zUWtDwPC1uqxz8RRI7vOOghwp7NouCEJLEhAVLOThHNeEG9KRjBd1I
-         G5aHpSTcZvJYKZCECjkP53nrXSB0RWiji3iY4mFP4W+9tDbe+UmJ+F/Ifi2A9QwLRdqN
-         IEUg==
-X-Forwarded-Encrypted: i=1; AL+hErEB8VgHOusBgbifPKWreIgkVJ1+HvZcKxH3hqlU5jQcBHep2Iqy9gpYCrGSi4C+VNk5QNy0PTrC+iR9@lists.infradead.org
-X-Gm-Message-State: AB4q+uGwG9MzDHJQkKqlxGIAcVZObnw9ET8nEv7hNCq0ZTis2Iacg/XR
-	/+eTsDJ/qCNJecru15nRtpM2wTkXBzxHXlh03AJ8/fm+BUMWmfB2tf8RMfBEBTV0fQHF9hTiKOl
-	2srq+xRrNKmkwYjDFz1dVE/y9PztBfYIJyt5clC1+Y9uuTFPfnAEi30hia3yUVU6851LeCIvCaE
-	LCX5gSsmRWuiKVHmzjNsVAz8maCVO5nwzU7odNoIlD6yMnXz4QjU8FvCyG7Cmvz/gao3vGZg==
-X-Gm-Gg: AZFdTZeV6Ck5FP2Mt0aiuLvk6L7yhrp7lqG5RRJqVyfDHBc6V7JpshWumeez1PrbvQx
-	f3iiPLlO4821vsKCMBTlsoQRGtAAxNZOBaxzOZ+VUfKJ1neL0t0sDPnj9LoWRRz4byAMcFivf7p
-	J09rXET6nmyEg5mKpANymwb5ipoW3hj5GIzgJYHW+AjhBENdO7XD15lbolKVc=
-X-Received: by 2002:a17:903:22c5:b0:2f1:2fce:ff4f with SMTP id d9443c01a7336-2f1ba12cf29mr94907505ad.16.1796610339020;
-        Sun, 06 Dec 2026 18:25:39 -0800 (PST)
-X-Received: by 2002:a17:903:22c5:b0:2f1:2fce:ff4f with SMTP id
- d9443c01a7336-2f1ba12cf29mr94907385ad.16.1796610338671; Sun, 06 Dec 2026
- 18:25:38 -0800 (PST)
+	Mon, 07 Dec 2026 03:08:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6A96E40526;
+	Mon,  7 Dec 2026 03:08:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796612900;
+	b=1RNL72wg0EhDzJ0aaqtf5iKEsPLCoFSQDoFEkdfTYhtGXBJz0uSgYBbrtR+3z+QFnq73
+	 QsKkl0+gw2cwLKcV7iWaGRx3vG6yo4WIvTrRlImAMfLQu81cY0e97ibewqvba/24qIcYt
+	 rt+BblMuUg5zQnSPNzYv2G1eAAbH24rCTDjkEES2Ya1ldsnFV4DZ9W93m83cFIH7NRYRs
+	 MYlkrEhBWCkGx6Fsz/w6M6rLF92ehOSkUZiPCMwHK1UUuVoAj/vSnieo9HTHzpEtoXQ8Z
+	 kQPNVCZ6Zj9lxzo0HOujYy4tmNhBpP7C2ebdgAdXAt+nD2OMsy8MRIsk3HZqPKTvmWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796612900;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=wKd3GWdLn03ZUL+v8lSK8t0UjyHAYS/8ZI0iVhYtnHA=;
+	b=brdO9nEALb2iE+14XnLDEeBn781jmhLqCiD8shpgdnHG/+P9e9oUJmaCBCr/AnnFdb99
+	 7hA8W6Qyrm0BUpVztO8SMcqlJPTXHsJ/E9P+A6m+4Z6VcnM7A/RRdcARaOp9hqJ/ULhDA
+	 j3S6KfTsMYZDCVEswht0kND68IsFSGJ4aWoxF/5vWcrgbopq8QMfW89Lq2IPVuD9Sn01u
+	 1mxeuC453wJIw2+XgGekvjnO3/gINgAvUgyZiKXiTIT94Gk5CEeEzpPut0epJmdfL+w2l
+	 HCu2pfnLF8dLkH/MauNFcHDQpwcAg5UglxlbJJmaK5zPwoBCbiDP9heWvKjBhDjM/Fw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F04971F0093B;
+	Mon,  7 Dec 2026 03:08:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796612900;
+	bh=wKd3GWdLn03ZUL+v8lSK8t0UjyHAYS/8ZI0iVhYtnHA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ne3EVh9xsRRhriapoPz7dYw4zwSGPghDNVzKwv5iDOKB2nAKx8avd8V5xTr3R7NPC
+	 ky4icMj1e9FSDSLgOttykKw5B30wmBCvChSUJFyptIuwYeCL4Nf393a8E0R4dkkiRf
+	 PyxAiJSWj/9/zvcVB2Krguihv3JygUwYzsVOYSWgJUqwkzsIw6RGUEAgM0W33XyBA/
+	 c9Z3ZjNUFbrLowPzm++r/Jo9CELuDgZdk4Rlc04mN6kelLL9kw8YI97KxWqjE2tCb8
+	 4tc5ngqnKJQ9OX096tL0XW6zg6JdRKw7xULIv4CmQAdM0U9gmT1SDHYEUNAj2nVSLf
+	 RlyZ48rCn3cQw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6C81F50A7F;
+	Mon,  7 Dec 2026 03:08:18 +0000 (UTC)
+From: Mostafa Amin via B4 Relay <devnull+mostafa.amin.windriver.com@kernel.org>
+Date: Sun, 06 Dec 2026 22:08:17 -0500
+Subject: [PATCH] nvme-fabrics: drop nvmf_dev_mutex in nvmf_dev_show() to
+ avoid deadlock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com>
- <DNCPTT3GRE9L.ZGSPTLDU3EQX@arkamax.eu>
-In-Reply-To: <DNCPTT3GRE9L.ZGSPTLDU3EQX@arkamax.eu>
-From: Kenta Akagi <kenta.akagi@lycorp.co.jp>
-Date: Mon, 7 Dec 2026 11:25:27 +0900
-X-Gm-Features: Aa3M54ogqxYPdVpOgf_V2aj7sz9gVYCMiKcGTgluo3hXJMVwe7RH42hxfQM2ihU
-Message-ID: <CAHAfc0fDhutoShdoou3hkVaew_q8Xt9wrXsm8a3Q+AW3GiRKqA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] nvmet-tcp: match the MAXH2CDATA comment to its byte value
-To: Maurizio Lombardi <mlombard@arkamax.eu>
-Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Ibrahim Hashimov <security@auditcode.ai>,
-        Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-        linux-kernel@vger.kernel.org, gerencia@idkmanager.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-MailControlDKIMCheck: cGFzcyBseWNvcnAuY28uanAgW3Bhc3Nd
-X-Forcepoint-DLP-Email: DLP-Accept
-X-MailControl-OutInfo: MTc5NjYxMDM0ODpGUEtleTEucHJpdjrM3dWG8HrICUKvyhE7LStq2WPkz3JMXLLvam1Vy5RL//kqjAsIAAVkG20oMtC/Xpyu8Y+zY4n8hCLlfuJrFnbnpl+feaeb2DVBSnzFzlulGoL0a+Az7iRu07/ldkrGcalBVHm/MCBz8BY0y5VWIPCHmAnzpL9peeqt5Dtybnp5LlZ9k8mTM3ezee+3YOxhG8tb4xLe2gK0989ADukjJ9b8vKJFUoJIry/XWM2Zq4wwWdPyk3818THIdL2r4mn/FTpFIuS+LFiU1QCNRUPJh+WpNDZA3yqDBQLhE6lhKsyX87o38ktYu9MqWeIeNu4J+oRGgfGTVBPu2jlSPYLIoUfa
-X-Scanned-By: MailControl 20261030100711 (www.mailcontrol.com) on 209.85.214.199
-X-Mailcontrol-Refers-To: 6B72Pfu9330196
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lycorp.co.jp; h=mime-version:references:in-reply-to:from:date:message-id:subject:to:cc:content-type:content-transfer-encoding; s=fpkey82084-1; bh=6HHzLJaChLX34gp2Ifxa1Un8KZsbWGbyw2A9Zw0utL4=; b=kWV5e0uq6uzXStfbNXSswmYkmva6u/gBVGZpS2ZaI7o35YOIxbuUeZiRlnjK7GRtjYUhMo0vYZ9JB3V9Dy6yv9hGY7O1f9FYAHAueRf3itki7B8fMqoOV6KljQ160j/Q+0Tthep0mfhPCWyEqGncJnWII44eFx59NDm8RQ7rP3K9ZPDGAiZdb4ZwDKs5I+LFonXahINKfJTuI0xlFZGPt6sRI1hPQkMXfOWlmWU3VzLi4x9lLkmhLZ2isAPYZoKEkevthQgnX+WkkxCoYjrdYvsF/Vntv3QWgG49APcOAKaa9OvNGwaL6IjWmrxZ5+s/U0AZcxQ7eutZRmYvJ8FYxA==
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_182557_680556_4EC3F392 
-X-CRM114-Status: GOOD (  20.47  )
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-fix-krn-2026-0010-v1-1-2b3188ac1d78@windriver.com>
+X-B4-Tracking: v=1; b=H4sIACAjFmsC/x2MUQqAIBAFryL73cIqYdhVoo/QtZbAQiEC6e5Zn
+ /OYNxUKZ+ECo6qQ+ZIiR2qgOwV+W9LKKKExGDJWG7IY5cY9J/wGJNKEto+D80NwkRy035m5SX9
+ zmp/nBRjpCIFjAAAA
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Armen Baloyan <armenx.baloyan@intel.com>, Ming Lin <ming.l@ssi.samsung.com>, 
+ Jay Freyensee <james.p.freyensee@intel.com>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ syzbot+2398b0f6924a70b7de12@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org, Mostafa Amin <mostafa.amin@windriver.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796612898; l=6026;
+ i=mostafa.amin@windriver.com; s=20261126; h=from:subject:message-id;
+ bh=FNwAJT8TuZ6O3AS5uipw8Z7XRfolRYTnzqR/CyruzRw=;
+ b=jrgxiTRDoKgaL6BxxYoYgqGmGacu9iflP9sjb7YTbS6dADvHJky4e3ORXClPV45rS0clWHFDU
+ anyfqxEB92+Ann3WrG8+BxY6USAwVtcW4jfN4x/3+YBpj6l4CxXi1ci
+X-Developer-Key: i=mostafa.amin@windriver.com; a=ed25519;
+ pk=miyC6GYBn9SqytJ6Cgwe1MLT98rhnwuFEIO8ErmAetY=
+X-Endpoint-Received: by B4 Relay for mostafa.amin@windriver.com/20261126
+ with auth_id=1656
+X-Original-From: Mostafa Amin <mostafa.amin@windriver.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -141,50 +112,149 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: mostafa.amin@windriver.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-2026=E5=B9=B412=E6=9C=885=E6=97=A5(=E5=9C=9F) 19:09 Maurizio Lombardi :
->
-> On Thu Dec 3, 2026 at 11:32 AM CET, Kenta Akagi wrote:
-> > NVMET_TCP_MAXH2CDATA is 0x400000, or 4 MiB. Update its comment to match
-> > the existing value. The constant and its users are unchanged.
-> >
-> > Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
-> > ---
-> >  drivers/nvme/target/tcp.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-> > index 8a2e0e056131..c70804efb853 100644
-> > --- a/drivers/nvme/target/tcp.c
-> > +++ b/drivers/nvme/target/tcp.c
-> > @@ -24,7 +24,7 @@
-> >  #include "nvmet.h"
-> >
-> >  #define NVMET_TCP_DEF_INLINE_DATA_SIZE       (4 * PAGE_SIZE)
-> > -#define NVMET_TCP_MAXH2CDATA         0x400000 /* 16M arbitrary limit *=
-/
-> > +#define NVMET_TCP_MAXH2CDATA         0x400000 /* 4 MiB arbitrary limit=
- */
-> >  #define NVMET_TCP_BACKLOG 128
-> >
-> >  static int param_store_val(const char *str, int *val, int min, int max=
-)
->
-> Thanks for the patch,
->
-> I would suggest to use SZ_4M:
+From: Mostafa Amin <mostafa.amin@windriver.com>
 
-Makes sense. Will send v2 with this included.
+syzbot reported a circular locking dependency involving nvmf_dev_mutex,
+sockfs inode_lock, generic netlink cb_lock, IMA iint->mutex, and
+seq_file->lock (&p->lock):
+
+  CPU0 (write /dev/nvme-fabrics)    CPU1 (read /dev/nvme-fabrics + IMA)
+  ------------------------------    -----------------------------------
+  nvmf_dev_write()                  seq_read_iter()
+    mutex_lock(&nvmf_dev_mutex)       mutex_lock(&p->lock)
+    nvmf_create_ctrl()                nvmf_dev_show()
+      nvme_tcp_create_ctrl()            mutex_lock(&nvmf_dev_mutex)
+        nvme_tcp_alloc_queue()
+          __fput_sync(sock->file)   /* coupled via IMA FILE_CHECK:
+            __sock_release()         *   sockfs inode_lock -> cb_lock
+              inode_lock(inode)      *   -> iint->mutex -> &p->lock
+                                     */
+
+Because seq_open() shares a single lockdep class (&p->lock) across
+seq_file instances, acquiring nvmf_dev_mutex inside nvmf_dev_show()
+orders nvmf_dev_mutex below seq_file->lock and every lock that reads a
+seq_file (such as IMA measuring a sysfs or tracefs file during firmware
+loading), while nvmf_dev_write() holds nvmf_dev_mutex across
+nvmf_create_ctrl() (which creates and tears down transport sockets,
+sysfs attributes, and queues). Holding nvmf_dev_mutex in nvmf_dev_show()
+also stalls readers of /dev/nvme-fabrics behind unrelated slow or
+timing-out connect attempts.
+
+nvmf_dev_mutex is still needed in nvmf_dev_write() to serialize global
+controller creation (preserving the !duplicate_connect check across
+transports) and to ensure seq_file->private transitions at most once
+from NULL to a live struct nvme_ctrl pointer per open file. However,
+nvmf_dev_show() does not need nvmf_dev_mutex: VFS keeps the open struct
+file pinned for the duration of read(), so nvmf_dev_release() cannot
+drop the controller reference until all nvmf_dev_show() calls finish,
+and ctrl->instance is immutable after nvme_init_ctrl().
+
+Publish seq_file->private in nvmf_dev_write() with smp_store_release()
+and read it in nvmf_dev_show() with smp_load_acquire(), using
+READ_ONCE() for ctrl->cntlid in case a concurrent controller reconnect
+updates it. Removing nvmf_dev_mutex from nvmf_dev_show() leaves
+nvmf_dev_mutex with no outer lock dependencies and breaks the cycle.
+
+Fixes: 07bfcd09a288 ("nvme-fabrics: add a generic NVMe over Fabrics library")
+Reported-by: syzbot+2398b0f6924a70b7de12@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2398b0f6924a70b7de12
+Cc: stable@vger.kernel.org
+Signed-off-by: Mostafa Amin <mostafa.amin@windriver.com>
+---
+Note: this also resolves the reverse-ordered sister syzbot report
+"possible deadlock in nvmf_dev_show"
+(https://syzkaller.appspot.com/bug?extid=0e8964254f19d55e5679).
+
+Tested on v7.4-rc5 (x86_64 QEMU/KVM, 4 vCPUs, CONFIG_PROVE_LOCKING=y,
+CONFIG_KASAN=y, CONFIG_UBSAN=y, CONFIG_DEBUG_ATOMIC_SLEEP=y,
+CONFIG_DEBUG_KMEMLEAK=y, CONFIG_NVME_FABRICS=y, CONFIG_NVME_TCP=y,
+CONFIG_NVME_TARGET_LOOP=y, CONFIG_CFG80211=y, CONFIG_IMA=y,
+CONFIG_IMA_WRITE_POLICY=y, panic_on_warn=1):
+  - Deterministic C reproducer (read /dev/nvme-fabrics + IMA FILE_CHECK
+    on sysfs/tracefs + NL80211_CMD_RELOAD_REGDB + netlink close +
+    /dev/nvme-fabrics failed TCP connect): 3/3 crashes before fix, 0/10
+    crashes after fix, and 3/3 crashes with fix reverted.
+  - /dev/nvme-fabrics functional & concurrency suite (pre-write token
+    listing, TCP connect failure cleanup, live nvme-loop connect +
+    post-write read + sequential/concurrent shared-fd duplicate write
+    returning -EINVAL, 4-thread read vs write publish stress, and
+    reverse-order IMA/nl80211/nvmf_dev_show lockdep check): 1/1 crash
+    before fix, 0/5 crashes (all subtests passing) after fix, plus 0/5
+    KCSAN data races on nvmf_* under CONFIG_KCSAN=y (kcsan.skip_watch=200).
+  - Unmodified syzbot C reproducer (200-fork /dev/nvme-fabrics exit race
+    with IMA FILE_CHECK + NL80211_CMD_RELOAD_REGDB): 0/3 crashes after
+    fix.
+  - W=1 builds of drivers/nvme/host/ on x86_64 debug (GCC), x86_64
+    allmodconfig CONFIG_NVME_FABRICS=m (GCC), x86_64 (Clang 18.1.3), and
+    arm64 cross-build (Clang 18.1.3), plus sparse (C=2) and
+    checkpatch.pl --strict: 0 new warnings, 0 sparse findings, 0
+    checkpatch warnings/checks.
+
+Not tested: physical NVMe-oF RDMA/FC fabric hardware, non-x86_64 runtime,
+Clang >= 23 CONFIG_WARN_CONTEXT_ANALYSIS (host has Clang 18.1.3),
+smatch/coccinelle (not installed on test host).
+---
+ drivers/nvme/host/fabrics.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+index 5ed91557f070..4a59d8e34254 100644
+--- a/drivers/nvme/host/fabrics.c
++++ b/drivers/nvme/host/fabrics.c
+@@ -1423,7 +1423,8 @@ static ssize_t nvmf_dev_write(struct file *file, const char __user *ubuf,
+ 		goto out_unlock;
+ 	}
+ 
+-	seq_file->private = ctrl;
++	/* Publish ctrl initialization before setting seq_file->private. */
++	smp_store_release(&seq_file->private, ctrl);
+ 
+ out_unlock:
+ 	mutex_unlock(&nvmf_dev_mutex);
+@@ -1455,18 +1456,18 @@ static int nvmf_dev_show(struct seq_file *seq_file, void *private)
+ {
+ 	struct nvme_ctrl *ctrl;
+ 
+-	mutex_lock(&nvmf_dev_mutex);
+-	ctrl = seq_file->private;
++	/*
++	 * Pair with smp_store_release() in nvmf_dev_write().  Once published,
++	 * ctrl stays valid until nvmf_dev_release() after all readers finish.
++	 */
++	ctrl = smp_load_acquire(&seq_file->private);
+ 	if (!ctrl) {
+ 		__nvmf_concat_opt_tokens(seq_file);
+-		goto out_unlock;
++		return 0;
+ 	}
+ 
+ 	seq_printf(seq_file, "instance=%d,cntlid=%d\n",
+-			ctrl->instance, ctrl->cntlid);
+-
+-out_unlock:
+-	mutex_unlock(&nvmf_dev_mutex);
++		   ctrl->instance, READ_ONCE(ctrl->cntlid));
+ 	return 0;
+ }
+ 
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261206-fix-krn-2026-0010-64f79c7d9f09
+
+Best regards,
+-- 
+Mostafa Amin <mostafa.amin@windriver.com>
 
 
-thanks,
-akagi
 
