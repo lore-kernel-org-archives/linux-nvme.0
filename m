@@ -2,60 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0075606A689
-	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 14:55:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DA6606A334
+	for <linux-nvme@archiver.kernel.org>; Mon,  7 Dec 2026 14:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qMX7jLcw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPysXwsz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H3yU6WpM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYzVFuzg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EO5kGpdl89P5pA+B0W+ab4ob5qcTZS+fblX2DcLfojI=; b=qMX7jLcw+W04TV
-	un/e+tv+fn0OlqRCrSDii9UBdVo2YpeA6rKHvdmuznJusuRlaHoGY1e/NBdLOqJbLAKJobRPmtUhf
-	/ulSybx704ugTp//m4J75zLn2K+AEgNS0LVsD619QB49CL6chSbjPdHt7S46dEJBF/wNJtr7/zkaG
-	dthjGL3dEHUMIkY5PMJzdShh+TsaFGwTH1kc6EzVnAq8ThPjZRvuX83D4Mj0jFAuICfw/cWe++RX6
-	h1vxwxnFEaPiGvs25F5zixcswf48wDWsjyEw/cVj/29IvqstQJv9ZLV+oWXY3I8E93Gd9yukima20
-	4L3m2gB3yLmk2ArwNs2g==;
+	List-Owner; bh=58mbsX/1o+We9osfXpG6ft5WI8piUL75eY/eUZszXSk=; b=H3yU6WpM1rtiG1
+	1RNfMyKQTeyXp0QvB5O7r1W/yT5wyE2ltdYQhRhh6DoMnKQUYE+ma5MCcSuA5aN9FFC71b363gCkn
+	m03Y3f77zyzcg4xa2BBx4NTZRmhkYgmfE+K4EtyCtYSn/1wkvgUTU/OsW1OgqXDQDx7NMZKjH42Tf
+	8hMcFNvU62B5wdUZSyjk3+GjUYI9eylqmrlBJPSt7ZWxauQYLT0jd2u4sAruLpLJc1JuiM8bONqrV
+	WZLtL3My9ZGGnnGVvT3iEqxYIabcd/Kmw6AGobICaqbNcSIt2Oo1qmdwpXiOQIUq7E1nQU43BSyTf
+	pTkAKCrT852mMMlr6SMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa7X-000000064n5-2gcs;
-	Mon, 07 Dec 2026 14:55:15 +0000
+	id 1xaa7f-000000064t9-3EJY;
+	Mon, 07 Dec 2026 14:55:23 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa7X-000000064mm-0HCm
+	id 1xaa7d-000000064rK-3Pad
 	for linux-nvme@lists.infradead.org;
-	Mon, 07 Dec 2026 14:55:15 +0000
+	Mon, 07 Dec 2026 14:55:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BDB12434E4;
-	Mon,  7 Dec 2026 14:55:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3555F1F00A15;
-	Mon,  7 Dec 2026 14:55:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8E119414D3;
+	Mon,  7 Dec 2026 14:55:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5A111F00A11;
+	Mon,  7 Dec 2026 14:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655314;
-	bh=EO5kGpdl89P5pA+B0W+ab4ob5qcTZS+fblX2DcLfojI=;
+	s=k20260515; t=1796655321;
+	bh=58mbsX/1o+We9osfXpG6ft5WI8piUL75eY/eUZszXSk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jPysXwszyr54vjB4X4sYgyBUFC+mx1h/SLEvLq7Q8M3tYre/jocKOQHfPpeZ0rutR
-	 1aOckm7G2YU3mLqY5OZv7GKiRcEIFpfOSGvkOgIMk/tlDGk338JIzNgcVqv5IPMGC9
-	 jhfIGRxX6fKdUDc25DCeHdRTzhgBWJkcZWOuxygmXaNKabRIHtflxlZvPQ/Jgq4HgI
-	 B+HSx5P4rvHlDRCqYi+40o3mzI4fHpc4u3wFgKx+B/h9IdsjvFkRqaVHFphDzQzaGz
-	 gbFyMeZAUY9xscGZiW2fkEjmjQDJLBPl0ITHspr4OywssvuRDpKi38iMFa7qh6SBwD
-	 JS97lPwEamMmA==
+	b=mYzVFuzgmsQ0xCId7Zae7zi4BUe8xxpxrMeuRY2VWHAvT1jwUfjHHBGZ+wF4YikWD
+	 1ZM2vSYl6iEIiCgOuAys+QI2rWAvafRYQEcvKuKw1nkp33xWCxLR8u5bJnCG7rPZ6f
+	 Pu4JXSRZpgCbp3blIvOISA4c3oYyLmEK9VGMZU9XKW9aFXfp23rbad6cUCm1mGrygX
+	 71yKarwpNyD8FCh44dURwzjqrptUTAb9vevoQr5hDT3QyyfAsdxO/nIaKBFQWdFNdw
+	 flxmF8UnJhjHX0dys+uKjiEj8Pdhu5GjWGwWyhks2QpfPT652QWsb0l0pDkjE7hPE7
+	 r8gyJ3is5yiDA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Keith Busch <kbusch@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Maurizio Lombardi <mlombard@redhat.com>,
+	Daniel Wagner <dwagner@suse.de>,
 	linux-nvme@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/10] nvmet-zns: Release bio before completing zone append request
-Date: Mon,  7 Dec 2026 14:53:28 +0000
-Message-ID: <20261207145416.3697979-9-lee@kernel.org>
+Subject: [PATCH 09/10] nvme-pci: Free quirk list after unregistering PCI driver
+Date: Mon,  7 Dec 2026 14:53:29 +0000
+Message-ID: <20261207145416.3697979-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207145416.3697979-1-lee@kernel.org>
 References: <20261207145416.3697979-1-lee@kernel.org>
@@ -80,44 +82,37 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvmet_bdev_zone_append_bio_done() calls nvmet_req_complete() before
-nvmet_req_bio_put().  The transport can free or reuse req and its
-embedded inline_bio as soon as nvmet_req_complete() runs, causing a
-use-after-free in nvmet_req_bio_put().
+nvme_exit() frees nvme_pci_quirk_list before calling
+pci_unregister_driver(&nvme_driver).  An asynchronous or concurrent
+probe running detect_dynamic_quirks() can dereference the freed quirk
+list before driver unregistration completes.
 
-Save bio->bi_status and call nvmet_req_bio_put() before
-nvmet_req_complete(), matching nvmet_bio_done().
+Free nvme_pci_quirk_list after pci_unregister_driver() and
+flush_workqueue().
 
-Fixes: aaf2e048af27 ("nvmet: add ZBD over ZNS backend support")
-Closes: https://sashiko.dev/#/bug/linux-26aa255a-7ec1-4018-9aa1-cc5794fc39c0
+Fixes: 7bb8c40f5ad8 ("nvme: add support for dynamic quirk configuration via module parameter")
+Closes: https://sashiko.dev/#/bug/linux-749ff373-c7da-45c6-a84e-2ec5b7866ff5
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvme/target/zns.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/nvme/host/pci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
-index 92f5c1435582..8a06113dc289 100644
---- a/drivers/nvme/target/zns.c
-+++ b/drivers/nvme/target/zns.c
-@@ -541,14 +541,15 @@ void nvmet_bdev_execute_zone_mgmt_send(struct nvmet_req *req)
- static void nvmet_bdev_zone_append_bio_done(struct bio *bio)
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index f8088d5aa724..06ee951777e1 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -4573,9 +4573,9 @@ static int __init nvme_init(void)
+ 
+ static void __exit nvme_exit(void)
  {
- 	struct nvmet_req *req = bio->bi_private;
-+	blk_status_t blk_status = bio->bi_status;
- 
--	if (bio->bi_status == BLK_STS_OK) {
-+	if (blk_status == BLK_STS_OK) {
- 		req->cqe->result.u64 =
- 			nvmet_sect_to_lba(req->ns, bio->bi_iter.bi_sector);
- 	}
- 
--	nvmet_req_complete(req, blk_to_nvme_status(req, bio->bi_status));
- 	nvmet_req_bio_put(req, bio);
-+	nvmet_req_complete(req, blk_to_nvme_status(req, blk_status));
+-	kfree(nvme_pci_quirk_list);
+ 	pci_unregister_driver(&nvme_driver);
+ 	flush_workqueue(nvme_wq);
++	kfree(nvme_pci_quirk_list);
  }
  
- void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
+ MODULE_AUTHOR("Matthew Wilcox <willy@linux.intel.com>");
 -- 
 2.56.1.915.g69d5ec7298-goog
 
