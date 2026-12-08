@@ -2,66 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D27606A689
-	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 12:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85328606A32D
+	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 13:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f4gn4CuQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfBMEZo8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yLpsxPPy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4vnyOPR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2cduoffs/ytgrZ+jVJvNFCD72aucEWSMi8o+yTBkmvc=; b=f4gn4CuQz3nzyE
-	ZCwRHzhryMz28J44n/4z3UqfWWPhaf89JzgeNg8z9V3+nN3oLX/BmCJAEZfJmiWqBD+Gvi8iGsbXY
-	yAhxoykmIvnuVCj2Vxn7HajEvg2goiPJ8KTz2BZ39CpGUBQne4LbTIKu4VBPdiyJ1TG3NBslrnikp
-	jUYLecoX47N9k2bzdDju72GfeG6maDVR697RhTt8MtRH4EpNGKt7+1qbR3xSTMxbdT/9ygUOVHw+V
-	dStGc4iSwXPNqZ1qkumAAtM1ipry+UFKY0GPaJIqf82+Rlx+GlWJLdAxS0eQZ5QulSUoqsL0er33m
-	gyQdobVSlVFQkPMeOqPQ==;
+	List-Owner; bh=DRFB5hqUaulYJhRHXfzZgexwfWNsc7BT+pBPvl5tcac=; b=yLpsxPPy0qVzhs
+	aFZq2pzKxITdK9JrYBpmrszbYj2v/K9q1Zb/T3zBzj5mea2QCbncM145ujN0o+ge59OKBewKe/Wl7
+	jYmgvIr7SG4DHeSXySe5T1AMedEs3DVq+QegKYubRELdjZ1hBnkLqbyYdwCBxqqdYkVFxALg+BNSh
+	blPHW7P+dCvWtDBn+T4RtZ8eO5AxNzBCzpq8B4L0yH4MQiy+lvO2GzUiwICmu1weCA/l5Fc7wLQ7v
+	l1wSUzkcuIy4dvUAv1/ui3IddUw7So/AYcI1SLwf0bh/MljpANbH4M6t0hnnGUdPpMnDb12FomPwx
+	f/zFUuV9Fzej5P7zmz2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaumD-000000091r0-3vL9;
-	Tue, 08 Dec 2026 12:58:37 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaupx-000000092KM-1zUK;
+	Tue, 08 Dec 2026 13:02:29 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaumC-000000091qD-0z6k
+	id 1xaupv-000000092K5-26Sg
 	for linux-nvme@lists.infradead.org;
-	Tue, 08 Dec 2026 12:58:36 +0000
+	Tue, 08 Dec 2026 13:02:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8649645452;
-	Tue,  8 Dec 2026 12:58:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5DF1F00A24;
-	Tue,  8 Dec 2026 12:58:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DAED860A4D;
+	Tue,  8 Dec 2026 13:02:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 809F81F0092B;
+	Tue,  8 Dec 2026 13:02:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734715;
-	bh=2cduoffs/ytgrZ+jVJvNFCD72aucEWSMi8o+yTBkmvc=;
+	s=k20260515; t=1796734946;
+	bh=DRFB5hqUaulYJhRHXfzZgexwfWNsc7BT+pBPvl5tcac=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IfBMEZo8QTA9IvFnBqLrUEMmQKlOwYrT//+B9V5p54WjWy/KmWVPgfmNK4z8i0MmK
-	 YHrgohCdaOHtcO56c53qV7yAIe1vdEAcd8KJrh4P8wtPYQKK041tQBpY3DeC7XPyQZ
-	 xXivjm5HasOy6KMIvmfqg9QF7W0iWOvwUVyBR6GqCsPNmhr8uEi+6vjKdAtzaP3+tt
-	 YM8+X1nJKTu7SX9//s0Ncm3H2irbo9mwiZfo5JwDlJfpULTOFzvkKbRORztqEjxHrF
-	 fDOqc3b/9uIcHBo2mVvyyofviuRwAHFOG/ih2yNPDkKYR15xTvGwdgWsB3EPx/tcNX
-	 tOSvzy4QQ4AHg==
-Message-ID: <sashiko-outbox-256555@kernel.org>
+	b=T4vnyOPRnSFPB1kHW+qRRuUN954WjNxVtjlTe+mATfd9mVCjf09os2119eHNFXEMU
+	 FSfgsqoXF+gIgv/Or/N1WzmrMytmoyQ3cnLw/zEFIjrILFbr6t+VDVKbiFNN1qHH0G
+	 t0q7a1sMhI8p8DMW13182IOihvvrZmcBxvP/vnjYpxeuiLFRvRYfObjwwlNVGlr4aH
+	 2VOHWFLtMWVFeo1c7GCbuIMc7WO9qAgOlU9gSAx3ke4nTshka/T5GOoZK0PfCFOvfj
+	 xpkTzi0n7+fsKKFwaSBN2k4tpsqk6xJh4fkUNz3wirZl7uJyDC2owLgqe7D1tcrznd
+	 /w4Z6pTIGxZJw==
+Message-ID: <sashiko-outbox-256563@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 13/15] nvme-fabrics: allow to pass in keyring by name
-To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
- Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
- Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-13-78b559207d47@kernel.org>
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-13-78b559207d47@kernel.org>
+Subject: Re: [PATCH 1/3] nvme: add a tracepoint for controller state changes
+To: "Guixin Liu" <kanie@linux.alibaba.com>
+Cc: linux-nvme@lists.infradead.org
+In-Reply-To: <20261208125053.1211945-2-kanie@linux.alibaba.com>
+References: <20261208125053.1211945-1-kanie@linux.alibaba.com>
+ <20261208125053.1211945-2-kanie@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:58:33 +0000
+Date: Tue, 08 Dec 2026 13:02:26 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,210 +74,118 @@ X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] nvme-fabrics: built-in fabrics calls modular
-  nvme_validate_keyring()
-- [Medium] nvme-fabrics: match_int() accepts trailing non-digits on
-  keyring=3D%s
-- [Medium] nvme-fabrics: request_key() cannot resolve built-in .nvme
-  keyring by name
-- [Medium] nvme-fabrics: opt_tokens replaces keyring=3D%d and drops
-  NVME_TCP_TLS guard
-- [Medium] nvme-keyring: nvme_validate_keyring() omits key_is_positive()
-  check
-- [Low] nvme-fabrics: nvmf_parse_options() masks request_key() errors as
-  -EINVAL
+- [Medium] nvme: missing TRACE_DEFINE_ENUM() for enum nvme_ctrl_state in
+  tracepoint
+- [Medium] nvme: trace_nvme_ctrl_state() outside ctrl->lock allows
+  out-of-order traces
+- [Low] nvme: duplicated ctrl_state_name() table in nvme_ctrl_state
+  TP_printk()
 --
 
-commit 9d5ffedd9f699454bee5d76e4d3ecc45a98bec36
-Author: Hannes Reinecke <hare@kernel.org>
+commit dac1b2d090ea15abea1c865815e00f15cd907e22
+Author: Guixin Liu <kanie@linux.alibaba.com>
 
-nvme-fabrics: allow to pass in keyring by name
+nvme: add a tracepoint for controller state changes
 
-This commit adds nvme_validate_keyring() and updates nvmf_parse_options() to
-accept a keyring name via request_key() in addition to a numeric serial,
-moving NVMF_OPT_KEYRING from CONFIG_NVME_TCP_TLS to CONFIG_NVME_KEYRING.
+This commit adds the nvme_ctrl_state tracepoint and emits it from
+nvme_change_ctrl_state() on every successful controller state transition.
 
-> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
-> index 7b6d6bb0c18e9..e1d55eec5107e 100644
-> --- a/drivers/nvme/common/keyring.c
-> +++ b/drivers/nvme/common/keyring.c
-> @@ -216,6 +216,21 @@ struct key *nvme_dhchap_psk_create(const char *data,=
- size_t data_len)
->  }
->  EXPORT_SYMBOL_GPL(nvme_dhchap_psk_create);
+> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+> index 436e87ba41d6c..b0b2b87b4e2c9 100644
+> --- a/drivers/nvme/host/core.c
+> +++ b/drivers/nvme/host/core.c
+> @@ -660,6 +660,8 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
+>  	if (!changed)
+>  		return false;
 > =20
-> +int nvme_validate_keyring(struct key *key)
-> +{
-> +	int ret;
-> +
-> +	if (!key)
-> +		return -ENOKEY;
-> +	down_read(&key->sem);
-> +	ret =3D key_validate(key);
-> +	if (!ret && key->type !=3D &key_type_keyring)
-> +		ret =3D -EKEYREJECTED;
-> +	up_read(&key->sem);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_validate_keyring);
+> +	trace_nvme_ctrl_state(ctrl, old_state, new_state);
 
 [Severity: Medium]
-Can nvme_validate_keyring() accept a KEY_IS_UNINSTANTIATED keyring?
+Can calling trace_nvme_ctrl_state() after releasing ctrl->lock record
+controller state transitions out of order?
 
-nvmf_parse_keyring() calls key_lookup() directly rather than
-lookup_user_key(), and key_validate() only checks flags and expiry without
-verifying key_is_positive(key).  Because key_alloc() publishes the keyring
-in key_serial_tree before keyring_instantiate() runs, a concurrent caller
-can store an uninstantiated keyring in opts->keyring:
+nvme_change_ctrl_state() updates ctrl->state and calls
+wake_up_all(&ctrl->state_wq) before dropping ctrl->lock.  A woken waiter
+such as nvme_wait_reset() on another CPU can acquire ctrl->lock, perform
+the next transition, and trace it before the first CPU emits its event:
 
-CPU0                              CPU1
-keyring_alloc() / sys_add_key()
-  key_alloc()
-  key_alloc_serial()
-                                  nvmf_parse_keyring()
-                                    key_lookup()
-                                    nvme_validate_keyring()
-                                  nvme_tls_psk_refresh()
-                                    key_create_or_update()
-  keyring_instantiate()
-    assoc_array_init()  <-- races and overwrites keyring->keys.root
+CPU0                               CPU1
+nvme_change_ctrl_state(..., LIVE)
+  WRITE_ONCE(ctrl->state, LIVE)
+  wake_up_all(&ctrl->state_wq)
+  spin_unlock_irqrestore(...)
+                                   nvme_wait_reset()
+                                     nvme_change_ctrl_state(..., RESETTING)
+                                       trace_nvme_ctrl_state()
+  trace_nvme_ctrl_state()  <-- recorded after LIVE -> RESETTING
 
-If instantiation instead fails, key_gc_unused_keys() skips
-keyring_destroy() for non-positive keys, permanently leaking the inserted
-assoc_array nodes and linked PSK keys.  Checking key_is_positive(key) here
-would prevent both outcomes.
+Moving trace_nvme_ctrl_state() into the if (changed) block before
+wake_up_all(&ctrl->state_wq) while ctrl->lock is held would keep the
+trace records in transition order.
 
-> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-> index 0dd7e5fd0711e..a7023c429718b 100644
-> --- a/drivers/nvme/host/fabrics.c
-> +++ b/drivers/nvme/host/fabrics.c
-> @@ -684,6 +684,24 @@ static struct key *nvmf_parse_key(int key_id)
->  	return key;
->  }
+> diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
+> index 4fb5922ffdac5..3679140392c07 100644
+> --- a/drivers/nvme/host/trace.h
+> +++ b/drivers/nvme/host/trace.h
+> @@ -138,6 +138,45 @@ TRACE_EVENT(nvme_async_event,
 > =20
-> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
-> +static struct key *nvmf_parse_keyring(int keyring_id)
-> +{
-> +	struct key *key;
-> +	int ret;
+>  #undef aer_name
+> =20
+> +#define ctrl_state_name(state) { state, #state }
 > +
-> +	key =3D key_lookup(keyring_id);
-> +	if (IS_ERR(key))
-> +		return ERR_CAST(key);
-> +	ret =3D nvme_validate_keyring(key);
-> +	if (ret) {
-> +		key_put(key);
-> +		return ERR_PTR(ret);
-> +	}
-> +	return key;
-> +}
-> +#endif
-
-[Severity: High]
-Will vmlinux fail to link when CONFIG_NVME_FABRICS=3Dy and
-CONFIG_NVME_KEYRING=3Dm?
-
-NVME_FABRICS only selects NVME_KEYRING if NVME_TCP_TLS is enabled.  With
-CONFIG_NVME_FABRICS=3Dy, CONFIG_NVME_TCP_TLS=3Dn, CONFIG_NVME_TARGET=3Dm, a=
-nd
-CONFIG_NVME_TARGET_AUTH=3Dy, Kconfig sets CONFIG_NVME_KEYRING=3Dm while
-IS_ENABLED(CONFIG_NVME_KEYRING) evaluates to true in both fabrics.c and
-include/linux/nvme-keyring.h, leaving built-in fabrics.o with an undefined
-reference to modular nvme_validate_keyring().
-
-Using IS_REACHABLE(CONFIG_NVME_KEYRING) or selecting NVME_KEYRING from
-NVME_FABRICS in Kconfig avoids the link failure.
-
-> @@ -705,8 +723,10 @@ static const match_table_t opt_tokens =3D {
->  	{ NVMF_OPT_NR_WRITE_QUEUES,	"nr_write_queues=3D%d"	},
->  	{ NVMF_OPT_NR_POLL_QUEUES,	"nr_poll_queues=3D%d"	},
->  	{ NVMF_OPT_TOS,			"tos=3D%d"		},
-> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
-> +	{ NVMF_OPT_KEYRING,		"keyring=3D%s"		},
-> +#endif
->  #ifdef CONFIG_NVME_TCP_TLS
-> -	{ NVMF_OPT_KEYRING,		"keyring=3D%d"		},
->  	{ NVMF_OPT_TLS_KEY,		"tls_key=3D%d"		},
->  #endif
+> +TRACE_EVENT(nvme_ctrl_state,
+> +	TP_PROTO(struct nvme_ctrl *ctrl, enum nvme_ctrl_state old_state,
+> +		 enum nvme_ctrl_state new_state),
+> +	TP_ARGS(ctrl, old_state, new_state),
+> +	TP_STRUCT__entry(
+> +		__field(int, ctrl_id)
+> +		__field(enum nvme_ctrl_state, old_state)
+> +		__field(enum nvme_ctrl_state, new_state)
+> +	),
+> +	TP_fast_assign(
+> +		__entry->ctrl_id =3D ctrl->instance;
+> +		__entry->old_state =3D old_state;
+> +		__entry->new_state =3D new_state;
+> +	),
+> +	TP_printk("nvme%d: %s -> %s",
+> +		__entry->ctrl_id,
+> +		__print_symbolic(__entry->old_state,
+> +				 ctrl_state_name(NVME_CTRL_NEW),
+> +				 ctrl_state_name(NVME_CTRL_LIVE),
+> +				 ctrl_state_name(NVME_CTRL_RESETTING),
+> +				 ctrl_state_name(NVME_CTRL_CONNECTING),
+> +				 ctrl_state_name(NVME_CTRL_DELETING),
+> +				 ctrl_state_name(NVME_CTRL_DELETING_NOIO),
+> +				 ctrl_state_name(NVME_CTRL_DEAD)),
 
 [Severity: Medium]
-Does replacing "keyring=3D%d" with "keyring=3D%s" break userspace option
-discovery on /dev/nvme-fabrics?
+Does nvme_ctrl_state need TRACE_DEFINE_ENUM() declarations for the enum
+nvme_ctrl_state values?
 
-__nvmf_concat_opt_tokens() emits each opt_tokens pattern verbatim, so
-tools checking /dev/nvme-fabrics for "keyring=3D%d" will no longer match
-even though integer serial numbers are still accepted.
+Because NVME_CTRL_NEW through NVME_CTRL_DEAD are C enum constants rather
+than preprocessor macros, TP_printk() stringifies their names verbatim
+into the tracefs format file.  Without TRACE_DEFINE_ENUM(), userspace
+parsers such as trace-cmd and perf cannot resolve those names and fail to
+decode old_state and new_state.
 
-In addition, moving NVMF_OPT_KEYRING out of CONFIG_NVME_TCP_TLS advertises
-"keyring=3D%s" when CONFIG_NVME_TCP_TLS=3Dn even though every consumer of
-ctrl->opts->keyring still requires CONFIG_NVME_TCP_TLS (DH-HMAC-CHAP
-hardcodes nvme_keyring_id()).  Because nvme_tcp_transport.allowed_opts
-unconditionally includes NVMF_OPT_KEYRING while NVMF_ALLOWED_OPTS omits
-it, TCP silently accepts and ignores keyring=3D when TLS is disabled while
-other transports reject it.
-
-> @@ -1001,17 +1021,28 @@ static int nvmf_parse_options(struct nvmf_ctrl_op=
-tions *opts,
->  			opts->tos =3D token;
->  			break;
->  		case NVMF_OPT_KEYRING:
-> -			if (match_int(args, &key_id) || key_id <=3D 0) {
-> -				ret =3D -EINVAL;
-> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
-> +			p =3D match_strdup(args);
-> +			if (!p) {
-> +				ret =3D -ENOMEM;
->  				goto out;
->  			}
-> -			key =3D nvmf_parse_key(key_id);
-> +			key =3D request_key(&key_type_keyring, p, NULL);
-
-[Severity: Medium]
-Can request_key() resolve the built-in ".nvme" keyring by name?
-
-nvme_keyring_init() creates ".nvme" with a NULL destination keyring, and
-keyring_publish_name() skips names starting with '.', so it is not linked
-into any process or session keyring searched by request_key().  Passing
-keyring=3D.nvme (the exact name reported by tls_keyring_show() in sysfs),
-or a custom keyring linked only into ".nvme", fails unless userspace first
-links it into its session keyring by serial number.
-
-> +			kfree(p);
->  			if (IS_ERR(key)) {
-> -				ret =3D PTR_ERR(key);
-> -				goto out;
-> +				if (match_int(args, &key_id) || key_id <=3D 0) {
-
-[Severity: Medium]
-Will match_int() silently accept trailing non-digits now that opt_tokens
-uses "keyring=3D%s"?
-
-match_int() delegates to match_number() -> simple_strtol() without
-checking that *endp =3D=3D '\0'.  If request_key() fails on a keyring name
-starting with a positive integer (such as "12345_nvme"), match_int()
-parses the leading digits and passes 12345 to nvmf_parse_keyring(), which
-can bind opts->keyring to an unrelated keyring with that serial instead of
-failing with -EINVAL.  Calling kstrtoint(p, 0, &key_id) before kfree(p)
-rejects trailing characters.
-
-> +					ret =3D -EINVAL;
-> +					goto out;
-> +				}
+> +		__print_symbolic(__entry->new_state,
+> +				 ctrl_state_name(NVME_CTRL_NEW),
+> +				 ctrl_state_name(NVME_CTRL_LIVE),
+> +				 ctrl_state_name(NVME_CTRL_RESETTING),
+> +				 ctrl_state_name(NVME_CTRL_CONNECTING),
+> +				 ctrl_state_name(NVME_CTRL_DELETING),
+> +				 ctrl_state_name(NVME_CTRL_DELETING_NOIO),
+> +				 ctrl_state_name(NVME_CTRL_DEAD))
 
 [Severity: Low]
-Should this propagate PTR_ERR(key) instead of overwriting it with -EINVAL
-when match_int() fails?
-
-When request_key() fails on a non-numeric keyring name with -ENOKEY,
--EKEYREVOKED, or -EACCES, match_int() fails and the actual error is masked
-as -EINVAL, making a missing or revoked keyring indistinguishable from
-invalid syntax and inconsistent with the serial-number path below.
-Propagating PTR_ERR(key) on match_int() failure while keeping -EINVAL for
-key_id <=3D 0 preserves serial-number fallback compatibility.
+This repeats the same seven-entry ctrl_state_name() table for both
+old_state and new_state.  Factoring the state list into a single macro
+(which can also drive the TRACE_DEFINE_ENUM() declarations) would avoid
+duplicating it and keep both tables in sync if new states are added.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-dhchap-key=
-ring-v4-v8-0-78b559207d47@kernel.org?part=3D13
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208125053.1211=
+945-1-kanie@linux.alibaba.com?part=3D1
 
