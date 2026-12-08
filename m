@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854AE606A31D
-	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 09:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CAC606A32D
+	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 09:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M5Y4O3OQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w/aXKWkM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -13,40 +13,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=M5Y4O3OQjfLQerU97lFXfm2VXo
-	erHRv/n0bSNfp1X3+p0sPUbPCDV9MyN4dQZb/UMtk+bVoSJdbtsWFsWaMdi+GBytG8/WVyB4J2lEj
-	0wfKHlZ1cUVAmjPwv1ZvW79urK3gpgaV+4WBYXn61N3bYncaO7rViWT5H7sVLX64SkROCvEtgWifD
-	BgN2bF4Z6IeglrpYNymdd9ZvS9xoTI83pKpRRpZHw+cj65TqvVFVUW2ajJ0I8H7eLeMRdpYgK+CCW
-	h/WPDMk5+r5AjS/nON3//NhyJAYDsFqDoXoBgs1E1EsF2xTFLr0SO793pzfZBk1yn4MxmpkEpSNCG
-	qrtjAl2A==;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=w/aXKWkMrePtQDk6WkkrWn4DrC
+	DgKWnXw1oKQFqwkvEtsC2g5c1vMq4QOzFj83NXk+YV821ie8UbjOmcwFr3vAWPf1mydFelW8KTQvH
+	S9pwZgWpFKFDqw21xziiZggbyLOP8niK05WbCJD1QSRCJqLR38xvXO+D/XAciqi+7XY1pAVLNvFWv
+	qDnYzNW+Qn3qPyMmo4s84uRnoziDgWOh9V6Y+pgpusIZkcFnf/Wu4lHGkKtBtlI5k469MHhBikrwu
+	xMzg31O3pizrF0QeDZDvO1JAhCgzt3pRko6oCWrwJRIs7B10gyOGNiYnu64yeTRRJxI9tYW5TWyW4
+	vaAAfJHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarUs-00000008cO2-0xnR;
-	Tue, 08 Dec 2026 09:28:30 +0000
+	id 1xarXZ-00000008caQ-0Nys;
+	Tue, 08 Dec 2026 09:31:17 +0000
 Received: from verein.lst.de ([213.95.11.211])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarUp-00000008cNY-4Bl3
+	id 1xarXM-00000008cZs-2xtV
 	for linux-nvme@lists.infradead.org;
-	Tue, 08 Dec 2026 09:28:29 +0000
+	Tue, 08 Dec 2026 09:31:12 +0000
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 05B3068CFE; Tue,  8 Dec 2026 10:28:24 +0100 (CET)
-Date: Tue, 8 Dec 2026 10:28:23 +0100
+	id CC35F68CFE; Tue,  8 Dec 2026 10:30:59 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:30:59 +0100
 From: Christoph Hellwig <hch@lst.de>
-To: Martin George <martinus.gpy@gmail.com>
-Cc: linux-nvme@lists.infradead.org, kbusch@kernel.org, sagi@grimberg.me
-Subject: Re: [PATCH] nvme: use kvzalloc for the resv report in
- nvme_pr_read_reservation()
-Message-ID: <20261208092823.GA2573@lst.de>
-References: <20261204095711.11971-1-marting@netapp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+	Rick Wertenbroek <rick.wertenbroek@gmail.com>,
+	Le Moal <dlemoal@kernel.org>, Keith Busch <kbusch@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 02/10] nvmet-pci-epf: Handle ring wrap-around in CQ
+ full check
+Message-ID: <20261208093059.GA2592@lst.de>
+References: <20261207145416.3697979-1-lee@kernel.org> <20261207145416.3697979-3-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204095711.11971-1-marting@netapp.com>
+In-Reply-To: <20261207145416.3697979-3-lee@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_012828_180335_7A9845AE 
-X-CRM114-Status: UNSURE (   8.97  )
+X-CRM114-CacheID: sfid-20261208_013108_811728_6D7C325E 
+X-CRM114-Status: UNSURE (   8.55  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
