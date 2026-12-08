@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538D6606A31D
-	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 12:51:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2BE606A31D
+	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 12:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hzklxrud;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NegFvGs7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3fTRR54k;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=TQOk2iF2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SYC0vtdCNqSp9Tfx1n9CtPL2AyNi0/B2cOy9Oqs4QFE=; b=hzklxrud/WJTOH
-	b/laxErIV+LM/0gfMmKNWEmBV1MMyUKMM/nYw6bReA1xuAR2Am0VyPi/KmXh2H2zpBbD/TIy0WZ/h
-	3cHojHMCxmnry/8iuxP/XA4bmRdq8bUSaholBKRhVpW/zmy6T7DXdvf9rBNUpfrSRPEKbkqdaj0BL
-	j/GNQ5lvbBg+ixY+OL1kJSCAbsqHbLXQRjsHFpfb2ODzwHpavgrwgNLWWDhvOox23cxCTt7vhvwjY
-	w2RdJb4Qz6M3w/gknYsDRJ97Z9eA3D7hqm+/q4+aTcS/HE1anxupWoBKWsmh1VuJV8s8sp4GP9Xmx
-	zBmZ2GQUfun10FQF1GdQ==;
+	List-Owner; bh=/YcB23bTcSGCC/Lj5KFpTvry6TUa1cdeFEeV+OwH+iU=; b=3fTRR54kSCrKEG
+	l4xWrRmRajIpkg0Dre69AxprRFruSjTFWUiT7aqAZ2cUPHShED4qMBIPbegZFRuYkbpJz7kvuhcjW
+	qnkEr4f/SKtXWT8mS3Bs4tFZgBdOpk2rMjAXkaovvfKGnqRRdcDKOffKesVC4atEBaXpAx0MCfo2r
+	dGrPd8pc5Dl7s2q/lzPETbhztgL2hIbiXth2vt3tOxbefAFqWfcNzjABHTRYaMLL0wmu8WwzLHElv
+	l5N+dIL49hm7Cc2BmcO1He2xtTR94B5z5DixGr9GxCm7PYscXe8ienzCJ8tVRdsSpTvs2+W05bZ4/
+	7gKWTTxNn9lCyWiumZ2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaufI-000000090WN-0Anl;
-	Tue, 08 Dec 2026 12:51:28 +0000
-Received: from out30-101.freemail.mail.aliyun.com ([115.124.30.101])
+	id 1xaufJ-000000090Xj-1C9B;
+	Tue, 08 Dec 2026 12:51:29 +0000
+Received: from out30-97.freemail.mail.aliyun.com ([115.124.30.97])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauf7-000000090T1-2TcV
+	id 1xauf7-000000090T3-2Qcq
 	for linux-nvme@lists.infradead.org;
-	Tue, 08 Dec 2026 12:51:25 +0000
+	Tue, 08 Dec 2026 12:51:26 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796734259; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=SYC0vtdCNqSp9Tfx1n9CtPL2AyNi0/B2cOy9Oqs4QFE=;
-	b=NegFvGs79C700c4Vc2qtumUb5i2cs759Od4O+6DXPEMqpo/+h+Q+Ksb/TBgbjIZlW5HmaklqPHaOhFBiqAz4XAcXHXuDHji8NtMXklyRdCfJw/Smo9ZW1Ne67OyRbMq8Egif+Ldali9jnaMYhfegArlEa5uRHUd0pi5sbQngJc4=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGjwpcn_1796734258;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XGjwpcn_1796734258 cluster:ay36)
+	t=1796734261; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=/YcB23bTcSGCC/Lj5KFpTvry6TUa1cdeFEeV+OwH+iU=;
+	b=TQOk2iF2BX9Mz+K0gGxAlWkCvdbrVk0K2IqwhD0CCrFGACIzUAhS8NzQQSXg1PdK6blyT7XiGPfvL7cf6ktMfqtgmVkxCuJmchX0qWP78/HvF9Vuzt/nHBx3b6YSGJM8/GBDCckkYDadHpMp57nVaHf6it2AQ9PxvNYCWNMVfXU=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGja7tm_1796734259;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XGja7tm_1796734259 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 20:50:59 +0800
+          Tue, 08 Dec 2026 20:51:00 +0800
 From: Guixin Liu <kanie@linux.alibaba.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -46,9 +46,9 @@ To: Keith Busch <kbusch@kernel.org>,
 	Daniel Wagner <dwagner@suse.de>,
 	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH 1/3] nvme: add a tracepoint for controller state changes
-Date: Tue,  8 Dec 2026 20:50:51 +0800
-Message-ID: <20261208125053.1211945-2-kanie@linux.alibaba.com>
+Subject: [PATCH 2/3] nvme: add a tracepoint for path failover
+Date: Tue,  8 Dec 2026 20:50:52 +0800
+Message-ID: <20261208125053.1211945-3-kanie@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261208125053.1211945-1-kanie@linux.alibaba.com>
 References: <20261208125053.1211945-1-kanie@linux.alibaba.com>
@@ -56,8 +56,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_045124_697542_9E728748 
-X-CRM114-Status: GOOD (  10.27  )
+X-CRM114-CacheID: sfid-20261208_045117_989410_9D80B2CB 
+X-CRM114-Status: GOOD (  13.25  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,85 +78,92 @@ X-Spam-Status: No, score=-26.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Controller state changes leave no record in the trace buffer: a reset
-or a reconnect only shows up in the kernel log, which is hard to
-correlate with the I/O events when debugging stalled or requeued I/O.
+When a command fails, nvme_decide_disposition() picks what happens to
+the request next: complete it with an error, retry it on the same
+controller, or requeue it on another path.  The nvme_complete_rq event
+records the status of the failed command, but not which of these was
+chosen.  A failover therefore looks the same as a retry in the trace,
+and the controller and path that gave up have to be looked up
+elsewhere.
 
-Emit a nvme_ctrl_state event from nvme_change_ctrl_state() for every
-successful transition.  Transitions that are rejected because the
-controller is not in the expected state are not recorded.
+Add a nvme_failover event to nvme_failover_req().  It is emitted before
+the request status is cleared, so it records the status that triggered
+the failover along with the failing path, the namespace id and the
+command.
 
 Example output:
 
-  nvme_ctrl_state: nvme0: NVME_CTRL_LIVE -> NVME_CTRL_RESETTING
-  nvme_ctrl_state: nvme0: NVME_CTRL_RESETTING -> NVME_CTRL_CONNECTING
-  nvme_ctrl_state: nvme0: NVME_CTRL_CONNECTING -> NVME_CTRL_LIVE
+  nvme_failover: nvme0: disk=nvme0c0n1, qid=26, cmdid=4212, nsid=1,
+    cmd=nvme_cmd_write, retries=0, flags=0x4, status=0x2303
 
 Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 ---
- drivers/nvme/host/core.c  |  2 ++
- drivers/nvme/host/trace.h | 39 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 41 insertions(+)
+ drivers/nvme/host/multipath.c |  3 +++
+ drivers/nvme/host/trace.h     | 34 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 436e87ba41d6c..b0b2b87b4e2c9 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -660,6 +660,8 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
- 	if (!changed)
- 		return false;
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index ae8059366b57d..cab93fbb903d6 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -8,6 +8,7 @@
+ #include <linux/vmalloc.h>
+ #include <trace/events/block.h>
+ #include "nvme.h"
++#include "trace.h"
  
-+	trace_nvme_ctrl_state(ctrl, old_state, new_state);
+ bool multipath = true;
+ static bool multipath_always_on;
+@@ -151,6 +152,8 @@ void nvme_failover_req(struct request *req)
+ 	unsigned long flags;
+ 	struct bio *bio;
+ 
++	trace_nvme_failover(req);
 +
- 	if (new_state == NVME_CTRL_LIVE) {
- 		if (old_state == NVME_CTRL_CONNECTING)
- 			nvme_stop_failfast_work(ctrl);
+ 	nvme_mpath_clear_current_path(ns);
+ 	atomic_long_inc(&ns->failover);
+ 
 diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
-index 4fb5922ffdac5..3679140392c07 100644
+index 3679140392c07..e4f2620808a8f 100644
 --- a/drivers/nvme/host/trace.h
 +++ b/drivers/nvme/host/trace.h
-@@ -138,6 +138,45 @@ TRACE_EVENT(nvme_async_event,
+@@ -177,6 +177,40 @@ TRACE_EVENT(nvme_ctrl_state,
  
- #undef aer_name
+ #undef ctrl_state_name
  
-+#define ctrl_state_name(state) { state, #state }
-+
-+TRACE_EVENT(nvme_ctrl_state,
-+	TP_PROTO(struct nvme_ctrl *ctrl, enum nvme_ctrl_state old_state,
-+		 enum nvme_ctrl_state new_state),
-+	TP_ARGS(ctrl, old_state, new_state),
++TRACE_EVENT(nvme_failover,
++	TP_PROTO(struct request *req),
++	TP_ARGS(req),
 +	TP_STRUCT__entry(
++		__array(char, disk, DISK_NAME_LEN)
 +		__field(int, ctrl_id)
-+		__field(enum nvme_ctrl_state, old_state)
-+		__field(enum nvme_ctrl_state, new_state)
++		__field(int, qid)
++		__field(u32, nsid)
++		__field(u16, cid)
++		__field(u8, opcode)
++		__field(u8, flags)
++		__field(u8, retries)
++		__field(u16, status)
 +	),
 +	TP_fast_assign(
-+		__entry->ctrl_id = ctrl->instance;
-+		__entry->old_state = old_state;
-+		__entry->new_state = new_state;
-+	),
-+	TP_printk("nvme%d: %s -> %s",
-+		__entry->ctrl_id,
-+		__print_symbolic(__entry->old_state,
-+				 ctrl_state_name(NVME_CTRL_NEW),
-+				 ctrl_state_name(NVME_CTRL_LIVE),
-+				 ctrl_state_name(NVME_CTRL_RESETTING),
-+				 ctrl_state_name(NVME_CTRL_CONNECTING),
-+				 ctrl_state_name(NVME_CTRL_DELETING),
-+				 ctrl_state_name(NVME_CTRL_DELETING_NOIO),
-+				 ctrl_state_name(NVME_CTRL_DEAD)),
-+		__print_symbolic(__entry->new_state,
-+				 ctrl_state_name(NVME_CTRL_NEW),
-+				 ctrl_state_name(NVME_CTRL_LIVE),
-+				 ctrl_state_name(NVME_CTRL_RESETTING),
-+				 ctrl_state_name(NVME_CTRL_CONNECTING),
-+				 ctrl_state_name(NVME_CTRL_DELETING),
-+				 ctrl_state_name(NVME_CTRL_DELETING_NOIO),
-+				 ctrl_state_name(NVME_CTRL_DEAD))
-+	)
-+);
++		struct nvme_ctrl *ctrl = nvme_req(req)->ctrl;
 +
-+#undef ctrl_state_name
++		__entry->ctrl_id = ctrl->instance;
++		__entry->qid = nvme_req_qid(req);
++		__entry->nsid = le32_to_cpu(nvme_req(req)->cmd->common.nsid);
++		__entry->cid = nvme_req(req)->cmd->common.command_id;
++		__entry->opcode = nvme_req(req)->cmd->common.opcode;
++		__entry->flags = nvme_req(req)->flags;
++		__entry->retries = nvme_req(req)->retries;
++		__entry->status = nvme_req(req)->status;
++		__assign_disk_name(__entry->disk, req->q->disk);
++	),
++	TP_printk("nvme%d: %sqid=%d, cmdid=%u, nsid=%u, cmd=%s, retries=%u, flags=0x%x, status=%#x",
++		__entry->ctrl_id, __print_disk_name(__entry->disk),
++		__entry->qid, __entry->cid, __entry->nsid,
++		show_opcode_name(__entry->qid, __entry->opcode, 0),
++		__entry->retries, __entry->flags, __entry->status)
++);
 +
  TRACE_EVENT(nvme_sq,
  	TP_PROTO(struct request *req, __le16 sq_head, int sq_tail),
