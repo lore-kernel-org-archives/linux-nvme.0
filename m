@@ -2,50 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9DD606A32F
-	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 12:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DA0606A32D
+	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 12:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b3K0oLD4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBpApFS7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SSlfpBD9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lqp8CUhI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ExQCMsK8RjO7vrZvLynkZQ2nuX5jUs2um/sc/zqIjJ4=; b=b3K0oLD4dXMpK8
-	ae/FAkTJBTeUDauTntPDmJOCQWyUm2INk0DSJD1S/1RGTEwKsUcKw0nJN2vb3Y3Yzc10933+gXjV6
-	Yw34BueJDIFVNLz49NAzHzf/kLh9VjxjPM5HEoF7BEJ1X+JvtUwjWOk1jIHNRWaEbBIUa4sDr1qD5
-	SO/AU2BhNgW64XG72iRXrjeOkFLzrWeMGHDxG2XHrj5VMVV1bCIEsm70FINu09cEfdxFnl8YW7xq4
-	I8mYfaHFJfyFP2ZPliFhF3kBCOF3GOc38jSvLBM1hHJ/zbIkZDyNS1IrsGMx0PySi5T63qO9aZ/vJ
-	kj35mfH8jRhkjBgHfVhw==;
+	List-Owner; bh=8bdV8yFqMnBDqQfWYF462VD+B7ko/H+cA6izUb3nSz8=; b=SSlfpBD90VSAa2
+	hauAaX1xMvTX3KzJi/l2DJJJ6dHxFrkVcm/uXfmrDRRTs0R5OaKUn5hG1IRv7Z1lkLcV8T6EFG66I
+	nlCn/CjJSB4P3IQGJWiKJL/nUnX+OS0NxmyJIECNIQnqwdcmHnA9oKnIFgG9AL7KOBpmMbqV16yPq
+	NiKC4i05Utos1FFu0MtoT/F1IdO5nLg3CYKg2+BB3ef0jCvu4/JDmcD5dfPGkEg/p+sWjtLR9Fr7B
+	1NoB8mesF4C83riGOpvA01GYnm3KKiSypf2iluO0liAMBW2pIfmd+jNNN6p2fnk9ymPwYKFia6UZJ
+	7TaguWIYMagaT2P3vNVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauWS-00000008yy6-0N4k;
-	Tue, 08 Dec 2026 12:42:20 +0000
+	id 1xauWn-00000008z21-0vSs;
+	Tue, 08 Dec 2026 12:42:41 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauWQ-00000008yxQ-1O3k
+	id 1xauWl-00000008z1e-1ehI
 	for linux-nvme@lists.infradead.org;
-	Tue, 08 Dec 2026 12:42:18 +0000
+	Tue, 08 Dec 2026 12:42:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 87546625A3;
-	Tue,  8 Dec 2026 12:42:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54B21F00A04;
-	Tue,  8 Dec 2026 12:42:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D45196147E;
+	Tue,  8 Dec 2026 12:42:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97B31F0092B;
+	Tue,  8 Dec 2026 12:42:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796733737;
-	bh=ExQCMsK8RjO7vrZvLynkZQ2nuX5jUs2um/sc/zqIjJ4=;
+	s=k20260515; t=1796733758;
+	bh=8bdV8yFqMnBDqQfWYF462VD+B7ko/H+cA6izUb3nSz8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kBpApFS7ql1QlPu0y9eiS3A6DC1ETst7CKI59F/UEkH448//f0fH5x2Epifd7PkrO
-	 hZNmXZ6bhCc+ITtYbtvO61xd9XP5JUWsXOcZmkRGdvN285Hu/cK4brq6fPO6HqYUjP
-	 a4Xq16yQ7X0c47jzqMap/YBTt32M6J/1QmjX+v1AbwopklSKOszRB8snorwarq8xBh
-	 R7ULzA5QBGrhwLpAKqQw2Q2dI4cJmRhqlOeMy/nQ/M3bXlRT9H3aAQfWD9MrRd9NxM
-	 NpfDEtWhb6NZTa1/8WqL75iShYUN8ayYG8+oaiZj0Nsd0SaN/5SWyjAN47mHO3wDig
-	 UZ/euX4mi16/g==
-Message-ID: <sashiko-outbox-256488@kernel.org>
+	b=Lqp8CUhId80DC2ht/Z4SorAnxf4J/YW6s9KEOzVIbqT6JIL1p6DzZmMpwoay2uVWL
+	 FUzd/hAnOOC9kQlcZHqK6Xo6L1LJeVt3M4Kn+Qjlfm3Cr7u+sd/sTfwdd7SaRE2VJD
+	 0wDJY2qLQ/AqVOLFAulhC4wcboKkHqXUhxXN+wU9CokS1lKZKa+/5GpHA8EnRQjsGC
+	 aeoaRT6rx7QSFTlcxQst31lADZ9v9AV/cuNitGxto+30EFjPKEur08txdu1uJb1xLz
+	 rtmv2cBqdCfNgu8lB+jUVRJtb9gywicD4m6r7tzVnK8ajQwWR6fWILdtyOj+3AL7CH
+	 MKOiewuV5Bx7w==
+Message-ID: <sashiko-outbox-256489@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 05/15] nvme-common: Separate out keytype 'psk'
+Subject: Re: [PATCH v8 09/15] nvmet-auth: parse dhchap key from configfs
+ attribute
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
  Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
@@ -54,14 +55,14 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-5-78b559207d47@kernel.org>
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-9-78b559207d47@kernel.org>
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-5-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-9-78b559207d47@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:42:16 +0000
+Date: Tue, 08 Dec 2026 12:42:37 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,185 +81,211 @@ X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] nvme-common: Kconfig inversion breaks vmlinux link with modular
-  keytype_psk
-- [High] nvme: missing NVME_KEYTYPE_PSK select in NVME_FABRICS breaks
-  vmlinux link
-- [High] nvmet: removing NVME_KEYRING select from NVME_TARGET breaks
-  vmlinux link
-- [Low] nvme-common: MAINTAINERS typo keytype-psk.c and orphaned common
-  files
-- [Low] nvme-common: unnecessary CRC32 select and unused headers in
-  keytype_psk.c
+- [High] nvmet-auth: ERR_PTR dereference in nvmet_auth_update_key()
+- [High] nvmet-auth: unbalanced up_read() and unlocked key read in
+  configfs show
+- [Medium] nvmet-auth: nvmet_auth_update_key() returns error after
+  committing key
+- [Medium] nvmet-auth: key_revoke() in nvmet_auth_update_key() breaks
+  shared ctrl keys
+- [Low] nvmet-auth: configfs key show alters unset ABI and hides
+  vanished keys
+- [Low] nvmet-auth: nvmet_auth_update_key() revokes active key on serial
+  match
 --
 
-commit b8749bfec74772457bea0b029b516b4cf7a0ba04
+commit cb79dde9c5c8b45139dca31490ca654cf14dc769
 Author: Hannes Reinecke <hare@kernel.org>
 
-nvme-common: Separate out keytype 'psk'
+nvmet-auth: parse dhchap key from configfs attribute
 
-This commit moves the 'psk' keytype definition, lookup, and validation
-helpers from drivers/nvme/common/keyring.c into a separate
-drivers/nvme/common/keytype_psk.c module controlled by
-CONFIG_NVME_KEYTYPE_PSK.
+This commit changes struct nvmet_host to store DH-HMAC-CHAP key serial
+numbers instead of raw secret strings, looking up the keys via key_lookup()
+when setting up controller authentication or reading the configfs attribute=
+s.
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 93abbb315065d..c69ba4d35d7f3 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -20041,7 +20041,6 @@ F:	Documentation/ABI/stable/sysfs-nvme
->  F:	Documentation/admin-guide/nvme-multipath.rst
->  F:	Documentation/fault-injection/nvme-fault-injection.rst
->  F:	Documentation/nvme/
-> -F:	drivers/nvme/common/
->  F:	drivers/nvme/host/
->  F:	include/linux/nvme-*.h
->  F:	include/linux/nvme.h
-> @@ -20051,10 +20050,14 @@ NVM EXPRESS FABRICS AUTHENTICATION
->  M:	Hannes Reinecke <hare@suse.de>
->  L:	linux-nvme@lists.infradead.org
->  S:	Supported
-> +F:	drivers/nvme/common/auth.c
-> +F:	drivers/nvme/common/keyring.c
-> +F:	drivers/nvme/common/keytype-psk.c
->  F:	drivers/nvme/host/auth.c
->  F:	drivers/nvme/target/auth.c
->  F:	drivers/nvme/target/fabrics-cmd-auth.c
->  F:	include/linux/nvme-auth.h
-> +F:	include/linux/nvme-keyring.h
-
-[Severity: Low]
-There is a typo in drivers/nvme/common/keytype-psk.c (the file created is
-drivers/nvme/common/keytype_psk.c with an underscore), which breaks
-scripts/get_maintainer.pl --self-test.
-
-Removing F: drivers/nvme/common/ without matching the remaining files also
-orphans Kconfig, Makefile, .kunitconfig, and tests/auth_kunit.c under
-drivers/nvme/common/.
-
-> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
-> index f1639db65fd38..6c93ecd984ba4 100644
-> --- a/drivers/nvme/common/Kconfig
-> +++ b/drivers/nvme/common/Kconfig
-> @@ -4,6 +4,12 @@ config NVME_KEYRING
->         tristate
->         select KEYS
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index e1c60e5360a0d..bc645cccdd5cd 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
+> @@ -19,54 +19,79 @@
 > =20
-> +config NVME_KEYTYPE_PSK
-> +       tristate
-> +       select KEYS
-> +       select CRC32
-> +       select NVME_KEYRING
+>  #include "nvmet.h"
+> =20
+> +static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
+> +				 struct key *new_key)
+> +{
+> +	key_serial_t old_key_id =3D 0, new_key_id =3D key_serial(new_key);
+> +	struct key *key =3D NULL;
 > +
-
-[Severity: High]
-Does this select direction allow CONFIG_NVME_KEYRING=3Dy with
-CONFIG_NVME_KEYTYPE_PSK=3Dm, breaking the vmlinux link?
-
-nvme_tls_psk_default() in drivers/nvme/common/keyring.c calls
-nvme_tls_psk_lookup() under IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK), while
-keytype_psk.c calls no symbols from keyring.c.
-
-With CONFIG_BLK_DEV_NVME=3Dy, CONFIG_NVME_HOST_AUTH=3Dy (forcing
-CONFIG_NVME_KEYRING=3Dy), CONFIG_NVME_TCP=3Dm, and CONFIG_NVME_TCP_TLS=3Dy,
-CONFIG_NVME_KEYTYPE_PSK evaluates to m.  Built-in keyring.o then fails
-to link vmlinux with an undefined reference to nvme_tls_psk_lookup().
-
-[ ... ]
-
-> diff --git a/drivers/nvme/common/keytype_psk.c b/drivers/nvme/common/keyt=
-ype_psk.c
-> new file mode 100644
-> index 0000000000000..71c48409e8027
-> --- /dev/null
-> +++ b/drivers/nvme/common/keytype_psk.c
-> @@ -0,0 +1,124 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (c) 2023 Hannes Reinecke, SUSE Labs
-> + */
-> +
-> +#include <linux/module.h>
-> +#include <linux/crc32.h>
-> +#include <linux/base64.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/seq_file.h>
-> +#include <linux/key-type.h>
-> +#include <keys/user-type.h>
-> +#include <linux/nvme.h>
-> +#include <linux/nvme-tcp.h>
-> +#include <linux/nvme-keyring.h>
+> +	if (set_ctrl) {
+> +		if (host->dhchap_ctrl_key) {
+> +			if (host->dhchap_ctrl_key =3D=3D new_key_id) {
+> +				if (new_key)
+> +					key_revoke(new_key);
+> +				return 0;
+> +			}
+> +			old_key_id =3D host->dhchap_ctrl_key;
+> +		}
+> +		host->dhchap_ctrl_key =3D new_key_id;
+> +	} else {
+> +		if (host->dhchap_key) {
+> +			if (host->dhchap_key =3D=3D new_key_id) {
+> +				if (new_key)
+> +					key_revoke(new_key);
+> +				return 0;
+> +			}
+> +			old_key_id =3D host->dhchap_key;
+> +		}
+> +		host->dhchap_key =3D new_key_id;
+> +	}
 
 [Severity: Low]
-keytype_psk.c does not use linux/crc32.h, linux/base64.h,
-linux/unaligned.h, linux/seq_file.h, or linux/nvme-tcp.h.  Similarly,
-config NVME_KEYTYPE_PSK in drivers/nvme/common/Kconfig selects CRC32
-unnecessarily, pulling it into NVMe target-only TLS builds.
+Should the equality branches skip key_revoke(new_key)?  Because serial
+numbers are unique among live keys, revoking new_key invalidates the exact
+key that host->dhchap_ctrl_key or host->dhchap_key continues to reference.
+If an unlinked old key's serial is later reused for a newly created key,
+this revokes the active key while returning 0, causing later authentication
+to fail with -EKEYREVOKED.
+
+> +	if (!old_key_id)
+> +		return 0;
+> +
+> +	key =3D key_lookup(old_key_id);
+> +	if (IS_ERR(key)) {
+> +		pr_warn("%s: failed to lookup old %s key %08x\n", __func__,
+> +			set_ctrl ? "ctrl" : "host", key_serial(key));
+
+[Severity: High]
+Does key_serial(key) dereference an ERR_PTR here?  key_serial() only checks
+for NULL, so passing ERR_PTR(-ENOKEY) dereferences key->serial instead of
+printing old_key_id.
+
+Since nvmet_auth_set_key() drops its reference with key_put(key) after
+storing the serial, unlinking and garbage-collecting the old key makes
+key_lookup(old_key_id) fail, oopsing while nvmet_config_sem is held for
+writing.
+
+> +		return PTR_ERR(key);
+> +	}
+
+[Severity: Medium]
+Should this return 0 instead of PTR_ERR(key) when old_key_id is no longer in
+the keyring?  host->dhchap_ctrl_key or host->dhchap_key has already been
+updated to new_key_id, so returning -ENOKEY reports a configfs write failure
+to userspace even though the new key is already installed and active.
+
+> +	pr_debug("%s: revoke %s key %08x\n", __func__,
+> +		 set_ctrl ? "ctrl" : "host", key_serial(key));
+> +	key_revoke(key);
+> +	key_put(key);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can calling key_revoke(key) here break active controllers that still use the
+old key?  nvmet_setup_auth() now installs the shared struct key from
+key_lookup() directly into ctrl->host_key and ctrl->ctrl_key, and
+key_revoke() immediately marks it revoked and clears its payload.
+
+If an administrator rotates a key during an in-flight handshake, or a host
+authenticates an I/O queue (where nvmet_execute_auth_send() does not re-run
+nvmet_setup_auth()) before qid 0 re-authenticates, nvme_auth_transform_key()
+fails key_validate(key) with -EKEYREVOKED and tears down the controller via
+nvmet_ctrl_fatal_error().  Unlinking the old key from the keyring or
+deferring revocation until controller references drop would preserve the
+soft-state behavior documented in nvmet_host_dhchap_key_store().
 
 [ ... ]
 
-> diff --git a/drivers/nvme/host/Kconfig b/drivers/nvme/host/Kconfig
-> index 31974c7dd20c9..b9efd66cec99c 100644
-> --- a/drivers/nvme/host/Kconfig
-> +++ b/drivers/nvme/host/Kconfig
-> @@ -103,6 +103,7 @@ config NVME_TCP_TLS
->  	select NET_HANDSHAKE
->  	select KEYS
->  	select TLS
-> +	select NVME_KEYTYPE_PSK
->  	help
->  	  Enables TLS encryption for NVMe TCP using the netlink handshake API.
+> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
+s.c
+> index ff3a8d74de599..c615c9a14b6c1 100644
+> --- a/drivers/nvme/target/configfs.c
+> +++ b/drivers/nvme/target/configfs.c
+
+[ ... ]
+
+> @@ -2234,15 +2235,28 @@ static struct config_group nvmet_ports_group;
+>  static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+>  		char *page)
+>  {
+> -	char *dhchap_secret;
+> +	struct nvmet_host *host =3D to_host(item);
+> +	struct key *key;
+>  	ssize_t ret;
+> =20
+>  	down_read(&nvmet_config_sem);
+> -	dhchap_secret =3D to_host(item)->dhchap_secret;
+> -	if (!dhchap_secret)
+> -		ret =3D sprintf(page, "\n");
+> -	else
+> -		ret =3D sprintf(page, "%s\n", dhchap_secret);
+> +	key =3D key_lookup(host->dhchap_key);
+> +	if (IS_ERR(key)) {
+> +		page[0] =3D '\0';
+> +		ret =3D 0;
+> +	} else {
+
+[Severity: Low]
+Is this intended to change the output for an unset dhchap_key (and
+dhchap_ctrl_key in nvmet_host_dhchap_ctrl_key_show()) from "\n" to 0 bytes?
+Checking for !host->dhchap_key before key_lookup() would also avoid looking
+up serial 0 and would let vanished configured keys report "<invalid>\n"
+rather than looking unset while nvmet_setup_auth() still rejects connection=
+s.
+
+> +		if (nvme_dhchap_validate_key(key))
+> +			ret =3D sprintf(page, "<invalid>\n");
+> +		else {
+> +			ret =3D key->type->read(key, page, PAGE_SIZE);
+> +			if (ret > 0) {
+> +				page[ret] =3D '\n';
+> +				ret++;
+> +			}
+> +		}
+> +		up_read(&key->sem);
+> +		key_put(key);
+> +	}
 
 [Severity: High]
-Can built-in fabrics.o fail to link against nvme_tls_psk_validate_key()
-when CONFIG_NVME_FABRICS=3Dy and CONFIG_NVME_TCP=3Dm?
+Is this an unbalanced up_read(&key->sem) and an unlocked key->type->read()
+call (in both nvmet_host_dhchap_key_show() and
+nvmet_host_dhchap_ctrl_key_show())?
 
-Because NVME_TCP_TLS is a bool depending on tristate NVME_TCP, selecting
-NVME_KEYTYPE_PSK here evaluates to m when CONFIG_NVME_TCP=3Dm and
-CONFIG_NVME_TCP_TLS=3Dy.
+Neither key_lookup() nor nvme_dhchap_validate_key() returns with key->sem
+held, since nvme_dhchap_validate_key() releases key->sem before returning.
+Every read of a configured key attribute therefore underflows key->sem.coun=
+t,
+causing any later down_write(&key->sem) such as key_revoke() to hang
+permanently while holding nvmet_config_sem.
 
-config NVME_FABRICS still selects NVME_KEYRING if NVME_TCP_TLS, not
-NVME_KEYTYPE_PSK.  When CONFIG_NVME_FABRICS=3Dy (for example via
-CONFIG_NVME_RDMA=3Dy), nvmf_parse_key() in built-in fabrics.o references
-modular nvme_tls_psk_validate_key() and breaks the vmlinux link.
+Because key->sem is not held across key->type->read(), nvme_dhchap_psk_read=
+()
+also calls user_key_payload_locked(key) without the lock and can race with
+concurrent revocation:
 
-> diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
-> index 69bde270115e2..0346c1b0b4254 100644
-> --- a/drivers/nvme/target/Kconfig
-> +++ b/drivers/nvme/target/Kconfig
-> @@ -4,7 +4,6 @@ config NVME_TARGET
->  	tristate "NVMe Target support"
->  	depends on BLOCK
->  	select CONFIGFS_FS
-> -	select NVME_KEYRING if NVME_TARGET_TCP_TLS
->  	select KEYS if NVME_TARGET_TCP_TLS
->  	select SGL_ALLOC
->  	help
-> @@ -99,6 +98,7 @@ config NVME_TARGET_TCP_TLS
->  	depends on NVME_TARGET_TCP
->  	select NET_HANDSHAKE
->  	select TLS
-> +	select NVME_KEYTYPE_PSK
->  	help
->  	  Enables TLS encryption for the NVMe TCP target using the netlink hand=
-shake API.
+CPU0                              CPU1
+nvmet_host_dhchap_key_show()
+  nvme_dhchap_validate_key(key)
+    down_read(&key->sem)
+    up_read(&key->sem)
+                                  key_revoke(key)
+                                    down_write(&key->sem)
+                                    user_revoke(key)
+                                      rcu_assign_keypointer(key, NULL)
+                                      call_rcu(..., user_free_payload_rcu)
+                                    up_write(&key->sem)
+  key->type->read(key, ...)
+    upayload =3D user_key_payload_locked(key)
+    upayload->datalen             <-- NULL pointer dereference
 
-[Severity: High]
-Does removing select NVME_KEYRING from NVME_TARGET break the vmlinux link
-when CONFIG_NVME_TARGET=3Dy, CONFIG_NVME_TARGET_TCP=3Dm, and
-CONFIG_NVME_TARGET_TCP_TLS=3Dy?
-
-Because NVME_TARGET_TCP_TLS depends on tristate NVME_TARGET_TCP,
-selecting NVME_KEYTYPE_PSK here leaves both CONFIG_NVME_KEYTYPE_PSK and
-CONFIG_NVME_KEYRING as m.
-
-Built-in nvmet then fails to link vmlinux with undefined references to
-nvme_keyring_id() in nvmet_ports_make() (and nvme_tls_psk_refresh() in
-nvmet_auth_insert_psk() when CONFIG_NVME_TARGET_AUTH=3Dy).
+Holding down_read(&key->sem) across validation and key->type->read() fixes
+both the unbalanced unlock and the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-dhchap-key=
-ring-v4-v8-0-78b559207d47@kernel.org?part=3D5
+ring-v4-v8-0-78b559207d47@kernel.org?part=3D9
 
