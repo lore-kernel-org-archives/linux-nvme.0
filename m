@@ -2,115 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DC2606A31D
-	for <linux-nvme@archiver.kernel.org>; Tue,  8 Dec 2026 16:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16F9606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed,  9 Dec 2026 02:26:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WV/NLZZ/;
-	dkim=pass (1024-bit key) header.d=linecorp.com header.i=@linecorp.com header.a=rsa-sha256 header.s=google header.b=vIHP92tp;
-	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=adNbmE0X
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SplJF4lJ;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=np6U9Bz9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=q9robpJSNJ+WSDFpWcL7f/t17AXulOJsO6DZu3D8ipo=; b=WV/NLZZ/FAF/UY
-	h0+MXBxFAayD/6k42vvzCnF2iQ+S9esw2VECZhy/jsF4eHOez/ZzEQZkphbyHsgWMM14V74vwvcJO
-	saThPX2m5hh+z8cWZmukBLExkKtTvW9xjXcwoCmVr75QNa7e3AVd3/6ZM3MKj7N0YivpDJiqNrYvV
-	nN/xCv9rKrKCZpl96fF/rCXkNRtJ4PwiQI0jz61FTL979CgXXjlOswnJt5gGNBQwv5ysf9fPnxNdv
-	fdyBeZXwOKKazEjUDImeak/+QSlwuM8JrNoUdNz7yauoKJ2Hu9NKPatl066554XKo56y60JvgPAcs
-	pwNRgB778MqSEtVRP5NA==;
+	List-Owner; bh=8PlNU2fjAyowpkbevTK0UzxKKFY2A0nbeL2X7+uQ+lo=; b=SplJF4lJdeHu/X
+	BRaDrWKp3ftCL0gZ01FkGSiDKgCmmXf4S6t4gqMhWfi9i2qA22HQaAu6NwhOSnI0RIOa7jiBCnxnU
+	phU9JwuuRw08RhszCADOSE86LKUDmzl3UckSAnCb6BPTnDsSoSVaNxm1boDzjDTaOZhL5RD0Onr98
+	QxlFcBqggfAmmXkjjBTtg1/YCQ4gw3GOLKTt1rOW8wnMQpRSAWlAtvclj9AShj5pFyvbs+oQddK8Z
+	o1XDyZkNoYE3I/ThSuMgf7wx5mcR0ORlYmyMQ5tQFPtnFZGW4vSXgw/kx3NOt4I8SCc1NWQe6CikA
+	nitDD7L22csAPJV/i8jQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayM4-00000009hCy-0P8h;
-	Tue, 08 Dec 2026 16:47:52 +0000
-Received: from cluster-r.mailcontrol.com ([116.50.60.190])
+	id 1xb7Na-0000000Aj9X-3ptG;
+	Wed, 09 Dec 2026 02:26:02 +0000
+Received: from out30-110.freemail.mail.aliyun.com ([115.124.30.110])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayM1-00000009hBc-00Lo
+	id 1xb7NW-0000000Aj9A-3TDr
 	for linux-nvme@lists.infradead.org;
-	Tue, 08 Dec 2026 16:47:50 +0000
-Received: (from mailcontrol@localhost)
-	by rly06r.srv.mailcontrol.com (MailControl) with ESMTP id 6B8Glkj6891125
-	for linux-nvme@lists.infradead.org; Tue, 8 Dec 2026 16:47:46 GMT
-Received: from rly06r.srv.mailcontrol.com (localhost [127.0.0.1])
-	by localhost (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B8GlcOm890910
-	(TLS bits=256 verify=OK)
-	for linux-nvme@lists.infradead.org; Tue, 08 Dec 2026 16:47:46 +0000 (UTC)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by rly06r.srv.mailcontrol.com (MailControl) id 6B8Glcim890906
-	for linux-nvme@lists.infradead.org; Tue, 8 Dec 2026 16:47:38 GMT
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by [10.82.0.116] (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B8Glb22890829
-	(TLS bits=256 verify=OK)
-	for linux-nvme@lists.infradead.org; Tue, 08 Dec 2026 16:47:38 +0000 (UTC)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-375bac6bd21so34901eec.0
-        for <linux-nvme@lists.infradead.org>; Tue, 08 Dec 2026 08:47:38 -0800 (PST)
+	Wed, 09 Dec 2026 02:26:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linecorp.com; s=google; t=1796748456; x=1797353256; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q9robpJSNJ+WSDFpWcL7f/t17AXulOJsO6DZu3D8ipo=;
-        b=vIHP92tpvgjUvSjSImo7XU2SuKe17FlOymoT1vywvr0Kcp+4Ca4VYWqv1hTDPXa9uN
-         v4319HaLnhgnrCnkn+khQoN1vpzGt3Q208VzVtA6qJDXxF53GG5rPwuIs6JgNQDgPo50
-         OwIcmIRNmvPgKpQxz2LnMNGYyN60r33C023x4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796748456; x=1797353256;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q9robpJSNJ+WSDFpWcL7f/t17AXulOJsO6DZu3D8ipo=;
-        b=ysMjuVEBZR0MC02cNxhh+26fYKiHYC/SSsZ/wtENNrkDbGQ8aIrUQ9BlEHXJlUHh0K
-         5TmW/SHKwQMhB4OL3OzOm+CmbluQ5YN8Of5gJsFFAaqDGSWdVtkhBqKmun6g1HPTEmmb
-         ZPaZY/6wiBsGHIe0FAd94ixhszAie8v5MjhvRdF8GxHy42ge1XWpoAPRJ29QrM5Oyl59
-         AhZaA74ESf1k+h9btS68YtUAjM0UrWRqjPaGBAtVrhDGSLbdgLJPNPOcldDgLvrQG0Lk
-         j8X45Oglixn8H6N28X+I2oZGryJ6gqxqRf1xBXxkmA1wh+E+dS1ckYYL/suI1mpqTYqV
-         76ug==
-X-Gm-Message-State: AB4q+uGdmuR7A7O2w6rEhrgDRSxy/1Ez7Pjw9H9BverGf74FDOc4fzYq
-	/I03QMDFF38+qzDkSI5vhiW8yOixv2TEc2HqBEdmnBoplOzkGlXE8nv5v04Nit6Mt4q0E7oiRW3
-	et4K+2utYQyetQXrQF7SHgSx/Lb402LoaCBj8AFJ/1d3Q+2tOgleerkKPZ+LyATjOz358r8s+xk
-	GYT23Q/TzPnB2ea/PQu58=
-X-Gm-Gg: AZFdTZeM6a+ytMDlIeCop/lBMfqDOKHhFnGaAu/VBSTTKRHFnYb+TCvaY2NwkbtZA8U
-	NnqS1w33y2ZRssqTZoi43eNFY2OqE+PGuwstfUIbDHdON/mZENAOh28DvSlHcZGQuFPQqq4PQG5
-	qj8EfEiBlgP27fsLaUS9J6MU+87q9QkXDceofuJKmrEFbJVT7kK6q0fewtT6YDG5Mj1Rlf4WJ/J
-	+A9QO2W9QH8NKPca+1icIKTs3ziK4OONCGpfZB7XrI6g/1F3/AnuGQBqWQEP4AnbCWZ+Qn8IaI7
-	JG37kno1S9MAiT7vvxc3m1+VYj79NKojrIHJ+d6THvK/8tcrjyVLM5BPq0NI14/mbOScV2eS3FM
-	SlR0xcWtjoIB7RkR1Pkw6rLx63LbeVX1Hu3hAgwhUl7PS2/yuNhM1fsFNgGre2U4=
-X-Received: by 2002:a05:7300:b214:b0:387:632e:ab64 with SMTP id 5a478bee46e88-389bc3aa883mr124691eec.13.1796748456356;
-        Tue, 08 Dec 2026 08:47:36 -0800 (PST)
-X-Received: by 2002:a05:7300:b214:b0:387:632e:ab64 with SMTP id 5a478bee46e88-389bc3aa883mr124658eec.13.1796748455766;
-        Tue, 08 Dec 2026 08:47:35 -0800 (PST)
-Received: from [127.0.0.1] ([103.2.246.231])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm53978717eec.20.2026.12.08.08.47.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:47:35 -0800 (PST)
-From: Kenta Akagi <kenta.akagi@linecorp.com>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Ibrahim Hashimov <security@auditcode.ai>,
-        Keith Busch <kbusch@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-        gerencia@idkmanager.com, mlombard@arkamax.eu,
-        Kenta Akagi <kenta.akagi@linecorp.com>, stable@vger.kernel.org
-Subject: [PATCH v3 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
-Date: Wed,  9 Dec 2026 01:47:13 +0900
-Message-ID: <20261208164713.9536-2-kenta.akagi@linecorp.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208164713.9536-1-kenta.akagi@linecorp.com>
-References: <20261208164713.9536-1-kenta.akagi@linecorp.com>
+	d=linux.alibaba.com; s=default;
+	t=1796783156; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=8PlNU2fjAyowpkbevTK0UzxKKFY2A0nbeL2X7+uQ+lo=;
+	b=np6U9Bz9UbOQBTgp0kFJJ8sAkmsIEts/Gv9dUaOgU/42YNvzzhGfalmL2aR8elQuBOxCFpkenhMvEjy0eK201Pe3YWNN++/otYQe98IIYLHWE8MrXqyvhi3l9dufa+/hnwp2EMV545tUvbFMaK+D2lyCNQsTjW4XmFofUhSsfcs=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XGpytcY_1796783153;
+Received: from 30.178.68.142(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XGpytcY_1796783153 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 10:25:54 +0800
+Message-ID: <274ef82c-3abd-4329-a110-fa16c1c8ce7f@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 10:25:52 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] nvme: add a tracepoint for controller state changes
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org
+References: <20261208125053.1211945-1-kanie@linux.alibaba.com>
+ <20261208125053.1211945-2-kanie@linux.alibaba.com>
+ <sashiko-outbox-256563@kernel.org>
+From: Guixin Liu <kanie@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-256563@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-MailControlDKIMCheck: cGFzcyBsaW5lY29ycC5jb20gW3Bhc3Nd
-X-Forcepoint-DLP-Email: DLP-Accept
-X-MailControl-OutInfo: MTc5Njc0ODQ2NjpGUEtleTEucHJpdjrEqRsq3jqxpLwW1lfGULd499WdZ+0HL797hxPCN7yM7fx/a9h0LQggKiNLjYeyhcd378UC6WaNCIEwQGD3lpg/kdLpoASqQ51dwnqLVwJQlqvLN4HrlP/c0/tyRjymfVv1fD5FE2vviMIXfnRp6bibUPpvFoMGZXI3GcQ6v/Atz6CVBWwIDY7aIl445ptA2VIvjzQpIcNcAnk56rJ4Q8lXoUArZKBYCW1hNWrId57PZGznP2BPihUltyZVG4hDjGZ5iOfUPFVnLcQtrntXqG4KbCaZDH4DiP2HrHXQ4T/oqAKf3n0KxDVJM1jVYUzuJFp68uHdAiC83El9ArQIJZaY
-X-Scanned-By: MailControl 20261030100711 (www.mailcontrol.com) on 74.125.82.198
-X-Mailcontrol-Refers-To: 6B8GlcOm890910
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lycorp.co.jp; h=from:to:cc:subject:date:message-id:in-reply-to:references:mime-version:content-transfer-encoding; s=fpkey82084-1; bh=q9robpJSNJ+WSDFpWcL7f/t17AXulOJsO6DZu3D8ipo=; b=adNbmE0XeFCUyPPyUrjKHzuRU1zZ6y8OIsFZYHTY3h2zlTN2zTUJeB8uVlbMJYxS1GS0oI6kBRyRkaNG0k511oeNVwyPSxgpl91W1wCXJMLZJhiZQsoqMbRxZSUgauz61pqyb0UR3nF8flttIWZqwSGkTdIeNRFnMC2rosLxA6h7cxO0Owj7PTcIbSWRv6sL58h8FMraStghNQUnmxvFZ0Z0ey7hveOOWjXpcRjVpyixJwX+inmB4NC7E3xOq9X1UbgzAyE+9uD88Em435PttfpTzNWOkiLGjvKHp1//PM+w5fDZL6MD3cbCZRsYDJ4leL8rNQwL9+E9zHV2I9Tz3w==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_084749_462669_60739E8D 
-X-CRM114-Status: GOOD (  18.16  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261208_182559_702907_3FBDF2DF 
+X-CRM114-Status: GOOD (  15.54  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,105 +66,128 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating
-command buffers") added a command-wide SGL length check before buffer
-allocation. The check rejects lengths above NVMET_TCP_MAXH2CDATA,
-currently 4 MiB. ICResp MAXH2CDATA only limits the data in each H2CData
-PDU; it does not advertise a maximum command transfer size.
 
-However, nvmet-tcp does not provide get_mdts, so Identify Controller
-reports MDTS=0 (no maximum transfer size) by default. An initiator can
-therefore submit commands transferring more than 4 MiB, which the target
-rejects with NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR.
 
-Provide an nvmet-tcp get_mdts callback returning NVMET_TCP_MAX_MDTS,
-set to 10. With the current CAP.MPSMIN of zero, this advertises 4 MiB.
-The existing allocation protection and per-PDU limits are unchanged.
+在 2026/12/8 21:02, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] nvme: missing TRACE_DEFINE_ENUM() for enum nvme_ctrl_state in
+>   tracepoint
+> - [Medium] nvme: trace_nvme_ctrl_state() outside ctrl->lock allows
+>   out-of-order traces
+> - [Low] nvme: duplicated ctrl_state_name() table in nvme_ctrl_state
+>   TP_printk()
+Changed in v2, thanks.
 
-MDTS and MAXH2CDATA describe different limits, but nvmet_tcp_map_data()
-also uses NVMET_TCP_MAXH2CDATA as a command-wide allocation limit.
-Match the advertised MDTS to this existing limit so initiators avoid
-submitting commands that the target rejects.
-
-MDTS enforcement remains a follow-up. Passthrough is unchanged:
-nvmet_passthru_override_id_ctrl() may report MDTS > 10, but no failure
-has been reproduced.
-
-Fixes: 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating command buffers")
-Reported-by: Alfonso Kuen <gerencia@idkmanager.com>
-Link: https://patch.msgid.link/20260829013900.10392-1-gerencia@idkmanager.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
-Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
----
-Changes from v2: https://lore.kernel.org/linux-nvme/20261207102116.70518-2-kenta.akagi@linecorp.com/
-- Calculate NVMET_TCP_MAX_MDTS based on NVMET_TCP_MAXH2CDATA instead of hardcoding it.
-- Add a comment explaining why MDTS is derived from NVMET_TCP_MAXH2CDATA.
-
-v1: https://lore.kernel.org/linux-nvme/CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com/
-No changes from v1, except for the trailers.
----
- drivers/nvme/target/tcp.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-index 3a6ac459c583..07e514180248 100644
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -5,6 +5,7 @@
-  */
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- #include <linux/module.h>
-+#include <linux/log2.h>
- #include <linux/sizes.h>
- #include <linux/init.h>
- #include <linux/jiffies.h>
-@@ -28,6 +29,15 @@
- #define NVMET_TCP_MAXH2CDATA		SZ_4M /* arbitrary limit */
- #define NVMET_TCP_BACKLOG 128
- 
-+/*
-+ * NVMe/TCP defines MAXH2CDATA as the maximum data length of an H2CData PDU.
-+ * nvmet_tcp_map_data() also uses it to cap the whole command.
-+ * For now, advertise this per-command limit in MDTS.
-+ * This formula works as long as NVMET_TCP_MAXH2CDATA is a power of two
-+ * above 4 KiB and CAP.MPSMIN stays 0.
-+ */
-+#define NVMET_TCP_MAX_MDTS		(const_ilog2(NVMET_TCP_MAXH2CDATA) - 12)
-+
- static int param_store_val(const char *str, int *val, int min, int max)
- {
- 	int ret, new_val;
-@@ -2302,6 +2312,11 @@ static ssize_t nvmet_tcp_host_port_addr(struct nvmet_ctrl *ctrl,
- 			(struct sockaddr *)&queue->sockaddr_peer);
- }
- 
-+static u8 nvmet_tcp_get_mdts(const struct nvmet_ctrl *ctrl)
-+{
-+	return NVMET_TCP_MAX_MDTS;
-+}
-+
- static const struct nvmet_fabrics_ops nvmet_tcp_ops = {
- 	.owner			= THIS_MODULE,
- 	.type			= NVMF_TRTYPE_TCP,
-@@ -2313,6 +2328,7 @@ static const struct nvmet_fabrics_ops nvmet_tcp_ops = {
- 	.install_queue		= nvmet_tcp_install_queue,
- 	.disc_traddr		= nvmet_tcp_disc_port_addr,
- 	.host_traddr		= nvmet_tcp_host_port_addr,
-+	.get_mdts		= nvmet_tcp_get_mdts,
- };
- 
- static int __init nvmet_tcp_init(void)
--- 
-2.56.1
-
+Best Regards,
+Guixin Liu
+> --
+>
+> commit dac1b2d090ea15abea1c865815e00f15cd907e22
+> Author: Guixin Liu <kanie@linux.alibaba.com>
+>
+> nvme: add a tracepoint for controller state changes
+>
+> This commit adds the nvme_ctrl_state tracepoint and emits it from
+> nvme_change_ctrl_state() on every successful controller state transition.
+>
+>> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+>> index 436e87ba41d6c..b0b2b87b4e2c9 100644
+>> --- a/drivers/nvme/host/core.c
+>> +++ b/drivers/nvme/host/core.c
+>> @@ -660,6 +660,8 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
+>>  	if (!changed)
+>>  		return false;
+>>  
+>> +	trace_nvme_ctrl_state(ctrl, old_state, new_state);
+> [Severity: Medium]
+> Can calling trace_nvme_ctrl_state() after releasing ctrl->lock record
+> controller state transitions out of order?
+>
+> nvme_change_ctrl_state() updates ctrl->state and calls
+> wake_up_all(&ctrl->state_wq) before dropping ctrl->lock.  A woken waiter
+> such as nvme_wait_reset() on another CPU can acquire ctrl->lock, perform
+> the next transition, and trace it before the first CPU emits its event:
+>
+> CPU0                               CPU1
+> nvme_change_ctrl_state(..., LIVE)
+>   WRITE_ONCE(ctrl->state, LIVE)
+>   wake_up_all(&ctrl->state_wq)
+>   spin_unlock_irqrestore(...)
+>                                    nvme_wait_reset()
+>                                      nvme_change_ctrl_state(..., RESETTING)
+>                                        trace_nvme_ctrl_state()
+>   trace_nvme_ctrl_state()  <-- recorded after LIVE -> RESETTING
+>
+> Moving trace_nvme_ctrl_state() into the if (changed) block before
+> wake_up_all(&ctrl->state_wq) while ctrl->lock is held would keep the
+> trace records in transition order.
+>
+>> diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
+>> index 4fb5922ffdac5..3679140392c07 100644
+>> --- a/drivers/nvme/host/trace.h
+>> +++ b/drivers/nvme/host/trace.h
+>> @@ -138,6 +138,45 @@ TRACE_EVENT(nvme_async_event,
+>>  
+>>  #undef aer_name
+>>  
+>> +#define ctrl_state_name(state) { state, #state }
+>> +
+>> +TRACE_EVENT(nvme_ctrl_state,
+>> +	TP_PROTO(struct nvme_ctrl *ctrl, enum nvme_ctrl_state old_state,
+>> +		 enum nvme_ctrl_state new_state),
+>> +	TP_ARGS(ctrl, old_state, new_state),
+>> +	TP_STRUCT__entry(
+>> +		__field(int, ctrl_id)
+>> +		__field(enum nvme_ctrl_state, old_state)
+>> +		__field(enum nvme_ctrl_state, new_state)
+>> +	),
+>> +	TP_fast_assign(
+>> +		__entry->ctrl_id = ctrl->instance;
+>> +		__entry->old_state = old_state;
+>> +		__entry->new_state = new_state;
+>> +	),
+>> +	TP_printk("nvme%d: %s -> %s",
+>> +		__entry->ctrl_id,
+>> +		__print_symbolic(__entry->old_state,
+>> +				 ctrl_state_name(NVME_CTRL_NEW),
+>> +				 ctrl_state_name(NVME_CTRL_LIVE),
+>> +				 ctrl_state_name(NVME_CTRL_RESETTING),
+>> +				 ctrl_state_name(NVME_CTRL_CONNECTING),
+>> +				 ctrl_state_name(NVME_CTRL_DELETING),
+>> +				 ctrl_state_name(NVME_CTRL_DELETING_NOIO),
+>> +				 ctrl_state_name(NVME_CTRL_DEAD)),
+> [Severity: Medium]
+> Does nvme_ctrl_state need TRACE_DEFINE_ENUM() declarations for the enum
+> nvme_ctrl_state values?
+>
+> Because NVME_CTRL_NEW through NVME_CTRL_DEAD are C enum constants rather
+> than preprocessor macros, TP_printk() stringifies their names verbatim
+> into the tracefs format file.  Without TRACE_DEFINE_ENUM(), userspace
+> parsers such as trace-cmd and perf cannot resolve those names and fail to
+> decode old_state and new_state.
+>
+>> +		__print_symbolic(__entry->new_state,
+>> +				 ctrl_state_name(NVME_CTRL_NEW),
+>> +				 ctrl_state_name(NVME_CTRL_LIVE),
+>> +				 ctrl_state_name(NVME_CTRL_RESETTING),
+>> +				 ctrl_state_name(NVME_CTRL_CONNECTING),
+>> +				 ctrl_state_name(NVME_CTRL_DELETING),
+>> +				 ctrl_state_name(NVME_CTRL_DELETING_NOIO),
+>> +				 ctrl_state_name(NVME_CTRL_DEAD))
+> [Severity: Low]
+> This repeats the same seven-entry ctrl_state_name() table for both
+> old_state and new_state.  Factoring the state list into a single macro
+> (which can also drive the TRACE_DEFINE_ENUM() declarations) would avoid
+> duplicating it and keep both tables in sync if new states are added.
+>
 
 
