@@ -2,72 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0433606A320
-	for <linux-nvme@archiver.kernel.org>; Wed,  9 Dec 2026 03:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D3E606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed,  9 Dec 2026 04:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aKefQ6rH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4ZsdOm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WW6R8V1w;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WohMdNDe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=kz1gAxxp6ryF/V4V300jTncNqsNCAY9JqwG3SB6xn+8=; b=aKefQ6rHAS4oXuwyXzjX79j4D9
-	xemJzKYTqAb/8LoTrCtWuW6DwE5BiisvZzhOxXpWufBlc4T+VEpuUFclDfHPtk8zCFjYSwgXA/BHC
-	zlbQw8M62yakr0HQm5O6VHykSSPsxV4e/wqTq9N6WzryMBEWCiWAz20a2sLbwYfR/MhmfaKLnMKR4
-	oMuNHySFm6qR4Eoo6zLQnFBs9aq81vxk62cAzxmgwEQWX0yFfguYT5sPlAqu0FXO8GZM3CH1WRVuN
-	fIqDKS7Ior4o0M2wUMFpObJZI8STCHibf9W0fLysjg0kT0cntF7e5L9GlAm6yllvY8NpBJwwH1H2p
-	/YNW3Yjw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=tTMisofFeOSGh8RspERi6trxjGZq/rFSJdG33v2y2cw=; b=WW6R8V1w8wuPLW
+	blhDOS7GLTYXD8iBc+c40Bi+kH56o6GwNb2SKL6FMKt0SLzn9t1fKtxSOfpFZKk1SNL5QtI+I/vpb
+	6ysvxUFb4Sj910TZh+vQ8l4pd1Vz+bkPHMjoc7Rci0Wbud2mKTOsS46QScQHNiLWVEOue0mpBFIve
+	lJjOtcj6XarwxM+i07ctzKYph5Tgow6NwC3pkhshQYBL6WdoN6xXD5BnoPA3GdloGN9Z6aIqJhSFg
+	3HgYW2XbLyM8lG4CyCSmpIJ/AWoxtYfHJJaXeJVaFObsZQv1znUYklAmNRGuCBuD97X4s4TFM5Erh
+	NwlMV8ZGblmNaPzANXsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb8gZ-0000000Ao3K-2Z0E;
-	Wed, 09 Dec 2026 03:49:43 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xb9HT-0000000ApOH-255n;
+	Wed, 09 Dec 2026 04:27:51 +0000
+Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb8gY-0000000Ao3D-0FGk
+	id 1xb9H6-0000000ApNS-1mEY
 	for linux-nvme@lists.infradead.org;
-	Wed, 09 Dec 2026 03:49:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 12D1D601FA;
-	Wed,  9 Dec 2026 03:49:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358C31F0092B;
-	Wed,  9 Dec 2026 03:49:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796788180;
-	bh=kz1gAxxp6ryF/V4V300jTncNqsNCAY9JqwG3SB6xn+8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uk4ZsdOm0tBslR4jhnarhFvObpcR2wrAvrekafnsPxYX4sF5AIA77IanBmVrS/66v
-	 +HdWtWzjANw0W4hz1c1UyXRvt72NbEwkhYYYsfIYG+8vum8v91JITKwA4c9dB93aQ1
-	 zoPF2lN5Vm1n45SFyvx2DOe6zJeOOFd33VmSuzTyTUtnPI3LhL33b04v2ICMcQ2pJH
-	 99n1IilGTd3pBRBrEOCdlh+fDpScVSf6ohIDF9m9tpl/zTa0cccPeE4VHgqqofN/1s
-	 swGcsUxKedwG3+ClheqEsbER7e9Th8SH3qaFmfye3zEFw30vvNgjHQDqg5QGf2xTr8
-	 BSc+M53GHWZuw==
-Date: Tue, 8 Dec 2026 19:49:38 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Martin Belanger <martin.nvme.dev@gmail.com>
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-Message-ID: <20261209034938.GE2380@sol>
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+	Wed, 09 Dec 2026 04:27:50 +0000
+Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so419676c88.0
+        for <linux-nvme@lists.infradead.org>; Tue, 08 Dec 2026 20:27:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796790430; x=1797395230; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tTMisofFeOSGh8RspERi6trxjGZq/rFSJdG33v2y2cw=;
+        b=WohMdNDeUj9LN846kWtTon+mCPh0utq9Sc3Lu+xcFqlURzxHHg5C2WKADRuFS6ORLR
+         tpN+r6SvZ4IZm2wQwxLY5w2BNl1W6C9Zd+q9VobxZBf/kvIzT/3jIFQ4XbtJheeqqs1+
+         9ap2Z8QQwBrz0W0T9Hg9RurvKWfZ8iU1n63B14hW2UsPtRIcEATgBk52/zTRIP0pmaFM
+         OmkbCEpaiwcsF0QNngjqJDqUX2yKxs+rR0avA6LHMbz5ByYqZvxYz2KGMLkiQwkGdi4/
+         kyuuMrwErWZ6mEikLeoAliCpPZRFXOOWhMQVrZLHwZra8ULCy/peT2bqCOYZ01wrNBIT
+         IkXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796790430; x=1797395230;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tTMisofFeOSGh8RspERi6trxjGZq/rFSJdG33v2y2cw=;
+        b=Gr4UKjeA8rQFni/ri1+CHlFNvKxNQPYzwg/iyEVUI3/ZULCSONO7iDqOgFCZXgPY+K
+         MGKbwQWtcKPKiFEpgUbrswuk/+IjaSvsgx0DplK6i+9gXGrjV5Ie7MvspB1xSHYpgCXl
+         v2vlnkaEtBGcFNwSGiYRymSGZp1bt7S63DCK5H41qQm+EqfaHE/jTDYpIybcTPZdNrg4
+         JICG5KGjE6+mQn2ywUzQ51PP8gmCwoRWh6VSSUJTeW/ITOSz299/txTQn2nWeXb2EB4+
+         Y4GwT8GyR60mEeO+e8yfqitTq2uSnd52YzuA6FJ1ryQfnOB9SkqeGl/9UwVu/ZVSp07M
+         dR8A==
+X-Forwarded-Encrypted: i=1; AL+hErEKyvOlYT5xJwnX7pPpDmrN9ycYUywbhmT368H1VpOVdASZtfDJMPJ2Zz2/Drim3e5Dzoh+LI/bVcZI@lists.infradead.org
+X-Gm-Message-State: APuU4Z9iB2NkBs42AdGiWlyjGTNyABRUILrEWeZcPb8ejhRwq9sIS9Iy
+	jHZuBy0AZECOLdtR8tnQkmbugXrVDxS521GO25huGsFT7QJmlswuq1B1
+X-Gm-Gg: AZFdTZduIDYg7uvKY5dGmpXguxyg1ZgTsRb/bosxtBA8Uh9ClYHUIPMwXCwsg5OFOKk
+	fXowOLUQzeBHWW/kdkMiY+W5VEHY4Z9S48YBkIS4brGrYo6vPeJilX90IEcIvrO/4WeS5yCEv+m
+	ozU9YkcvnF2yGLmY8KSv/6bpzrmRr1zj00QBFknS/xq7Av5S68RJx7AsZGWlqLwzz5IKtCTQgWV
+	kNJ5Gdnh3LkWPxIz9yL2oYfv46flMtpM1lS102RPGPdO6OnuehMxV229AQe4imgjvqsb35R22hw
+	Re+sD07DrjRrDfONPgiioJHrmKR+2Z3OjNiPeK5Av8IKHCTlTGpOMyj/rYe6SFfnNEXT22Qxzk1
+	RWsVTE2KKKT7tt+rqGE9JLT0gjk7bxi4Fc2oKYDvmXgXxTol/ycvPXCtWahOHUdmD2e3US946cX
+	HguGBgpYPIeIAQV5LSGZI3KRt1ZvPkP7xpmqXJJWWOYGGXyyUX2D1zo12zt0xI9TZ/Sevd4/GTn
+	t7s8zj16uMaWNr9bPfc6tTB2EUIO5QwwdJSgngqKq9x7FUIOkE1mrP8eQdVyNU55ZOExhaZQquJ
+	DTcnVkK1fTzVkH6vhqD9tCRhYRJy9AsezkbZl/Z5HZ2VD7A8Ks28rASjMCNezuljHhmxD1pZMgy
+	GEupTw/Zf6KuN
+X-Received: by 2002:a05:7022:b1cc:10b0:1b5:43f6:74ee with SMTP id a92af1059eb24-1b5fe760080mr991788c88.1.1796790429764;
+        Tue, 08 Dec 2026 20:27:09 -0800 (PST)
+Received: from ChanningdeMacBook-Pro (M027083068142.v4.enabler.ne.jp. [27.83.68.142])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe693ea6sm3751751c88.11.2026.12.08.20.27.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:27:09 -0800 (PST)
+From: Chengyuan He <channing1ne@gmail.com>
+To: kbusch@kernel.org
+Cc: hch@lst.de,
+	sagi@grimberg.me,
+	axboe@kernel.dk,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] nvme-pci: add NO_NS_DESC_LIST quirk for SSSTC CL1 SSDs
+Date: Wed,  9 Dec 2026 13:26:58 +0900
+Message-ID: <20261209042658.99544-1-channing1ne@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261107014305.16442-1-channing1ne@gmail.com>
+References: <20261107014305.16442-1-channing1ne@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_202744_376680_F63114E4 
+X-CRM114-Status: UNSURE (   6.67  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,47 +104,20 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 01:21:02PM +0100, Hannes Reinecke wrote:
-> Hey all,
-> 
-> the current NVMe authentication code is using a hand-crafted key
-> structure; idea was to have the initial implementation with a minimal
-> set of dependencies.
-> (And me not having a good grasp on how to use the kernel keyring :-)
-> That had the drawback that keys always had to be specified on the
-> nvme-cli commandline, which is far from ideal from a security standpoint.
-> 
-> So this patchset switches the authentication code over to use
-> 'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
-> (namely argument to 'nvme connect') remain the same, but the key data
-> is converted into keys which are stored as a new key type 'dhchap' with
-> a random UUID as description in the .nvme keyring.
-> 
-> With this I have updated the dhchap arguments to 'nvme connect' and
-> the configfs interface to either be the keydata (ie the original
-> interface), a key description, _or_ a key serial referring to a
-> pre-populated dhchap key in the kernel keyring. This allows for external
-> provisioning of keys and avoids the security risk from having to specify
-> the key data on the kernel commandline.
-> 
-> The entire patchset can be found at
-> git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
-> branch dhchap-keyring.v8
-> 
-> As usual, comments and reviews are welcome.
-> 
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+Hi Keith,
 
-This seems to have left most of the things we discussed on v6
-unaddressed.  The cover letter also omits the real motivation(s).
+Gentle ping on this one. As mentioned below, please use
+channing1ne@gmail.com as the author. If it's easier, I can send a v2
+with the author fixed and Christoph's Reviewed-by included.
 
-- Eric
+Thanks,
+Chengyuan
 
