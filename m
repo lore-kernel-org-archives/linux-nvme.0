@@ -2,60 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDFE606A31D
-	for <linux-nvme@archiver.kernel.org>; Wed,  9 Dec 2026 12:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3E3606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed,  9 Dec 2026 12:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PTqCTnep;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4VAfedb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aBFJ5BZi;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lIzIAKG7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UIMe8+v3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=nQXcMVMr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YEqGsjr1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=oBN6aE8M/BEJ6tPWH0mVv/e0VxicJj0jbjBg3tSZocE=; b=PTqCTnepL7sGuR
-	PFPybsKdjgIh9jyuYTTf4GgII2EnR2BMlEVmad1FwsBc8T9Lp/d8+uT1rP3cqM6c57656PfStmhY8
-	E6BdhNUJXWhE6/NnPdxfpbCXj07vFS5tybtlTz1oy6m/n3YZFGWf5rBBRTFbdTbfpvVJcWKsaEXR4
-	rzJY1AiwC4sohub+VOn2AaBY2EUhyFGZ/uf8IyaMS8Y2IwUiBVlofMSKqoUi2rgC+oari5DuwbwG9
-	t+BKRC1lzJrL4hzRefb/iDaT4wSmuoDedB7sKVeOJvUmICQxKmFIvohlSwHXlOCt3lSRru7B96Bht
-	0XNR8VtVzQ3XdNxR3VSw==;
+	List-Owner; bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=; b=aBFJ5BZiLcUtpe
+	Ghxb02KzdgrKfWooPHgoQMVOwWGfuPnff+t+EtbMtnwmZJelDCupMH2ROFClG+PW0TEixybrYZUc/
+	0EpDMwT6620+0ChDb59VFxMQLCzloSzrNVGPRFLDgpeGDzeW7jBtcd61oK8U1YDeq6gA5IR9H5X+6
+	I1lQT/qLv7ejuPofrj9xOc3VoFKxNRVJ1t07XYjE5AQxcw4RmJnNvgh9hW0yRghe2Me1dU8trV5Az
+	/lX9ow15MKrMsvcbCf5RFLO7k6ChVkSfBHvlD/eHsYPUrSNzECX5ptlHCJDl0mxJjO9fC6dJtFx1X
+	tM/2vkAQic5dwsfDyr0g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGUd-0000000BwrZ-0Xe7;
-	Wed, 09 Dec 2026 12:09:55 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbHFl-0000000C3vq-3NK8;
+	Wed, 09 Dec 2026 12:58:37 +0000
+Received: from smtp-out2.suse.de ([195.135.223.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGU4-0000000BwpU-2ZuR
+	id 1xbHFi-0000000C3ub-3i57
 	for linux-nvme@lists.infradead.org;
-	Wed, 09 Dec 2026 12:09:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 249DD4131E;
-	Wed,  9 Dec 2026 12:09:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14911F0092B;
-	Wed,  9 Dec 2026 12:09:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818160;
-	bh=oBN6aE8M/BEJ6tPWH0mVv/e0VxicJj0jbjBg3tSZocE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b4VAfedb6Js13zwcFDHShR3zziwzBluXH8+BkUVVKFAirAlqIM0tg1EKMegxWnEIh
-	 hs/qz+6yUNZ3LzjyEX/wKF+kLDGsOEpWeUZzAdvY9xOvtZmVEsTmN3QsH9EsuWlFFx
-	 C6cNMY6/SkzUgz/PUzNqUyFc5ndqQ/gX/Vw29BPireOljnqSdvQcPDxBLyx9IS9pJR
-	 4W1D/bCZRuvYSTbdcREweOEqMiiWFiW9catgkvkg+Mig1mMWudJDAzommg1wpSc8KT
-	 350O6+9JGKSUVMErAvyZf2J8CO6u83ttNSJfiecmehpGvvXs1RnCNfZlVkcie540U6
-	 qzSqJOGTPdF/A==
-Message-ID: <sashiko-outbox-258684@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9] nvme-tcp: do not use a timed-out request after
- completing it
-To: "Yehyeong Lee" <yhlee@isslab.korea.ac.kr>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261209113902.3999512-1-yhlee@isslab.korea.ac.kr>
-References: <20261209113902.3999512-1-yhlee@isslab.korea.ac.kr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Wed, 09 Dec 2026 12:58:37 +0000
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id ED66B1F7FD;
+	Wed,  9 Dec 2026 12:58:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796821113; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=lIzIAKG7lr5p6B8uW/D/PPOgvwIeYj1GDjRaCTgIkxqFVqwNKUJGuHmIQRPWUvkTSHeBkN
+	NXVOle9tr6sFKa7J9M+FLUvygx7nhJuTvmb8jQ7GNiPy1Js1hw1Rrex5b5dTtFMIU9L6FA
+	jNHzRKmN9fKvycTxX9clHkaLHRgZBnQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796821113;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=UIMe8+v32D5kVeDOzK0M0WvCUOvl1ibUzQ+Fwty1wBPtSMgMtnRcvw3IxBCW5k8puKeX42
+	OzXkUOtQMwwKF+Bw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=nQXcMVMr;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=YEqGsjr1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796821112; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=nQXcMVMrZ9ayZR0wcwfKvUkJ5KA10bHqoSE9RaSkecwJZbgpw7Tl2D3yAfgmvpDXKyA1jC
+	9/CrzXgxBe7W1LVQ36ekq5qM9PJcqw6kSP/gffPip5T2C64nqPv55KTcj3hj6QyON+cj3G
+	cDiSPkrGnW5quoVlvvCBnD1csFsO50E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796821112;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=YEqGsjr1ROoVSnsIVQtMAUArcBRG0570iRwPFaLXxxJ6zCryYschT6ldOoWLRbJSTEY8Lw
+	Mws8NMlzClT6NGDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 67123134AB;
+	Wed,  9 Dec 2026 12:58:32 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id UN0qEHhQGWsDXQAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 12:58:32 +0000
+Message-ID: <ef9366e9-40ae-46ae-8d33-8887927447ce@suse.de>
+Date: Wed, 9 Dec 2026 13:58:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 12:09:19 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 09/15] nvmet-auth: parse dhchap key from configfs
+ attribute
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-9-78b559207d47@kernel.org>
+ <sashiko-outbox-256489@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-256489@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-5.10 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_SPAM(5.10)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	BAD_REP_POLICIES(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	R_DKIM_ALLOW(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Score: -5.10
+X-Spam-Level: 
+X-Rspamd-Queue-Id: ED66B1F7FD
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_045835_920340_EBD682D5 
+X-CRM114-Status: GOOD (  36.11  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,316 +155,237 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] nvme-tcp: unconditional io_work requeue on stopped or freed
-  queue
-- [High] nvme-tcp: timeout handler races with kblockd retry in
-  nvme_tcp_queue_rq()
-- [Medium] nvme-tcp: dropping queue->request on open socket corrupts TCP
-  framing
-- [Medium] nvme-tcp: two-load rq->state check races on COMPLETE to IDLE
-  transition
-- [Medium] nvme-tcp: lost io_work wakeup in
-  nvme_tcp_complete_timed_out()
-- [Medium] nvme-tcp: nvme_tcp_drop_queue_ref() unlinks stale req->entry
-  after reconnect
-- [Low] nvme-tcp: plain read of queue->io_cpu races with io_cpu_store()
---
+On 12/8/26 1:42 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [High] nvmet-auth: ERR_PTR dereference in nvmet_auth_update_key()
+> - [High] nvmet-auth: unbalanced up_read() and unlocked key read in
+>    configfs show
+> - [Medium] nvmet-auth: nvmet_auth_update_key() returns error after
+>    committing key
+> - [Medium] nvmet-auth: key_revoke() in nvmet_auth_update_key() breaks
+>    shared ctrl keys
+> - [Low] nvmet-auth: configfs key show alters unset ABI and hides
+>    vanished keys
+> - [Low] nvmet-auth: nvmet_auth_update_key() revokes active key on serial
+>    match
+> --
+> 
+> commit cb79dde9c5c8b45139dca31490ca654cf14dc769
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvmet-auth: parse dhchap key from configfs attribute
+> 
+> This commit changes struct nvmet_host to store DH-HMAC-CHAP key serial
+> numbers instead of raw secret strings, looking up the keys via key_lookup()
+> when setting up controller authentication or reading the configfs attributes.
+> 
+>> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+>> index e1c60e5360a0d..bc645cccdd5cd 100644
+>> --- a/drivers/nvme/target/auth.c
+>> +++ b/drivers/nvme/target/auth.c
+>> @@ -19,54 +19,79 @@
+>>   
+>>   #include "nvmet.h"
+>>   
+>> +static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
+>> +				 struct key *new_key)
+>> +{
+>> +	key_serial_t old_key_id = 0, new_key_id = key_serial(new_key);
+>> +	struct key *key = NULL;
+>> +
+>> +	if (set_ctrl) {
+>> +		if (host->dhchap_ctrl_key) {
+>> +			if (host->dhchap_ctrl_key == new_key_id) {
+>> +				if (new_key)
+>> +					key_revoke(new_key);
+>> +				return 0;
+>> +			}
+>> +			old_key_id = host->dhchap_ctrl_key;
+>> +		}
+>> +		host->dhchap_ctrl_key = new_key_id;
+>> +	} else {
+>> +		if (host->dhchap_key) {
+>> +			if (host->dhchap_key == new_key_id) {
+>> +				if (new_key)
+>> +					key_revoke(new_key);
+>> +				return 0;
+>> +			}
+>> +			old_key_id = host->dhchap_key;
+>> +		}
+>> +		host->dhchap_key = new_key_id;
+>> +	}
+> 
+> [Severity: Low]
+> Should the equality branches skip key_revoke(new_key)?  Because serial
+> numbers are unique among live keys, revoking new_key invalidates the exact
+> key that host->dhchap_ctrl_key or host->dhchap_key continues to reference.
+> If an unlinked old key's serial is later reused for a newly created key,
+> this revokes the active key while returning 0, causing later authentication
+> to fail with -EKEYREVOKED.
+> 
+Fixed with the next version.
 
-commit 955061cd31506a772fb5481d31613304e771c9f0
-Author: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+>> +	if (!old_key_id)
+>> +		return 0;
+>> +
+>> +	key = key_lookup(old_key_id);
+>> +	if (IS_ERR(key)) {
+>> +		pr_warn("%s: failed to lookup old %s key %08x\n", __func__,
+>> +			set_ctrl ? "ctrl" : "host", key_serial(key));
+> 
+> [Severity: High]
+> Does key_serial(key) dereference an ERR_PTR here?  key_serial() only checks
+> for NULL, so passing ERR_PTR(-ENOKEY) dereferences key->serial instead of
+> printing old_key_id.
+> 
+> Since nvmet_auth_set_key() drops its reference with key_put(key) after
+> storing the serial, unlinking and garbage-collecting the old key makes
+> key_lookup(old_key_id) fail, oopsing while nvmet_config_sem is held for
+> writing.
+> 
+Fixed with the next version.
 
-nvme-tcp: do not use a timed-out request after completing it
+>> +		return PTR_ERR(key);
+>> +	}
+> 
+> [Severity: Medium]
+> Should this return 0 instead of PTR_ERR(key) when old_key_id is no longer in
+> the keyring?  host->dhchap_ctrl_key or host->dhchap_key has already been
+> updated to new_key_id, so returning -ENOKEY reports a configfs write failure
+> to userspace even though the new key is already installed and active.
+> 
+Yes, that's probably a good idea.
 
-This commit updates nvme_tcp_complete_timed_out() to retire the command
-ID and drop the queue's send references under queue_lock, send_mutex, and
-the socket lock before completing a timed-out request.  It also switches
-nvme_tcp_recv_data() and nvme_tcp_recv_ddgst() to nvme_find_rq() and
-checks request state in nvme_tcp_try_send().
+>> +	pr_debug("%s: revoke %s key %08x\n", __func__,
+>> +		 set_ctrl ? "ctrl" : "host", key_serial(key));
+>> +	key_revoke(key);
+>> +	key_put(key);
+>> +	return 0;
+>> +}
+> 
+> [Severity: Medium]
+> Can calling key_revoke(key) here break active controllers that still use the
+> old key?  nvmet_setup_auth() now installs the shared struct key from
+> key_lookup() directly into ctrl->host_key and ctrl->ctrl_key, and
+> key_revoke() immediately marks it revoked and clears its payload.
+> 
+> If an administrator rotates a key during an in-flight handshake, or a host
+> authenticates an I/O queue (where nvmet_execute_auth_send() does not re-run
+> nvmet_setup_auth()) before qid 0 re-authenticates, nvme_auth_transform_key()
+> fails key_validate(key) with -EKEYREVOKED and tears down the controller via
+> nvmet_ctrl_fatal_error().  Unlinking the old key from the keyring or
+> deferring revocation until controller references drop would preserve the
+> soft-state behavior documented in nvmet_host_dhchap_key_store().
+> 
+Yes, that is true. However, that is by design; we need to keep 
+_existing_ authenticated connections (which we do), but new 
+authentications need to use the new key. But I've changed the
+key_revoke() to key_invalidate(), which does similar things but
+does not clear out the payload.
 
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index df6670e0fd79c..87692469c7172 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
-> @@ -350,6 +350,18 @@ static inline bool nvme_tcp_async_req(struct nvme_tc=
-p_request *req)
->  	return req =3D=3D &req->queue->ctrl->async_req;
->  }
-> =20
-> +/* the send path can pick up a request the timeout handler has completed=
- */
-> +static inline bool nvme_tcp_request_in_flight(struct nvme_tcp_request *r=
-eq)
-> +{
-> +	struct request *rq;
-> +
-> +	if (nvme_tcp_async_req(req))
-> +		return true;
-> +
-> +	rq =3D blk_mq_rq_from_pdu(req);
-> +	return blk_mq_request_started(rq) && !blk_mq_request_completed(rq);
-> +}
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+>> index ff3a8d74de599..c615c9a14b6c1 100644
+>> --- a/drivers/nvme/target/configfs.c
+>> +++ b/drivers/nvme/target/configfs.c
+> 
+> [ ... ]
+> 
+>> @@ -2234,15 +2235,28 @@ static struct config_group nvmet_ports_group;
+>>   static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+>>   		char *page)
+>>   {
+>> -	char *dhchap_secret;
+>> +	struct nvmet_host *host = to_host(item);
+>> +	struct key *key;
+>>   	ssize_t ret;
+>>   
+>>   	down_read(&nvmet_config_sem);
+>> -	dhchap_secret = to_host(item)->dhchap_secret;
+>> -	if (!dhchap_secret)
+>> -		ret = sprintf(page, "\n");
+>> -	else
+>> -		ret = sprintf(page, "%s\n", dhchap_secret);
+>> +	key = key_lookup(host->dhchap_key);
+>> +	if (IS_ERR(key)) {
+>> +		page[0] = '\0';
+>> +		ret = 0;
+>> +	} else {
+> 
+> [Severity: Low]
+> Is this intended to change the output for an unset dhchap_key (and
+> dhchap_ctrl_key in nvmet_host_dhchap_ctrl_key_show()) from "\n" to 0 bytes?
+> Checking for !host->dhchap_key before key_lookup() would also avoid looking
+> up serial 0 and would let vanished configured keys report "<invalid>\n"
+> rather than looking unset while nvmet_setup_auth() still rejects connections.
+> 
+>> +		if (nvme_dhchap_validate_key(key))
+>> +			ret = sprintf(page, "<invalid>\n");
+>> +		else {
+>> +			ret = key->type->read(key, page, PAGE_SIZE);
+>> +			if (ret > 0) {
+>> +				page[ret] = '\n';
+>> +				ret++;
+>> +			}
+>> +		}
+>> +		up_read(&key->sem);
+>> +		key_put(key);
+>> +	}
+> 
+Fixed in the next version.
 
-[Severity: Medium]
-Can this two-load state check misclassify a request that is transitioning
-from MQ_RQ_COMPLETE to MQ_RQ_IDLE as still in flight?
+> [Severity: High]
+> Is this an unbalanced up_read(&key->sem) and an unlocked key->type->read()
+> call (in both nvmet_host_dhchap_key_show() and
+> nvmet_host_dhchap_ctrl_key_show())?
+> 
+> Neither key_lookup() nor nvme_dhchap_validate_key() returns with key->sem
+> held, since nvme_dhchap_validate_key() releases key->sem before returning.
+> Every read of a configured key attribute therefore underflows key->sem.count,
+> causing any later down_write(&key->sem) such as key_revoke() to hang
+> permanently while holding nvmet_config_sem.
+> 
+> Because key->sem is not held across key->type->read(), nvme_dhchap_psk_read()
+> also calls user_key_payload_locked(key) without the lock and can race with
+> concurrent revocation:
+> 
+> CPU0                              CPU1
+> nvmet_host_dhchap_key_show()
+>    nvme_dhchap_validate_key(key)
+>      down_read(&key->sem)
+>      up_read(&key->sem)
+>                                    key_revoke(key)
+>                                      down_write(&key->sem)
+>                                      user_revoke(key)
+>                                        rcu_assign_keypointer(key, NULL)
+>                                        call_rcu(..., user_free_payload_rcu)
+>                                      up_write(&key->sem)
+>    key->type->read(key, ...)
+>      upayload = user_key_payload_locked(key)
+>      upayload->datalen             <-- NULL pointer dereference
+> 
+> Holding down_read(&key->sem) across validation and key->type->read() fixes
+> both the unbalanced unlock and the race.
+> 
+Fixed in the next version.
 
-blk_mq_request_started() and blk_mq_request_completed() each issue a
-separate READ_ONCE(rq->state).  When blk_done_softirq() frees the request
-on another CPU, the two loads can straddle the transition:
+Cheers,
 
-CPU0 (io_work)                    CPU1 (blk_done_softirq)
-nvme_tcp_request_in_flight()
-  blk_mq_request_started(rq)
-    /* sees MQ_RQ_COMPLETE */
-                                  blk_mq_free_request()
-                                    /* bio already freed */
-                                    WRITE_ONCE(rq->state, MQ_RQ_IDLE)
-  !blk_mq_request_completed(rq)
-    /* sees MQ_RQ_IDLE -> true */
-nvme_tcp_try_send_data()          <-- use-after-free of freed bio
-
-nvme_tcp_complete_timed_out() has the same two-load check before calling
-nvme_tcp_retire_command_id(), where a concurrent kblockd retry can reach
-nvme_setup_cmd() in MQ_RQ_IDLE and race on nr->genctr.  Checking
-blk_mq_rq_state(rq) =3D=3D MQ_RQ_IN_FLIGHT in a single load avoids this
-window.
-
-[ ... ]
-
-> @@ -3136,13 +3162,67 @@ static void nvme_tcp_submit_async_event(struct nv=
-me_ctrl *arg)
->  	nvme_tcp_queue_request(&ctrl->async_req, true);
->  }
-> =20
-> +static void nvme_tcp_drop_queue_ref(struct nvme_tcp_request *req)
-> +{
-> +	struct nvme_tcp_queue *queue =3D req->queue;
-> +	LIST_HEAD(pending);
-> +
-> +	lockdep_assert_held(&queue->send_mutex);
-> +
-> +	if (queue->request =3D=3D req)
-> +		queue->request =3D NULL;
-
-[Severity: Medium]
-Does clearing queue->request while the socket stays open corrupt NVMe-TCP
-framing?
-
-On a queue that has not yet set NVME_TCP_Q_LIVE (such as during connect or
-DH-HMAC-CHAP authentication), nvme_tcp_stop_queue() leaves queue->sock
-open.  If the timed-out request was only partially transmitted before
-sock_sendmsg() returned -EAGAIN, clearing queue->request abandons the
-remaining PDU bytes on the wire.
-
-When nvmf_complete_timed_out_request() completes an auth command submitted
-with NVME_SUBMIT_RETRY, the retry runs on the same open socket and
-nvme_tcp_try_send() writes a new command PDU header into the middle of the
-unfinished PDU, permanently desynchronizing the byte stream.
-
-On the receive side, returning -ENOENT from nvme_tcp_recv_data() or
-nvme_tcp_recv_ddgst() causes nvme_tcp_recv_skb() to clear
-queue->rd_enabled and call nvme_tcp_error_recovery(), which is a no-op in
-NVME_CTRL_CONNECTING, stalling subsequent auth retries until each one
-times out.
-
-> +
-> +	/* a single entry cannot be unlinked from a lockless list */
-> +	list_splice_init(&queue->send_list, &pending);
-> +	nvme_tcp_process_req_list(queue);
-> +	list_splice(&pending, &queue->send_list);
-> +
-> +	if (!list_empty(&req->entry))
-> +		list_del_init(&req->entry);
-> +}
-
-[Severity: Medium]
-Can list_del_init(&req->entry) corrupt the active queue->send_list if req
-was orphaned on an earlier connection's send_list?
-
-req->entry is only initialized in nvme_tcp_init_request() and is not
-detached during queue teardown.  Because nvme_tcp_teardown_admin_queue()
-and nvme_tcp_teardown_io_queues() do not call blk_sync_queue() on
-ctrl->fabrics_q or ctrl->connect_q, a timeout handler on either queue can
-outlive teardown and reconnect:
-
-CPU0 (fabrics_q timeout)          CPU1 (nvme_reset_ctrl_work)
-nvme_tcp_complete_timed_out(rq)
-  nvme_tcp_stop_queue()
-                                  nvme_tcp_teardown_admin_queue()
-                                    nvme_cancel_admin_tagset()
-                                      /* req->entry still linked */
-                                  nvme_tcp_alloc_queue()
-                                    INIT_LIST_HEAD(&queue->send_list)
-                                    /* new requests added to send_list */
-  mutex_lock(&queue->queue_lock)
-  nvme_tcp_drop_queue_ref(req)
-    list_del_init(&req->entry)    <-- corrupts new send_list / DEBUG_LIST
-
-Detaching entries from queue->send_list on teardown or verifying that req
-belongs to queue->send_list before unlinking would prevent this.
-
-> +
-> +static void nvme_tcp_retire_command_id(struct request *rq)
-> +{
-> +	struct nvme_request *nr =3D nvme_req(rq);
-> +
-> +	if (!(nr->ctrl->quirks & NVME_QUIRK_SKIP_CID_GEN))
-> +		nr->genctr++;
-> +}
-> +
->  static void nvme_tcp_complete_timed_out(struct request *rq)
->  {
->  	struct nvme_tcp_request *req =3D blk_mq_rq_to_pdu(rq);
-> -	struct nvme_ctrl *ctrl =3D &req->queue->ctrl->ctrl;
-> +	struct nvme_tcp_queue *queue =3D req->queue;
-> +	struct nvme_ctrl *ctrl =3D &queue->ctrl->ctrl;
-> +	struct sock *sk =3D NULL;
-> +	bool pending;
-> +
-> +	nvme_tcp_stop_queue(ctrl, nvme_tcp_queue_id(queue));
-> =20
-> -	nvme_tcp_stop_queue(ctrl, nvme_tcp_queue_id(req->queue));
-> +	mutex_lock(&queue->queue_lock);
-> +	mutex_lock(&queue->send_mutex);
-> +	if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags)) {
-> +		/* pairs with the publish in nvme_tcp_alloc_queue() */
-> +		smp_rmb();
-> +		sk =3D queue->sock->sk;
-> +		/* the receive path runs under the socket lock */
-> +		lock_sock(sk);
-> +	}
-> +
-> +	if (blk_mq_request_started(rq) && !blk_mq_request_completed(rq))
-> +		nvme_tcp_retire_command_id(rq);
-> +	/* unconditional: a retry is redispatched without either lock */
-> +	nvme_tcp_drop_queue_ref(req);
->  	nvmf_complete_timed_out_request(rq);
-
-[Severity: High]
-Can a concurrent kblockd retry in nvme_tcp_queue_rq() race with this
-sequence and create a cycle in queue->req_list?
-
-nvme_tcp_queue_rq() runs without queue_lock, send_mutex, or lock_sock(sk)
-and sets MQ_RQ_IN_FLIGHT before calling llist_add(&req->lentry,
-&queue->req_list).  A retryable request (such as an auth command with
-NVME_SUBMIT_RETRY) can interleave between nvme_tcp_drop_queue_ref() and
-nvmf_complete_timed_out_request():
-
-CPU0 (timeout handler)            CPU1 (kblockd retry)
-nvme_tcp_complete_timed_out(rq)
-  /* rq is MQ_RQ_IDLE, skips
-     retire_command_id() */
-  nvme_tcp_drop_queue_ref(req)
-                                  nvme_tcp_queue_rq()
-                                    nvme_start_request(rq)
-                                    llist_add(&req->lentry, &req_list)
-  nvmf_complete_timed_out_request(rq)
-    /* completes rq while still
-       linked on req_list */
-                                  /* next retry or tag reuse */
-                                  llist_add(&req->lentry, &req_list)
-                                    <-- cycle in req_list
-
-A later nvme_tcp_process_req_list() then spins forever while holding
-queue->send_mutex, wedging the queue and kworker.  The same cycle also
-happens if CPU1 is preempted between nvme_start_request() and
-nvme_tcp_queue_request(), or if nvme_tcp_fetch_request() executes
-init_llist_node(&req->lentry) concurrently with a new llist_add().
-
-> +
-> +	if (sk)
-> +		release_sock(sk);
-> +	pending =3D nvme_tcp_queue_has_pending(queue);
-> +	mutex_unlock(&queue->send_mutex);
-
-[Severity: Medium]
-Can sampling pending before unlocking queue->send_mutex lose an io_work
-wakeup and strand a request until timeout?
-
-In nvme_tcp_io_work(), if mutex_trylock(&queue->send_mutex) fails,
-got_send_mutex stays false and the worker returns without requeuing itself
-once nvme_tcp_try_recv() returns 0, relying on the send_mutex holder to
-requeue io_work after releasing the lock:
-
-CPU0 (timeout handler)            CPU1 (submitter / io_work)
-release_sock(sk)
-pending =3D queue_has_pending()
-  /* false */
-                                  nvme_tcp_queue_request(req2)
-                                    llist_add(&req2->lentry, &req_list)
-                                    queue_work_on(..., &queue->io_work)
-                                  nvme_tcp_io_work()
-                                    mutex_trylock(&send_mutex) -> fail
-                                    nvme_tcp_try_recv() -> 0
-                                    /* returns without requeuing */
-mutex_unlock(&queue->send_mutex)
-if (pending) ...                  <-- false; req2 stranded until timeout
-
-Separately, nvme_tcp_queue_has_pending() only checks send_list and
-req_list, so an active partially sent request in queue->request is also
-missed if an sk_write_space wakeup raced with send_mutex here.
-
-> +	/* the drain consumed the wakeup of anything queued behind it */
-> +	if (pending)
-> +		queue_work_on(queue->io_cpu, nvme_tcp_wq, &queue->io_work);
-> +	mutex_unlock(&queue->queue_lock);
->  }
-
-[Severity: High]
-Can queueing queue->io_work unconditionally here run nvme_tcp_io_work() on
-a stopped or freed queue and dereference a NULL or freed queue->sock?
-
-nvme_tcp_complete_timed_out() already called nvme_tcp_stop_queue(), which
-clears NVME_TCP_Q_LIVE and cancels io_work for any previously live queue,
-while leaving other requests on send_list.  Because NVME_TCP_Q_LIVE is now
-clear, subsequent teardown skips __nvme_tcp_stop_queue() and
-nvme_tcp_free_queue() closes and NULLs queue->sock without cancelling
-io_work again:
-
-CPU0 (timeout handler)            CPU1 (teardown)
-nvme_tcp_stop_queue()
-  clear NVME_TCP_Q_LIVE
-  cancel_work_sync(&io_work)
-mutex_lock(&queue->queue_lock)
-  ...
-  if (pending)
-    queue_work_on(..., &io_work)
-mutex_unlock(&queue->queue_lock)
-                                  nvme_tcp_free_queue()
-                                    __fput_sync(queue->sock->file)
-                                    queue->sock =3D NULL
-                                    kfree(queue->pdu)
-nvme_tcp_io_work()
-  nvme_tcp_try_recv()
-    sock->sk                      <-- NULL pointer dereference
-
-The same crash occurs if queue->sock was already freed before
-nvme_tcp_complete_timed_out() acquired queue_lock (sk =3D=3D NULL), or if
-nvme_tcp_start_queue() ran __nvme_tcp_stop_queue() after
-nvmf_complete_timed_out_request() woke the connect waiter and before
-queue_work_on() here.
-
-[Severity: Low]
-Should this read queue->io_cpu with nvme_tcp_queue_io_cpu(queue) instead
-of a plain load?
-
-io_cpu_store() updates queue->io_cpu via WRITE_ONCE() under
-nvme_tcp_cpu_queues_lock without holding queue->queue_lock, so this plain
-read is a data race; all other queue_work_on() callers in tcp.c use
-nvme_tcp_queue_io_cpu(queue).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209113902.3999=
-512-1-yhlee@isslab.korea.ac.kr?part=3D1
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
