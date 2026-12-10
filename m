@@ -2,106 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6414606A31A
-	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 15:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BCB606A68A
+	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 15:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a9k9UjMi;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6qBu0xG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2HF0ZJvh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+jBTKHU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7BIqrtXicieUMTRf6TaKWnJOrCEgVtEwSWHzP9EN2B8=; b=a9k9UjMiWXVJx+
-	XVpNLHapwConIINrGS94g2azj/wotYHhq6hQ/iAmeq4E98nZC2MSQDB3dgUZUKRmAD/vzNxJDKL2L
-	JPZ4b3lZghYzqbB3YjVFw70Ohcx0tHV6uVNluwzcfaK/+HnF6l0u061FFW2Sd9+W1eiSIyLdmZ+wc
-	mqKHXx5htCY375CZSE/NCqlegID8JwlP033/5VoFNQ5VIOCcFsZPJb5K6tkcF6aiGnOjYaEa4cfzh
-	8wGhNrA6uFqZnmWaj/Mk56jUt8lGhOSKQX4lfWZNC1t8yMfy9KQygwF2sGj4Waww2bjNsJyrvcV8E
-	Imjw8fSiytT+JneENAvA==;
+	List-Owner; bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=; b=2HF0ZJvhVNDO06
+	iHL6oV4G7RiFNIIdSIYyUy9AZqGTjJq3HdsLLR8SFGgXDcWTpPAtiwmgr6/n6TR7qcAZpbvaIVnAL
+	DZ2lbPhkwyU1KVdyHITMlvxQyTkdXbOSMeXjRDeFcr4YWL1qmyMsq3q9gs+GWCvKjHFt8TRY2yymE
+	e47eUFiwvGeGI71a4qxI6+dVSjfS3YyexlW8CrWkET6d/KtWNoRtEpDu5DpbF0kYCystjo30mw4P8
+	0hLkV2ORTpygdzZmO7fNi5rAo6QoaIAGFOeMkq1d0oEqNnwXjzsrNN9DyTFiGnYkOp7L0Tm9FHRLt
+	aDprxNwjg4rDR4paLd+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbg26-0000000Figf-34td;
-	Thu, 10 Dec 2026 15:26:10 +0000
-Received: from mail-yx2-x08.google.com ([2607:f8b0:4864:41::8])
+	id 1xbgF1-0000000Fn6L-0t8L;
+	Thu, 10 Dec 2026 15:39:31 +0000
+Received: from mail-yx2-x07.google.com ([2607:f8b0:4864:41::7])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbg23-0000000FigG-1LVM
+	id 1xbgEy-0000000Fn5K-0C1A
 	for linux-nvme@lists.infradead.org;
-	Thu, 10 Dec 2026 15:26:09 +0000
-Received: by mail-yx2-x08.google.com with SMTP id 00721157ae682-8b74ecc7ac7so1323837b3.0
-        for <linux-nvme@lists.infradead.org>; Thu, 10 Dec 2026 07:26:06 -0800 (PST)
+	Thu, 10 Dec 2026 15:39:29 +0000
+Received: by mail-yx2-x07.google.com with SMTP id 956f58d0204a3-67da3aca3b8so1034557d50.1
+        for <linux-nvme@lists.infradead.org>; Thu, 10 Dec 2026 07:39:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916365; x=1797521165; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796917167; x=1797521967; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7BIqrtXicieUMTRf6TaKWnJOrCEgVtEwSWHzP9EN2B8=;
-        b=K6qBu0xG6QMmi2YL8XePwRq7XYKcUsVgs6v2s5qKZPgpijyQ+kRXwQNmKRnzaw5L3P
-         7KMe0QNrv1xzlfYYun9QTWsUtyqd5fWMakQybwrM6J/0GwyRUAd0Y25dxlhh/dK57c9C
-         4mTDH0didC8gJfWaLuSRcAw9HWjkSIAxLsZCjPgikbuM3jx0wkAFBtASTCwFQrg2QuSi
-         EFhrQbWxrCZLhzyRv40Wp9yvPT8VXcPMUJzkZWuPpNtD0EdKbSMha74ihIDi4s1ZPjV5
-         2B1lzRXH8amRWmkxlA0+72Rgz1pai3gMeY5pVyi/d5e83Sgn4+2R7y5lyNi3Tp9e/r/S
-         epOA==
+        bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
+        b=Q+jBTKHUYygn76dm7ZtXl6e4ciJfbSPjQxpHUjXJwd9MonP0lJe2AO8tOqE7loqU6y
+         PXkh3HEtpWfoto4LJSUqrxKd4o0FFBSf7eNzdQhH26BS0YtX02DGHOmMkMLtdKtrCr1j
+         eSzT9yuRB1qErMchpqto+eLa4rwltyyVoIqV1rja+7F2UYmG5tZVSCuErP3b/obBqx+u
+         o5wEMpR9AnEI+7tVBx6KYmz3sDAL17JpY1sg2h3n2iLy9MINwHte/yFTdv4P8XzCKBMs
+         f6SryzITOwR+PqZffHD3qX7A/UyLakWQWjoivpHLTKNesTASxXiWqVSGJOvAWn6B7Ocl
+         MdYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916365; x=1797521165;
+        d=1e100.net; s=20260707; t=1796917167; x=1797521967;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7BIqrtXicieUMTRf6TaKWnJOrCEgVtEwSWHzP9EN2B8=;
-        b=2odSrOd4m6Kutm3mhtZYZrR3dMtEuXO3EbEatuSYsfnJJmd50+VwOzZcbhzC6+cjmL
-         UWsVGiTCsKdz8A/I85dcxW6Dc4mjauttTMwak7IZNndDWZM+eK5R8yQ9JYII2V7mkSdO
-         MvJxpQhIff8qJn+n4/aWCZCeUj0eWQLD+3QtnZFLDAPWofJUNIUvDYRiqCPYB4qhjeB4
-         phH7VjpQywNE0XDABxOBJ2lACxrPJFqlGDTQHKouL13kSI6XGrfVKd7adGkpqWYjkfLb
-         IrpqooWHZUaVCN707ewrFIV3bePWXRowftRrHiV33h9RW+qkaUqLQKBL1wHzKuAas1bD
-         IiPg==
-X-Forwarded-Encrypted: i=1; AL+hErEyFuaiUuDse1Y0pDXJmoxwN65ics93x7MLI26vcpsTjkAJc2UN7ZmqWRFJ/B7z0PmLQyTDSIHqSTUP@lists.infradead.org
-X-Gm-Message-State: APuU4Z9O6nLAZY7nuiowfo8/+FFcFOv9lEmld+eFnOFzdArrXhWcwLoj
-	Oo5mqhFGo2Toj3lIAgRE3x85Kqwf9sqym1sU2H1v0LzmW0yvKHGgQBZR
-X-Gm-Gg: AZFdTZeGwRXFCsPxixzQ686PdZcF2RCFZL+rgZpXFy2z6NRRaTmRu/3kkbhxYx22oWQ
-	3Sqy4IM/LzTsT4DEg+AqS+lFk6Y5HzrJFTipv3TNDGOFnD7GBa18Drwo/rDD/cBYjUUP9LYZGmW
-	OKsvRYU5L5TOR3q2MXBaUVPStKu02ONBd7uJpQ1bIkSj9PKnOkaRdW9x4fLZo7CWcy+MHPUABp1
-	T+VTSsx9ETWuhfDlrEY2jUF0wgH93plAYXc2uVMeNrKK/YyRqTBSMXAq5XfIwRJq9/7HQbI8YQz
-	V7TQP+SZluz5brwbgs/yc6i6wIm0VsMoweR+/q6nxGY+DX+fl/tWW9bWN+7caRWbFuESHGYBFkT
-	//VNtzKtL0gdj6wZjolDLTRpxLz4khO7A4oqaF/ZSfharz+sL0Si+eHPlDUAcdpZeiU2dRnC2lQ
-	ePPzloMyzNBg2LUNyJOXcYZcuohFw29r9iba90BqL6igOss+5EiktTiGdt6eS4FY1acqX5yjww9
-	pSnyHz2aZf9RCGVUfDpIuL/I2neRXopZp738WCIp9KDJZ/Ierqa8/Qs7FVeL2WY8F188exfwl4D
-	8VRta86fv1kApz3COlOYD7B6WVJ4SEfeByE=
-X-Received: by 2002:a05:690e:12c8:b0:67d:c1b0:5f53 with SMTP id 956f58d0204a3-6802d9747c0mr2612840d50.22.1796916365329;
-        Thu, 10 Dec 2026 07:26:05 -0800 (PST)
+        bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
+        b=CAKeyWrrq09OOcwapwbhnaDu5akkOwxoIOquLm3l715Z6BUwiejX0qiAwlpHXNrGQ3
+         NNt2EBpasBTLVnuL1gCt8DqqHZADcAyqknNW3mXeKLd6mlmEdo6DcWB6FskamvZYBRkn
+         p3Qn3lDXTaGDARHZrQx2aX6zWPvLRwsIVYhr+37Pf8iNyFYU2NBk1ORkQtAy0nsJUWz5
+         51Lt/aDQj4YQj+c/+J8XbLCwheEXzS/rUtY2f//oKrU+Gv25ENYDScfb+AfylWvaVSS3
+         SM2s9ftHydqlJZbNDEarIj+Y0E9JmIUcLsX0p5ukRTNk+oa4pYUySPKyWjyWBA/044IU
+         R+xg==
+X-Gm-Message-State: APuU4Z9BBEY4kHXRd+DRYCQHnfOygAOKR+HfhLbnExBUbySEUwhUQgVf
+	Lyn39sLdGSi0A5EKZlv57tJE6QNuBrW+P1rThZ5TpZ+lL+G7zPqWEhmJk+QbRU/5
+X-Gm-Gg: AZFdTZd0JTD9GjZtINgAwPejzLMhk9HPqcOQ2DXXLEvyBhNdTZc9pHg/XW0hKek2xEH
+	rYT5AqBWW9bVV9ve1tWP76CzD7cTV6/oO5RKfxaBiRWz3Jtx+alYB4771fLcbqDEH/zyQIvkRd1
+	GaQ5YR4hxyFd6lWmwxlYqLXswzjtkg4bY5cJHsv3dc817pjp7ZXWI20nQe+s6a6W9z2FM+gfsWO
+	5HgvwNIQ+e1X5uHPK+vxiPIOsb0cVQtd2Q3PfxOhVBdLu/1TmJ4qW7hb5gcJ5DHpMvvoSVfr0sU
+	FzMbOoZ7N97IeJLLiual8zrDP3hhnN4hTRBbHqJD6NXxXl9sot3UEmiKJ8MjmVU91qO12cCQUrH
+	2ccPQ68ALLtq8lyhZfMUQ3gvqz3TJmuHpaOR7q2HjQ/ytX3ZHlILupLVWaKPOsa22CxF250ZE2v
+	uicACqdUgMWPZzCYXYTB2S3PRqrjVarEcnxGc6mPYvTeGQuYIfLpIAUYZe+WtOAg3QkNCzc8Bl1
+	tfkkd/uO87oZmHJu70xrfFCXMW75IIRtHOKk0ktrJbmvnCu+HmvG+qjJZ9Vd/aW8+50T4udBSUE
+	jAfCdfxZdqU+JP5cuQ1zTbtMdC4ZUossD1E=
+X-Received: by 2002:a05:690e:1286:b0:67e:8104:676c with SMTP id 956f58d0204a3-6802db11579mr3509599d50.85.1796917166693;
+        Thu, 10 Dec 2026 07:39:26 -0800 (PST)
 Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadd53esm3020069d50.13.2026.12.10.07.26.04
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb12cebsm3011696d50.19.2026.12.10.07.39.25
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 07:26:04 -0800 (PST)
-Message-ID: <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
-Date: Thu, 10 Dec 2026 10:26:03 -0500
+        Thu, 10 Dec 2026 07:39:26 -0800 (PST)
+Message-ID: <49dfb23a-4f22-464b-84e3-849755d4171d@gmail.com>
+Date: Thu, 10 Dec 2026 10:39:25 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Hannes Reinecke <hare@suse.de>, Eric Biggers <ebiggers@kernel.org>,
- Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+Subject: Re: [PATCH v8 08/15] nvme: parse dhchap keys during option parsing
+To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-hardening@vger.kernel.org
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
+ <20261208-dhchap-keyring-v4-v8-8-78b559207d47@kernel.org>
 Content-Language: en-US
 From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-8-78b559207d47@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_072607_371747_694BB1F6 
-X-CRM114-Status: GOOD (  15.63  )
+X-CRM114-CacheID: sfid-20261210_073928_127718_049DE038 
+X-CRM114-Status: GOOD (  12.59  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,52 +111,53 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/10/26 06:15, Hannes Reinecke wrote:
-> I don't think that your argument about mismatching semantics
-> between the key subsystem and the storage holds here; for DH-HMAC-CHAP
-> authentication we only require the key to be present during the actual
-> authentication protocol. Once that is done the key itself is no longer
-> used, and in particular a removed or changed key does _not_ affect the
-> running connection. So lifetime issues are not really a concern.
+On 12/8/26 07:21, Hannes Reinecke wrote:
+> --- a/Documentation/ABI/stable/sysfs-nvme
+> +++ b/Documentation/ABI/stable/sysfs-nvme
+> @@ -166,7 +166,9 @@ Description:
+>  What:                /sys/class/nvme/nvmeX/dhchap_secret
+> +What:                /sys/class/nvme/nvmeX/dhchap_key
+>  What:                /sys/class/nvme/nvmeX/dhchap_ctrl_secret
+> +What:                /sys/class/nvme/nvmeX/dhchap_ctrl_key
+>  Date:                June 2022
+>  KernelVersion:       6.0
 
 Hannes,
 
-This is true for the transformed key, but not for the secret (i.e. the
-struct key in the keyring).
+I would like to come back to the names of dhchap_key and
+dhchap_ctrl_key.
 
-In v8, nvme_auth_init_ctrl() looks up the struct key once and keeps
-the reference in ctrl->host_key and ctrl->ctrl_key until the
-controller is freed. Each authentication reads the secret again from
-it in nvme_auth_transform_key(): at every reconnect, on the admin
-queue and on each I/O queue, and at every re-authentication. Only the
-transformed key is freed after each authentication.
+They are new ABI, and the file is Documentation/ABI/stable. After the
+merge, the names cannot change any more. Before the merge, a rename
+costs nothing.
 
-So the secret is used for the whole life of the controller:
+I see two reasons to use kxchap_key and kxchap_ctrl_key:
 
-- keyctl update: the running connection is not affected. The next
-  authentication uses the new secret.
-- keyctl unlink: the controller still holds a reference. Reconnects
-  work.
-- keyctl revoke or invalidate: the running connection is not
-  affected, but the next reconnect fails.
+- Base 2.4 renamed DH-HMAC-CHAP to KX-HMAC-CHAP. New attributes should
+  use the current name.
+- nvmet configfs already has dhchap_key and dhchap_ctrl_key, and there
+  they hold the secret itself. In host sysfs, the same names would
+  hold the key serial. The same name with two meanings will confuse
+  users.
 
-I would prefer to keep this behavior, because it allows rotation with
-keyctl update. But the lifetime of the secret is the controller
-lifetime, not the duration of one authentication. The cover letter
-should say that.
+The existing dhchap_secret and dhchap_ctrl_secret attributes keep
+their names, of course.
 
-I found this by reading the code on your dhchap-keyring.v8 branch.
-I have not tested it yet.
+Also, the new attributes are added to the existing dhchap_secret
+entry. That entry has "Date: June 2022" and "KernelVersion: 6.0", so
+the documentation says that the new attributes exist since 6.0. A
+separate entry for the new attributes would give them the correct
+date and kernel version.
 
 Martin
 
