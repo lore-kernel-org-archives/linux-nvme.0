@@ -2,60 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D01606A69C
-	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 18:17:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05B9606A690
+	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 19:11:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HF9+ibrv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPWBvYiE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uDri4Yir;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqfK19aG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nLviKpzI3YBwIYX5Mwvx/OUYwXrYsYHu3eHoujZs3+g=; b=HF9+ibrvIufd0p
-	GuLwJXNnpB8jxMum1evHhkQFuICUYvLaYbl+LY8didJqoanJzlyV2Z0Z53pbC2MrgFviTTuERhfFI
-	2kysY6VT3gk08sOkcZjYrlObZ/o1ewmPgiDK++RQJveorp1t6CLrPO9aTKZOvY3P3BFWKSG/WX3Y2
-	4VwkQXHwIvHhsrmii5TlC0uhRT61FzRzJ8WbDpXUYhBxv69HxEji4nFnNznvrxhaHm2PLe7o26xEf
-	NJnbGDmdo94X4Oun9wxvE2w62fF4mqQL3k5mMD5OVGdTL5Z0ljx3rbyj1r8P5hOTAHaWWP6h8haYx
-	UhlhUV4K0zYZMqZ2rLew==;
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Rn8Cxfg4+/ASSniQ5S5gFjmhtRaHU7MwkNYN+ELtjLY=; b=uDri4Yir5jZFHVdCVSKhVCh4Z0
+	l1kjnLoZ8pu80l3tWHRJ9VPbkONzP/1lkW6H4MzD5Ri1E1pql+8npQqSbEN7jzO+rc57ANDcgXiZ2
+	3TQb+ExnqaQrfc1QQPlliufA2MUoftHY8+NRcIZdwNtelsJh6oHMN22Yoalf2vso4pdjnRImxmagH
+	GrniesvMjLk4nVPIG//kgik7l+f1a36A5sn/7TgwwaqXpfWRCGIcwW+vdCOcyzopDUh5AxoWSKC/x
+	v8sArXw+ospPPZQZZmeDsd2NTITevIlLBl/OSx62ArCFewChAtXT+W9DfVw031omRx6kk9jvId7m3
+	79SqD3Lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbihg-0000000GHMq-1C2H;
-	Thu, 10 Dec 2026 18:17:16 +0000
+	id 1xbjYC-0000000GN88-2vQY;
+	Thu, 10 Dec 2026 19:11:32 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbihe-0000000GHLx-333y
+	id 1xbjYC-0000000GN7w-0Zci
 	for linux-nvme@lists.infradead.org;
-	Thu, 10 Dec 2026 18:17:14 +0000
+	Thu, 10 Dec 2026 19:11:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 555CA442FB;
-	Thu, 10 Dec 2026 18:17:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278E41F00A06;
-	Thu, 10 Dec 2026 18:17:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7C697415B6;
+	Thu, 10 Dec 2026 19:11:31 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796929891;
+	b=JdWNRCABceimdOSonyXXAUi1xvsCStdeP1LODwDq/Z6irPDR/JG3LRPShH3CLUjbbD1C
+	 Id83NAGptQ4irjQApZcmKMG47yJAkoin/dDUr7P+/k7thGL6Iduqbko79ft9mXoVN09F6
+	 qRsLCYd4e8DurmNeFLby9YrXnL26qpVs2eCsOxgX6Q/S49pY8PzhTQ34oWtiUeyrzZ3iY
+	 Xy8TR+s7WP275Hu2t2+HeiEUQrTNAjaz/YN1JUgtnrYMw+SVw/L8LI3r3P01gmUCVJZ8G
+	 JpFTSNPVnNjTymGFvu6gEOy78frlFPzWgHLUFvKyBi703TIwaqV3BAlB1gNP70fhnTg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796929891;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Rn8Cxfg4+/ASSniQ5S5gFjmhtRaHU7MwkNYN+ELtjLY=;
+	b=Iugslq9fz8NHTCrRJRUeg8VRB+bMivx/Lt8Kgh+UqT2yTPJZ31+4QuJlizmoHCd3EQ2E
+	 IEn4df+DWu20phpwu/1ojQ10ETO5tbyBhsy3vE0GWdUt9ploxWuT6+NBlfn8nkDBNDupP
+	 JBlQTPHuk8vBF8lftzJs3bB/KnOyHDKUzk0Kn9uxs27nI0zA3MWAQcUJBI6v5U3TlWZdP
+	 O/dtGFEo10a24QoREhMx8F/IsnrqrZvm9kYkn0eldp9Acv75Y04FB32kzdulP33pjboAq
+	 DZ6RXdgS2rLAGhe69a/IXMiFgwJG0kwfCA6RTZzBKk46t2ifCtPTR5QKi5zzslM0QlQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A68CA1F0092B;
+	Thu, 10 Dec 2026 19:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926634;
-	bh=nLviKpzI3YBwIYX5Mwvx/OUYwXrYsYHu3eHoujZs3+g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PPWBvYiEuSb3ECkDxxm8GMf5GBfYPo5N+mCya3rZ00TUMzctHmoJx8rGc/n69j/YB
-	 n2JLQK6XcjBFpTwOzxG9Dgfbl2V+6Qabw6h9inrLyYJsF+wJEjqlu3UAfmQVtlTJjS
-	 NpcFogmybg5JdxWkGnDV2eHB8fqqFAxqla3YL/+GH/Zjve3ZhwaQuaAwUc9YhKl+7K
-	 5WtfaUIrKub/WXUvXVrTeinjZCE1q1e7mClkuZrUl/m346QdQkWQ9sOyfoZ/SjqYgZ
-	 i32f34A+GrP7tKWOYRdW86AdoyD8SnXg0g8ZaIJF1UmZ8bQb+inPHnIO0yqSU9B/Ae
-	 trRtxRbZkpHWg==
-Message-ID: <sashiko-outbox-261820@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.1] nvme: fix command effects log lifetime for
- multipath heads (CVE-2026-98814)
-To: "Dmitry Kandybka" <d.kandybka@gmail.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261210180830.55685-1-d.kandybka@gmail.com>
-References: <20261210180830.55685-1-d.kandybka@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796929891;
+	bh=Rn8Cxfg4+/ASSniQ5S5gFjmhtRaHU7MwkNYN+ELtjLY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nqfK19aGItfrfSLlZE2NjgD9CDypM1u2nCIwRd0EyhYns+rAmnrqljXbZu6q2+8Zc
+	 iVuytWJTVL49Cs+XSA74QCg++ROV+6tPt8bBzB+1l2YXN5wEIiNaam7hQD5acbj5kK
+	 +PKRccyjcGMb/S73kOdym/lc3HpXcrtjOrGqpvxTZW6ecDypF72Z2mKQQMZtrXP8hJ
+	 7YKs3MK4UtwWp2JLR1MjHSPniC3GCD+KZpU/RX8vI+v6cEYZ9AuOX4VValEJewDI4s
+	 AycNMUlKhxWxfkcttNXaqa9PMLCW82oNJFgrSCYeXhOAB31lWo4SzpnTTy4m6XRNbS
+	 XjnnVXt3bQ/Zw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0A0C552280;
+	Thu, 10 Dec 2026 19:11:30 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Subject: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
+ kernel TLS consumers
+Date: Thu, 10 Dec 2026 14:11:27 -0500
+Message-Id: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:17:13 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oFmMIJuBT/ArbhIkxsbC7Ekq
+ VRK/91Ul+c+zkIZKSDTqVko4R1yeMUKateQ7U18gIOrTNLKQYlqecBnGp0p4Fq73JsBnLxlJ/t
+ OexF31Jrqe0zwYf6Zb3S9nLcsonDEXOj+H+Spe8KWzU/r+gXVaN2VjAAAAA==
+X-Change-ID: 20261210-keyupdate-handshake-rfc-d24b5f22d955
+To: Sabrina Dubroca <sd@queasysnail.net>, 
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, 
+ Donald Hunter <donald.hunter@gmail.com>, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Hannes Reinecke <hare@kernel.org>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
+ drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796929889; l=6805;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=uzGIRKqZq/c6IEt/fYfx7BZXTJZczckKWk3mDzwjf6s=;
+ b=ZFWXn4fgbulf+YY8U2aD+7eXkJpKr90eC3in1Cu0iSdkKSgMiToIxqLIC1MSyEPkscRUzE+a2
+ V0IbEBEkBRlApkG/d7iYUJ1Y8d1IObzj5K0xLdY/qNsie7uergIGV93
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,110 +123,159 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: martin.nvme.dev@gmail.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] nvme: NULL dereference of ctrl->subsys in
-  nvme_get_effects_log()
-- [Medium] nvme: race on subsys->cels in nvme_get_effects_log() leaks
-  memory
---
+kTLS does not handle TLS 1.3 KeyUpdate. It never sends one, and when it
+receives one it blocks the socket until user space installs the next
+key. Kernel consumers whose handshake runs through net/handshake
+(NVMe/TCP, NFS, and the DRBD 9 rework [1]) have no user space to do
+that, so a KeyUpdate from the peer stops their connection. RFC 9846
+section 5.5 also requires a key update before 2^24.5 records with
+AES-GCM. A busy NVMe/TCP queue can reach that in minutes.
 
-commit 922a5cba771a1d7bf567dd4004a68dfc1d8ebb89
-Author: Yao Sang <sangyao@kylinos.cn>
+An earlier series [2] added socket options to kTLS for the traffic
+secrets and did the KeyUpdate in net/tls. Following Sabrina's review
+[5], this RFC moves the KeyUpdate logic to net/handshake and serves
+kernel consumers only:
 
-nvme: fix command effects log lifetime for multipath heads (CVE-2026-98814)
+- tlshd passes the TLS 1.3 application traffic secrets in the DONE
+  command. There are no new socket options. User space TLS libraries
+  get nothing new.
+- net/handshake keeps the secrets, parses and builds KeyUpdate
+  messages, and derives the next keys with HKDF-Expand-Label.
+- kTLS provides record-layer hooks (struct tls_handshake_ops).
+  net/handshake registers them on the consumer's socket with
+  tls_set_handshake_ops(). kTLS then hands received handshake records
+  to the handler, sends the handler's KeyUpdate before the next data
+  record, and installs the next key. Without a registered handler,
+  kTLS works as today: the new code costs one test per new TX record
+  and one per received handshake record.
 
-This commit moves the command effects log xarray from struct nvme_ctrl to
-struct nvme_subsystem so cached log pointers remain valid until the
-subsystem is released.
+Why some code stays in net/tls
+==============================
 
-> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-> index f35165aa0bb7b..dbcfd3c136250 100644
-> --- a/drivers/nvme/host/core.c
-> +++ b/drivers/nvme/host/core.c
+The KeyUpdate must go out between two records, before the next data
+record, and the key must change right after it. That needs tx_lock,
+the socket lock and static kTLS functions (tls_sw_sendmsg_locked(),
+tls_encrypt_async_wait()). net/handshake is built in, and TLS can be a
+module. So kTLS keeps the code that sends the record and installs the
+key, and asks the handler only what to send and which key to use. kTLS
+checks the record limit inline, without a call per record.
 
-[ ... ]
+Device offload
+==============
 
-> @@ -3120,7 +3128,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, =
-u8 log_page, u8 lsp, u8 csi,
->  static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
->  				struct nvme_effects_log **log)
->  {
-> -	struct nvme_effects_log *old, *cel =3D xa_load(&ctrl->cels, csi);
-> +	struct nvme_effects_log *old, *cel =3D xa_load(&ctrl->subsys->cels, csi=
-);
->  	int ret;
-> =20
->  	if (cel)
+Patch 1 moves the key install out of do_tls_setsockopt_conf(). A key
+from an in-kernel KeyUpdate then takes the same path as a key update
+set with TLS_TX or TLS_RX. When TLS 1.3 device offload with rekey [3]
+lands, it covers both. For now the handler attaches only to sockets
+that use software crypto in both directions, not device offload
+(encryption on the NIC).
 
-[Severity: Critical]
-Can ctrl->subsys be NULL here during initial controller probe?
+Patches
+=======
 
-In nvme_init_identify(), nvme_get_effects_log() is called before
-nvme_init_subsystem() initializes ctrl->subsys:
+1. tls: move the key install out of do_tls_setsockopt_conf()
+   No functional change.
+2. tls: let an in-kernel handler process post-handshake messages
+3. handshake: pass the traffic secrets in the DONE command
+   Attributes 5 and 6. Attribute 4 is left for the tag attribute of
+   the TLS session tags series [4], so the two series can merge in
+   either order.
+4. handshake: perform TLS 1.3 KeyUpdate
 
-drivers/nvme/host/core.c:nvme_init_identify() {
-    ...
-	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
-		ret =3D nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
-		if (ret < 0)
-			goto out_free;
-	}
-    ...
-	if (!ctrl->identified) {
-    ...
-		ret =3D nvme_init_subsystem(ctrl, id);
-		if (ret)
-			goto out_free;
-	}
-    ...
-}
+The matching tlshd change (about 40 lines) reads the secrets from
+GnuTLS and adds them to the DONE command. I will post it to
+kernel-tls-handshake once the interface is settled. tlshd detects
+support from the policy of the DONE command. An older tlshd sends no
+secrets, and the socket works as today.
 
-On any controller advertising NVME_CTRL_LPA_CMD_EFFECTS_LOG,
-xa_load(&ctrl->subsys->cels, csi) will hit a NULL pointer dereference at
-probe time.  Moving the NVME_CTRL_LPA_CMD_EFFECTS_LOG block after
-nvme_init_subsystem() should avoid this.
+Tool use
+========
 
-> @@ -3137,7 +3145,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *c=
-trl, u8 csi,
->  		return ret;
->  	}
-> =20
-> -	old =3D xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
-> +	old =3D xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
->  	if (xa_is_err(old)) {
->  		kfree(cel);
->  		return xa_err(old);
+I developed this series with the help of an LLM coding assistant. It
+drafted code, tests and changelogs, and helped with analysis of the
+kTLS and net/handshake sources and of the RFCs. I reviewed, edited and
+tested all of it, and I am responsible for the content.
 
-[Severity: Medium]
-Does this xa_store() leak an nvme_effects_log when two controllers in the
-same subsystem race in nvme_get_effects_log()?
+Testing
+=======
 
-Now that cels is shared on ctrl->subsys, nvme_init_identify() calls
-nvme_get_effects_log() without ctrl->subsys->lock.  Two multipath
-controllers probing or resetting concurrently while the CSI slot is empty
-both see NULL from xa_load(), allocate a log, and call xa_store().
+NVMe/TCP host and target in one VM (virtme-ng), with tlshd, with the
+record limit lowered to 200 for the test:
 
-The second xa_store() overwrites the first entry and returns it in old,
-which is ignored since only xa_is_err(old) is checked.  Because
-nvme_release_subsystem() only frees entries still in subsys->cels, the
-evicted 4 KiB buffer is permanently leaked.
+- AES-128-GCM and AES-256-GCM, with and without update_requested: about
+  38 KeyUpdates sent and 36 received per run, data written and read
+  back with O_DIRECT matches.
+- ktls-utils 1.5.0 (no secrets): connects, no KeyUpdate, data matches.
+- Built with TLS=y and TLS=m, and W=1 for net/tls and net/handshake.
 
-Since nvme_alloc_ns_head() already calls nvme_get_effects_log() under
-ctrl->subsys->lock, using xa_cmpxchg() here and freeing the duplicate cel
-when an existing entry is returned would avoid both the leak and a
-self-deadlock.
+Device offload is not tested: mainline offloads only TLS 1.2. With
+[3], the shared key install path of patch 1 is untested, as I have no
+TLS offload hardware.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210180830.5568=
-5-1-d.kandybka@gmail.com?part=3D1
+Open points
+===========
+
+1. No KUnit tests yet for net/handshake/keyupdate.c (message parsing,
+   HKDF test vectors). They will come with the first non-RFC version.
+2. Only the first message of a received handshake record is checked.
+   A KeyUpdate that follows another handshake message in the same
+   record is not detected. The next record from the peer then fails
+   to decrypt, kTLS sets a socket error (EBADMSG), and the consumer
+   ends the connection. NVMe/TCP then reconnects with a new
+   handshake, as it does today for any KeyUpdate. With this series,
+   kTLS sends a KeyUpdate in a record of its own. The only other
+   message a peer normally sends after the handshake is a
+   NewSessionTicket, right after the handshake, long before a
+   KeyUpdate is due. Mainline kTLS has the same limit in
+   tls_check_pending_rekey(). Walking the message headers to the last
+   message would remove it. I left this out of the RFC.
+3. keyupdate_records and keyupdate_request are module parameters of
+   net/handshake. keyupdate_request is for tests only.
+
+[1] https://lore.kernel.org/r/20261206233942.344522-1-christoph.boehmwalder@linbit.com
+[2] https://lore.kernel.org/r/20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com
+[3] https://lore.kernel.org/r/20260917224355.2288021-1-rjethwani@purestorage.com
+[4] https://lore.kernel.org/r/20261112-tls-session-tags-v2-0-a587a50de7fc@kernel.org
+[5] https://lore.kernel.org/r/aw6-EhjhIh5TuHIt@krikkit
+
+Signed-off-by: Martin Belanger <martin.belanger@dell.com>
+---
+Martin Belanger (4):
+      tls: move the key install out of do_tls_setsockopt_conf()
+      tls: let an in-kernel handler process post-handshake messages
+      handshake: pass the traffic secrets in the DONE command
+      handshake: perform TLS 1.3 KeyUpdate
+
+ Documentation/netlink/specs/handshake.yaml |  13 ++
+ include/net/tls.h                          |  89 ++++++++++
+ include/uapi/linux/handshake.h             |   2 +
+ net/Kconfig                                |   2 +
+ net/handshake/Makefile                     |   2 +-
+ net/handshake/genl.c                       |   6 +-
+ net/handshake/handshake.h                  |   2 +
+ net/handshake/keyupdate.c                  | 263 +++++++++++++++++++++++++++++
+ net/handshake/tlshd.c                      |  29 +++-
+ net/tls/tls.h                              |   3 +
+ net/tls/tls_main.c                         | 134 +++++++++------
+ net/tls/tls_sw.c                           | 217 +++++++++++++++++++++++-
+ 12 files changed, 706 insertions(+), 56 deletions(-)
+---
+base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
+change-id: 20261210-keyupdate-handshake-rfc-d24b5f22d955
+
+Best regards,
+--  
+Martin Belanger <martin.nvme.dev@gmail.com>
+
+
 
