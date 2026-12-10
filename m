@@ -2,58 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B94C606A32D
-	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 16:22:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA24606A32D
+	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 16:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jEr8Qlu0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC6JI4fF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bAUimZAL;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Ch+y5yzm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=lggYh9Zss+oaYvHFpGexEHI/AEBYnJ2h2DbJVxJpkb0=; b=jEr8Qlu0fHe9bh55ro4J+Zswj4
-	qyS3B+VJtO1hP77y9Zh2s8HKaXxVQS4oGbVL1wMGtqf4OImf52RruiMKuOilyJ4zFMhmv0FV38Qsk
-	6MPsKxRNX07gDmIDRtSRa9xxeu7cj4QgefbpbVJQz7bIxnPPTdFGHvPHbosEg+5fo2Dy5z82im2LN
-	P6MCLK3dNZbWE+V9nLxloyuLhuUj9DAL4FhPHgSdis/L3l4B8hf/0VG+Vax970h0SN8Eg1O+2MF47
-	obzoHyj+yqvR8CUDbBK8LWyQ++75Shgg2pI8BzUQLFnN0VwcEvSlxhkIb40X7sTXMgCBIqglxQdwT
-	HPGASDgg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=UcF7s95DjJ4f+5jwe8XxwDfgT+m+Id3Ibo+zxemqYGc=; b=bAUimZALHP6XVS
+	AsHb5K8d8kMPIchcVrPUep1HTz2c0qDn+CV+ttMTMCj+TDKM3FRQ397kIuSaUagg3pvuCpdFO+ah8
+	nLibrRBwEW64SptnJHt/sbtZ4i9phKQ0fe3CW90QB12OGeE0JNchHDWS6ht5lijzOtP20n05VQpnA
+	6C1bZzSiFOYyoWjFiuSPTHZY58NxF4QLtKTZMAo7p4NGimoVraAIO1N3vE+FLkYwyBtkC8n/QY09M
+	muO4NzNV8X4gDALBFsHEjpt2NRXK0gM183JvxonQem/SkrRQRbduxzlyUF/nDFwi6cZyJ9uFhRyyC
+	7MQsKkuA0ZJUdYJel0HA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbguB-0000000Fw5L-1JaV;
-	Thu, 10 Dec 2026 16:22:03 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbguG-0000000Fw7Y-1SfL;
+	Thu, 10 Dec 2026 16:22:08 +0000
+Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbguA-0000000Fw5E-2Pdb
+	id 1xbguB-0000000Fw5C-0Xvb
 	for linux-nvme@lists.infradead.org;
-	Thu, 10 Dec 2026 16:22:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3DF0142A35;
-	Thu, 10 Dec 2026 16:22:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E331F00A04;
-	Thu, 10 Dec 2026 16:22:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919722;
-	bh=lggYh9Zss+oaYvHFpGexEHI/AEBYnJ2h2DbJVxJpkb0=;
-	h=Date:From:To:Cc:Subject;
-	b=jC6JI4fFpmmSvaxjdhXtVXBRPJmwpataZ4qgZvB38HEU6bX2hzk0aF9Fh9iaqfEeF
-	 PNKV4O7vXi1eS2NfqVtOCg0jGhN/WxZuQslUpgAMDRGAuziV9Jz/wPgkebUVId0hMb
-	 t5iAkbSE5qU7YNVPWrfEwe4jTGVIdL41nU554v9t1gP0cG7wlwyK4f/Af6Jh/4R8c5
-	 hvi7bO1uUpsb+jEmZjsI4d5iq7C/RwmSiyRdy+uKXh0itmQ8W6hoW4kDMlUNjRS45w
-	 vepDfR/PvOU5btlpAqWFt4EOH+lmYew2BXkSY5uMjjgkabnz8x9k54DfJUvCxkzqbD
-	 ZBdnjQTUiBPNA==
-Date: Thu, 10 Dec 2026 09:22:00 -0700
-From: Keith Busch <kbusch@kernel.org>
-To: axboe@kernel.dk
-Cc: hch@lst.de, linux-nvme@lists.infradead.org
-Subject: [GIT PULL] nvme updates for Linux 7.5
-Message-ID: <axrRqCAHpkBeLV6g@kbusch-mbp>
+	Thu, 10 Dec 2026 16:22:06 +0000
+Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so62223c88.1
+        for <linux-nvme@lists.infradead.org>; Thu, 10 Dec 2026 08:22:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796919721; x=1797524521; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UcF7s95DjJ4f+5jwe8XxwDfgT+m+Id3Ibo+zxemqYGc=;
+        b=Ch+y5yzmDr+u69suvQzOYZvlMK2ugdoJbEGECUUQOPs42OjWnap+uTTEXrF1hXxPxO
+         RVyoTlBaql1HMLF7yxpm2XHFEgZHm97Am1/mSF8rTUMztuIy+F2llJdLQM98s4v+ZpTT
+         m6gp080xcQ51X2TqakqTQqRtNEpl/TveZJ41q2oQv9OboUrsTxUXO371JQeBu+AF7XYf
+         jqlQUX9yRkCIWK2xfcEmQAv97LYxUH8IhtS0KR2MOKvxDgET/5x7YyIJu9oNQoyHB/MB
+         d3476kFQccj26G7dts21LVc2T9Z0suF9e3OXTVEMgZT/fo/0d5/o9Te0xnF6qysgxy7l
+         L93g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919721; x=1797524521;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UcF7s95DjJ4f+5jwe8XxwDfgT+m+Id3Ibo+zxemqYGc=;
+        b=dVO7/KxIlD/NmmzjWB2AmMqEiet1Uwrq4Rv1faRDON5NquucXsyTxXoPjz90BNsS22
+         Z64a6HHCnErsBi5ddIVnZTlyKtxKaowfA1BY/3Hhrj6xJaio/U+3GTspAybTNyU/JB3h
+         qJKfElW3Z0PeCr86mWFHCyJBQh+7UCHI/LPfFdkc4jD63Udsq45JNuH8595+QtRA/vJn
+         E/NyLhLWQW2OOI30u1G4IKIOJumytv+kpS3vn0EuMgFzNuUrhMe97Z4+Das7sCh9kTpm
+         /Em6YKUN/hF2DHNHfUtmmZYtSfjVg9LpJwVNGrmSzdbSwIEcEMhho7tb2j0zP5ylUMaU
+         vnEg==
+X-Gm-Message-State: APuU4Z+vEu4f2eAw/YXgOiS2dFDh97WVgK3rfsyPKnhPIWzOlL63al32
+	aWfvxq+o966uLsQJuyV0yBs3BOIPjccXOgCMKoQdwt7DhxH7jaZA4zLCuju2LpXlSKc6znzP8jy
+	VRRhO4lo=
+X-Gm-Gg: AZFdTZewm2dJBQ5UYEGNTqC2+ZWYNvXDCO97x4G/oAujiXgyvG19b7NXnHgbzGNMcLe
+	m0P6+iFX+09u/uNBZ4AfHQJn5HmK3lDNK+vdklLy0RoBKVOtKlE7ehfp/47RfAWgjCIZEP432GA
+	84TjHm/9K+tO/ERwAa43vHm9nbvzAl/bfmVSlvKCfWaFbsa/CEUXERJb/AJtnGO77TO2WotStnm
+	fjF6BEjeUIWsojyqKIq8dn0SGQpmOFXHAz2NZwsn5zx2AieKB2hMROHF9vkL+CiBRl+uZTPCVCz
+	t2wkj7TPuCEnf7vv5FI56BXcIDXnlX9dIQSHenAgk3F2DtYdT+J9y9A4OwHIRG7Gk9O7Mye4mRA
+	vL4X/E+8qIcCwXpP+xkKvgOtQU2by+zh0VVOCkbQWDIRpAS7O2tuVUBSG0EzsTRTAR2V7cXkdQz
+	JSVT4aMf0otfBjBZeWu/Mb8ao/QZmgt18JB/rwzluQmdGZ7m0weJi4PrqbYLuKUxjGl1+FrSzwI
+	YF00M2xdfYGbSTqC5975LYkxfm/bozB/huEdu9tx+q0w5kyxDkc88TmWnAIzlElz5r37tc4bGfM
+	xeMbFaJWsE//aYY11oTUPy684Iv91sluj4YnuWwFYxFQhU3YZ1T8Ou1DMYSyTwXk42v1y5yXzJQ
+	A2G0KVpukVXzmWmfkHM071IW8MANK7SioXWjBvmBnwtEPVuoJ
+X-Received: by 2002:a05:701a:cc84:20b0:1b0:c224:5bdc with SMTP id a92af1059eb24-1b614daed1bmr78835c88.14.1796919720654;
+        Thu, 10 Dec 2026 08:22:00 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe4b3f9csm19105508c88.0.2026.12.10.08.21.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 08:22:00 -0800 (PST)
+Message-ID: <ce839bd5-8878-4659-b1cf-c82075fd795b@kernel.dk>
+Date: Thu, 10 Dec 2026 09:21:59 -0700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] nvme fixes for Linux 7.4
+To: Keith Busch <kbusch@kernel.org>
+Cc: linux-nvme@lists.infradead.org, hch@lst.de
+References: <axrQajSMMNCcTFl1@kbusch-mbp>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <axrQajSMMNCcTFl1@kbusch-mbp>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_082203_175615_8032CC4D 
+X-CRM114-Status: UNSURE (   9.07  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,139 +104,36 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following changes since commit aa7014f8d7565cfea117eac36a5de0a05eba65a4:
+On 12/10/26 9:16 AM, Keith Busch wrote:
+> The following changes since commit 9125f5e11f5f22500bda18311a09df4a6b13665d:
+> 
+>   Merge tag 'nvme-7.4-2026-12-03' of git://git.infradead.org/nvme into block-7.4 (2026-12-03 17:11:19 -0700)
+> 
+> are available in the Git repository at:
+> 
+>   git://git.infradead.org/nvme.git tags/nvme-7.4-2026-12-10
+> 
+> for you to fetch changes up to 8a2245e89bc0a3178e90e7aee8b7b2816bf042b1:
+> 
+>   MAINTAINERS: remove bounced email from nvme-fc (2026-12-09 11:26:31 -0800)
+> 
+> ----------------------------------------------------------------
+> nvme fixes for Linux 7.4
+> 
+>  - Remove inaccessible entry from nvme MAINTAINERS
+>  - Quirk to address a data corruption
 
-  cdrom: fix brackets (2026-11-09 14:41:45 -0700)
+Pulled, thanks.
 
-are available in the Git repository at:
-
-  git://git.infradead.org/nvme.git tags/nvme-7.5-2026-12-10
-
-for you to fetch changes up to 23d20e47c809c0cdacee1f7950edb6f2cbc1591b:
-
-  nvme: round physical block size down to a power of two (2026-12-10 07:31:22 -0800)
-
-----------------------------------------------------------------
-nvme udpates for Linux 7.5
-
- - nvme-tcp per-queue sysfs directories, with a configurable io_cpu and
-   the queue's socket addresses
- - hwmon alarm notifications on SMART / Health Status events
- - Report target backend transport errors as path errors
- - Advertise the nvmet-tcp transfer size limit through MDTS
- - Limit the nvme-tcp direct send path to poll queues
- - DH-HMAC-CHAP negotiation and key handling hardening in the target
- - Use-after-free and lifetime fixes across the target core, fc, zns,
-   passthru and pci-epf code
- - Fabrics fixes for network namespace address resolution, host reuse,
-   queue count parsing and rdma I/O queue teardown
- - Fix physical block sizes that aren't a power of two, compat submit
-   I/O padding, and dma-buf I/O error codes
- - New quirk for SSSTC CL1 SSDs
- - Document the multipath sysfs attributes
- - Misc cleanups
-
-----------------------------------------------------------------
-Andrew Stellman (1):
-      nvme-fabrics: limit nr_write_queues and nr_poll_queues when parsing
-
-Anuj Gupta (1):
-      nvme: return -EOPNOTSUPP for unsupported dma-buf I/O
-
-Chengyuan He (1):
-      nvme-pci: add NO_NS_DESC_LIST quirk for SSSTC CL1 SSDs
-
-Frank Li (1):
-      nvmet: replace chan->device->dev with dmaengine_get_provider_device()
-
-Gleb Chesnokov (1):
-      nvmet: report backend transport errors as path errors
-
-Guixin Liu (8):
-      nvme: define an event bit enum for nvme_ctrl::events
-      nvme: define the SMART / Health Status async event subtypes
-      nvme-hwmon: notify hwmon alarms on the SMART / Health Status AEN
-      nvme: document the per-subsystem iopolicy sysfs attributes
-      nvmet: complete the passthru request after applying command effects
-      nvmet-auth: reject negotiation when the configured DH group is not offered
-      nvmet-auth: require a DH value when a DH group was negotiated
-      nvme: document the per-path multipath sysfs attributes
-
-Hannes Reinecke (1):
-      nvme-tcp: use correct network namespace to resolve addresses
-
-Kenta Akagi (2):
-      nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA
-      nvmet-tcp: advertise a 4 MiB MDTS limit
-
-Lee Jones (8):
-      nvmet-pci-epf: Handle ring wrap-around in CQ full check
-      nvmet-fc: Preserve SG count and handle DMA map failure in alloc_tgt_pgs
-      nvmet-fc: Fix use-after-free in nvmet_fc_delete_ctrl()
-      nvmet: Free namespace via kfree_rcu_mightsleep()
-      nvmet-zns: Release bio before completing zone append request
-      nvme-pci: Free quirk list after unregistering PCI driver
-      nvmet-pci-epf: Fix deadlock and use-after-free on failed read commands
-      nvme-tcp: Use RCU-safe netdevice lookup in nvme_tcp_alloc_ctrl()
-
-Li Youhong (1):
-      nvme: round physical block size down to a power of two
-
-Martin George (1):
-      nvme-fabrics: avoid reviving a nvme_host on reuse
-
-Nilay Shroff (1):
-      nvme-tcp: expose per-queue socket addresses via sysfs
-
-Pengpeng Hou (1):
-      nvme: handle the compat submit-I/O command without copying tail padding
-
-Saravanan D (2):
-      nvme: add per-queue sysfs directories
-      nvme-tcp: allow setting per-queue io_cpu through sysfs
-
-Seiji Nishikawa (1):
-      nvme-tcp: limit the direct send path to poll queues
-
-Shu Takahashi (Velcore Consulting Inc.) (1):
-      nvmet: bound the admin queue size of a Connect
-
-Stephane Thiell (1):
-      nvme-rdma: don't free I/O queues before cancelling requests
-
-Yao Sang (1):
-      nvmet-auth: lock DH-HMAC-CHAP key clearing
-
- Documentation/ABI/stable/sysfs-nvme          |  56 ++++++
- Documentation/admin-guide/nvme-multipath.rst |  50 ++++-
- drivers/nvme/host/core.c                     |  62 +++++-
- drivers/nvme/host/fabrics.c                  |  15 +-
- drivers/nvme/host/hwmon.c                    |  37 ++++
- drivers/nvme/host/ioctl.c                    |   8 +-
- drivers/nvme/host/nvme.h                     |  48 +++++
- drivers/nvme/host/pci.c                      |   4 +-
- drivers/nvme/host/rdma.c                     |  16 +-
- drivers/nvme/host/sysfs.c                    |  90 +++++++++
- drivers/nvme/host/tcp.c                      | 270 ++++++++++++++++++++++++---
- drivers/nvme/target/auth.c                   |  43 ++---
- drivers/nvme/target/core.c                   |   2 +-
- drivers/nvme/target/fabrics-cmd-auth.c       |  32 +---
- drivers/nvme/target/fabrics-cmd.c            |   9 +
- drivers/nvme/target/fc.c                     |  35 ++--
- drivers/nvme/target/io-cmd-bdev.c            |   4 +
- drivers/nvme/target/passthru.c               |  10 +-
- drivers/nvme/target/pci-epf.c                |  19 +-
- drivers/nvme/target/tcp.c                    |  19 +-
- drivers/nvme/target/zns.c                    |   5 +-
- include/linux/nvme.h                         |   6 +
- 22 files changed, 696 insertions(+), 144 deletions(-)
+-- 
+Jens Axboe
 
 
