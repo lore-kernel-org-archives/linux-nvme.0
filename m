@@ -2,60 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4899606A31D
-	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 07:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA70A606A31A
+	for <linux-nvme@archiver.kernel.org>; Thu, 10 Dec 2026 07:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kgnfQ9wJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2cmUB9t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mckj5HVc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUo5G3kq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JDmcx7xmTmYBiVJP6A0uNLZYOphok9v3gck0SBr3tXw=; b=kgnfQ9wJSILUV4
-	1Bv36WIUnyJBxMzv5tQqbl6ZjDMa4Jln2LSn+L4ey1oBV1MAkfmAGGzL7549lWDwngsVgVnyNqgZM
-	X0otlwwhu+oPzSetAD4sj1AsFhGAGJo/6QpdFXAK5ANQH3b3cLRbzVTRwSwoVagtLpJeS9KaChq65
-	W0twpqq5KBmF9BBimOEAgD804SkzPK9QJzPIdN948bH5Gdz98iK6sPHRbbXsh2u/srTpnJ7vucbyV
-	Q+VacDFHt2IZH4zdN13sFUCOoqS2qwFtVwE4Ygh1wkAWr3kbENhlqshAiEU1ERknRzPgY0URkg+7o
-	7M2v1TrxYvBrTfIlN4KQ==;
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=67kd0cGBk/ZtjZvQiB1O1k4/TkXopi4owIvL7VR2/bM=; b=Mckj5HVc23ebYbFrkEJtiZ4olR
+	Y3DQh2n3AxviwL7u+gjn8ZfNPJLJedNFaPFJa/KCUE8bBo9+2jeqYhgtLs8U8G6POOX3sYWS+jl6F
+	6NL1pB7TJLIH+HuwwGYV/S/mMRejYRi6+tzkcPc5NsQ+Yy7dDPI9NQ+cYir5WPzZ0htx4RMWWAGZn
+	85jvyAQ9W5AZsIWkxMs/nCcRfRfRp1JA5Oy3H9lrlAkIFmZGES41ru20BBxVI2saXDVLmp1RWPxK6
+	uu035QQthdUD4b270aKIU3rz4WUJFjvrSk/nGfREtbbzkO4S8veblvkKLaVPR7kmdC+EFdW4zVcI4
+	gMltSpXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbYVT-0000000E2DA-1NVy;
-	Thu, 10 Dec 2026 07:23:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbYgh-0000000E3ER-0kvn;
+	Thu, 10 Dec 2026 07:35:35 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbYVR-0000000E2Cv-3zSg
+	id 1xbYge-0000000E3EF-1r8X
 	for linux-nvme@lists.infradead.org;
-	Thu, 10 Dec 2026 07:23:57 +0000
+	Thu, 10 Dec 2026 07:35:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6D804437AF;
-	Thu, 10 Dec 2026 07:23:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F6771F0092B;
-	Thu, 10 Dec 2026 07:23:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6345A6025F;
+	Thu, 10 Dec 2026 07:35:31 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796888131;
+	b=eMwuDrpmaIi+3ucEtf/qCYC3zUtZ4oXK2cjpTZ+AiA+Y7zLVyikbxP8QObGdOykVQ4KS
+	 rx4nVLI6qacv0MIN2KTvle2w/Lgh6i072Q/4uLw5tTfUjk2aAbU9tFJrdaoPn7xi4LNve
+	 ZSFCy88r6uzt46tOziTzh54P3BoWwEhG1FKTniQ/hHzWxkT05d3xN0rgxyHo9/nAs+nwt
+	 y/kAZSeqQd+II/nWkSfHS/BKz498yKepf5WUNtALh1ElBbpaWVIduNBlNWcg2U1SGJFh+
+	 sNLzYnZpDQkkoKHHRwkMlTq3xjg0xPo/f092NxTkm2TWEsTnz1fAPho0au8O1RHxifw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796888131;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=67kd0cGBk/ZtjZvQiB1O1k4/TkXopi4owIvL7VR2/bM=;
+	b=Lnf8BtZPsXQp43u+q8bhdyyXDVWWze8kfyERixcwchFxXoA6zoOQqRX1p83psWE2HJiq
+	 oxZ/LFKTzH9klJE+ntT7kJqhazmn/ggyzfag61z8i8Zro4/+XvdlxtcNdmjOi+232dKic
+	 PIrh+wRSrRvEnYhLYaU9BIwkrqal8hXXi4skBRD3Gro9wWEGTVes/V+fgpGwAl7rxEJ+8
+	 +InFTSR8T22Wk3W86H8KBKj3yxITHzDt3kWKl531Rf74PWZF5rHVa+p08zjhQhUAoJ5bE
+	 hbtGQBfBmYpZTsHuuSUp8plzNkFMEquQbJ03/HMILUkTtvC7nM/WZGDx3cpamcr1BTg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0EC9B1F00936;
+	Thu, 10 Dec 2026 07:35:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796887437;
-	bh=JDmcx7xmTmYBiVJP6A0uNLZYOphok9v3gck0SBr3tXw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b2cmUB9tJi33QHQalGQn2dS4BQNu7abTQVoN6GWymm0O+fkSkcjGo7sxJJlfwSYYq
-	 ASWiOxFcdNIRrhvcffSK3gMNrtfnY3Lg1PAXxTAxRSy9s5My3qCn6QHfqDEVZtVYjZ
-	 adUa1eYTftPPKpj9dD9Nhk1MdV791lvvAy/dGl4fKt/O6jv+E36OoxnwT6RWlSKaCd
-	 r+KiZ+lGnF9Iv8ufoSXeZMWIkqF4PhU0AW36HY3GWsT2iIiduZHkQ81re78cT3pG8d
-	 bVMnw1jhS0aMxQF4SiAf07ZvTm2EvTYdVoAQTrzUQ/A9XvhQR6yy5KbMYRyKb4h9xC
-	 b3VeWZM6dQfYw==
-Message-ID: <sashiko-outbox-260398@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvmet: fix passthru reference lifecycle and locking
+	s=k20260515; t=1796888131;
+	bh=67kd0cGBk/ZtjZvQiB1O1k4/TkXopi4owIvL7VR2/bM=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=UUo5G3kq/AaLlnZdfvdXIk5PdFx+qRwRsiycK+mvzoAuneZtXixRuIb+Kd+fjqt1a
+	 Wa96xWQYE/POxM0413rj0MFSCEuFYOzwuI6QWyvIcyieDUr6C8EjDxjGhOgq3E0gMP
+	 VwRrNYQ3bCnqUW+3th8nPgZGXt7ummtblnQ/3gEBZjYEpEq2FKvHZg9KENBwGYE8kT
+	 ++8xe96ZXxSkYdcfjTDTRaXkGxMZQv+dhtlI1hKUwZGY7dCGnpMR63dTVYfXwqo8bm
+	 JHhuPsKM1TGhbqMdYioZUHbjq8qIBK3QivUZF89Pn0zuk9zORXuF26HdLLTyfFb1I6
+	 F4gt46/Kc7tMw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 65BBB51E5C;
+	Thu, 10 Dec 2026 07:35:29 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>, 
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] nvmet: fix passthru reference lifecycle and locking
  races
-To: "Bin Luo" <luob87709@gmail.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261210070441.514-1-luob87709@gmail.com>
-References: <20261210070441.514-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 15:35:25 +0800
+Message-ID: <20261210073525.486-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:23:56 +0000
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796888125; l=15720;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=GMdwWEYiv7IgPPr5gYeV+63Sog9qAkpQl3pfhYkCbL4=;
+ b=cxxnpvdMYmjv8ysbCU5D8kRJ4CQqpG9xrPNl21R6+IVWICjcedhyiGLaKIE33aYRfRoxlDUjq
+ LwYAYSGfvd2D/uQwmUiBBpl34iBjbs58TEg3t8Mr+1/bynUpegKdo8u
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,141 +106,454 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: luob87709@gmail.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] nvmet: NULL deref or UAF in nvmet_passthru_ref_held() on
-  req init failure
-- [Low] nvmet: nvmet_passthru_ctrl_enable() clobbers subsys->ver on
-  error
---
+From: Bin Luo <luob87709@gmail.com>
 
-commit 673ba8c16ddca782e5dd3b8c5bdfab50a761d308
-Author: Bin Luo <luob87709@gmail.com>
+Commit 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
+introduced a percpu_ref and NVMET_PASSTHRU_ENABLED flag to drain in-flight
+passthru I/Os during disable, but left three lifecycle and locking races:
 
-nvmet: fix passthru reference lifecycle and locking races
+1. nvmet_get_passthru_ref() is deferred until req->execute runs in
+   nvmet_passthru_execute_cmd() or nvmet_passthru_set_host_behaviour(),
+   after nvmet_req_init() has already returned. If passthru is disabled
+   and re-enabled while a parsed request is still queued,
+   nvmet_passthru_ctrl_enable() calls percpu_ref_init(&passthru->ref)
+   before initializing passthru->ctrl, nvme_get_ctrl(), __module_get(),
+   or setting NVMET_PASSTHRU_ENABLED. A concurrent percpu_ref_tryget_live()
+   both violates the percpu_ref init/exit contract and can succeed while
+   passthru->ctrl is still NULL, leading to a NULL pointer dereference on
+   ctrl->admin_q.
 
-This commit moves passthru reference acquisition into command parsing inside
-nvmet_req_init(), reorders passthru enable initialization before setting
-NVMET_PASSTHRU_ENABLED, and adds nvmet_is_passthru_subsys_locked() checks
-under subsys->lock.
+2. nvmet_alloc_ctrl() calls nvmet_init_cap() before taking subsys->lock,
+   so nvmet_passthrough_override_cap() dereferences
+   ctrl->subsys->passthru->ctrl without holding subsys->lock or a passthru
+   reference, racing with __nvmet_passthru_ctrl_disable() clearing and
+   releasing passthru->ctrl.
 
-[ ... ]
+3. __nvmet_passthru_ctrl_disable() clears NVMET_PASSTHRU_ENABLED and
+   unlocks subsys->lock while waiting for in-flight requests to drain,
+   leaving passthru->ctrl non-NULL. Callers holding subsys->lock
+   (nvmet_ns_enable() and nvmet_subsys_attr_version_store_locked()) still
+   checked nvmet_is_passthru_subsys(), allowing regular namespaces to be
+   enabled concurrently with a draining passthru controller and allowing
+   attr_version updates to be clobbered when disable finishes.
 
-> diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-> index 2c2460ef5e2b7..f561558114f95 100644
-> --- a/drivers/nvme/target/nvmet.h
-> +++ b/drivers/nvme/target/nvmet.h
+Fix these by:
+- Publishing subsys->passthru with smp_store_release() and setting
+  NVMET_PASSTHRU_ENABLED with release ordering only after passthru->ref,
+  passthru->ctrl, and module/controller references are initialized.
+- Acquiring passthru->ref inside nvmet_req_init() (in
+  nvmet_setup_passthru_command() and nvmet_parse_passthru_admin_cmd())
+  under rcu_read_lock() after test_bit_acquire(NVMET_PASSTHRU_ENABLED),
+  mirroring nvmet_req_find_ns(), storing the pinned struct nvmet_passthru
+  pointer directly on struct nvmet_req (like req->ns and req->pc_ref),
+  and releasing it in nvmet_req_uninit() as well as __nvmet_req_complete().
+- Adding nvmet_is_passthru_subsys_locked() to check passthru->ctrl under
+  subsys->lock in nvmet_ns_enable(), nvmet_init_cap(), and
+  nvmet_subsys_attr_version_store_locked(), and moving nvmet_init_cap()
+  under subsys->lock in nvmet_alloc_ctrl().
 
-[ ... ]
+Fixes: 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v2:
+- Store a direct struct nvmet_passthru *passthru pointer on struct nvmet_req
+  (replacing req->p.ref_held) so __nvmet_req_complete() and nvmet_req_uninit()
+  never chase req->sq->ctrl when nvmet_req_init() fails percpu_ref_tryget_live(&sq->ref).
+- Keep percpu_ref_init() before updating subsys->ver in
+  nvmet_passthru_ctrl_enable() so an allocation failure does not clobber a
+  previously configured attr_version (still guarded from lockless readers by
+  NVMET_PASSTHRU_ENABLED being set last with release ordering).
+ drivers/nvme/target/configfs.c |  2 +-
+ drivers/nvme/target/core.c     | 12 ++++--
+ drivers/nvme/target/nvmet.h    | 59 +++++++++++++++++++++--------
+ drivers/nvme/target/passthru.c | 68 +++++++++++++++-------------------
+ 4 files changed, 82 insertions(+), 59 deletions(-)
 
->  static inline struct nvmet_passthru *nvmet_passthru_ref_held(
->  		struct nvmet_req *req)
->  {
-> -	if (req->p.ref_held)
-> +	if (req->p.ref_held) {
-> +		req->p.ref_held =3D false;
->  		return nvmet_req_subsys(req)->passthru;
-> +	}
-> =20
->  	return NULL;
->  }
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index 0e69aa2fd8c6..9c253a76ab22 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -1357,7 +1357,7 @@ nvmet_subsys_attr_version_store_locked(struct nvmet_subsys *subsys,
+ 	}
+ 
+ 	/* passthru subsystems use the underlying controller's version */
+-	if (nvmet_is_passthru_subsys(subsys))
++	if (nvmet_is_passthru_subsys_locked(subsys))
+ 		return -EINVAL;
+ 
+ 	ret = sscanf(page, "%d.%d.%d\n", &major, &minor, &tertiary);
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c11..9e3c22a51711 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -592,7 +592,7 @@ int nvmet_ns_enable(struct nvmet_ns *ns)
+ 	mutex_lock(&subsys->lock);
+ 	ret = 0;
+ 
+-	if (nvmet_is_passthru_subsys(subsys)) {
++	if (nvmet_is_passthru_subsys_locked(subsys)) {
+ 		pr_info("cannot enable both passthru and regular namespaces for a single subsystem");
+ 		goto out_unlock;
+ 	}
+@@ -1203,7 +1203,7 @@ bool nvmet_req_init(struct nvmet_req *req, struct nvmet_sq *sq,
+ 	req->error_loc = NVMET_NO_ERROR_LOC;
+ 	req->error_slba = 0;
+ 	req->pc_ref = NULL;
+-	req->p.ref_held = false;
++	req->passthru = NULL;
+ 
+ 	/* no support for fused commands yet */
+ 	if (unlikely(flags & (NVME_CMD_FUSE_FIRST | NVME_CMD_FUSE_SECOND))) {
+@@ -1257,11 +1257,15 @@ EXPORT_SYMBOL_GPL(nvmet_req_init);
+ 
+ void nvmet_req_uninit(struct nvmet_req *req)
+ {
++	struct nvmet_passthru *passthru = nvmet_passthru_ref_held(req);
++
+ 	percpu_ref_put(&req->sq->ref);
+ 	if (req->pc_ref)
+ 		nvmet_pr_put_ns_pc_ref(req->pc_ref);
+ 	if (req->ns)
+ 		nvmet_put_namespace(req->ns);
++	if (passthru)
++		nvmet_put_passthru_ref(passthru);
+ }
+ EXPORT_SYMBOL_GPL(nvmet_req_uninit);
+ 
+@@ -1487,7 +1491,7 @@ static void nvmet_init_cap(struct nvmet_ctrl *ctrl)
+ 	else
+ 		ctrl->cap |= ctrl->port->max_queue_size - 1;
+ 
+-	if (nvmet_is_passthru_subsys(ctrl->subsys))
++	if (nvmet_is_passthru_subsys_locked(ctrl->subsys))
+ 		nvmet_passthrough_override_cap(ctrl);
+ }
+ 
+@@ -1685,7 +1689,6 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
+ 	kref_init(&ctrl->ref);
+ 	ctrl->subsys = subsys;
+ 	ctrl->pi_support = ctrl->port->pi_enable && ctrl->subsys->pi_support;
+-	nvmet_init_cap(ctrl);
+ 	WRITE_ONCE(ctrl->aen_enabled, NVMET_AEN_CFG_OPTIONAL);
+ 
+ 	ctrl->changed_ns_list = kmalloc_objs(__le32,
+@@ -1709,6 +1712,7 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
+ 	down_read(&nvmet_config_sem);
+ 	mutex_lock(&subsys->lock);
+ 
++	nvmet_init_cap(ctrl);
+ 	ctrl->max_qid = subsys->max_qid;
+ 	ctrl->tbkas = subsys->tbkas;
+ 
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index e33884a81efc..f3ccc418b0c6 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -490,7 +490,6 @@ struct nvmet_req {
+ 			struct request		*rq;
+ 			struct work_struct      work;
+ 			bool			use_workqueue;
+-			bool			ref_held;
+ 		} p;
+ #ifdef CONFIG_BLK_DEV_ZONED
+ 		struct {
+@@ -518,6 +517,7 @@ struct nvmet_req {
+ 	u16			error_loc;
+ 	u64			error_slba;
+ 	struct nvmet_pr_per_ctrl_ref *pc_ref;
++	struct nvmet_passthru	*passthru;
+ };
+ 
+ #define NVMET_MAX_MPOOL_BVEC		16
+@@ -817,39 +817,61 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req);
+ u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req);
+ static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
+ {
+-	return subsys->passthru &&
+-		test_bit(NVMET_PASSTHRU_ENABLED, &subsys->passthru->flags);
++	struct nvmet_passthru *passthru = READ_ONCE(subsys->passthru);
++
++	return passthru &&
++		test_bit(NVMET_PASSTHRU_ENABLED, &passthru->flags);
++}
++
++static inline bool nvmet_is_passthru_subsys_locked(struct nvmet_subsys *subsys)
++{
++	lockdep_assert_held(&subsys->lock);
++
++	return subsys->passthru && subsys->passthru->ctrl;
+ }
+ 
+ static inline struct nvmet_passthru *nvmet_subsys_passthru(
+ 		struct nvmet_subsys *subsys)
+ {
++	struct nvmet_passthru *passthru;
++
+ 	lockdep_assert_held(&subsys->lock);
+ 
+-	if (!subsys->passthru) {
+-		subsys->passthru = kzalloc_obj(*subsys->passthru);
+-		if (!subsys->passthru)
++	passthru = subsys->passthru;
++	if (!passthru) {
++		passthru = kzalloc_obj(*passthru);
++		if (!passthru)
+ 			return NULL;
++		/* Publish initialized struct before lockless readers see it */
++		smp_store_release(&subsys->passthru, passthru);
+ 	}
+-	return subsys->passthru;
++	return passthru;
+ }
+ 
+ static inline struct nvmet_passthru *nvmet_passthru_ref_held(
+ 		struct nvmet_req *req)
+ {
+-	if (req->p.ref_held)
+-		return nvmet_req_subsys(req)->passthru;
++	struct nvmet_passthru *passthru = req->passthru;
+ 
+-	return NULL;
++	req->passthru = NULL;
++	return passthru;
+ }
+ 
+ static inline bool nvmet_get_passthru_ref(struct nvmet_req *req)
+ {
+-	if (!percpu_ref_tryget_live(&nvmet_req_subsys(req)->passthru->ref))
+-		return false;
+-
+-	req->p.ref_held = true;
+-	return true;
++	struct nvmet_passthru *passthru;
++	bool ret = false;
++
++	rcu_read_lock();
++	passthru = READ_ONCE(nvmet_req_subsys(req)->passthru);
++	if (passthru &&
++	    test_bit_acquire(NVMET_PASSTHRU_ENABLED, &passthru->flags) &&
++	    percpu_ref_tryget_live_rcu(&passthru->ref)) {
++		req->passthru = passthru;
++		ret = true;
++	}
++	rcu_read_unlock();
++	return ret;
+ }
+ 
+ static inline void nvmet_put_passthru_ref(struct nvmet_passthru *passthru)
+@@ -873,7 +895,12 @@ static inline u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req)
+ }
+ static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
+ {
+-	return NULL;
++	return false;
++}
++
++static inline bool nvmet_is_passthru_subsys_locked(struct nvmet_subsys *subsys)
++{
++	return false;
+ }
+ static inline struct nvmet_passthru *nvmet_subsys_passthru(
+ 		struct nvmet_subsys *subsys)
+diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+index 2d1aeb84637c..67bf7b6fce90 100644
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -22,6 +22,8 @@ static DEFINE_XARRAY(passthru_subsystems);
+ 
+ void nvmet_passthrough_override_cap(struct nvmet_ctrl *ctrl)
+ {
++	lockdep_assert_held(&ctrl->subsys->lock);
++
+ 	/*
+ 	 * Multiple command set support can only be declared if the underlying
+ 	 * controller actually supports it.
+@@ -310,9 +312,9 @@ out_bio_put:
+ 
+ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
+ {
+-	struct nvmet_passthru *passthru;
+-	struct nvme_ctrl *ctrl;
+-	struct request_queue *q;
++	struct nvmet_passthru *passthru = req->passthru;
++	struct nvme_ctrl *ctrl = passthru->ctrl;
++	struct request_queue *q = ctrl->admin_q;
+ 	struct nvme_ns *ns = NULL;
+ 	struct request *rq = NULL;
+ 	unsigned int timeout;
+@@ -320,15 +322,6 @@ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
+ 	u16 status;
+ 	int ret;
+ 
+-	if (!nvmet_get_passthru_ref(req)) {
+-		status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
+-		goto out;
+-	}
+-
+-	passthru = nvmet_req_subsys(req)->passthru;
+-	ctrl = passthru->ctrl;
+-	q = ctrl->admin_q;
+-
+ 	if (likely(req->sq->qid != 0)) {
+ 		u32 nsid = le32_to_cpu(req->cmd->common.nsid);
+ 
+@@ -401,17 +394,11 @@ out:
+  */
+ static void nvmet_passthru_set_host_behaviour(struct nvmet_req *req)
+ {
+-	struct nvme_ctrl *ctrl;
++	struct nvme_ctrl *ctrl = req->passthru->ctrl;
+ 	struct nvme_feat_host_behavior *host;
+ 	u16 status = NVME_SC_INTERNAL;
+ 	int ret;
+ 
+-	if (!nvmet_get_passthru_ref(req)) {
+-		status |= NVME_STATUS_DNR;
+-		goto out_complete_req;
+-	}
+-	ctrl = nvmet_req_subsys(req)->passthru->ctrl;
+-
+ 	host = kzalloc(sizeof(*host) * 2, GFP_KERNEL);
+ 	if (!host)
+ 		goto out_complete_req;
+@@ -436,9 +423,12 @@ out_complete_req:
+ 	nvmet_req_complete(req, status);
+ }
+ 
+-static u16 nvmet_setup_passthru_command(struct nvmet_req *req)
++static u16 nvmet_setup_passthru_command(struct nvmet_req *req, bool use_wq)
+ {
+-	req->p.use_workqueue = false;
++	if (!nvmet_get_passthru_ref(req))
++		return NVME_SC_INTERNAL | NVME_STATUS_DNR;
++
++	req->p.use_workqueue = use_wq;
+ 	req->execute = nvmet_passthru_execute_cmd;
+ 	return NVME_SC_SUCCESS;
+ }
+@@ -464,7 +454,7 @@ u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req)
+ 		return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
+ 	}
+ 
+-	return nvmet_setup_passthru_command(req);
++	return nvmet_setup_passthru_command(req, false);
+ }
+ 
+ /*
+@@ -492,7 +482,7 @@ static u16 nvmet_passthru_get_set_features(struct nvmet_req *req)
+ 	case NVME_FEAT_HOST_BEHAVIOR:
+ 	case NVME_FEAT_SANITIZE:
+ 	case NVME_FEAT_VENDOR_START ... NVME_FEAT_VENDOR_END:
+-		return nvmet_setup_passthru_command(req);
++		return nvmet_setup_passthru_command(req, false);
+ 
+ 	case NVME_FEAT_ASYNC_EVENT:
+ 		/* There is no support for forwarding ASYNC events */
+@@ -527,7 +517,7 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 	 * Passthru all vendor specific commands
+ 	 */
+ 	if (req->cmd->common.opcode >= nvme_admin_vendor_start)
+-		return nvmet_setup_passthru_command(req);
++		return nvmet_setup_passthru_command(req, false);
+ 
+ 	switch (req->cmd->common.opcode) {
+ 	case nvme_admin_async_event:
+@@ -550,6 +540,8 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 			req->execute = nvmet_execute_set_features;
+ 			return NVME_SC_SUCCESS;
+ 		case NVME_FEAT_HOST_BEHAVIOR:
++			if (!nvmet_get_passthru_ref(req))
++				return NVME_SC_INTERNAL | NVME_STATUS_DNR;
+ 			req->execute = nvmet_passthru_set_host_behaviour;
+ 			return NVME_SC_SUCCESS;
+ 		default:
+@@ -564,7 +556,7 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 			req->execute = nvmet_execute_get_features;
+ 			return NVME_SC_SUCCESS;
+ 		case NVME_FEAT_FDP:
+-			return nvmet_setup_passthru_command(req);
++			return nvmet_setup_passthru_command(req, false);
+ 		default:
+ 			return nvmet_passthru_get_set_features(req);
+ 		}
+@@ -573,30 +565,24 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 		case NVME_ID_CNS_CS_CTRL:
+ 			switch (req->cmd->identify.csi) {
+ 			case NVME_CSI_ZNS:
+-				req->execute = nvmet_passthru_execute_cmd;
+-				req->p.use_workqueue = true;
+-				return NVME_SC_SUCCESS;
++				return nvmet_setup_passthru_command(req, true);
+ 			}
+ 			return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
+ 		case NVME_ID_CNS_CTRL:
+ 		case NVME_ID_CNS_NS:
+ 		case NVME_ID_CNS_NS_DESC_LIST:
+-			req->execute = nvmet_passthru_execute_cmd;
+-			req->p.use_workqueue = true;
+-			return NVME_SC_SUCCESS;
++			return nvmet_setup_passthru_command(req, true);
+ 		case NVME_ID_CNS_CS_NS:
+ 			switch (req->cmd->identify.csi) {
+ 			case NVME_CSI_ZNS:
+-				req->execute = nvmet_passthru_execute_cmd;
+-				req->p.use_workqueue = true;
+-				return NVME_SC_SUCCESS;
++				return nvmet_setup_passthru_command(req, true);
+ 			}
+ 			return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
+ 		default:
+-			return nvmet_setup_passthru_command(req);
++			return nvmet_setup_passthru_command(req, false);
+ 		}
+ 	case nvme_admin_get_log_page:
+-		return nvmet_setup_passthru_command(req);
++		return nvmet_setup_passthru_command(req, false);
+ 	default:
+ 		/* Reject commands not in the allowlist above */
+ 		return nvmet_report_invalid_opcode(req);
+@@ -655,13 +641,13 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
+ 	if (old)
+ 		goto out_put_file;
+ 
++	init_completion(&passthru->disable_done);
+ 	ret = percpu_ref_init(&passthru->ref, nvmet_release_passthru_ctrl,
+-			0, GFP_KERNEL);
++			      0, GFP_KERNEL);
+ 	if (ret) {
+ 		xa_erase(&passthru_subsystems, ctrl->instance);
+ 		goto out_put_file;
+ 	}
+-	init_completion(&passthru->disable_done);
+ 	passthru->ctrl = ctrl;
+ 	subsys->ver = ctrl->vs;
+ 
+@@ -673,6 +659,12 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
+ 	}
+ 	nvme_get_ctrl(ctrl);
+ 	__module_get(passthru->ctrl->ops->module);
++
++	/*
++	 * Ensure passthru->ctrl and passthru->ref are initialized before
++	 * exposing NVMET_PASSTHRU_ENABLED to lockless RCU readers.
++	 */
++	smp_mb__before_atomic();
+ 	set_bit(NVMET_PASSTHRU_ENABLED, &passthru->flags);
+ 	ret = 0;
+ 
+-- 
+2.43.0
 
-[Severity: Critical]
-Can nvmet_passthru_ref_held() dereference a NULL or freed req->sq->ctrl when
-nvmet_req_init() fails to acquire sq->ref?
 
-Previously, nvmet_get_passthru_ref() ran inside req->execute() after
-nvmet_req_init() had already pinned sq->ctrl via sq->ref.  Now parsing
-acquires passthru->ref before percpu_ref_tryget_live(&sq->ref), and
-nvmet_rdma_free_queue() destroys the sq and cq before ib_drain_qp() drains
-incoming receives:
 
-CPU0                              CPU1
-nvmet_rdma_recv_done()            nvmet_rdma_free_queue()
-  nvmet_req_init()                  nvmet_sq_destroy()
-    nvmet_parse_io_cmd()              percpu_ref_kill_and_confirm()
-      nvmet_get_passthru_ref()
-        req->p.ref_held =3D true
-    percpu_ref_tryget_live(&sq->ref)
-      -> false, goto fail
-                                      wait_for_completion(&sq->free_done)
-                                      nvmet_ctrl_put(ctrl)
-                                      sq->ctrl =3D NULL
-                                    nvmet_cq_put(&queue->nvme_cq)
-                                      nvmet_ctrl_put() -> kfree(ctrl)
-    __nvmet_req_complete()
-      nvmet_passthru_ref_held()
-        req->sq->ctrl->subsys  <-- NULL deref or use-after-free
-
-When percpu_ref_tryget_live(&sq->ref) fails, CPU0 jumps to
-__nvmet_req_complete() without holding sq->ref, so
-nvmet_req_subsys(req)->passthru dereferences a NULL or freed req->sq->ctrl
-and leaks passthru->ref if it faults.  Storing a direct
-struct nvmet_passthru * pointer in req->p (like req->ns and req->pc_ref)
-would avoid chasing req->sq->ctrl during completion.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthr=
-u.c
-> index 0384a5254693f..55bd47be7b9d9 100644
-> --- a/drivers/nvme/target/passthru.c
-> +++ b/drivers/nvme/target/passthru.c
-
-[ ... ]
-
-> @@ -660,12 +646,6 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *=
-subsys)
->  	if (old)
->  		goto out_put_file;
-> =20
-> -	ret =3D percpu_ref_init(&passthru->ref, nvmet_release_passthru_ctrl,
-> -			0, GFP_KERNEL);
-> -	if (ret) {
-> -		xa_erase(&passthru_subsystems, ctrl->instance);
-> -		goto out_put_file;
-> -	}
->  	init_completion(&passthru->disable_done);
->  	passthru->ctrl =3D ctrl;
->  	subsys->ver =3D ctrl->vs;
-> @@ -678,6 +658,23 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *=
-subsys)
->  	}
->  	nvme_get_ctrl(ctrl);
->  	__module_get(passthru->ctrl->ops->module);
-> +
-> +	ret =3D percpu_ref_init(&passthru->ref, nvmet_release_passthru_ctrl,
-> +			      0, GFP_KERNEL);
-> +	if (ret) {
-> +		module_put(passthru->ctrl->ops->module);
-> +		nvme_put_ctrl(passthru->ctrl);
-> +		passthru->ctrl =3D NULL;
-> +		subsys->ver =3D NVMET_DEFAULT_VS;
-> +		xa_erase(&passthru_subsystems, ctrl->instance);
-> +		goto out_put_file;
-> +	}
-
-[Severity: Low]
-If percpu_ref_init() fails, does resetting subsys->ver to NVMET_DEFAULT_VS
-clobber a previously configured attr_version?
-
-Before this patch, percpu_ref_init() ran before subsys->ver was overwritten,
-so an allocation failure left any custom version intact.  If
-subsys->subsys_discovered is already set, userspace cannot restore
-attr_version via configfs afterwards.  Saving and restoring the prior
-subsys->ver, or calling percpu_ref_init() before updating subsys->ver, would
-avoid losing it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210070441.514-=
-1-luob87709@gmail.com?part=3D1
 
