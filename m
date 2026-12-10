@@ -2,60 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6314E606A31D
-	for <linux-nvme@archiver.kernel.org>; Sun, 13 Dec 2026 04:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6FA606A31D
+	for <linux-nvme@archiver.kernel.org>; Sun, 13 Dec 2026 05:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KhOoX2wL;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5Qjbz/R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BK27Oind;
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=cqZkJ5VV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=M1Zcm77tLvsCuEOLKBHz7RTINRgRiN2pyZ6hXgWqruE=; b=KhOoX2wLcEpo5P
-	5EIj6HJIoeFrwA1LW70GWbiG77dBVSbXCXQucvCUpG2NVQsWHRXPoRTz+3huu5vozXq2Lhp+yrx15
-	VQkRJz8n4WOrJlMwuZPHGIFsJuZd1yweXbKLzsblMxb3VTINuvjeM4Kq2rLts4oTZoqAqut+iCsKm
-	cvXOeKtFkxNmzk4oyL12O8hTtPq3vpiYsZGubZGbbTeX3oisFhDDhFOyKDM6KqNdCVINq86aAm6dH
-	pvZYNygXpVALqLugrxh0FlY4UiBw1na6VFOQpHYAtttAA5FwrphY2glK0dLl84Co7vE1SQhgMCtMW
-	yiKwjGLRlbW8HT+CpoVQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Subject:Cc:To:
+	From:Mime-Version:Date:References:In-Reply-To:Message-ID:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=m7PMuLLbPGjTuaSkMn0kHcrpon5cOnr7k3YKExnwCaM=; b=BK27OindhKPsd9R0Bn1TvkNyz9
+	gKjsw26/fsETb4tN7rXwh2JhdcXWrLtReUU5lMbEfVWIPW97DInWsB6T/QTN9mRL7W5IwlEy+y56s
+	Odw9GP9qNkcQG9DQIiUUvwNPdSuHarmV6GwjzgYYRzVtUQxhGHR/Bmj4JAoRlLsq91A7L4j4S0UDq
+	elIeM6mDt1Rp3xuKYQvCac/FlKwc6C+cvaA3lFRQ6vtLnH6/e640kZB3mpQ+S4/pNyOKe5n0s5T50
+	g/lQX5s8Tz+56/2THpwQBNO9E/+WK8h08oREJqGpujxBwmk7rmj47SaWRrLDR2slO47Ngda6Nqga/
+	Sd+xg8Lw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcamy-00000003wIr-3C6N;
-	Sun, 13 Dec 2026 04:02:20 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xccGc-00000003z6B-49No;
+	Sun, 13 Dec 2026 05:37:03 +0000
+Received: from mxhk.zte.com.cn ([160.30.148.34])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcamx-00000003wIl-29xE
+	id 1xbctZ-0000000Ev0k-0c8M
 	for linux-nvme@lists.infradead.org;
-	Sun, 13 Dec 2026 04:02:19 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E46C4413AA;
-	Sun, 13 Dec 2026 04:02:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B550F1F01562;
-	Sun, 13 Dec 2026 04:02:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797134538;
-	bh=M1Zcm77tLvsCuEOLKBHz7RTINRgRiN2pyZ6hXgWqruE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N5Qjbz/RjlQuiAyTtV5lpPnBZwHel9VIkzHLCZKswP3eFVrPr59WsGPQ2jr1FW1Qz
-	 Qvy6kWNliXyCgww72dsRQZ57tpNMqrOD+rKTx6QO3QvcXdqZcodIL3+cmuD8dbEh0B
-	 GYpuelbcBmy4dz+9RxGkTp8CrNInXsQnHNQ6wRDgBqvL6QsVzuEZhxfiSG10BE7Dwx
-	 6PGT4E2A1xaZrLfQKmxrBXttjnpoBH932ngY2s+iBcvvWbqTWBZbNsXSKW/UjGpsvu
-	 K0GKWEoNP1Q8E0B+e7WFSKysbEHA5bgikVUBFP81qOBN/ZWNoB4+5gaINmwkyo9iGl
-	 LqWtrhVAcH+Jg==
-Message-ID: <sashiko-outbox-266259@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] block: don't hold the RCU read lock across ->poll in
- iocb_bio_iopoll()
-To: "Yehyeong Lee" <yhlee@isslab.korea.ac.kr>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261213034847.723872-1-yhlee@isslab.korea.ac.kr>
-References: <20261213034847.723872-1-yhlee@isslab.korea.ac.kr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Thu, 10 Dec 2026 12:05:10 +0000
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jlWbv2PCfz5B0sp;
+	Thu, 10 Dec 2026 20:04:59 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796904299;
+	bh=TVsV0SIC6+yPUcYj5yjIn7i2evQCOGVI1U2WDdf8YGI=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=cqZkJ5VVixXKAOkDIC5aXtXQp1S9+hyZ7HZWGAHdVJtCfy4KWnMgskoNDyTTpVq8W
+	 ZCYPyzEWbXLWyYUJki6+A8jw9oMjJqcgS+Kb57EkxpNz1C0OwLkaMK1qeK3hmRJtwD
+	 pj3nSOfuuyW9eQsIJGMiPMjDuyLMcUOjhwN0rXVjdEL6MkMDr8ehNnQodOA5SH0o4a
+	 aO35ZrrLcrHtuNKTNrGeDhWUR6EAoVxUV6yypUIcx28gntsFVrXpbotiH1ufYaN1CQ
+	 YnTVsZUbDRotnMx0YnowWZ/nc277YYRLUy/vGPZjb9IfJm60WYfDPwwhgYZaIP0kWn
+	 yoVvn5V6VLbnA==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl2.zte.com.cn with SMTP id 6BAC4pIH084479;
+	Thu, 10 Dec 2026 20:04:51 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 10 Dec 2026 20:04:53 +0800 (CST)
+X-Zmail-TransId: 2af96b1a9565897-3e679
+X-Mailer: Zmail v1.0
+Message-ID: <20261210200453902y8qtWwzwhuGZMgJhLgjdl@zte.com.cn>
+In-Reply-To: <2026121020045001645aP2E9TMDXIRBK7EzwvE@zte.com.cn>
+References: 2026121020045001645aP2E9TMDXIRBK7EzwvE@zte.com.cn
+Date: Thu, 10 Dec 2026 20:04:53 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 04:02:18 +0000
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYyIDIvMl0gbnZtZXQ6IGJvdW5kIHRoZSByZXNlcnZhdGlvbiByZXBvcnQgdG8gdGhlIGhvc3QgdHJhbnNmZXIgbGVuZ3Ro?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL: mse-fl2.zte.com.cn 6BAC4pIH084479
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Thu, 10 Dec 2026 20:04:59 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B1A956B.000/4jlWbv2PCfz5B0sp
+X-Bad-Reply: References and In-Reply-To but no 'Re:' in Subject.
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_040509_522834_77663810 
+X-CRM114-Status: GOOD (  10.83  )
+X-Spam-Score: -2.1 (--)
+X-Mailman-Approved-At: Sat, 12 Dec 2026 21:37:00 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,127 +89,80 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] block: bio_poll() fallback TOCTOU can enter blk_mq_poll()
-  under RCU
-- [Low] block: blk_flush_plug() called under rcu_read_lock() in
-  iocb_bio_iopoll()
---
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit a00ba86379dff52e023e7fbc1c28244a7d79bfc3
-Author: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+nvmet_execute_pr_report() takes the number of dwords from the command
+(cdw10) and allocates that many bytes without comparing it to the
+length of the buffer the host provided:
 
-block: don't hold the RCU read lock across ->poll in iocb_bio_iopoll()
+	data = kzalloc(num_bytes, GFP_KERNEL);
 
-This commit resolves the block device, request queue, and poll cookie
-under rcu_read_lock() in iocb_bio_iopoll(), takes a queue usage
-reference, and drops the RCU read lock before calling blk_mq_poll() so
-blk-mq ->poll handlers can sleep.
+A host can ask for 0xFFFFFFFC bytes with a 64-byte buffer.  The
+allocation either fails after the page allocator warns about the
+allocation size and the command completes with NVME_SC_INTERNAL, or it
+succeeds and nvmet_copy_to_sgl() fails with
+NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR.  Either way the command
+fails only after the allocation is attempted.
 
-> diff --git a/block/blk-core.c b/block/blk-core.c
-> index 8836c7028568b..02c0afa5be00b 100644
-> --- a/block/blk-core.c
-> +++ b/block/blk-core.c
+Use nvmet_check_data_len_lte() so the computed report size must not
+exceed the host transfer length.  The helper returns SGL_INVALID_DATA
+for SGL commands and INVALID_FIELD for PRP commands, with error_loc at
+dptr.  A host buffer larger than the report remains valid: 781066
+("nvmet: zero the reservation report tail beyond NUMD") handles that
+case and zeroes the tail, so only a report larger than the buffer must
+be rejected.
 
-[ ... ]
+Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
 
-> @@ -1052,15 +1055,42 @@ int iocb_bio_iopoll(struct kiocb *kiocb, struct i=
-o_comp_batch *iob,
->  	 * For cases 2) and 3) above the RCU grace period ensures that bi_bdev
->  	 * is still allocated. Because partitions hold a reference to the whole
->  	 * device bdev and thus disk, the disk is also still valid.  Grabbing
-> -	 * a reference to the queue in bio_poll() ensures the hctxs and requests
-> -	 * are still valid as well.
-> +	 * a reference to the queue ensures the hctxs and requests are still
-> +	 * valid as well.
->  	 */
->  	rcu_read_lock();
->  	bio =3D READ_ONCE(kiocb->private);
-> -	if (bio)
-> +	if (!bio)
-> +		goto out_unlock;
-> +
-> +	bdev =3D READ_ONCE(bio->bi_bdev);
-> +	cookie =3D READ_ONCE(bio->bi_cookie);
-> +	if (!bdev || cookie =3D=3D BLK_QC_T_NONE)
-> +		goto out_unlock;
-> +
-> +	q =3D bdev_get_queue(bdev);
-> +	if (!queue_is_mq(q)) {
-> +		/* ->poll_bio is passed @bio, which only RCU keeps alive */
->  		ret =3D bio_poll(bio, iob, flags);
-> +		goto out_unlock;
-> +	}
+Tested on 7.4.0-rc5-next-20261204 (QEMU/TCG guest on ubuntu01,
+10.57.165.8, gcc 10.5.0) with a 4 KiB file-backed namespace exported
+over nvmet-loop with resv_enable=1.
 
-[Severity: Medium]
-Can this fallback to bio_poll() still enter blk_mq_poll() with
-rcu_read_lock() held?
+The guest sends a Reservation Report (I/O opcode 0x0e) with a 64-byte
+buffer and NUMD 0x3ffffffe (4 GiB - 4 bytes), with a 4096-byte buffer
+and NUMD 15 (64-byte report), and with a 64-byte buffer and NUMD 15:
 
-Because bio slabs use SLAB_TYPESAFE_BY_RCU and are shared across
-bio-based and blk-mq devices, @bio can be recycled between the
-READ_ONCE(bio->bi_bdev) here and the second one inside bio_poll():
+  unpatched                            patched
+  4GiB NUMD: status=0x6;               4GiB NUMD: status=0x600f
+  WARNING at ___kmalloc_large_node
+  4096B buffer: 0x0, tail zero         4096B buffer: 0x0, tail zero
+  64B buffer: 0x0                      64B buffer: 0x0
 
-CPU0                                CPU1
-iocb_bio_iopoll()
-  rcu_read_lock()
-  bdev =3D READ_ONCE(bio->bi_bdev)
-    (bio-based device, !queue_is_mq)
-                                    bio completes and is freed
-                                    bio reallocated for nvme-tcp
-  bio_poll(bio, ...)
-    bdev =3D READ_ONCE(bio->bi_bdev)
-    queue_is_mq(q) =3D=3D true
-    blk_mq_poll() -> nvme_tcp_poll()
-      lock_sock()                   <-- sleeps under rcu_read_lock()
+The 4096-byte case exercises the tail zeroing added by 781066
+("nvmet: zero the reservation report tail beyond NUMD"); this series
+keeps that behavior.  A NUMD whose 32-bit byte count wraps may still
+match the transfer length; when it does, the wrapped size is allocated
+and copied, so the allocation bound still holds.
 
-On a system with both a bio-based device and nvme-tcp, this hits the
-same sleeping-in-invalid-context (or scheduling-while-atomic on
-CONFIG_PREEMPT_RCU=3Dn) bug this patch fixes.
+ drivers/nvme/target/pr.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Dispatching ->poll_bio directly on the already-resolved queue @q after
-taking q_usage_counter avoids re-reading bio->bi_bdev and prevents
-entering blk_mq_poll() under RCU.
-
-> +
-> +	blk_flush_plug(current->plug, false);
-> +	if (!percpu_ref_tryget(&q->q_usage_counter))
-> +		goto out_unlock;
-> +
-> +	/*
-> +	 * The queue reference keeps the hctxs and the requests alive, and
-> +	 * nothing below dereferences @bio or @bdev, so ->poll may sleep.
-> +	 */
->  	rcu_read_unlock();
-
-[Severity: Low]
-Is it safe to call blk_flush_plug() while holding rcu_read_lock() and
-before pinning @q with q_usage_counter?
-
-If current->plug is non-NULL, blk_flush_plug() ->
-blk_mq_flush_plug_list() -> blk_mq_run_dispatch_ops() calls
-might_sleep_if(true) and runs blocking ->queue_rq() callbacks for
-BLK_MQ_F_BLOCKING queues such as nvme-tcp.
-
-Besides sleeping under rcu_read_lock(), a schedule() here on
-CONFIG_PREEMPT_RCU=3Dn ends the RCU grace period before
-percpu_ref_tryget(&q->q_usage_counter) pins @q, allowing
-blk_free_queue_rcu() to free @q (use-after-free).
-
-Current in-tree io_uring callers flush their plug before polling, so
-this is latent today, but moving blk_flush_plug() before
-rcu_read_lock() avoids both hazards.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213034847.7238=
-72-1-yhlee@isslab.korea.ac.kr?part=3D1
+diff --git a/drivers/nvme/target/pr.c b/drivers/nvme/target/pr.c
+index 0dd9d7e3ba7c..fb0b9dc77037 100644
+--- a/drivers/nvme/target/pr.c
++++ b/drivers/nvme/target/pr.c
+@@ -864,6 +864,9 @@ static void nvmet_execute_pr_report(struct nvmet_req *req)
+ 		goto out;
+ 	}
+ 
++	if (!nvmet_check_data_len_lte(req, num_bytes))
++		return;
++
+ 	data = kzalloc(num_bytes, GFP_KERNEL);
+ 	if (!data) {
+ 		status = NVME_SC_INTERNAL;
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.27.0
 
