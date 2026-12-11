@@ -2,76 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1151E60A2611
-	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 16:29:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C703A606A31A
+	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 16:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iU/A5KRu;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jsIVsmi0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4CDwVBCj;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHXmJ6Uj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=/Laj3TBcz7vyXpJJhdQCl3b7atjAlO8Id4GU1tULh2k=; b=iU/A5KRunjrbOchKVpSW+fy1lN
-	EzQm6te6zq0XSpzK9qP7bO79fyjzVYnwxFORc1jCxP/luKrYBL8aZ89O9LAeU1oLckeNyTg3btXXb
-	FP4V868jMj1Rr+4zrMJP/KQSIVlMc1QlTw22eSEH+KneyhhhoTGCoVmmJPgVug4zMOxKD0Ptcks79
-	tBbj5rDNpwbwVxvRhhdqWPXFdJ1VpX/29IonSYaF+WsVATzQxxUAf1I8PPu1m6eitadbjdiiEiPEg
-	elKH+PYxVarbqp/nyY42XonqvzkhqiamklbHO13PNwGk5/1KOnEIUYMcBeF9ufyBF5AJDJlXS6YKv
-	Hf7eqA+Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=; b=4CDwVBCjwRPLTx
+	So4UIzDtRsyZebi37OMbSzAEkEvcA82PqpFQNpT82LaNcvdmqM0Mtcbzk4Sl/COuBnRXkmnVIrV3f
+	3NXqyNQ1pF27L76k+g2aZShkYB8Kl1hH73s7QmmdvX7kuZl4DI+UhPrHlr5LZ8aFDsrkBdPWpZUWR
+	t+Sh1vFFbciGpKvLMC+gD80S4GtmvnkJadSSg+aMQ2ChWgkwZPjxArGvf08i32Vu1aeznXT4K4aHJ
+	5f5Pbl64gaUQXflAK2kwLZaURAWdZ+3c8ce7yns8gug0KA1fjL6ZKgo6MYz/PHyrteXBbs/Ly5cRZ
+	rwb3TsQtO34G7AnwKSqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3Um-00000001KJa-00ge;
-	Fri, 11 Dec 2026 16:29:20 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xc3iu-00000001N2e-1Rv6;
+	Fri, 11 Dec 2026 16:43:56 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3Ui-00000001KGt-0pVE
+	id 1xc3is-00000001N28-1bJE
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 16:29:18 +0000
+	Fri, 11 Dec 2026 16:43:55 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bc2ca6bc6eso5075915e9.0
+        for <linux-nvme@lists.infradead.org>; Fri, 11 Dec 2026 08:43:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797006556; x=1828542556;
-  h=date:from:to:cc:subject:message-id;
-  bh=/Laj3TBcz7vyXpJJhdQCl3b7atjAlO8Id4GU1tULh2k=;
-  b=jsIVsmi07ZOYEpo4LLRQEQdmZ8NzjrzX1t2Q+VhpootbPS/ISYooqrcR
-   X5fiq20NcOXap8z282bCHs6oljtpt7jvepKQmHZRDnK0+8T/qm0juutAV
-   o8TkyfUDaN75ZSxIrEP4Ai8uxgixd+/O44N/hAHaAfTmnE6WyQv3XSjRb
-   O5+TkTYSaMF/af+NfZco30yN2ENg1m/kt0IoF2fBFpkt6JX7miHYDiIrZ
-   st1BCdFxCSeTAtwZrLCWsRosq1R6bJNvc+wvjfiUA/MrITbOSYKoaGDNw
-   6i2oNeUTIVnEx3dvuMxrQbOO7QjSAfbrCY+goMwjyN5DMGvUbTDwlvwoy
-   A==;
-X-CSE-ConnectionGUID: jkeJBKFuQiC0pHAwqWZbjw==
-X-CSE-MsgGUID: Tc04LGJpRmCq6T/SAWuClw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5937119"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5937119"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:29:15 -0800
-X-CSE-ConnectionGUID: gsPzlGMVTx2MdlcJrpl+JA==
-X-CSE-MsgGUID: HssB5O9jT7G1XtZLpVNvjw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="7406552"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa010.jf.intel.com with ESMTP; 11 Dec 2026 08:29:14 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xc3Ud-00000000A9h-3tRq;
-	Fri, 11 Dec 2026 16:29:11 +0000
-Date: Sat, 12 Dec 2026 00:28:35 +0800
-From: kernel test robot <lkp@intel.com>
-To: Keith Busch <kbusch@kernel.org>
-Cc: linux-nvme@lists.infradead.org
-Subject: [linux-nvme:nvme-7.4] BUILD SUCCESS
- 8a2245e89bc0a3178e90e7aee8b7b2816bf042b1
-Message-ID: <20261212002835.Vp1b6eTp-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1797007432; x=1797612232; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
+        b=QHXmJ6UjHtyX4XZXon2cyPMVg4go66/2DzAe4xwDAKzB+LWdoigfardsSwGCh/lxP4
+         ny81BTwLdMf87hWgUu4qsaYi0KXx9zF4t4b7iwnynTqNz8JyQxl6sY04t1yMjaQekss4
+         3bvjGBaeJpPV6aYmQjw5ky/fl86gxO5hd8UMvUCr1arF5hO9TmeFwX6q6giK64503pqB
+         6hNbjAoh8nHnX74nte4IhX6NKbGZowWMgmQqqAL6lO9O7vhhGYkYCYzl81dXXFNVR4sZ
+         urSz7b0OxB2xUsIXZk8ZFzSmYKOTtZ1zGDSDIS8cjvgqDFkwcmtxBJzTrxf773cxcwGm
+         clMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797007432; x=1797612232;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=km57+1xIVeUIAXqdwePzaEgVSyFn2x2BLD9IsJCtffE=;
+        b=D8tRc1IWOBDIfBJ1M1HK//LOx//tuHWVuMGNLLkwaGBmj4emPDgrXzwnYqd2tdTG2n
+         UGiQmtitJcILmOTI7/Szd8/OYQz5L90YqQSeYOyeVnMJtYbiYySMhKMsg5aYO+DIT4hl
+         4DPuBKerypInLTIMCyJDnWtirLZ1devB/mid3FqvjB58EWEeSOGDyOVz9ZJI66e92SkG
+         SDVp5rDBhtmE1wKUACx1ZVrTaCNdWOFT3ezEiNS7hqLf1Ypy4KOuBJh2vyf1ETUl69a3
+         IDG8tstxnVCjapi5bSaFzNgBxba1Ya4fbsKX9UktrtHeNgwDJOYITbSW6l3U4NRyzSzM
+         Jyug==
+X-Forwarded-Encrypted: i=1; AL+hErHDH2+njW073nBVQanx5psvN/VfFCtjFR3uPQlzOfM/ElHlvttqlOg0v5K4mkBssVZ14OkrElfz1Bzg@lists.infradead.org
+X-Gm-Message-State: APuU4Z8eQeORwwrna+7IOLeITXg0duqezHsc0zrp3ugURaDBjjprNkk1
+	iQaSKNtuJDQUTib9q0ofqInwk0xLHxgzmiVdzHrYzQDupQ2KZQ883Vfp
+X-Gm-Gg: AZFdTZeVqRL9p1L9sb+PaQQ4/DGcR7pIXx26mO3bqUlb8pkzhuuF3ohFl98R/Jmw+oP
+	1eFMemFCe6F39R7jo5BnbAHZl3gnPNo8Rf8fNdrglrpse3vsgwF5Iu5wtoQ9GjSGL3fweYe8T4M
+	YDo0JbUAp9jWrfhvVQYvd9FB4EXQF1DYT38qf13Os6D8wb7upYc6L5midhsHEkGCschV3E/ZKcE
+	6ZTHaNLiS+LWqBZSUwc+YoxD8yoNMPsA0ErNohDw4xTlQRl1KLFaILdAksuOFZ9i8bUcNdxHBcN
+	Yb8pSfLgPYOEFyF3EBN7ZY/LhvdlYk4hZSpsC3qi1nFYBnn3nYPy7zLAfQqy7LS8mwmmqNM0Nva
+	0nDq5fchny1XwxcrQTDkK0n36jBPJCJguwTD61HHfc+tFr0gkSDu81636qmJ23GjxRYPWpVDq13
+	4Rv3GZX9RUBZJin9+f+pNqQoBwfQMZDiXfmIt5FmUEO7Oz6GqLw/8T9YJhUqH3tsgtEiWRiHlnG
+	2ytfSKeeYSBCrMdgsL+GxS+qbXcGxi96HT9hoPCxSHwahIj8NSRLkkYGzxytm+bPXnMgrT8zFzU
+	LjVnw7g1bm9aiUBgj68fT1yV8dMEeuGQAKI2hgb9qXGBIHX0NPuRvgNlR3VTyV1Tmw==
+X-Received: by 2002:a05:600c:4f95:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc2c80de06mr43559735e9.3.1797007432264;
+        Fri, 11 Dec 2026 08:43:52 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e65sm6738456f8f.17.2026.12.11.08.43.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:43:52 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:43:50 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Chris Mason" <mason@kernel.org>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Keith Busch" <kbusch@kernel.org>,
+ "Sagi Grimberg" <sagi@grimberg.me>, "Jens Axboe" <axboe@kernel.dk>,
+ linux-nvme@lists.infradead.org, "David Hildenbrand (Arm)"
+ <david@kernel.org>, "Josef Bacik" <josef@bacik.io>, "Hannes Reinecke"
+ <hare@kernel.org>, linux-kernel@vger.kernel.org, "David S . Miller"
+ <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
+ Bruijn" <willemb@google.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH 1/3] nvme-tcp: copy data if splicing it fails
+Message-ID: <20261211164350.26b2008b@pumpkin>
+In-Reply-To: <bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
+References: <20261210192717.31744-1-mason@kernel.org>
+	<20261210192717.31744-2-mason@kernel.org>
+	<20261211064715.GC26950@lst.de>
+	<bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_082916_285626_31F303B4 
-X-CRM114-Status: UNSURE (   4.52  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -5.2 (-----)
+X-CRM114-CacheID: sfid-20261211_084354_446107_94B7EC2E 
+X-CRM114-Status: GOOD (  25.57  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,121 +110,64 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-tree/branch: git://git.infradead.org/nvme.git nvme-7.4
-branch HEAD: 8a2245e89bc0a3178e90e7aee8b7b2816bf042b1  MAINTAINERS: remove bounced email from nvme-fc
+On Fri, 11 Dec 2026 10:00:13 -0500
+"Chris Mason" <mason@kernel.org> wrote:
 
-elapsed time: 1436m
+> On Fri, Dec 11, 2026, at 1:47 AM, Christoph Hellwig wrote:
+> > On Thu, Dec 10, 2026 at 02:43:02PM -0500, Chris Mason wrote:  
+> >> nvme-tcp corrupts data on disk when writing a page that has reached the
+> >> folio refcount limit.
+> >> 
+> >> TCP refuses to splice such a page, so nvme-tcp sends the PDU header but
+> >> not the data:
+> >> 
+> >>     nvme_tcp_try_send()
+> >>       nvme_tcp_try_send_cmd_pdu()   /* sends the header */
+> >>       nvme_tcp_try_send_data()
+> >>         tcp_sendmsg()
+> >>           skb_splice_from_iter()    /* -EFAULT */
+> >>       nvme_tcp_fail_request()
+> >>   
+> >  
+> >>  		bvec_set_page(&bvec, page, len, offset);
+> >>  		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
+> >>  		ret = sock_sendmsg(queue->sock, &msg);
+> >> +		if (unlikely(ret == -EFAULT && !copy)) {
+> >> +			/* TCP can't take a page reference, so copy the data */
+> >> +			copy = true;
+> >> +			continue;  
+> >
+> > Meh.  We really need to fix this shit in the networking core.
+> >
+> > The callers literatelly do not give a f**k if the underlying code does
+> > zero copy or not.  We just need a notification through say
+> > kiocb->ki_complete when it's done.  This whole mess of networking core
+> > randomly refusing operations for no good reason just creates masses of
+> > boilerplate code and bugs in the callers.
+> >
+> > I guess until we get this sorted we'll have to live with a fix like
+> > yours, but this really sucks and probably shows up in tons of other
+> > callers as well.  
+> 
+> I'll do a search for similar problems and see if I can mock up a networking
+> side fix.
 
-configs tested: 93
-configs skipped: 10
+I remember some other c**p being replicated from TCP that strongly tied the
+callback for an skb being freed with zerocopy.
+The latter requires the former, but isn't the only plausible reason.
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+David
 
-tested configs:
-alpha                              allnoconfig    gcc-16.2.0
-alpha                             allyesconfig    gcc-16.2.0
-alpha                                defconfig    gcc-14
-arc                               allmodconfig    clang-24
-arc                               allmodconfig    gcc-16.2.0
-arc                                allnoconfig    gcc-16.2.0
-arc                               allyesconfig    gcc-16.2.0
-arc                                  defconfig    gcc-14
-arm                                allnoconfig    gcc-16.2.0
-arm                               allyesconfig    clang-24
-arm                                  defconfig    gcc-14
-arm64                              allnoconfig    gcc-16.2.0
-arm64                                defconfig    gcc-14
-csky                              allmodconfig    gcc-16.2.0
-csky                               allnoconfig    gcc-16.2.0
-csky                                 defconfig    gcc-14
-hexagon                           allmodconfig    gcc-16.2.0
-hexagon                            allnoconfig    gcc-16.2.0
-hexagon                              defconfig    gcc-14
-i386                              allmodconfig    clang-22
-i386                               allnoconfig    gcc-16.2.0
-i386                              allyesconfig    clang-22
-i386        buildonly-randconfig-1000-20261211    gcc-14
-i386        buildonly-randconfig-1001-20261211    gcc-14
-i386        buildonly-randconfig-1002-20261211    gcc-14
-i386        buildonly-randconfig-1003-20261211    gcc-14
-i386        buildonly-randconfig-1004-20261211    gcc-14
-i386        buildonly-randconfig-1005-20261211    gcc-14
-i386                                 defconfig    gcc-14
-loongarch                          allnoconfig    gcc-16.2.0
-m68k                              allmodconfig    gcc-16.2.0
-m68k                               allnoconfig    gcc-16.2.0
-m68k                              allyesconfig    clang-24
-m68k                              allyesconfig    gcc-16.2.0
-microblaze                         allnoconfig    gcc-16.2.0
-microblaze                        allyesconfig    gcc-16.2.0
-mips                              allmodconfig    gcc-16.2.0
-mips                               allnoconfig    gcc-16.2.0
-mips                              allyesconfig    gcc-16.2.0
-nios2                             allmodconfig    clang-20
-nios2                              allnoconfig    clang-19
-nios2                              allnoconfig    clang-24
-openrisc                          allmodconfig    clang-20
-openrisc                           allnoconfig    clang-19
-openrisc                           allnoconfig    clang-24
-parisc                            allmodconfig    gcc-16.2.0
-parisc                             allnoconfig    clang-19
-parisc                             allnoconfig    clang-24
-parisc                            allyesconfig    clang-24
-powerpc                           allmodconfig    gcc-16.2.0
-powerpc                            allnoconfig    clang-19
-powerpc                            allnoconfig    clang-24
-riscv                              allnoconfig    clang-19
-riscv                              allnoconfig    clang-24
-riscv                             allyesconfig    clang-24
-s390                              allmodconfig    clang-24
-s390                               allnoconfig    clang-19
-s390                               allnoconfig    clang-24
-s390                              allyesconfig    gcc-16.2.0
-sh                                allmodconfig    gcc-16.2.0
-sh                                 allnoconfig    clang-19
-sh                                 allnoconfig    clang-24
-sh                                allyesconfig    clang-24
-sparc                              allnoconfig    clang-19
-sparc                              allnoconfig    clang-24
-sparc64                           allmodconfig    clang-20
-um                                allmodconfig    clang-24
-um                                 allnoconfig    clang-19
-um                                 allnoconfig    clang-24
-um                                allyesconfig    gcc-16.2.0
-x86_64                             allnoconfig    clang-19
-x86_64                             allnoconfig    clang-24
-x86_64      buildonly-randconfig-1000-20261211    gcc-14
-x86_64      buildonly-randconfig-1001-20261211    gcc-14
-x86_64      buildonly-randconfig-1002-20261211    gcc-14
-x86_64      buildonly-randconfig-1003-20261211    gcc-14
-x86_64      buildonly-randconfig-1004-20261211    gcc-14
-x86_64      buildonly-randconfig-1005-20261211    gcc-14
-x86_64                                   kexec    clang-22
-x86_64                                   kexec    clang-23
-x86_64                                rhel-9.4    clang-22
-x86_64                                rhel-9.4    clang-23
-x86_64                            rhel-9.4-bpf    gcc-14
-x86_64                           rhel-9.4-func    clang-22
-x86_64                           rhel-9.4-func    clang-23
-x86_64                     rhel-9.4-kselftests    clang-22
-x86_64                     rhel-9.4-kselftests    clang-23
-x86_64                          rhel-9.4-kunit    gcc-14
-x86_64                            rhel-9.4-ltp    gcc-14
-x86_64                           rhel-9.4-rust    clang-22
-xtensa                             allnoconfig    clang-19
-xtensa                             allnoconfig    clang-24
-xtensa                            allyesconfig    clang-20
+> 
+> -chris
+> 
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
 
