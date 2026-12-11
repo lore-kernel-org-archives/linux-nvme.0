@@ -2,103 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3115F606A327
-	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 18:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD3F606A31A
+	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 18:45:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d0QCAUAa;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zWD+EKj0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4bdkGewp;
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HOewy4qA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=; b=d0QCAUAaDgwtyo
-	W7F21YCXCT6MTv4IlGONN7nQ1ahseRMF4FmWYX69vTjWxAzTUYC8/iYmVmbAEjeB/oBQECd2dEsBO
-	Vpkp0sjUgjC3sSRvRG3gVPCpFVsX2exUl8nsxTZnOP8Vn3hb9R8RHbaydmaeXSUIITmNfriPETds1
-	ehpqCf020OudUNBMylIcTQRF/x13AY8xys8fib9XfCKVL2NVUioskphdWgdxBOdvwDbfMULX2JWNi
-	ZTPVHcsFuON7mLVjeuaP7cj7/mRqvTC8pGgNmNFM/QQdzgJ1LyxrkT+2SbfzQoy/qCdtAJ1bT2SPH
-	pFrLuGnuQxmqepts3IRQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yMQ2FnPytoMNzFwPuV6ar5oTgSn8uG4mFLpMMvJ0Akw=; b=4bdkGewpAWBFZ8ISSm1brXyS1P
+	PlJZW6DTzIRRLoTg209fA4FBhkSS8OBJOXTeH2eZGXM2pn9JM0ppeRmoO19JrTyfgF5P0WwynZmzA
+	kufsygYP+S/W2fV6uz1e6LlM8Z0G9LrV0m3aRZgXENrXW1Cy2Wm52LYHmN7CUeuBh4HFTIuAGoRa5
+	fsC/ZwEHwFxxo47z1EMepo8staEiXLanEbws4qvZPVCbGwzBEyXRzBQJKBmcn3p1sA+mGkjwRygfD
+	ksVhV3dbapfHmJfliRc6W9SUrD1G8xZWDcZ3UtqRnam+3yG/hGZ1gO5uQxRyFKgQhiR0sfCGsnnjP
+	e4eYAqbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5W6-00000001hqP-1B6d;
-	Fri, 11 Dec 2026 18:38:50 +0000
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+	id 1xc5c3-00000001iUn-1g7L;
+	Fri, 11 Dec 2026 18:44:59 +0000
+Received: from mail-qk1-x730.google.com ([2607:f8b0:4864:20::730])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5W4-00000001hpl-09fy
+	id 1xc5c0-00000001iU1-38cP
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 18:38:49 +0000
-Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f05b465cd1so7720055ad.3
-        for <linux-nvme@lists.infradead.org>; Fri, 11 Dec 2026 10:38:47 -0800 (PST)
+	Fri, 11 Dec 2026 18:44:58 +0000
+Received: by mail-qk1-x730.google.com with SMTP id af79cd13be357-93f20c3aaa5so117032685a.2
+        for <linux-nvme@lists.infradead.org>; Fri, 11 Dec 2026 10:44:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797014327; x=1797619127; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=zWD+EKj0yaYJQKWVeyEmF4MCVMUcleoJjN6WjbrEc43Hu0P4l7RcDxO+99l3TMJkF7
-         9xG1v3Q6x1qD4Fm0KzJ+qVO+Xiq6UvumVI5N/0p4zobpekzBHHm/D8iyWvMgpkgwyYD/
-         wDCyUbwo5g/cWG1HBI+QD2RRps5Akgg38Illb21CriWhSRzccXfVuexxkcBzQa7ehkDF
-         js7pTBfih9f4HgHIWVSFZzdpZ/mqZXAH615c5KWqTnBXtd8F5pT0rF4nIStPJO+EplAh
-         tpJTTDQPTeYM9vpDEvAsmcK8wOtsiBefuHttscGqezfSfxl+RLHynCUCmmMavlVJ04A/
-         DMLA==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797014695; x=1797619495; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yMQ2FnPytoMNzFwPuV6ar5oTgSn8uG4mFLpMMvJ0Akw=;
+        b=HOewy4qAHShksb5uf6PCJ2IjcRmgxJgz72/ioLJdrh97zVV/szm2e6UaB657VOv/6y
+         prtHmlWQyUKjZDfAI7Fi7+E+8EzYB5dA23aSccXnAfBzKLQdHECAovjqRicZmIWGNHI9
+         xcjnECeQ1G6e5BwwiwmCvimoRSAB+csRg+QVVwfboxELgq047vRveNhqLJ3VIdW7fCoZ
+         u138+bsXZ0k5PGQZubCTpGkLihdkjYpy9zHxNTWws+XqoYkuaD2yLUr7Df/QtXSYZXd7
+         OJ2Hl9+lnrGc2MQLzIPphSYOx6GCx2oCmPp3C0nEzRj1BMpjGdZaRHhUOYnFU/H6hJpJ
+         cMtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014327; x=1797619127;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797014695; x=1797619495;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=VczUQXpYbEUq/jcUc9Wn8cgWMGQyGScs9UVu9gSeb5MWzL5Mv/Miidd6N8t+560rNZ
-         E0Mi0/V20IgDe/g3OmsIsl87VjCx4heTvHEveJ/VHVQ0AYpzMJs/7j68YuBKlTamfKPW
-         39Qm3h24iT5MmS3YeruzEOptnTbnBJ42BXIWbowcCUWoaPDQZhJ442XFoCRZUz3bDXxS
-         pDIhVmwAK6B5Ct9Yes6VfhL/1Du8Ij0rA3CNXfbyKLMfm1M5CBpaRSEP4L51DcnwCVaJ
-         Bj4cqoQ/eorYufjSfjy9TzhG6WLtaON7u/DIqHmPSloinYwTThcxukTR6n4ITdeJv+71
-         h+XA==
-X-Forwarded-Encrypted: i=1; AL+hErHrS5HL7Kmdl9ymvA/XJqT2XjkhgLxfCaaWjU2oRFbJ7i157lFJr/dwNYF0rMOKMgZ3Wi/09p27hr0t@lists.infradead.org
-X-Gm-Message-State: AB4q+uE/2XgnNEe7NyKPF20E5FrFrUSw5KadRb8eGwve1EJWwMG2ESKj
-	wntZ/jGHt9cy9o0Q5QDnRpgN04/j/odZMfJA/18vR7AQ3uxyqsAVMqaYm0cfzbiMnY8=
-X-Gm-Gg: AZFdTZcV0SfenQDhclR1o5H023mqD5NpDbvFjD4ulYhMkcS5x3KYa/YOotgaoEHoZc7
-	w1plAhTUeCPpUbpV291jWucNaYUtR3ZAPvSJcX1vyPO+ETKKkDVcB93kXgyO6PoIP6Q7j3+E/Qm
-	j7Cwk9Lgj0vQDFKVBbgT+mlSvWXchYtQFHsOBtZkCDSfVmm/Tda37Ib62F+SIBDQt+/jxx1QYHN
-	jSJxUSwyW9yPs4P/ZeHS8ZDxxF5J/YpjqaKETrxc+cYOn+DJGkmcMHtuAvu9Zb7cuHOEP8CyEJa
-	gmCgPjJCiuZhr/CwxcJ68qJgyYhnFbW4Tue33hY8HRPWnGEvkkuss2UF8JE4K+Osw5baRmAty2M
-	ZxPeSxNTXjHABjpQ1qWzNsTa4ctunPN1hHZcfuuO0q3yiwZR4I0gqMul9ez4/sSy672NK0qnWPR
-	O07YQIMPqytHwooI+YiRzOYT6yXuj0zTaI3pedcDMRcc1wGt+p53NcCYmHxKvB7JlWDyCqlS6N4
-	RVa2l4tsvye4KlJdlyauDm+hk4uwV9Hy2QIF5NMYpOBttJZjitCW1mzC50yeH3lUChyXuVI8VKz
-	tjIsqZlauEkECO/8eBa9aW3iibVlcBf0yYPV6rg2JH2p1evWSj/v2HPxE6d6SE9rFFugdR/1yov
-	JeuKa+kWUbILXbsQxjZBS1ua7KWZlz4vJCHIPL9OxEDehnS4I
-X-Received: by 2002:a17:902:c950:b0:2df:3b0c:a6a5 with SMTP id d9443c01a7336-2f47b58500dmr36872125ad.9.1797014326722;
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm23549165ad.75.2026.12.11.10.38.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Message-ID: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-Date: Fri, 11 Dec 2026 11:38:45 -0700
+        bh=yMQ2FnPytoMNzFwPuV6ar5oTgSn8uG4mFLpMMvJ0Akw=;
+        b=i12LnLqS4/6rUaeWPY7A0gVmLNgz3wnFLxe0XL81BZRkjKGRAhm2dwHjwvFvDfqWry
+         hmQiM9z+ZucHTD7Uq4NVacSzE3bXRyAhEWg8FztbAUDJaHuSorMz2vMfFA2foZKknEe3
+         DznGKeaMu8yQySUI/jpRP187NK4uWTQtd6AxmovZkf9YtbCSCwdPNLOjlbKQrj2rGMvd
+         H7YPQovVKo0D19i1dOKjrwFn3V6qlsoFNnKkuVcqMNGuLoi2ihSkIqQdLb+8HMKV7vKQ
+         mUzddZv/Kjg7yFazKl2ukfWfiNecTfCb0Wkj6mF6Jmpg9LEAc+b3WP1vpfpbN6Nj5tWF
+         vHeQ==
+X-Forwarded-Encrypted: i=1; AL+hErFK6VXrZTVynh5CSPD3fosZpOc069jRqXdpUa8NQn6kdCFnAO0Q8i0xUCKMhaq39N2uV1uzRasaKQDf@lists.infradead.org
+X-Gm-Message-State: APuU4Z/ZANDLzhiZhxXXPy9sQotwSP8Pxl8KTR0I6z+3Y7AdDBap1BOR
+	bGjP66JbGRSHVAQ86JXPUoBuC6Pw7Ajmqb666si6b2gcs5kJ/AzKN5O43DRdUaEPKWs=
+X-Gm-Gg: AZFdTZf62AKknnh6uJZWltMLxFN+KNE4WgbupYI+XCdxlMvTnWfjViRy3KWU9iEVwPz
+	Tt1ohZ4vZqW94w2Zu51Y4ulDX6w+AtMDtfuNiwfIkoFdbo7brn88aqSwC40f+RDY+btZeIRoyNK
+	AHEFrMf6f1F2DNI6nd9pj+CKFvv0Le/SgmOsXrPggYfdResbhcsd2Jupsn8Kww3IW4as9I0SYVL
+	Q9Lsb2WjOX633KxLEHSBx2CkqlbtCFL17a6ZI2NPqJRlgiZh5c8tHZpBYSeK6SZbmUkoqM0gY81
+	e+wVmgGxPhJL8eg+H0KC1m2XBthu1knRin6fa0JOiSJfvuxs7tIzTQCaMDubp6aWkPJeEK5QOQB
+	ODLAB9T/1XdZBVcgezsXGcxbp+sbf/Eva+lXuD/X2FnxY45nQMXaUOhKg90JUjivXSPoW7JQKbs
+	4jWC/HaVEWvmzkJjQKwEugo9LLXRnlI+7wh8TwvYHqJBj9MQzNHbaQaBxcNR4oWnHDiMVhEyzlY
+	IF7DjbklaufLHN9WIzQl0k2D1JE/h1KN12AD4dGko7Zr05Dqk65AaalR/DAbmaUQUUSrLOf+g0v
+	j4OySyf6qAhQBxQI24KItBooYPk9dVR3JsGcTisPDW3Yg2imoo41VbKqYWiTAWdEeMS+k0BbNfn
+	KeugjA5GvE6eOFDewGeDIzJri
+X-Received: by 2002:a05:620a:4624:b0:949:e399:dc04 with SMTP id af79cd13be357-94ae6cc19a5mr572011885a.27.1797014695458;
+        Fri, 11 Dec 2026 10:44:55 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:dd5e:58b9:ee7a:d349])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c16b13sm293796185a.29.2026.12.11.10.44.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 10:44:55 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] nvmet: pci-epf: cap queue IDs to the allocated queues
+Date: Fri, 11 Dec 2026 13:44:54 -0500
+Message-ID: <20261211184454.74089-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-To: David Matlack <dmatlack@google.com>
-Cc: Christoph Hellwig <hch@lst.de>, Alex Williamson <alex@shazbot.org>,
- Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>,
- Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261204015203.318020-1-jrhilke@google.com>
- <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
- <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Language: en-US
-In-Reply-To: <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_103848_143247_7B359004 
-X-CRM114-Status: GOOD (  29.36  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_104456_792822_67F0D003 
+X-CRM114-Status: GOOD (  10.51  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,72 +102,52 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:33?AM David Matlack <dmatlack@google.com> wrote:
->
-> On Fri Dec 11, 2026 at 8:11 AM PST, Christoph Hellwig wrote:
-> > On Fri, Dec 04, 2026 at 09:11:15AM -0700, Alex Williamson wrote:
-> >> This is a device specific selftest driver, not a general purpose
-> >> userspace NVMe driver.  We're implementing low-level tests around
-> >> DMA memory copies and interrupt generation.  NVMe is an interesting
-> >> device for this as it has the potential to support p2p DMA and
-> >> migration.  It's also ubiquitous.
-> >
-> > As have others using spdk.  I'm not going to force you to use
-> > any particular infrastructure, but please do not add a user level
-> > nvme driver to the kernel tree.
->
-> I'd prefer not to depend on SPDK for two reasons:
->
-> 1. SPDK is a heavy external dependency (pulling in DPDK, etc.) that
->    isn't generally available in distros, CI environments, or
->    cross-compilation sysroots. kselftests need to be self-contained in
->    the kernel tree so developers and CI can build and run them without
->    external dependencies, across multiple architectures.
->
-> 2. More fundamentally, SPDK owns the VFIO/IOMMU/DMA/IRQ layer itself --
->    which is the exact layer VFIO selftests are testing. Our tests open
->    and drive VFIO and IOMMUFD uAPIs directly (testing all IOMMU modes,
->    specific backing memory types, intentional DMA to unmapped IOVAs,
->    P2P dmabufs, wiring specific MSI-X eventfds into KVM guests, device
->    resets, etc.). We can't hand SPDK an arbitrary VFIO device fd and
->    IOMMUFD IOAS and ask it to kick off DMA to a chosen IOVA or fire a
->    specific MSI-X vector.
->
-> For context, tools/testing/selftests/vfio/lib/drivers/ already has
-> similar minimal test drivers for IGB NICs, Intel IOAT, Intel DSA, mlx5
-> NICs, and NV GPUs. None of them are general-purpose drivers; they just
-> implement the bare minimum needed to kick off DMA and fire an MSI from a
-> real PCI device so we can test VFIO, IOMMUFD, and KVM end-to-end. They
-> sit behind a common abstraction (struct vfio_pci_driver_ops) so the
-> tests themselves stay device-agnostic and can run on whatever supported
-> PCI device a developer or CI machine happens to have.
->
-> I asked Josh to Cc linux-nvme on v2 because this patch symlinks
-> include/linux/nvme.h and we wanted to make sure the NVMe maintainers
-> were aware of that dependency. If you have any concern that symlinking
-> include/linux/nvme.h creates a maintenance burden for NVMe, we can
-> easily drop the symlink and keep the small set of NVMe spec definitions
-> self-contained in tools/testing/selftests/vfio/lib/drivers/nvme/ (like
-> nv_falcon does), so there is no maintenance impact for NVMe.
->
-> If your objection is something else, could you elaborate on what harm
-> you see in having this under tools/testing/selftests/vfio/?
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-Going to agree with Christoph on this one, what's the point of this? I
-checked the commit message, that also doesn't explain WHY this is useful
-at all. That's where I'd expect to see it. Also puzzled why networking
-has added a bunch of those, but don't see that at all as a reason to
-proliferate that.
+nvmet_pci_epf_create_ctrl() allocates min(max_qid + 1, max_nr_queues)
+queues, but nvmet_check_sqid() and nvmet_check_io_cqid() accept IDs up
+to max_qid. A host can then send a Create I/O SQ or CQ command that
+indexes past ctrl->sq or ctrl->cq. Set max_qid to nr_queues - 1, which
+also lowers the Number of Queues reported to the host to the number of
+I/O queues allocated.
 
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
+
+Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+Tested in a userspace build of pci-epf.c (no hardware): creating CQ 4 on
+a 4-queue controller overflowed under ASan before the fix, not after.
+
+A reproducer is available on request.
+
+ drivers/nvme/target/pci-epf.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
+index 4199fead04ff..9a834ada9b32 100644
+--- a/drivers/nvme/target/pci-epf.c
++++ b/drivers/nvme/target/pci-epf.c
+@@ -2084,6 +2084,7 @@ static int nvmet_pci_epf_create_ctrl(struct nvmet_pci_epf *nvme_epf,
+ 
+ 	/* Allocate our queues, up to the maximum number. */
+ 	ctrl->nr_queues = min(ctrl->tctrl->max_qid + 1, max_nr_queues);
++	ctrl->tctrl->max_qid = ctrl->nr_queues - 1;
+ 	ret = nvmet_pci_epf_alloc_queues(ctrl);
+ 	if (ret)
+ 		goto out_put_ctrl;
 -- 
-Jens Axboe
-
+2.53.0
 
