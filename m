@@ -2,105 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C7E606A31A
-	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 01:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A3E606A31A
+	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 02:24:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=izlMwM/Y;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xp5o56Z4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CBYizleB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWrT4PLE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MmuvudRv0oCXGeFF2OQJM38OBV5iIaYWFlXUuFjPVbQ=; b=izlMwM/YpAUxIth3ISWGv0pZiL
-	74MlAnMGoQNC3nO+FE/mm/h3TZWOGdKQS2cT6iKIXIXI5ucIlDcmpTJnW+1dNGD1eANuEXT862y84
-	YNYooZpxUx5HdNzcetNdhYq8WxT7S6u4wDAdxfjblwgtx+C8LOnDKCTgGziS8VNSeYfR/o50OyJ1Q
-	1P8oJNih1l44yAP+OS6Zj6IpTUqCz4+Qtv/MRCoT7ZRVqcn9hfZaWduj9IGN8iZkNPxCPTbIMliWe
-	BfjoawEIGPJSye3i07rEBtfDkeNm+QJUKCoMSzwhQVFPWJnn/N4i3OfQf5L7ZDprw4xAmxhxuHDUr
-	RIq416Cw==;
+	bh=yoPuyY9OMaTycLeyhzFtFsqmNaIM3NFkbJMW+yJqyF8=; b=CBYizleBWHkTFJjC7ALxpE5MVp
+	blYDOnlDCYmqhCPO5NWBg5OKi6ctsikc7aLePxXLLwaUBhWSYfvxFRBKUb2cl2ToJfz1BkXtebkEp
+	PnSbGE0i0Es3ViRveQryEVbsfWufY6g24P0nWhry4EX1bJdIO3cQqfnHsB4anYN52ULfdnlrabLx7
+	Q75iSqOlX7Z0Ul1gK7fAX6uHrakjsnRM0jHHMyYdzxuleN9GM9u7fgNf3aGVFQNmdGak3q+X6mAat
+	14ZochcmaLOmva1XZqUtaJ9M+akPxsALF7rwhLhV96kwsKQUkuMlgc44c1oKfSExCTsdhvB7F+NKK
+	jaSZcbNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpGn-0000000GzUn-0s9J;
-	Fri, 11 Dec 2026 01:17:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbqJE-0000000H5uk-0ULM;
+	Fri, 11 Dec 2026 02:24:32 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpGl-0000000GzUf-3pOd
+	id 1xbqJC-0000000H5uG-2kOE
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 01:17:56 +0000
+	Fri, 11 Dec 2026 02:24:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ED3F1602C2;
-	Fri, 11 Dec 2026 01:17:54 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796951874;
-	b=jOq2F9SJtXcJO4NMIi+Njid6zydiv21U/EnulI58ownuKx8qwrCZWo//MP3qm1SGOOxo
-	 1CWNdsqla5Bx9GAzCSCpolO5yievVvfhtx7MwgWIyl82KTRRsNXyKTEoTfYQvrJ8P2GGq
-	 g1LuaaX+cI0vJ4y8O7CxVRB30K13gI2h7pJ7fCqrhyo5sNa3x+rQ8lRbURMvagmObusSC
-	 0gQ/UKO9z3NBnb39IfUl/ib9W2DsBfTZLnxYgdRYUjbbsb/BBjzS97d1KlWxqXkWylpos
-	 AxO01gqkW4470upS2aLn4GUyAF4v75D5+vz6s70mh3vv8hVmx4faedBUiR9wSIebTlQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796951874;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MmuvudRv0oCXGeFF2OQJM38OBV5iIaYWFlXUuFjPVbQ=;
-	b=17fqpHsde2a2rsqBAFpDvzxvA19FFUha7uQ9wA5y42J9m36dYFgxvY3j18Q/M+FKsAjR
-	 S8pLVWDRA3zBaksIAbMiFZ/pX4vIctjlRyAya5bo3KJ5Ojo1IjHy4txLb68n0fbxdaGR/
-	 JTMFSYeoUHGBpLuX+qEQDlebtvapQVm/Dj4dCOiV1b2SoG7R3qNYolYLIqPV0RCHVht/K
-	 YGZYhNLqIJtwn9ktLnlju8dufTIbyRIOA+EvA0eNwaJ7mo199xm0DeoeHNshiEeYkfgXN
-	 Qio0DMsFmfn11La5Rm2HaDGuov5RfthRWpV7XrNIykgVHzgcvjyGpVtRAluY32yPO6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F04181F0092B;
-	Fri, 11 Dec 2026 01:17:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F03144DA3;
+	Fri, 11 Dec 2026 02:24:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E80C1F00A04;
+	Fri, 11 Dec 2026 02:24:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796951874;
-	bh=MmuvudRv0oCXGeFF2OQJM38OBV5iIaYWFlXUuFjPVbQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Xp5o56Z42fxoqvBtQ93k2GobCdE6YJkGzJQ5Z5Z6mZDjhKjnPXJ1fqPUNXtrJr/Ns
-	 vidJ7/3eeM/KsCiD42sXLOudhZ9tZTkVjth3+1P4kplD/NxzkgZhwVqvLHDMTbBGhl
-	 TI3cy4KTiZS4yOTkR/wK0BK3DyHL7wmlevjU1VicQniUOBAiVZv5H1xRLsnvs6Npc4
-	 5iLQH0k1U8S58yrUE4ytSIEav8XgqephqMVUAt921in4rtPaGefcP/jgx+RkLY+ENA
-	 fh511YqUCklNaWyahvgfz96QcFJYfbWbLdB2LINBAk17fNkNZLKkqcjy5tXOsA32yt
-	 TE5d+42RcykYA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 510FF523FC;
-	Fri, 11 Dec 2026 01:17:53 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Thu, 10 Dec 2026 19:17:53 -0600
-Subject: [PATCH] nvmet: read the subsystem pointer before dropping
- nvmet_config_sem
+	s=k20260515; t=1796955869;
+	bh=yoPuyY9OMaTycLeyhzFtFsqmNaIM3NFkbJMW+yJqyF8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nWrT4PLEIfZo3yIhTVVP80QwITbwEK1CBelWkgHoyBjQOFz4SLdTbRaCdzLwJhp4a
+	 nlvvgcgs0ExNO5xK5r0oFvOw4G+e0wJMOEDys1IRx2cZBLlWKzBJTftFSY4Xgsaohz
+	 hQ743XBnQlCR8Mf5fyCl1PL/212Fri8ZlKgxDokCrCiijLkrCKqTc4mgZMR8ou9qWx
+	 loebHnnOuLLEZYxUY221FGC9qKD4zM3dR+yfCZ1C/+sT/S11dwDfhmv4giz6Hj/J1m
+	 m4xTp3SzvNuigIPDMIJ1Zbjp/S8MO9iTP4kQ4p5+1YGgPVCzE0ArffyeLJBlfAmcTX
+	 A/YqAw6vLh2jQ==
+Date: Fri, 11 Dec 2026 02:24:27 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Hannes Reinecke <hare@suse.de>
+Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Martin Belanger <martin.nvme.dev@gmail.com>
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+Message-ID: <20261211022427.GA2514083@google.com>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol>
+ <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-kbug-l2563-v1-1-74034b0a3e56@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAEBPG2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MD3eyk0nTdHCNTM2NdY+NUIzNj09SkZKNUJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAI7QizZuAAAA
-X-Change-ID: 20261210-kbug-l2563-33e2635ebc2e
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
- Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-nvme@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796951873; l=1783;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=RCUcusswd6BMtty7zqRJHSvpOuE7JnGXwPTXcyfPq3Q=;
- b=wVtq5w5krlMB53Y32cju1ch6iVXoQk5wRjxJTWLO/i8miYofu9yBmKg85sj5tDCF+3Wx9r2mA
- x2QcPEWIhS1DeP3bO67RzvGmfYpDUAt9jP0DczpJYDJ0flVjbH47k7C
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,68 +80,95 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: weidongw@illinois.edu
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Weidong Wang <weidongw@illinois.edu>
+On Thu, Dec 10, 2026 at 12:15:05PM +0100, Hannes Reinecke wrote:
+> And, of course, I'd be happy to address any other issues you might have.
 
-nvmet_find_get_subsys() takes a reference on the subsystem, drops
-nvmet_config_sem and then returns p->subsys, which reads the
-nvmet_subsys_link again. nvmet_port_subsys_drop_link() can free that
-link as soon as the semaphore is released, so a host connect racing
-with removal of the port's subsystem link reads freed memory. Save the
-pointer while the semaphore is held.
+Using the keyring to pass keys by serial is okay if really needed.  The
+main question is whether NVMe needs to hold 'struct key' at runtime.
 
-Found by a static analysis tool.
+I still think the simplest design is to look up the key once when the
+connect option or sysfs/configfs attribute is written.  The kernel would
+copy the decoded secret into 'struct nvme_dhchap_key', then call
+key_put() right away.
 
-Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+This is how dm-crypt and fscrypt-provisioning work.  It keeps the
+keyrings subsystem out of the runtime authentication path, and it avoids
+keyring lifetime issues on reconnect and re-authentication, where key
+revocation, expiry, or keyring teardown would otherwise break later
+authentication.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/nvme/target/core.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/nvme/target/core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+It still meets both of your requirements:
 
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index cc1955bc8c84..068c5b8bc919 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -1866,10 +1866,12 @@ static struct nvmet_subsys *nvmet_find_get_subsys(struct nvmet_port *port,
- 	list_for_each_entry(p, &port->subsystems, entry) {
- 		if (!strncmp(p->subsys->subsysnqn, subsysnqn,
- 				NVMF_NQN_SIZE)) {
--			if (!kref_get_unless_zero(&p->subsys->ref))
-+			struct nvmet_subsys *subsys = p->subsys;
-+
-+			if (!kref_get_unless_zero(&subsys->ref))
- 				break;
- 			up_read(&nvmet_config_sem);
--			return p->subsys;
-+			return subsys;
- 		}
- 	}
- 	up_read(&nvmet_config_sem);
+- Secrets stay out of command lines, connect strings, config files, and
+  sysfs/configfs output.
 
----
-base-commit: 8a2245e89bc0a3178e90e7aee8b7b2816bf042b1
-change-id: 20261210-kbug-l2563-33e2635ebc2e
+- External provisioning still works the same way: an external daemon
+  loads write-only keys into the keyring, and nvme-cli or
+  nvme-keysd/nvme-discd only passes the key serial.  New connections
+  automatically pick up any updated key from the keyring.
 
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
+- For external rotation on the target, nvmet_host is already per host
+  NQN.  nvmet_setup_auth() reloads the key on each connection or
+  re-authentication, so rotating a key is a single configfs write.
 
+- For external rotation on the host, userspace can scan sysfs for
+  controllers matching the rotated key and write the key serial.  This
+  works for controllers in a reconnect loop too, since sysfs store
+  updates the key even when the controller is not live.
 
+  This is no worse than keyctl update for live controllers or rollback.
+  keyctl update does not trigger re-authentication by itself, so
+  userspace already has to iterate matching controllers via sysfs and
+  handle partial failures either way.  The only case where keyctl update
+  avoids touching sysfs is if you wait for controllers to reconnect on
+  their own.
+
+The tradeoff is just some extra glue in userspace.
+nvme-keysd/nvme-discd or a helper needs sysfs/configfs access to push
+rotations to existing controllers, and it has to account for concurrent
+connects.
+
+Even if you stick with holding 'struct key' so the kernel picks up
+keyctl updates automatically, several issues raised on v6 are still
+unaddressed in v8:
+
+- Raw secrets shouldn't be put in ".nvme".
+
+- "dhchap" keys should be write-only, with no ->read method.
+
+- nvmet's dhchap_key and dhchap_ctrl_key configfs attributes should be
+  mode 0600.
+
+- ".nvme" key description lookup should be dropped.  Userspace can
+  resolve descriptions to serials.
+
+New issues since v6:
+
+- Key lookup should use lookup_user_key(serial, 0, KEY_NEED_SEARCH) so
+  permission checks aren't bypassed.  Sashiko already flagged this and
+  it was wrongly dismissed (all callers of nvme_auth_extract_key() run
+  in userspace syscall context, not a kernel task).
+
+- If keeping 'struct key', then nvmf_ctrl_options and nvmet_host should
+  hold a 'struct key *' instead of a bare serial number.
+
+- Overloading the host's dhchap_secret and the target's dhchap_key with
+  serials, descriptions, and raw secrets creates parsing ambiguities.
+  Separate key-serial options like tls_key=%d would be much cleaner.
+
+With these changes, DH-HMAC-CHAP no longer needs ".nvme" at all.  That
+should simplify the series considerably, and copying the secret out up
+front would simplify it even further.
+
+Please also send the independent patches 2-5 and 12 separately.
+
+- Eric
 
