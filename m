@@ -2,56 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB16606A329
-	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 14:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415A5606A31A
+	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 14:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D/5UG5PH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpQDEJ+0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G10VLfJN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ruxe82m0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3EvXmZuGwA7w1Oaxs4hK0mMVB7dLnDoTMCUTl2WAFpw=; b=D/5UG5PHsy5scj
-	HMDOrGFHFdVgGtAi1/qoa2I7Emm/ojTENUxn5ZzG1KCAyeXbtp3+y+mIU6KqXSsuhSJ5xVzfZuC8p
-	DAx9RBZU90aYcGmuhmzgoghFpr/YctrrmaZqH1LJiA7Da/d+QBS21mo1Px4TV/nYvRIFhE1REaV9c
-	PD06Qf5MJdQPuO+A5IMklXk05hXnYLVI9TNRANQsWFcIBv7ZVZb0tkjv2Kwc9IvvSoPYeipmQbGk2
-	s+x/D3BQj/6uG3Lwen6+vGQbasxhTwrRewYheSwmZfJ+0nkaoB1REgMj4s0iae3+ozwUiP1AJHnDS
-	05qGKzMZgqiy9zq9Bk9A==;
+	List-Owner; bh=KAwLIG5kYcVz2HnCFzdHY23noGKo0UVj9lIrwStYk3U=; b=G10VLfJNQDQTrM
+	Gm+OgIhuJ+OBnjp+woz2L2lcULcMRbenqjj5SsRJ9TMQFmkAx58SL6UhNeyB1oQQRp59YobZd/f6w
+	VsTPPZvnQrUJ0UKWUTDhqxCB1U+CWEgIRKRxhLydhOgt0zSTcGuI5FIWKpQ0+dm983fKsqXJD908n
+	iFI0a8RMiWFiSBJQr4DmAR3hsSIgSaGYwouyCtldfkc1V1yPWk7U0JrXzcJkJY0LKWoHNpes5fN6C
+	G0INKscHPkHDW1T8yWR1CW3a66spOys8OCasUHVvXUZHFwym6Z+nLGES1VkRHWFHMdJfFF1KY9EA9
+	oVEomZiegOsGVVYMG/eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1v7-000000011Rk-2Wxn;
-	Fri, 11 Dec 2026 14:48:25 +0000
+	id 1xc1v9-000000011U1-43H5;
+	Fri, 11 Dec 2026 14:48:27 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1v6-000000011QS-0WyJ
+	id 1xc1v8-000000011Sz-49xe
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 14:48:24 +0000
+	Fri, 11 Dec 2026 14:48:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DB00B444B6;
+	by sea.source.kernel.org (Postfix) with ESMTP id AD1D5446C4;
+	Fri, 11 Dec 2026 14:48:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046081F0156B;
 	Fri, 11 Dec 2026 14:48:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F9791F01569;
-	Fri, 11 Dec 2026 14:48:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000503;
-	bh=3EvXmZuGwA7w1Oaxs4hK0mMVB7dLnDoTMCUTl2WAFpw=;
+	s=k20260515; t=1797000506;
+	bh=KAwLIG5kYcVz2HnCFzdHY23noGKo0UVj9lIrwStYk3U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=RpQDEJ+0okyjaEHs9qFnnwTN6tXuZ/H6PhbWgAqJluBBVtKN9Utbu+pXXyW7ClhQ1
-	 Z+eo0sO+YGplPcAVc2ABBkaxLA4sUZQLUsKVGIITmzDK14lpXdXAcTvQDqbNmYX4KJ
-	 BefKq8COWrbsVoxrrkwkZSFKv6wyh9nK4ZfP90OpQT4DQT1huNVYmiN6s+VoX6otNj
-	 qtR1spa3VwMZWxsScaqnR6GML3OKfUrCewD6uWEu8a7JrnMMkEdnxQtFqluQzK7Qc/
-	 YUowOJhUgdvheQV0x9VIKTPDfWnp41Gzrh7j2RadFeqGnD8ANxeE1UQ9STfaZ1Rp5K
-	 cHshObcZ5k6BA==
+	b=Ruxe82m0B+ULnZgXGZZ5zjXoOEw/WrIINrUTE5oqaup0bvlbCcs+cZiQwFm6NiD5c
+	 PY0dcIfsi/4prgVCN3dy6oae1TPRH7OSgyB8uNJx30AsNEv2+ygPrgQL64qiyS/+Wd
+	 kf0xph4VohMsqKl5QPMYGs4goXDDTMWw4JzWbhqUQz64jgvFyiZ+LzodfIfHq50b9Y
+	 ENw2n1STcmd0nbtSFE/liyCb2Crpdm4psPUvtl+0UGAR34M+Ex2w9LSP0TJYCpxQ5m
+	 OhFUilUDG7EKmrGjiE6LNOKkEe1TTFCNjdmDORw0cnmjcvAgV6Ck2i5OkqbD73aLCj
+	 +fkR2q/9ZkhOw==
 From: Chuck Lever <cel@kernel.org>
-Date: Fri, 11 Dec 2026 09:48:04 -0500
-Subject: [PATCH net-next v4 03/10] lib: Add KUnit tests for the stringset
- data structure
+Date: Fri, 11 Dec 2026 09:48:05 -0500
+Subject: [PATCH net-next v4 04/10] handshake: Add a session-tags argument
+ to the TLS done callback
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-tls-session-tags-v4-3-849356f6c73c@kernel.org>
+Message-Id: <20261211-tls-session-tags-v4-4-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 To: Donald Hunter <donald.hunter@gmail.com>, 
@@ -69,20 +69,20 @@ Cc: kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
  linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org, 
  linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13368; i=cel@kernel.org;
- h=from:subject:message-id; bh=vNVcSU9kc+SUWfyDRmmnNvEeHnAQuZ9sgpkiP/LIa6g=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rC1YGG3qiGiWymB/YqBf2YcxtU+YFhGfcp
- ehvK1nqH3qJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
- lxAVD/9A3btJiVyGRax83J+h1mbsEGYxjkIrmpINQlm1xx27FKWKnRQ5MSb64Frs4O6edjQXleT
- FPlKE7nCydrFW4uboZFaVMEPO81ybrqRSkEtDbXD/e0S6ve68ASTwFRGBz0aJSFRtXof9SHam6m
- 5NO470PYuNanMl6GxQ6JmWuYYgs81SqdlDQ24VRznhRj55eue4XNL7GcY+SRUXqPs+GkEMxcWAV
- ZQUTl4m7ZcGyg8aJfZ+gNg0SeE6/OI59zWBZiC4lpsSce+zIw5o66M17PwY8iD/LGufDZWI9P91
- s//YVIaupEL9+taK7RtHt0Dauzx7Ad7Us23nhsB1mdJUv0RGWkswPvBNHiOuWgs+2+oG6tYtdWx
- aVPKxO5x8hp3QLqr+47GzAZYTx10YQDVE4m9tP8PzqMURXJUzdsALV9FVAq05D26yO7BjGOqLz/
- rzNErr5DQZHaeu5NMfVorIuzHiPTBlmhgS2TBoNoMYF7j2O43aqzOEnwSQGf/rKxSx1jDRQeruV
- ATCEx5scG/CS6w++iQdb5QWjfTRN2p/r+E8dDNRbKcyB0EGmVBR4y22luI3w8JzuEXTBOC5BAfp
- UBNsAHg2rzJS0zWYheu6MfpNd2kuiw/Qzee8UbylWvPtjIFNFSUSex06tacYqsKnumlP4nAHXr7
- 30lViv1XA2olPZg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6425; i=cel@kernel.org;
+ h=from:subject:message-id; bh=D7lg0uXEmGJ0Bjws+udfFbNj6fZ94HvrdHd02GTHBXA=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rt8K+sOhvfxAIZhtcSZV+biVEsfA/snwHe
+ V2RlD8Go1iJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
+ l+9SEACXaPYxbC+BLzUJ5hvcLrHRvOn1AhrrF1ioIwrq+CeTxYnfdOlu0fW6uqjpmGgpRmsqv5q
+ OeXa72slHUtzTFZFW+4wO50boFuQuuJKevnvLUoTKFaFL3gWq1NfDUpA5R3TVOs+1C1xSaPn9XQ
+ EH0h7y7Bp+Axl/rg2h3vIUG2X1b1kzhUOnXQjbm1Xstfqs2NarrkQbOBQNrRQN49RF8LATpuavZ
+ Cipu6APWuBcH5sYT59nD1cEKu4Blar2GIaGC6fsrib/NIh6KAl7bQ2U7rWBREZyMSfOf0gfOb+y
+ G45o4qEwuq4AMC9KEucuYlcnZe3txZAUdvNh2QyFlzsmNgkuxgVmjdgnRVHBPgws9M1US0I7OE2
+ wF707v3p4EfRBy4C76opW/UVgkmBSSc2m7KQped4E4Va8wxMGDqiFTfjVIUNHU7bZfYPGfNdvtJ
+ QoXev+IOgrJv90ClfdjiylH8qsHcyBIREILPe8SdVnah0RxGhAJiueXZMnHC4ae0CzZ9k2Ppj0y
+ EwhHTIGeWSw5lBXqRN8zKEKz81flIdYlPKq+djcJINX9kWCAW+i2Mi++mBNO0g3YvfJx9CBrz1c
+ zbPuAL9PIowPxAun/sVI/1ovMGJoPbgb/gqb5aOHfIEUSO2fszdR78ABfT6GRb16HpVS6ytLEk1
+ qUf9VGGzVpNk/Cg==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -103,398 +103,166 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The stringset data structure carries invariants that are easy to
-regress silently: stringset_add() transfers ownership of the passed
-pointer, stringset_finalize() both sorts and drops duplicate
-strings, queries are valid only after finalization, and
-stringset_copy() must produce a set that survives destruction of
-its source. None of these are exercised today.
+Session tags arriving in the DONE downcall have to reach handshake
+consumers for authorization decisions. The completion callback is
+the only path to a consumer, so carrying the tags there requires a
+new argument on tls_done_func_t. That signature change ripples
+through every existing TLS handshake consumer in the tree.
 
-Add a KUnit suite that drives the supported usage pattern and
-checks the observable results: capacity bounds and the once-only
-allocation rule, the post-finalize sort and dedup, binary-search
-membership at the array boundaries and in gaps, intersection over
-overlapping, disjoint, and empty sets, and copy independence.
-Built with KASAN, the dedup and copy cases become use-after-free
-detectors. Under kmemleak, the ownership case catches a transfer
-that never happened.
-
-The misuse paths guarded by WARN_ON_ONCE() are intentionally left
-out: tripping them taints the kernel, and KUnit has no facility to
-mark a warning as expected.
+Add the @tags parameter ahead of the functional change. No consumer
+reads it yet and the handshake core passes NULL, so behavior is
+unchanged. Isolating the mechanical signature churn confines the
+tag-collection patch that follows to the handshake core.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- MAINTAINERS                 |   1 +
- lib/Kconfig.debug           |   6 +
- lib/tests/Makefile          |   1 +
- lib/tests/stringset_kunit.c | 317 ++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 325 insertions(+)
+ Documentation/networking/tls-handshake.rst |  3 ++-
+ drivers/nvme/host/tcp.c                    |  3 ++-
+ drivers/nvme/target/tcp.c                  |  3 ++-
+ include/net/handshake.h                    | 16 +++++++++++++++-
+ net/handshake/tlshd.c                      |  5 +++--
+ net/sunrpc/svcsock.c                       |  4 +++-
+ net/sunrpc/xprtsock.c                      |  4 +++-
+ 7 files changed, 30 insertions(+), 8 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 33742c3ccb9a..86e58bc49340 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -27052,6 +27052,7 @@ S:	Maintained
- F:	Documentation/core-api/stringset.rst
- F:	include/linux/stringset.h
- F:	lib/stringset.c
-+F:	lib/tests/stringset_kunit.c
+diff --git a/Documentation/networking/tls-handshake.rst b/Documentation/networking/tls-handshake.rst
+index 4f7bc1087df9..7e9f4bd659b4 100644
+--- a/Documentation/networking/tls-handshake.rst
++++ b/Documentation/networking/tls-handshake.rst
+@@ -169,7 +169,8 @@ The synopsis of this function is:
+ .. code-block:: c
  
- SUN HAPPY MEAL ETHERNET DRIVER
- M:	Sean Anderson <seanga2@gmail.com>
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..4ae7922d90ef 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2531,6 +2531,12 @@ config STRING_HELPERS_KUNIT_TEST
- 	depends on KUNIT
- 	default KUNIT_ALL_TESTS
+   typedef void	(*tls_done_func_t)(void *data, int status,
+-                                   key_serial_t peerid);
++                                   key_serial_t peerid,
++                                   const struct stringset *tags);
  
-+config STRINGSET_KUNIT_TEST
-+	tristate "KUnit test the stringset data structure at runtime" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	select STRINGSET
-+	default KUNIT_ALL_TESTS
-+
- config STRING_KUNIT_BENCH
-        bool "Benchmark string functions at runtime"
-        depends on STRING_KUNIT_TEST
-diff --git a/lib/tests/Makefile b/lib/tests/Makefile
-index df0537e1b91f..aabc70c40840 100644
---- a/lib/tests/Makefile
-+++ b/lib/tests/Makefile
-@@ -54,6 +54,7 @@ CFLAGS_stackinit_kunit.o += $(call cc-disable-warning, switch-unreachable)
- obj-$(CONFIG_STACKINIT_KUNIT_TEST) += stackinit_kunit.o
- obj-$(CONFIG_STRING_KUNIT_TEST) += string_kunit.o
- obj-$(CONFIG_STRING_HELPERS_KUNIT_TEST) += string_helpers_kunit.o
-+obj-$(CONFIG_STRINGSET_KUNIT_TEST) += stringset_kunit.o
- obj-$(CONFIG_USERCOPY_KUNIT_TEST) += usercopy_kunit.o
- obj-$(CONFIG_UTIL_MACROS_KUNIT) += util_macros_kunit.o
- obj-$(CONFIG_RATELIMIT_KUNIT_TEST) += test_ratelimit.o
-diff --git a/lib/tests/stringset_kunit.c b/lib/tests/stringset_kunit.c
-new file mode 100644
-index 000000000000..4be37952f6cc
---- /dev/null
-+++ b/lib/tests/stringset_kunit.c
-@@ -0,0 +1,317 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * KUnit tests for the stringset data structure.
-+ *
-+ * Copyright (c) 2025, Oracle and/or its affiliates.
-+ */
-+
-+#include <kunit/resource.h>
-+#include <kunit/test.h>
+ The consumer provides a cookie in the @ta_data field of the
+ tls_handshake_args structure that is returned in the @data parameter of
+diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+index 8a5040b3cb7a..479639b404f7 100644
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -2022,7 +2022,8 @@ static void nvme_tcp_set_queue_io_cpu(struct nvme_tcp_queue *queue)
+ 		qid, queue->io_cpu);
+ }
+ 
+-static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid)
++static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid,
++			      const struct stringset *tags)
+ {
+ 	struct nvme_tcp_queue *queue = data;
+ 	struct nvme_tcp_ctrl *ctrl = queue->ctrl;
+diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+index cfc0e462d81f..28f01a7cdd0c 100644
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -1892,7 +1892,8 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
+ }
+ 
+ static void nvmet_tcp_tls_handshake_done(void *data, int status,
+-					 key_serial_t peerid)
++					 key_serial_t peerid,
++					 const struct stringset *tags)
+ {
+ 	struct nvmet_tcp_queue *queue = data;
+ 
+diff --git a/include/net/handshake.h b/include/net/handshake.h
+index 8ebd4f9ed26e..c227d42bd767 100644
+--- a/include/net/handshake.h
++++ b/include/net/handshake.h
+@@ -10,6 +10,8 @@
+ #ifndef _NET_HANDSHAKE_H
+ #define _NET_HANDSHAKE_H
+ 
 +#include <linux/stringset.h>
 +
-+KUNIT_DEFINE_ACTION_WRAPPER(stringset_destroy_action, stringset_destroy,
-+			    struct stringset *);
-+
-+/*
-+ * Cleanup actions run after a failed assertion has ended the test
-+ * thread, so the set cannot live on that thread's stack.
+ enum {
+ 	TLS_NO_KEYRING = 0,
+ 	TLS_NO_PEERID = 0,
+@@ -17,8 +19,20 @@ enum {
+ 	TLS_NO_PRIVKEY = 0,
+ };
+ 
++/**
++ * typedef tls_done_func_t - TLS handshake completion callback
++ * @data: opaque context pointer set via tls_handshake_args.ta_data
++ * @status: zero on success, otherwise a negative errno
++ * @peerid: serial number of peer identity key, or TLS_NO_PEERID
++ * @tags: session tags assigned by the handshake agent
++ *
++ * The @tags pointer is valid only for the duration of this callback.
++ * A consumer requiring persistent access must copy the set with
++ * stringset_copy().
 + */
-+static struct stringset *new_set(struct kunit *test)
-+{
-+	struct stringset *set;
-+	int err;
-+
-+	set = kunit_kzalloc(test, sizeof(*set), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, set);
-+	stringset_init(set);
-+	err = kunit_add_action_or_reset(test, stringset_destroy_action, set);
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+	return set;
-+}
-+
-+/* Build a populated (but not yet finalized) set from an array of literals. */
-+static struct stringset *build_set(struct kunit *test,
-+				   const char * const *strs, unsigned int n)
-+{
-+	struct stringset *set = new_set(test);
-+	unsigned int i;
-+
-+	KUNIT_ASSERT_TRUE(test, stringset_alloc(set, n, GFP_KERNEL));
-+	for (i = 0; i < n; i++)
-+		KUNIT_ASSERT_TRUE(test,
-+				  stringset_add_dup(set, strs[i], GFP_KERNEL));
-+	return set;
-+}
-+
-+static void stringset_init_empty(struct kunit *test)
-+{
-+	DEFINE_STRINGSET(set);
-+
-+	KUNIT_EXPECT_TRUE(test, stringset_is_empty(&set));
-+	KUNIT_EXPECT_EQ(test, stringset_count(&set), 0u);
-+	stringset_destroy(&set);
-+}
-+
-+static void stringset_alloc_zero_is_empty_set(struct kunit *test)
-+{
-+	DEFINE_STRINGSET(set);
-+
-+	KUNIT_EXPECT_TRUE(test, stringset_alloc(&set, 0, GFP_KERNEL));
-+	stringset_finalize(&set);
-+	KUNIT_EXPECT_FALSE(test, stringset_is_member(&set, "anything"));
-+	KUNIT_EXPECT_EQ(test, stringset_count(&set), 0u);
-+	stringset_destroy(&set);
-+}
-+
-+static void stringset_alloc_twice_fails(struct kunit *test)
-+{
-+	DEFINE_STRINGSET(set);
-+
-+	KUNIT_EXPECT_TRUE(test, stringset_alloc(&set, 4, GFP_KERNEL));
-+	KUNIT_EXPECT_FALSE(test, stringset_alloc(&set, 4, GFP_KERNEL));
-+	stringset_destroy(&set);
-+}
-+
-+static void stringset_realloc_after_destroy(struct kunit *test)
-+{
-+	const char * const in[] = { "a", "b" };
-+	struct stringset *set;
-+
-+	set = build_set(test, in, ARRAY_SIZE(in));
-+	stringset_finalize(set);
-+	stringset_destroy(set);
-+	KUNIT_ASSERT_TRUE(test, stringset_alloc(set, 2, GFP_KERNEL));
-+	KUNIT_EXPECT_TRUE(test, stringset_is_empty(set));
-+	KUNIT_EXPECT_TRUE(test, stringset_add_dup(set, "c", GFP_KERNEL));
-+	KUNIT_EXPECT_EQ(test, stringset_count(set), 1u);
-+}
-+
-+static void stringset_add_capacity_exhausted(struct kunit *test)
-+{
-+	struct stringset *set = new_set(test);
-+	char *overflow;
-+	bool added;
-+
-+	KUNIT_ASSERT_TRUE(test, stringset_alloc(set, 1, GFP_KERNEL));
-+	KUNIT_ASSERT_TRUE(test, stringset_add_dup(set, "a", GFP_KERNEL));
-+	KUNIT_EXPECT_FALSE(test, stringset_add_dup(set, "b", GFP_KERNEL));
-+
-+	/* The failed add does not transfer ownership, so free the string. */
-+	overflow = kstrdup("b", GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, overflow);
-+	added = stringset_add(set, overflow);
-+	KUNIT_EXPECT_FALSE(test, added);
-+	if (!added)
-+		kfree(overflow);
-+
-+	KUNIT_EXPECT_EQ(test, stringset_count(set), 1u);
-+}
-+
-+static void stringset_add_null_rejected(struct kunit *test)
-+{
-+	DEFINE_STRINGSET(set);
-+
-+	KUNIT_ASSERT_TRUE(test, stringset_alloc(&set, 1, GFP_KERNEL));
-+	KUNIT_EXPECT_FALSE(test, stringset_add(&set, NULL));
-+	KUNIT_EXPECT_FALSE(test, stringset_add_dup(&set, NULL, GFP_KERNEL));
-+	stringset_destroy(&set);
-+}
-+
-+/*
-+ * stringset_add takes ownership; destroy must free it. A missed
-+ * transfer leaks the string, which leak checkers (kmemleak) catch.
-+ */
-+static void stringset_add_takes_ownership(struct kunit *test)
-+{
-+	struct stringset *set = new_set(test);
-+	char *str;
-+
-+	KUNIT_ASSERT_TRUE(test, stringset_alloc(set, 1, GFP_KERNEL));
-+	str = kstrdup("owned", GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, str);
-+	KUNIT_EXPECT_TRUE(test, stringset_add(set, str));
-+	stringset_finalize(set);
-+}
-+
-+static void stringset_add_is_queryable(struct kunit *test)
-+{
-+	struct stringset *set = new_set(test);
-+	char *str;
-+
-+	KUNIT_ASSERT_TRUE(test, stringset_alloc(set, 1, GFP_KERNEL));
-+	str = kstrdup("owned", GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, str);
-+	KUNIT_EXPECT_TRUE(test, stringset_add(set, str));
-+	KUNIT_EXPECT_FALSE(test, stringset_is_empty(set));
-+	stringset_finalize(set);
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(set, "owned"));
-+}
-+
-+static void stringset_finalize_dedups(struct kunit *test)
-+{
-+	const char * const in[] = { "a", "b", "a", "b" };
-+	struct stringset *set;
-+
-+	set = build_set(test, in, ARRAY_SIZE(in));
-+	KUNIT_EXPECT_EQ(test, stringset_count(set), 4u);
-+	stringset_finalize(set);
-+	KUNIT_EXPECT_EQ(test, stringset_count(set), 2u);
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(set, "a"));
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(set, "b"));
-+}
-+
-+/*
-+ * Callers must not depend on iteration order, but the sort is what
-+ * makes binary-search membership work, so check it directly here.
-+ */
-+static void stringset_finalize_sorts(struct kunit *test)
-+{
-+	const char * const in[] = { "charlie", "alpha", "bravo" };
-+	const char * const want[] = { "alpha", "bravo", "charlie" };
-+	struct stringset *set;
-+	unsigned int i;
-+	char *str;
-+
-+	set = build_set(test, in, ARRAY_SIZE(in));
-+	stringset_finalize(set);
-+	KUNIT_ASSERT_EQ(test, stringset_count(set), ARRAY_SIZE(want));
-+	stringset_for_each(set, i, str)
-+		KUNIT_EXPECT_STREQ(test, str, want[i]);
-+}
-+
-+static void stringset_is_member_present_and_absent(struct kunit *test)
-+{
-+	const char * const in[] = { "b", "d", "f", "h" };
-+	struct stringset *set;
-+
-+	set = build_set(test, in, ARRAY_SIZE(in));
-+	stringset_finalize(set);
-+	/* present: first, middle, last */
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(set, "b"));
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(set, "f"));
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(set, "h"));
-+	/* absent: before first, in a gap, after last */
-+	KUNIT_EXPECT_FALSE(test, stringset_is_member(set, "a"));
-+	KUNIT_EXPECT_FALSE(test, stringset_is_member(set, "e"));
-+	KUNIT_EXPECT_FALSE(test, stringset_is_member(set, "z"));
-+}
-+
-+static void stringset_intersects_overlap(struct kunit *test)
-+{
-+	const char * const a[] = { "a", "c", "e" };
-+	const char * const b[] = { "b", "c", "d" };
-+	struct stringset *s1, *s2;
-+
-+	s1 = build_set(test, a, ARRAY_SIZE(a));
-+	s2 = build_set(test, b, ARRAY_SIZE(b));
-+	stringset_finalize(s1);
-+	stringset_finalize(s2);
-+	KUNIT_EXPECT_TRUE(test, stringset_intersects(s1, s2));
-+}
-+
-+static void stringset_intersects_disjoint(struct kunit *test)
-+{
-+	const char * const a[] = { "a", "b", "c" };
-+	const char * const b[] = { "x", "y", "z" };
-+	struct stringset *s1, *s2;
-+
-+	s1 = build_set(test, a, ARRAY_SIZE(a));
-+	s2 = build_set(test, b, ARRAY_SIZE(b));
-+	stringset_finalize(s1);
-+	stringset_finalize(s2);
-+	KUNIT_EXPECT_FALSE(test, stringset_intersects(s1, s2));
-+}
-+
-+static void stringset_intersects_with_empty(struct kunit *test)
-+{
-+	const char * const a[] = { "a", "b" };
-+	struct stringset *s1;
-+	DEFINE_STRINGSET(empty);
-+
-+	s1 = build_set(test, a, ARRAY_SIZE(a));
-+	stringset_finalize(s1);
-+	stringset_finalize(&empty);
-+	KUNIT_EXPECT_FALSE(test, stringset_intersects(s1, &empty));
-+	stringset_destroy(&empty);
-+}
-+
-+/* Copy is deep: destroying the source must not disturb the copy. */
-+static void stringset_copy_is_independent(struct kunit *test)
-+{
-+	const char * const in[] = { "one", "two", "three" };
-+	struct stringset *src, *dst;
-+
-+	src = build_set(test, in, ARRAY_SIZE(in));
-+	stringset_finalize(src);
-+	dst = new_set(test);
-+	KUNIT_ASSERT_TRUE(test, stringset_copy(dst, src, GFP_KERNEL));
-+	KUNIT_EXPECT_EQ(test, stringset_count(dst), 3u);
-+
-+	stringset_destroy(src);
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(dst, "one"));
-+	KUNIT_EXPECT_TRUE(test, stringset_is_member(dst, "three"));
-+}
-+
-+static void stringset_copy_empty_src(struct kunit *test)
-+{
-+	DEFINE_STRINGSET(src);
-+	DEFINE_STRINGSET(dst);
-+
-+	stringset_finalize(&src);
-+	KUNIT_EXPECT_TRUE(test, stringset_copy(&dst, &src, GFP_KERNEL));
-+	KUNIT_EXPECT_EQ(test, stringset_count(&dst), 0u);
-+	/* dst is finalized, so a query is well-defined and returns false */
-+	KUNIT_EXPECT_FALSE(test, stringset_is_member(&dst, "x"));
-+	stringset_destroy(&dst);
-+	stringset_destroy(&src);
-+}
-+
-+static void stringset_iteration_visits_all(struct kunit *test)
-+{
-+	const char * const in[] = { "a", "b", "c", "d" };
-+	unsigned int i, j, seen = 0;
-+	unsigned long visited = 0;
-+	struct stringset *set;
-+	char *str;
-+
-+	set = build_set(test, in, ARRAY_SIZE(in));
-+	stringset_finalize(set);
-+	stringset_for_each(set, i, str) {
-+		for (j = 0; j < ARRAY_SIZE(in); j++)
-+			if (strcmp(str, in[j]) == 0)
-+				visited |= BIT(j);
-+		seen++;
-+	}
-+	KUNIT_EXPECT_EQ(test, seen, ARRAY_SIZE(in));
-+	KUNIT_EXPECT_EQ(test, visited, BIT(ARRAY_SIZE(in)) - 1);
-+}
-+
-+static struct kunit_case stringset_test_cases[] = {
-+	KUNIT_CASE(stringset_init_empty),
-+	KUNIT_CASE(stringset_alloc_zero_is_empty_set),
-+	KUNIT_CASE(stringset_alloc_twice_fails),
-+	KUNIT_CASE(stringset_realloc_after_destroy),
-+	KUNIT_CASE(stringset_add_capacity_exhausted),
-+	KUNIT_CASE(stringset_add_null_rejected),
-+	KUNIT_CASE(stringset_add_takes_ownership),
-+	KUNIT_CASE(stringset_add_is_queryable),
-+	KUNIT_CASE(stringset_finalize_dedups),
-+	KUNIT_CASE(stringset_finalize_sorts),
-+	KUNIT_CASE(stringset_is_member_present_and_absent),
-+	KUNIT_CASE(stringset_intersects_overlap),
-+	KUNIT_CASE(stringset_intersects_disjoint),
-+	KUNIT_CASE(stringset_intersects_with_empty),
-+	KUNIT_CASE(stringset_copy_is_independent),
-+	KUNIT_CASE(stringset_copy_empty_src),
-+	KUNIT_CASE(stringset_iteration_visits_all),
-+	{}
-+};
-+
-+static struct kunit_suite stringset_test_suite = {
-+	.name = "stringset",
-+	.test_cases = stringset_test_cases,
-+};
-+kunit_test_suite(stringset_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for the stringset data structure");
-+MODULE_LICENSE("GPL");
+ typedef void	(*tls_done_func_t)(void *data, int status,
+-				   key_serial_t peerid);
++				   key_serial_t peerid,
++				   const struct stringset *tags);
+ 
+ struct tls_handshake_args {
+ 	struct socket		*ta_sock;
+diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
+index 7567150c2a4f..997edc3fe31c 100644
+--- a/net/handshake/tlshd.c
++++ b/net/handshake/tlshd.c
+@@ -26,7 +26,8 @@
+ 
+ struct tls_handshake_req {
+ 	void			(*th_consumer_done)(void *data, int status,
+-						    key_serial_t peerid);
++						    key_serial_t peerid,
++						    const struct stringset *tags);
+ 	void			*th_consumer_data;
+ 
+ 	int			th_type;
+@@ -105,7 +106,7 @@ static void tls_handshake_done(struct handshake_req *req,
+ 		set_bit(HANDSHAKE_F_REQ_SESSION, &req->hr_flags);
+ 
+ 	treq->th_consumer_done(treq->th_consumer_data, status,
+-			       treq->th_peerid[0]);
++			       treq->th_peerid[0], NULL);
+ }
+ 
+ #if IS_ENABLED(CONFIG_KEYS)
+diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+index 498c5096eef9..f21522dd51f2 100644
+--- a/net/sunrpc/svcsock.c
++++ b/net/sunrpc/svcsock.c
+@@ -414,13 +414,15 @@ static void svc_tcp_kill_temp_xprt(struct svc_xprt *xprt)
+  * @data: address of xprt to wake
+  * @status: status of handshake
+  * @peerid: serial number of key containing the remote peer's identity
++ * @tags: session tags assigned by the handshake agent
+  *
+  * If a security policy is specified as an export option, we don't
+  * have a specific export here to check. So we set a "TLS session
+  * is present" flag on the xprt and let an upper layer enforce local
+  * security policy.
+  */
+-static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid)
++static void svc_tcp_handshake_done(void *data, int status, key_serial_t peerid,
++				   const struct stringset *tags)
+ {
+ 	struct svc_xprt *xprt = data;
+ 	struct svc_sock *svsk = container_of(xprt, struct svc_sock, sk_xprt);
+diff --git a/net/sunrpc/xprtsock.c b/net/sunrpc/xprtsock.c
+index 173e3b0fd7a3..06a1817eb42b 100644
+--- a/net/sunrpc/xprtsock.c
++++ b/net/sunrpc/xprtsock.c
+@@ -2593,9 +2593,11 @@ static int xs_tcp_tls_finish_connecting(struct rpc_xprt *lower_xprt,
+  * @data: address of xprt to wake
+  * @status: status of handshake
+  * @peerid: serial number of key containing the remote's identity
++ * @tags: session tags assigned by the handshake agent
+  *
+  */
+-static void xs_tls_handshake_done(void *data, int status, key_serial_t peerid)
++static void xs_tls_handshake_done(void *data, int status, key_serial_t peerid,
++				  const struct stringset *tags)
+ {
+ 	struct rpc_xprt *lower_xprt = data;
+ 	struct sock_xprt *lower_transport =
 
 -- 
 2.56.0
