@@ -2,51 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C76606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E240C606A31D
 	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 19:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TRbkdwCs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhHHVSs3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fzow8/Rl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cupLLDKJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=we/oSxWZonenWi152zvHKcR8iDmDhUIJVCK+7xdcH34=; b=TRbkdwCsHwKd5H
-	3SIJTYVBf9JLqCHRM5AJKI95BYGd+19UpD95Xa+RWkC3YLvFzWYyfTxv6U1UfURD6AMsmDKjlULt2
-	XmlBWoFH5JYHsW9gojq7QysOMNmk4gof+7hiVqJbuoiC7Gom+RO/hkq8z2pZuf33ZWAUiQYKLkpsA
-	TWaLLmgRMUsZ49Uwe7s4z/QQKMw7ePJUwYpoUDb4ZvLk7VOapL1CgcB3J/xqMi8hjsKG8PTxBbKYH
-	eD4aIEVFIqOkIBUnoRYinHAXioMgdke472gTjIPUB31KgWGF1aAAjZpM6TIdOqhvzVwyiGADlrXYu
-	7ZrJyqFsmYfTc9LeOang==;
+	List-Owner; bh=hHwLjwwExS5OVPwP91IzvB/u5MMK7faLjUwFmvtrsVY=; b=Fzow8/RllXDFNm
+	dQsS6/7gjyqKfLDUTRWDgmzMkhtBZ9QB/hxqi6UV7fMUqqpXIFp64Xd73vx+TIxqgZHnx0AnTirdz
+	YXfNDB2JydyN4KoRhEHkXXY0KMAlR2JKVKUCfzaLdE1+MasbL7FH4pqI7dW/nACFxYkrH5qYnkvyl
+	p2K0QhPxyTdaVCYwHdjPTDQe7N6Tog2SMZrEvcRgVGyUA5M/xYHD1LangMFGeh66ArAjP+s5iOclq
+	XQG5ZPEc4z4D2GR+MMpPRrE00WD0nd8cQZhidzsHwfwXPTwjJYSKw+fALsM0uclDIFLH4owwKTnwK
+	+PfwLr+JUYB87oUQGFrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc621-00000001l4a-13tG;
+	id 1xc621-00000001l4s-1ipR;
 	Fri, 11 Dec 2026 19:11:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc61x-00000001l3p-1ups
+	id 1xc61z-00000001l3z-0xP4
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 19:11:46 +0000
+	Fri, 11 Dec 2026 19:11:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EC5894456F;
-	Fri, 11 Dec 2026 19:11:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94AD1F01562;
-	Fri, 11 Dec 2026 19:11:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A4350408B8;
+	Fri, 11 Dec 2026 19:11:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A561F01564;
+	Fri, 11 Dec 2026 19:11:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797016304;
-	bh=we/oSxWZonenWi152zvHKcR8iDmDhUIJVCK+7xdcH34=;
+	s=k20260515; t=1797016306;
+	bh=hHwLjwwExS5OVPwP91IzvB/u5MMK7faLjUwFmvtrsVY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jhHHVSs3+uULgdhROLO0f27/Pj7hGpufe8Ixh//L6uHKybfyfwcTKYL+xeiW+YUKo
-	 LFhrd/XGXNwcoe+Vg63Gp/FXeGWQ5esZhGSHqJ/IA1Jzz7ZQm0091ObwAWm0pddqxB
-	 kI8PBt4SnMo/NAwhLFxufG2h/pC+ZaQqg6gvojONL0ukFUv9yG3CeftAqKeOV0qLTg
-	 1OFg8JtCvn0D7ooL6M3BL9Z8jfKoiBQudoUe+1wbF20lSiZV5uh46bnuSSGgIx7Oz9
-	 Zum5kgcIKAKkTkxrudCoBa08Tr5Y5MewHGorw1F1+YZwmNKyiw1DDvctM75bzyDKxB
-	 HdquTU5J21T0g==
-Message-ID: <sashiko-outbox-264377@kernel.org>
+	b=cupLLDKJAg9r5xfXJN+LGOM+GIJOi+J8+9V/fvnieAKyEccQZp9VYKsyIVFEDBfK0
+	 hH2ZBDUqteq7NtLeP4bawQCI/9zNUqYF0HHGrRFxRsuiMcz3/HUAFtm21KFTn2w4VO
+	 ZpvMVC1v0VpM3Ol6iR9jxQwBSHhUujuRarcBG0fyyZp7ZWBqvIgSB93WK0NEgGZsPi
+	 Rg4ILeEdLGYfz28DOedCro7vCLuuVFm5QQGkZi9Y/6tjbVJj5vaRFkMf32lP9FFbWw
+	 YVure5jOkZXFmsQo+4xOrlRF2sGSEVEdu9VgJOa4B/YNwd5YdYzY36TmuZn1vqnLe4
+	 NDpY9BLQwwSWw==
+Message-ID: <sashiko-outbox-264378@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 3/4] handshake: pass the traffic secrets in
- the DONE command
+Subject: Re: [PATCH RFC net-next 4/4] handshake: perform TLS 1.3 KeyUpdate
 To: "Martin Belanger" <martin.nvme.dev@gmail.com>, "Sabrina Dubroca" <sd@queasysnail.net>, "John
  Fastabend" <john.fastabend@gmail.com>, "Jakub Kicinski" <kuba@kernel.org>, "Chuck
  Lever" <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
@@ -59,14 +58,14 @@ Cc: "Willem de Bruijn" <willemb@google.com>, "Donald Hunter" <donald.hunter@gmai
  Biesheuvel" <ardb@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Alistair
  Francis" <alistair.francis@wdc.com>, linux-nvme@lists.infradead.org, drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org, "Martin
  Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-3-42c927f5b26c@gmail.com>
+In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-4-42c927f5b26c@gmail.com>
 References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
- <20261210-keyupdate-handshake-rfc-v1-3-42c927f5b26c@gmail.com>
+ <20261210-keyupdate-handshake-rfc-v1-4-42c927f5b26c@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:11:43 +0000
+Date: Fri, 11 Dec 2026 19:11:44 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,51 +84,252 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] handshake: unexplained uAPI attribute ID gap at value 4 before
-  TX_SECRET
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] handshake: validate cipher_type, secret length, and CCM limit
+  on KeyUpdate
+- [Medium] handshake: fix 32-bit jiffies wraparound in hs_ku_rx_record()
+  rate limiter
+- [Medium] net/tls: NULL deref in tls_hs_rekey() when setsockopt clears
+  ctx->hs_ops
+- [Low] handshake: document built-in keyupdate module parameters in
+  kernel-parameters
+- [Low] handshake: fix premature ku->asked update and RX race in
+  hs_ku_tx_record()
+- [Low] net/handshake: traffic secrets in DONE netlink skb not zeroized
+  before free
 --
 
-commit 7427336b516e3a53f34504d0905afd79bfb04171
+commit d1c1d46d9c197e70e6bb73ce340124dbfe4edb9c
 Author: Martin Belanger <martin.belanger@dell.com>
 
-handshake: pass the traffic secrets in the DONE command
+handshake: perform TLS 1.3 KeyUpdate
 
-This commit adds tx-secret and rx-secret netlink attributes to the
-handshake DONE command so the handshake agent can pass TLS 1.3 application
-traffic secrets to the kernel.
+This commit adds an in-kernel tls_handshake_ops implementation in
+net/handshake/keyupdate.c to send and process TLS 1.3 KeyUpdate records
+and derive updated traffic keys via HKDF-Expand-Label.  When the
+handshake agent passes traffic secrets in HANDSHAKE_CMD_DONE,
+tls_handshake_done() attaches this handler to the kTLS socket.
 
-> diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/n=
-etlink/specs/handshake.yaml
-> index 0498ada2dd97a..35953d0af7c76 100644
-> --- a/Documentation/netlink/specs/handshake.yaml
-> +++ b/Documentation/netlink/specs/handshake.yaml
-> @@ -96,6 +96,17 @@ attribute-sets:
->          name: remote-auth
->          type: s32
->          multi-attr: true
-> +      -
-> +        name: tx-secret
-> +        type: binary
-> +        value: 5
-> +        checks:
-> +          max-len: 48
-> +      -
-> +        name: rx-secret
-> +        type: binary
-> +        checks:
-> +          max-len: 48
+> diff --git a/net/handshake/keyupdate.c b/net/handshake/keyupdate.c
+> new file mode 100644
+> index 0000000000000..6d6b3850f8b9d
+> --- /dev/null
+> +++ b/net/handshake/keyupdate.c
+> @@ -0,0 +1,263 @@
+
+[ ... ]
+
+> +/* Section 5.5 allows 2^24.5 full-size records per AES-GCM key */
+> +static unsigned long long keyupdate_records =3D BIT_ULL(24);
+> +module_param(keyupdate_records, ullong, 0644);
+> +MODULE_PARM_DESC(keyupdate_records,
+> +		 "Records per TX key before a KeyUpdate (default 2^24)");
+> +
+> +static bool keyupdate_request;
+> +module_param(keyupdate_request, bool, 0644);
+> +MODULE_PARM_DESC(keyupdate_request,
+> +		 "Test only: ask the peer to update in each KeyUpdate sent");
 
 [Severity: Low]
-Is attribute ID 4 intentionally skipped before tx-secret?
+Should handshake.keyupdate_records and handshake.keyupdate_request be
+documented in Documentation/admin-guide/kernel-parameters.txt?
 
-remote-auth is ID 3, so setting value: 5 leaves an unexplained gap at ID 4
-and an unused slot in handshake_done_nl_policy.  Since netlink attribute
-IDs become permanent uAPI once released, value: 5 should be dropped unless
-ID 4 is reserved for a documented reason.
+NET_HANDSHAKE is a bool Kconfig symbol, so net/handshake is always built
+in and its module_param() definitions are kernel command-line parameters.
+Also, keyupdate_request is described as test-only, so gating it behind
+CONFIG_DEBUG_KERNEL would avoid exposing it in production kernels.
+
+[ ... ]
+
+> +	if (!ku->rx_count || time_after(jiffies, ku->rx_window + HZ)) {
+> +		ku->rx_window =3D jiffies;
+> +		ku->rx_count =3D 0;
+> +	}
+> +	if (++ku->rx_count > HS_KU_RX_MAX_PER_SEC) {
+> +		net_warn_ratelimited("handshake: peer sent more than %d KeyUpdates in =
+one second\n",
+> +				     HS_KU_RX_MAX_PER_SEC);
+> +		return -EBADMSG;
+> +	}
+
+[Severity: Medium]
+Can this rate limiter spuriously abort long-lived connections on 32-bit
+kernels?
+
+ku->rx_window is an unsigned long, so on 32-bit architectures with
+HZ=3D1000, time_after(jiffies, ku->rx_window + HZ) returns false for about
+24.85 days once jiffies is more than 2^31 ticks past ku->rx_window + HZ.
+During that period ku->rx_count is never reset, so legitimate KeyUpdates
+accumulate until ++ku->rx_count exceeds HS_KU_RX_MAX_PER_SEC and returns
+-EBADMSG, tearing down the TLS session.
+
+Storing rx_window as u64 with get_jiffies_64() and time_after64() would
+avoid the wraparound.
+
+[ ... ]
+
+> +	/* A reply must carry update_not_requested */
+> +	if (!ku->reply && READ_ONCE(keyupdate_request) && !ku->asked) {
+> +		request =3D HS_KU_REQUESTED;
+> +		ku->asked =3D true;
+> +	}
+
+[Severity: Low]
+Can ku->asked get stuck true on a failed send, or race with an incoming
+KeyUpdate when keyupdate_request is enabled?
+
+tls_tx_key_update() calls hs_ku_tx_record() before
+tls_sw_sendmsg_locked() and only calls hs_ku_next_key() after the send
+succeeds.  If tls_sw_sendmsg_locked() returns -EAGAIN (for example under
+MSG_DONTWAIT), ku->asked remains true and retries send
+HS_KU_NOT_REQUESTED.
+
+On a blocking send, sk_stream_wait_memory() also drops lock_sock(sk)
+after the record is already formatted:
+
+CPU0 (TX)                         CPU1 (RX)
+tls_tx_key_update()
+  hs_ku_tx_record()
+    ku->asked =3D true
+    /* builds HS_KU_REQUESTED */
+  tls_sw_sendmsg_locked()
+    sk_stream_wait_memory()
+      /* releases lock_sock */
+                                  tls_sw_recvmsg()
+                                    hs_ku_rx_record()
+                                      ku->asked =3D false
+                                      ku->reply =3D true
+      /* reacquires lock_sock */
+    /* sends HS_KU_REQUESTED */   <-- reply carries update_requested
+  hs_ku_next_key()
+    ku->reply =3D false
+
+Deferring the ku->asked update to hs_ku_next_key() avoids the stuck
+state on send errors.
+
+[ ... ]
+
+> +int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *=
+rx,
+> +			       unsigned int len)
+> +{
+> +	struct tls_context *ctx;
+> +	struct hs_keyupdate *ku;
+> +	u64 limit;
+> +	int rc;
+> +
+> +	if (len !=3D SHA256_DIGEST_SIZE && len !=3D SHA384_DIGEST_SIZE)
+> +		return -EINVAL;
+
+[ ... ]
+
+> +	/* ChaCha20-Poly1305 has no record limit */
+> +	limit =3D ctx->prot_info.cipher_type =3D=3D TLS_CIPHER_CHACHA20_POLY130=
+5 ?
+> +		0 : READ_ONCE(keyupdate_records);
+
+[Severity: Medium]
+Should handshake_keyupdate_attach() validate ctx->prot_info.cipher_type
+against len and reject unsupported TLS 1.3 suites?
+
+validate_crypto_info() in net/tls/tls_main.c permits TLS_CIPHER_SM4_GCM
+and TLS_CIPHER_SM4_CCM with TLS 1.3.  Because SM3 also has a 32-byte
+digest, SM4 sockets pass the length check and hs_hkdf_expand_label()
+then derives keys with HMAC-SHA256 instead of HMAC-SM3 on the first
+KeyUpdate, breaking the connection.  A mismatched secret length for a
+supported suite (such as 32 bytes with TLS_CIPHER_AES_GCM_256) is also
+accepted and hashed with the wrong HMAC.
+
+In addition, TLS_CIPHER_AES_CCM_128 uses the default keyupdate_records
+limit of 2^24, which exceeds the RFC 8446 / RFC 9846 section 5.5 limit
+of 2^23 full-size records.
+
+Switching on ctx->prot_info.cipher_type to verify len per suite, return
+-EOPNOTSUPP for SM4 and unknown ciphers, and cap AES-CCM-128 at 2^23
+would address these cases.
+
+> +	rc =3D tls_set_handshake_ops(sk, &hs_ku_ops, ku, limit);
+
+[Severity: Medium]
+Can attaching hs_ku_ops here trigger a NULL pointer dereference in
+tls_hs_rekey() if setsockopt(SOL_TLS, TLS_TX/TLS_RX) runs concurrently
+during a KeyUpdate?
+
+This race was introduced in commit "tls: let an in-kernel handler
+process post-handshake messages" and becomes reachable here.
+do_tls_setsockopt() acquires only lock_sock(sk) without ctx->tx_lock for
+TLS_TX and TLS_RX, while tls_tx_key_update() can drop lock_sock(sk) in
+sk_stream_wait_memory():
+
+CPU0 (sendmsg)                    CPU1 (setsockopt)
+tls_sw_sendmsg()
+  mutex_lock(&ctx->tx_lock)
+  lock_sock(sk)
+  tls_tx_key_update()
+    tls_sw_sendmsg_locked()
+      sk_stream_wait_memory()
+        /* releases lock_sock */
+                                  do_tls_setsockopt(TLS_TX/TLS_RX)
+                                    lock_sock(sk)
+                                    do_tls_setsockopt_conf()
+                                      tls_clear_handshake_ops(ctx)
+                                        hs_ku_release(ctx->hs_priv)
+                                        ctx->hs_ops =3D NULL
+                                    release_sock(sk)
+        /* reacquires lock_sock */
+    tls_hs_rekey(sk, true)
+      ctx->hs_ops->next_key(...)  <-- NULL pointer dereference
+
+Holding ctx->tx_lock across TLS_TX/TLS_RX key updates (or rechecking
+ctx->hs_ops before calling tls_hs_rekey()) would prevent this.
+
+> diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
+> index 7567150c2a4f9..dcc45731b7084 100644
+> --- a/net/handshake/tlshd.c
+> +++ b/net/handshake/tlshd.c
+> @@ -85,6 +85,30 @@ static void tls_handshake_remote_peerids(struct tls_ha=
+ndshake_req *treq,
+>  	}
+>  }
+> =20
+> +/* The handshake agent passed the TLS 1.3 traffic secrets: let
+> + * net/handshake perform KeyUpdate. Without them, or on error, the
+> + * session works as before.
+> + */
+> +static void tls_handshake_keyupdate(struct sock *sk, struct genl_info *i=
+nfo)
+> +{
+> +	struct nlattr *tx =3D info->attrs[HANDSHAKE_A_DONE_TX_SECRET];
+> +	struct nlattr *rx =3D info->attrs[HANDSHAKE_A_DONE_RX_SECRET];
+> +	int rc;
+> +
+> +	if (!tx || !rx)
+> +		return;
+> +	if (nla_len(tx) !=3D nla_len(rx)) {
+> +		pr_warn_ratelimited("handshake: TX and RX secret lengths differ\n");
+> +		return;
+> +	}
+> +
+> +	rc =3D handshake_keyupdate_attach(sk, nla_data(tx), nla_data(rx),
+> +					nla_len(tx));
+> +	if (rc)
+> +		pr_warn_ratelimited("handshake: KeyUpdate not available (%d)\n",
+> +				    rc);
+> +}
+
+[Severity: Low]
+Should the TX and RX traffic secrets in the incoming netlink sk_buff be
+cleared with memzero_explicit() before the sk_buff is freed?
+
+keyupdate.c scrubs its own copies via memzero_explicit() and
+kfree_sensitive(), but the raw secrets in HANDSHAKE_A_DONE_TX_SECRET and
+HANDSHAKE_A_DONE_RX_SECRET remain in the netlink sk_buff when genetlink
+frees it.  Wiping both attribute payloads in handshake_nl_done_doit()
+before returning (as wg_set_device_doit() does) would cover both the
+success path and early error or non-zero-status exits.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-keyupdate-=
-handshake-rfc-v1-0-42c927f5b26c@gmail.com?part=3D3
+handshake-rfc-v1-0-42c927f5b26c@gmail.com?part=3D4
 
