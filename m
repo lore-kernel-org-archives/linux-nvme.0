@@ -2,63 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C38C606A68A
-	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 14:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9E0606A335
+	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 14:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wpv2LguX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYPUFPSQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+nDsCx0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvWZTwTL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ra3DV0G+VN8xDDRkA3PHxl4Qhmlo0zZL4bLoDc/ZdvM=; b=wpv2LguXbyU0AU+kAtrpM59Xk6
-	H2Dty5TlY4nxLU6a2JHvZSQirpNbypmSoNHi1keNwc0mt3TlPUA7af5XhnEZyCKuj8LG1261P/YMX
-	SLdwq/+UMa40tgmrs0KvZ17z1Udo7BVDzJ5mUEz/dV6FUT19RNxjyXBmJoYGO24bSmljmVa9bn9g1
-	Gynrh7u6HNUW27G1vYDD3/Qwcvllga9VC2bLKZRA13W7fqlFis2ED1zw9m8aQj6uLsdk1MwEHdi70
-	awc6eeQ3mSJLwajuM2gbSABQh4OYehK6g7wIWYiOCg6XXtmCFeBFVHWs7AqU3Icc0MdNrsriY7ztT
-	vHk6KoRQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=C69uMQplreCdIySB/234euViibP7Hfo/iq2eeJPphZQ=; b=G+nDsCx0p3PSFp
+	mI0SvpmWul3HCwwy8SHCkFj6ApSV/u7a6YGz5nTxmfRBTuCY+gKkw8zp1pgh3bnLMkEotE2J1Folu
+	iM4LWxbfIlup2LwDzv+1QVxsfT/Or5TYVoT1FdVL8b/hEPYQeS8ethbd3sxgScNTO5mU2/aH3yVD5
+	E83YgG/cHU68RL3z/MbyWASQ1JH0QNnzN0bg2FCTy9zhg58XgXQPhMtt0xnA+WzbG85iB+7neDFPZ
+	xd1FSzJHbOGnqImGPRBPqxuvdIF+A1ltB6xsQaGYZQNWZmpc6nwpgQHbwcZTYxCDHplsUyVwdMdG5
+	EFeTDd/ZhwNFo5QUB28w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1v0-000000011NM-0VzP;
-	Fri, 11 Dec 2026 14:48:18 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xc1v4-000000011Pd-1xBi;
+	Fri, 11 Dec 2026 14:48:22 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1uy-000000011NA-2SnH
+	id 1xc1v3-000000011Ov-2eXU
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 14:48:16 +0000
+	Fri, 11 Dec 2026 14:48:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A9CAC6547C;
-	Fri, 11 Dec 2026 14:48:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0D1F01563;
-	Fri, 11 Dec 2026 14:48:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 226E74663B;
+	Fri, 11 Dec 2026 14:48:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9351F01563;
+	Fri, 11 Dec 2026 14:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000495;
-	bh=ra3DV0G+VN8xDDRkA3PHxl4Qhmlo0zZL4bLoDc/ZdvM=;
-	h=From:Subject:Date:To:Cc;
-	b=GYPUFPSQ6c2l2s6s6SoeZcDoB2faeKHxwikfzVUvEShwla2OvoAcrEH3dij20iwC3
-	 AnaZ90z3mEf5RnrEdWA0X6vQttkz3zj4Qq/nCUzLm5Pc+62SkvPSz7rbaSsPN0UMgD
-	 j+qH56yAVcbymwDKblyKI2OAHVrcB40Xxl/1Vg4c6RE2+73+BGhnvWIeXaCh4rCJO1
-	 GAmmD22DFs/q9J5b6IahqlZmA/MAFKg47WXolU65g+nbI+N6RwvQiGKElC8aC6oVAE
-	 WvxEYivXkoQHRMNde7Xniw6J58tqxIawyZzESwIWnjiWxYCSWfgemFAZqs8vLUUXdl
-	 ib8P8RjA5mmuw==
+	s=k20260515; t=1797000501;
+	bh=C69uMQplreCdIySB/234euViibP7Hfo/iq2eeJPphZQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=BvWZTwTLVRvLLXyirLM/PJN3xKBplHF57rHRsvS1OcNjIq91hoe4B2x+sphaWHE9L
+	 Y5uyeoO9lKwfrZOluCJvLrGeoA1LXwrSdThu9hdP8k0/WmtEoCnDU9JIMQc/6iPZ65
+	 gqJYWs9mDvmSk7iTb+LLPvlkxks+ps1AWbwQs0n7w8HD+tYGfTt+JQ0GiNJhBUsBfp
+	 OMYErPLDwhcd9KKjjFULzkGBsjeFV1rOv6+3DOX/Emwhu0URn4hOOWZC+67v3blncG
+	 AvCj2Z65YIAaF34mLEjNNo2EsSfDnCWQK/iJ0xLVRVlzKCp2BNltXsUvRE//sPMRcp
+	 tr4S/wjq3WQ6g==
 From: Chuck Lever <cel@kernel.org>
-Subject: [PATCH net-next v4 00/10] Deliver TLS session tags to upper-layer
- consumers (NFSD)
-Date: Fri, 11 Dec 2026 09:48:01 -0500
-Message-Id: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
+Date: Fri, 11 Dec 2026 09:48:03 -0500
+Subject: [PATCH net-next v4 02/10] lib: Add a "stringset" data structure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23P307DIBQG8FdZuJYJFNbVq72H8YI/py3ageEgm
- Vn67lIWjcZdHs7Hj48rQUgekDztriRB8ehjqIN82BE76zAB9a7ORDBxYIoLmhekCLjlaNYT0sE
- xJoU6dqOUpF57TzD6SyOfSYBMA1wyeblt8MO8gs2buGWNRqAm6WDn7eg7/XjWPmz72WOO6bO1K
- 7yJrUit8r9I4ZRR2RvH3SCdUuIUk7YL7G08t/eL+BE4v/eVIqqg1bHXijnoR3t6gxRg2cc03YT
- ut9DdEboqDFz0fDhI6wz7I6zr+gV3OaFVcQEAAA==
-X-Change-ID: 20260512-tls-session-tags-9d0042583f44
+Message-Id: <20261211-tls-session-tags-v4-2-849356f6c73c@kernel.org>
+References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 To: Donald Hunter <donald.hunter@gmail.com>, 
  Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
  Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
@@ -72,23 +66,22 @@ To: Donald Hunter <donald.hunter@gmail.com>,
  Eric Dumazet <edumazet@kernel.org>
 Cc: kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org, 
  linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org, 
- linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>, 
- Hannes Reinecke <hare@kernel.org>
+ linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7617; i=cel@kernel.org;
- h=from:subject:message-id; bh=v/nEHbBbHHFmhfdu2FECy7TQkB4hpimPMfaySAasRLw=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0lLxsmo1RIhl0mB0QvD8RG7j4qLk/mDHMbC
- Dj+9ISJC06JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNJQAKCRAzarMzb2Z/
- l9brD/9K+BwW4WB6ionzVCQwLPaKGyNMHKy3s5SQ9iWYWusoII9oIDbgM6EhKYi9PDdIAGvfB/h
- j9cGrmR6n+wpd/bMwCqwlEvcwNbLCo+Kb1tcF3OH7y+/v88uZY3eetlXGQA7AVs/6p0QdJaqz58
- zXHjCeOLNdSMHNacL46pUyxupEaJjky2sDO969YPebLcidbHTOYfSbk4wT/iuXOScf0r8aj3ict
- MfG1Q3DOh9zkj6wSs7Ff3y2NyQgOjbDt8t93hRlkPWsqd/RtPFhVKvATqmgME7RIjd3oi3dVGGV
- oRqC2pAQEHATvH1prdQezqSbEauaPW5V4C6pQsdOoMGMtGDIiXb28gK22XWHq8BZ98z5SWwhgqN
- Nauaec7/3T7RqkBCr4+U6JyMIHcQoTW0p8e+pya2TNsnL2kpIXzujfZOl4ftUW61fEUVZgPZdlR
- B7jtH1F/EJTHmyIilSPf6Pb/4ZPfraP3c/VqEjwgEWvcUP0mfWY5p8OARCFuKTGOpFNWvFBlC9y
- wyjoiCIdsqj4ZdrsA2CwF/9Jn22iF3SLWfwFZFQ+4s/gNoegk8dAjEP+b8zXP7444NnBEHL3CHk
- +wKIpEneEg2Ne2VFaQBmOkJ9rMtX12u0CYzIeT9XF8wT7rGxopNB9g/HTb60b7PF6un2uZaXRwW
- 69fVMEIl5WTE1lg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=23943; i=cel@kernel.org;
+ h=from:subject:message-id; bh=APY77HIlke4z6Q99WBfCJDcrnMAiC5B+17yQnOVPwjY=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rEilfML1tSQlHEw0MH4Kvea7RsFAh7NDX1
+ XM+ILAcfvGJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
+ lw0VD/9ngDKz6esxQJPI3xayZYHMIIH4q1309xnz0QBsxcU6dnxhcAUX9lFOby1mDof0ykkHfel
+ 3Aajem+FE9XrZ0exLNl1qrurDZt8exVO+qvdV3llnLeWf3xiNsUgFN6zbDcDQbjsvxVRhUeNaPw
+ LJ2T9NSslgl1pGcwzMq0IzffBLcAoehrwdlavH07uejUsUk6oTSMZXWT+DLfAtSw2KnOBNnLU4O
+ 9Nlkukrh9+BsZ4hbuU+bzs/tS7MCNqpB0r0yP/aeUcPEDwjA1GKpVvQ0TbiNFczbwh74KKcokbP
+ APn1CDZe5mA3MhDM/PmmKMIIg0p9bVVcidvi65aHzeDRxymAvlRBIXyfw4EZ6wwJY9hiNWrhVT5
+ 0/gSq++X1WiCt08skgTg/3h/zs/JLqAW2Cteb/rv5TP47u47A23fKebAdZjT4MlvNwlTMtwKjgg
+ QNgqT0kU78AyEVyCm6Hz1RcbNsWZh9l06R6C2TN1ZW3WSLCxH6Emg8rlDTCMa+tcAsqcO1lNumN
+ EafTbud1yjxQ8zvXUxL+MfQiPKcl8fgkXGV6tzEob7eTFf3rvcLxsY/yvLEkUtA9rftAvQRUSA5
+ iQp3/LTajUi0rk2WZ2bIScNapZlneRQbw+4htZh1EH8THainWdWiwloG4d/dDvaMDMViG21jVz9
+ Kz9eYDjweEi3DOQ==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -101,161 +94,758 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-NFSD controls remote access to its exports today by IP address and
-hostname. Neither of these are cryptographically secure. For
-instance, a MitM can replace the response to a server's plaintext
-DNS query. As a result, a malicious NFS client can pretend to be a
-client whose hostname matches one that has access to exports it
-would otherwise be denied access to.
+Access control mechanisms sometimes need to match metadata tags
+between a session and a resource. A stringset provides efficient
+tests for membership and for whether two sets intersect.
 
-So instead, we want access-control decisions to be based on
-cryptographically-vetted objects such as TLS peer-certificates.
-In-kernel x.509 parsing would duplicate work mature userspace
-libraries already do, so tlshd should evaluate peer certificates
-in user space and pass those results to the kernel.
+Set intersection, not membership, is what motivates a purpose-built
+structure. xarray and rbtree answer a membership query in O(log M),
+so intersecting by probing costs O(N log M). rhashtable probes in
+O(1) expected, but pays a hash per element and gives up the ordering
+a merge relies on. Two sorted arrays instead merge in a single
+O(N + M) pass.
 
-The certificates are evaluated against admin-defined policy, such
-as whether the certificate's Issuer matches a particular string.
-tlshd then marks NFS TLS sessions with those policy matches. Admins
-also provide a set of tag names on each NFSD export (allow_tags).
-A tag thus works like a group membership. Each session carries the
-tags its peer certificate earned, and each export lists the tags it
-admits.
+The implementation therefore uses a sorted array of string pointers.
+Beyond the intersection cost, a sorted array needs no per-element
+node allocation. An rbtree does, so it carries more memory overhead
+for the small sets typical of resource tagging.
 
-The kernel then only intersects the two tag sets. It treats each tag
-as an opaque string, and does not know what the tag means or why a
-session or export carries it.
+The API follows a build-then-query pattern: callers initialize,
+allocate capacity, add strings, then finalize before querying. Once
+finalized, the stringset is suitable for concurrent read access.
 
-When an export has an allow_tags list, NFSD grants access only if
-the session's tags intersect that list. Computing the intersection
-is quick and completely separate from the details of parsing x.509
-certificates.
+Build the library only when a consumer selects CONFIG_STRINGSET.
+Consumers of the new APIs arrive in subsequent patches.
 
-A yet-to-be-posted patch series introduces tag set support to the
-exportfs command in nfs-utils. tlshd 1.5.0, current as of this
-writing, already implements TLS session tagging.
-
-Still possibly in plan:
-
-- Rename tags as "group memberships" in the tlshd and exportfs
-  documentation, since that is the term PAC, SSH and AWS deployments
-  use.
-
-- Pin the string format in the uAPI by specifying a character set,
-  maximum length and the existing cap, with any other format rejected
-  at the DONE downcall. Optionally, reserve a prefix: namespace so other
-  upper-layer protocols (NVMe) can't collide with NFS tags.
-
+Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
-Changes in v4:
-- Rename stringset_intersection() to stringset_intersects() (sashiko).
-- Leave an allocated dest untouched in stringset_copy() (sashiko).
-- Fix the stringset_add() kernel-doc on a repeated pointer (sashiko).
-- Check exact results in three stringset KUnit cases (sashiko).
-- Pass session tags through the completion-gate KUnit case (sashiko).
-- Add a doc entry for the max-session-tags attribute (sashiko).
-- Change max-session-tags from u32 to uint (sashiko).
-- Document that memory pressure can drop the whole tag set (sashiko).
-- Explain why a failed tag copy closes the connection (sashiko).
-- Link to v3: https://patch.msgid.link/20261113-tls-session-tags-v3-0-91271964cdb0@kernel.org
+ Documentation/core-api/index.rst     |   1 +
+ Documentation/core-api/stringset.rst | 243 +++++++++++++++++++++++++++++++++++
+ MAINTAINERS                          |   7 +
+ include/linux/stringset.h            | 191 +++++++++++++++++++++++++++
+ lib/Kconfig                          |  12 ++
+ lib/Makefile                         |   1 +
+ lib/stringset.c                      | 191 +++++++++++++++++++++++++++
+ 7 files changed, 646 insertions(+)
 
-Changes in v3:
-- Replace the sloppy cover letter.
-- Avoid a double free in the stringset capacity KUnit case (sashiko).
-- Add list markers to the stringset kernel-doc Return: lists (sashiko).
-- Move the duplicate session-tag KUnit changes into patch 5 (sashiko).
-- Link to v2: https://patch.msgid.link/20261112-tls-session-tags-v2-0-a587a50de7fc@kernel.org
+diff --git a/Documentation/core-api/index.rst b/Documentation/core-api/index.rst
+index 92f91c6a0d79..929bf11828c3 100644
+--- a/Documentation/core-api/index.rst
++++ b/Documentation/core-api/index.rst
+@@ -45,6 +45,7 @@ Library functionality that is used throughout the kernel.
+    idr
+    circular-buffers
+    rbtree
++   stringset
+    generic-radix-tree
+    packing
+    this_cpu_ops
+diff --git a/Documentation/core-api/stringset.rst b/Documentation/core-api/stringset.rst
+new file mode 100644
+index 000000000000..7966603f7ec9
+--- /dev/null
++++ b/Documentation/core-api/stringset.rst
+@@ -0,0 +1,243 @@
++.. SPDX-License-Identifier: GPL-2.0+
++
++=========
++Stringset
++=========
++
++Overview
++========
++
++A stringset is a set of strings, intended for resource tagging where
++metadata about a resource is represented simply by a name. The public
++API can be found in ``<linux/stringset.h>``.
++
++
++Initialization and Destruction
++==============================
++
++A stringset must be initialized before use::
++
++    struct stringset set;
++    stringset_init(&set);
++
++``DEFINE_STRINGSET()`` declares a stringset and initializes it in
++one step::
++
++    DEFINE_STRINGSET(set);
++
++Before adding strings, allocate capacity::
++
++    if (!stringset_alloc(&set, num_strings, GFP_KERNEL))
++        return -ENOMEM;
++
++When finished, release all resources::
++
++    stringset_destroy(&set);
++
++This frees all strings and the array. The stringset is reinitialized
++and may be reused by calling ``stringset_alloc()`` again.
++
++
++Adding Strings
++==============
++
++Two functions are provided for adding strings. Both require that
++sufficient capacity has been allocated via ``stringset_alloc()``.
++
++``stringset_add()``
++    Adds a string that is already in kmalloc'd memory. On success,
++    the stringset takes ownership of the string and frees it when
++    the stringset is destroyed, or at ``stringset_finalize()`` if it
++    is a duplicate::
++
++        char *str = kstrdup("example", GFP_KERNEL);
++        if (!str || !stringset_add(&set, str))
++            kfree(str);  /* failed, caller must free */
++
++``stringset_add_dup()``
++    Duplicates the string internally. The caller retains ownership
++    of the original string::
++
++        if (!stringset_add_dup(&set, "example", GFP_KERNEL))
++            return -ENOMEM;
++
++Both functions return true on success, false on failure. Strings must
++not be added after ``stringset_finalize()`` has been called. Pass
++``GFP_ATOMIC`` to ``stringset_add_dup()`` in atomic context.
++
++
++Finalizing
++==========
++
++After adding all strings, the stringset must be finalized before
++querying::
++
++    stringset_finalize(&set);
++
++This sorts the array to enable efficient binary search and removes
++any duplicate strings. Calling ``stringset_is_member()`` or
++``stringset_intersects()`` on a non-finalized stringset warns and
++returns ``false``.
++
++
++Querying Strings
++================
++
++``stringset_is_empty()``
++    Returns true if the stringset contains no strings.
++
++``stringset_count()``
++    Returns the number of strings in the stringset. Before finalization,
++    this is the number of strings added; after finalization, this is
++    the number of unique strings.
++
++``stringset_is_member()``
++    Returns true if a string is present in the stringset. Uses binary
++    search for O(log N) complexity::
++
++        if (stringset_is_member(&set, "example"))
++            pr_info("string found\n");
++
++``stringset_intersects()``
++    Returns true if two stringsets share at least one common string.
++    Uses merge-style comparison for O(N+M) complexity::
++
++        if (stringset_intersects(&set1, &set2))
++            pr_info("sets overlap\n");
++
++
++Iteration
++=========
++
++Use ``stringset_for_each()`` to iterate over all strings::
++
++    unsigned int index;
++    char *str;
++
++    stringset_for_each(&set, index, str)
++        pr_info("string: %s\n", str);
++
++Callers should not depend on the order in which strings are returned.
++Modifying the stringset during iteration produces undefined behavior.
++
++
++Copying
++=======
++
++``stringset_copy()`` duplicates all strings from one stringset to
++another::
++
++    struct stringset copy;
++
++    stringset_init(&copy);
++    if (!stringset_copy(&copy, &original, GFP_KERNEL))
++        pr_err("copy failed\n");
++
++The source stringset must be finalized before copying; copying an
++unfinalized stringset warns and returns failure. The destination
++stringset is initialized and ready for queries after this function
++returns (no separate ``stringset_finalize()`` call is needed). Each
++string is duplicated, so the two stringsets are fully independent after
++copying.
++
++
++Typical Usage Pattern
++=====================
++
++A typical usage pattern for building a stringset::
++
++    struct stringset set;
++
++    stringset_init(&set);
++    if (!stringset_alloc(&set, count, GFP_KERNEL))
++        return -ENOMEM;
++
++    for (i = 0; i < count; i++) {
++        if (!stringset_add_dup(&set, strings[i], GFP_KERNEL)) {
++            stringset_destroy(&set);
++            return -ENOMEM;
++        }
++    }
++    stringset_finalize(&set);
++
++    /* Now safe to query */
++    if (stringset_is_member(&set, "target"))
++        do_something();
++
++    stringset_destroy(&set);
++
++
++Thread Safety
++=============
++
++Stringsets have no internal locking. Callers provide synchronization
++between writers and readers.
++
++The build-and-finalize phase mutates the stringset; the post-finalize
++query phase reads from it. The two phases must be separated by a
++publication boundary, because ``stringset_finalize()`` itself carries
++no memory barrier. A reader that observes the finalized stringset
++before the writer's stores have propagated may see a stale
++``ss_count`` or a partially populated ``ss_strings[]`` array.
++
++Three publication patterns are sufficient:
++
++* Lock release after ``stringset_finalize()``, lock acquire before
++  each query. The matching unlock/lock pair supplies release and
++  acquire ordering.
++
++* ``rcu_assign_pointer()`` of the stringset pointer after
++  ``stringset_finalize()``, paired with ``rcu_dereference()`` inside
++  an RCU read-side critical section on the reader.
++
++* ``smp_store_release()`` of the stringset pointer after
++  ``stringset_finalize()``, paired with ``smp_load_acquire()`` on the
++  reader.
++
++Once published, the stringset must remain immutable until no further
++readers can observe it. ``stringset_destroy()`` is not safe against
++concurrent readers, and ``stringset_finalize()`` must not be called
++more than once. With RCU publication, callers typically defer
++destruction to a grace period (``synchronize_rcu()`` before
++``stringset_destroy()``, or ``stringset_destroy()`` from a
++``call_rcu()`` callback) so that in-flight readers drain before
++the storage is freed.
++
++
++Implementation
++==============
++
++Each stringset is rooted on the following structure::
++
++    struct stringset {
++            char         **ss_strings;
++            unsigned int   ss_count;
++            unsigned int   ss_capacity;
++            bool           ss_finalized;
++    };
++
++The implementation uses a sorted array of string pointers, providing
++O(log N) membership testing and O(N+M) intersection operations.
++
+++----------------------------+-------------+
++| Operation                  | Complexity  |
+++============================+=============+
++| stringset_add              | O(1)        |
+++----------------------------+-------------+
++| stringset_finalize         | O(N log N)  |
+++----------------------------+-------------+
++| stringset_is_member        | O(log N)    |
+++----------------------------+-------------+
++| stringset_intersects       | O(N + M)    |
+++----------------------------+-------------+
++| stringset_copy             | O(N)        |
+++----------------------------+-------------+
++
++API Reference
++=============
++
++.. kernel-doc:: include/linux/stringset.h
++   :internal:
++
++.. kernel-doc:: lib/stringset.c
++   :export:
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ef0d4ab12052..33742c3ccb9a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -27046,6 +27046,13 @@ S:	Maintained
+ F:	Documentation/networking/device_drivers/ethernet/stmicro/
+ F:	drivers/net/ethernet/stmicro/stmmac/
+ 
++STRINGSET DATA STRUCTURE
++M:	Chuck Lever <cel@kernel.org>
++S:	Maintained
++F:	Documentation/core-api/stringset.rst
++F:	include/linux/stringset.h
++F:	lib/stringset.c
++
+ SUN HAPPY MEAL ETHERNET DRIVER
+ M:	Sean Anderson <seanga2@gmail.com>
+ S:	Maintained
+diff --git a/include/linux/stringset.h b/include/linux/stringset.h
+new file mode 100644
+index 000000000000..b30d4b318610
+--- /dev/null
++++ b/include/linux/stringset.h
+@@ -0,0 +1,191 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Stringsets
++ *
++ * Copyright (c) 2025, Oracle and/or its affiliates.
++ * Author: Chuck Lever <chuck.lever@oracle.com>
++ *
++ * A stringset is a set of strings. See
++ * Documentation/core-api/stringset.rst for how to use stringsets.
++ *
++ * Stringsets have no internal locking. Callers synchronize writers
++ * against readers, publish the finalized set with release/acquire
++ * ordering, and drain readers before stringset_destroy(). See the
++ * Thread Safety section of Documentation/core-api/stringset.rst.
++ */
++
++#ifndef _LINUX_STRINGSET_H
++#define _LINUX_STRINGSET_H
++
++#include <linux/bug.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++
++struct stringset {
++	char		**ss_strings;
++	unsigned int	ss_count;
++	unsigned int	ss_capacity;
++	bool		ss_finalized;
++};
++
++#define STRINGSET_INIT \
++	{ .ss_strings = NULL, .ss_count = 0, .ss_capacity = 0, .ss_finalized = false }
++#define DEFINE_STRINGSET(name) \
++	struct stringset name = STRINGSET_INIT
++
++/**
++ * stringset_for_each - Iterate over items in a stringset
++ * @set: An initialized stringset containing zero or more items
++ * @index: Index counter for the iteration
++ * @str: String retrieved from the stringset
++ */
++#define stringset_for_each(set, index, str) \
++	for ((index) = 0; (index) < (set)->ss_count && \
++	     ((str) = (set)->ss_strings[index], true); (index)++)
++
++/**
++ * stringset_init - Initialize an empty stringset
++ * @set: stringset to be initialized
++ */
++static inline void stringset_init(struct stringset *set)
++{
++	set->ss_strings = NULL;
++	set->ss_count = 0;
++	set->ss_capacity = 0;
++	set->ss_finalized = false;
++}
++
++/**
++ * stringset_alloc - Pre-allocate space for strings
++ * @set: An initialized stringset
++ * @capacity: Number of strings to allocate space for
++ * @gfp: Memory allocation flags
++ *
++ * This function allocates only once per stringset. Calling it on a
++ * stringset that is already allocated returns failure. stringset_destroy()
++ * releases the allocation, after which the stringset may be allocated
++ * again.
++ *
++ * @capacity may be zero. The stringset then represents an empty set, and
++ * stringset_add() rejects further additions. The same state is produced
++ * by DEFINE_STRINGSET() and stringset_init() alone, so callers that know
++ * the set is empty may skip stringset_alloc() entirely. An empty set
++ * still goes through stringset_finalize() before stringset_is_member()
++ * or stringset_intersects() can query it. A zero-capacity call allocates
++ * nothing, so a later stringset_alloc() on the same set still succeeds.
++ *
++ * Return:
++ * * %true: allocation succeeded (or @capacity was zero)
++ * * %false: allocation failed or stringset already allocated
++ */
++static inline __must_check bool
++stringset_alloc(struct stringset *set, unsigned int capacity, gfp_t gfp)
++{
++	if (set->ss_strings)
++		return false;
++	if (capacity == 0)
++		return true;
++
++	set->ss_strings = kcalloc(capacity, sizeof(char *), gfp);
++	if (!set->ss_strings)
++		return false;
++	set->ss_capacity = capacity;
++	return true;
++}
++
++/**
++ * stringset_is_empty - Determine if a stringset contains any strings
++ * @set: An initialized stringset to be checked
++ *
++ * Return:
++ * * %true: if @set is empty
++ * * %false: if @set contains one or more strings
++ */
++static inline bool stringset_is_empty(const struct stringset *set)
++{
++	return set->ss_count == 0;
++}
++
++/**
++ * stringset_count - Return the number of strings in a stringset
++ * @set: An initialized stringset to be checked
++ *
++ * If called before stringset_finalize(), returns the number of strings
++ * added. If called after, returns the number of unique strings.
++ *
++ * Return:
++ *    The number of strings in @set
++ */
++static inline unsigned int stringset_count(const struct stringset *set)
++{
++	return set->ss_count;
++}
++
++/**
++ * stringset_add - Add a string to a stringset
++ * @set: An initialized stringset with available capacity
++ * @str: non-NULL string to be added to @set, in kmalloc'd memory
++ *
++ * On success, @str is now owned by @set and will be freed either
++ * by stringset_finalize() (if a content duplicate) or stringset_destroy().
++ * The stringset must have been allocated with sufficient capacity via
++ * stringset_alloc(). Strings must not be added after stringset_finalize()
++ * has been called. Callers must not hand the same pointer to stringset_add()
++ * more than once: ownership has already transferred, and
++ * stringset_finalize() then frees that string while @set still holds it.
++ *
++ * Return:
++ * * %true: @str is now a member of @set
++ * * %false: @str could not be added (NULL, no capacity, or @set is
++ *   already finalized)
++ */
++static inline __must_check bool
++stringset_add(struct stringset *set, char *str)
++{
++	if (WARN_ON_ONCE(set->ss_finalized))
++		return false;
++	if (!str || set->ss_count >= set->ss_capacity)
++		return false;
++	set->ss_strings[set->ss_count++] = str;
++	return true;
++}
++
++/**
++ * stringset_add_dup - Add a copy of a string to a stringset
++ * @set: An initialized stringset with available capacity
++ * @str: non-NULL string to be copied and added to @set
++ * @gfp: Memory allocation flags
++ *
++ * On success, @str will have been copied into a kmalloc'd
++ * buffer. The caller can release @str immediately. Strings must not
++ * be added after stringset_finalize() has been called.
++ *
++ * Return:
++ * * %true: @str is now a member of @set
++ * * %false: @str could not be added (NULL, no capacity, ENOMEM, or
++ *   @set is already finalized)
++ */
++static inline __must_check bool
++stringset_add_dup(struct stringset *set, const char *str, gfp_t gfp)
++{
++	char *entry;
++
++	if (WARN_ON_ONCE(set->ss_finalized))
++		return false;
++	if (!str || set->ss_count >= set->ss_capacity)
++		return false;
++	entry = kstrdup(str, gfp);
++	if (!entry)
++		return false;
++	set->ss_strings[set->ss_count++] = entry;
++	return true;
++}
++
++/* Implemented in lib/stringset.c */
++void stringset_finalize(struct stringset *set);
++void stringset_destroy(struct stringset *set);
++bool stringset_is_member(const struct stringset *set, const char *str);
++bool stringset_copy(struct stringset *dest, const struct stringset *src, gfp_t gfp);
++bool stringset_intersects(const struct stringset *set1, const struct stringset *set2);
++
++#endif /* _LINUX_STRINGSET_H */
+diff --git a/lib/Kconfig b/lib/Kconfig
+index 1e42f5167c68..c8ba3f7e13d8 100644
+--- a/lib/Kconfig
++++ b/lib/Kconfig
+@@ -363,6 +363,18 @@ config ASSOCIATIVE_ARRAY
+ 
+ 	  for more information.
+ 
++config STRINGSET
++	bool
++	help
++	  A sorted set of strings, built once and then queried for
++	  membership and intersection.
++
++	  See:
++
++		Documentation/core-api/stringset.rst
++
++	  for more information.
++
+ config CLOSURES
+ 	bool
+ 
+diff --git a/lib/Makefile b/lib/Makefile
+index a2afe954805c..cbed3e2e7cd3 100644
+--- a/lib/Makefile
++++ b/lib/Makefile
+@@ -61,6 +61,7 @@ obj-y += bcd.o sort.o parser.o debug_locks.o random32.o \
+ 	 generic-radix-tree.o bitmap-str.o
+ obj-y += string_helpers.o
+ obj-y += hexdump.o
++obj-$(CONFIG_STRINGSET) += stringset.o
+ obj-$(CONFIG_TEST_HEXDUMP) += test_hexdump.o
+ obj-y += kstrtox.o
+ obj-$(CONFIG_FIND_BIT_BENCHMARK) += find_bit_benchmark.o
+diff --git a/lib/stringset.c b/lib/stringset.c
+new file mode 100644
+index 000000000000..9622a9124ecd
+--- /dev/null
++++ b/lib/stringset.c
+@@ -0,0 +1,191 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Stringsets - a sorted set of strings
++ *
++ * Copyright (c) 2025, Oracle and/or its affiliates.
++ * Author: Chuck Lever <chuck.lever@oracle.com>
++ */
++
++#include <linux/bug.h>
++#include <linux/export.h>
++#include <linux/sort.h>
++#include <linux/string.h>
++#include <linux/stringset.h>
++
++static int stringset_cmp(const void *a, const void *b)
++{
++	const char * const *sa = a;
++	const char * const *sb = b;
++
++	return strcmp(*sa, *sb);
++}
++
++/**
++ * stringset_finalize - Sort the stringset and remove duplicates
++ * @set: An initialized stringset that has been populated
++ *
++ * This must be called after all strings have been added and before
++ * calling stringset_is_member(), stringset_intersects(), or
++ * stringset_copy(). Duplicate strings are removed and their memory
++ * is freed.
++ */
++void stringset_finalize(struct stringset *set)
++{
++	unsigned int i, j;
++
++	if (WARN_ON_ONCE(set->ss_finalized))
++		return;
++	if (set->ss_count > 1) {
++		sort(set->ss_strings, set->ss_count, sizeof(char *),
++		     stringset_cmp, NULL);
++
++		for (i = 0, j = 1; j < set->ss_count; j++) {
++			if (strcmp(set->ss_strings[i], set->ss_strings[j]) == 0)
++				kfree(set->ss_strings[j]);
++			else
++				set->ss_strings[++i] = set->ss_strings[j];
++		}
++		set->ss_count = i + 1;
++	}
++	set->ss_finalized = true;
++}
++EXPORT_SYMBOL_GPL(stringset_finalize);
++
++/**
++ * stringset_destroy - Release stringset resources
++ * @set: stringset to be destroyed
++ */
++void stringset_destroy(struct stringset *set)
++{
++	unsigned int i;
++
++	for (i = 0; i < set->ss_count; i++)
++		kfree(set->ss_strings[i]);
++	kfree(set->ss_strings);
++	stringset_init(set);
++}
++EXPORT_SYMBOL_GPL(stringset_destroy);
++
++/**
++ * stringset_is_member - Check if a string is already a member of a stringset
++ * @set: An initialized and finalized stringset to be checked
++ * @str: string to search for
++ *
++ * Uses binary search. The stringset must have been finalized first;
++ * a query on an unfinalized stringset warns and returns %false.
++ *
++ * Return:
++ * * %true: if @str is a member of @set
++ * * %false: if @str is not a member of @set, or @set is not finalized
++ */
++bool stringset_is_member(const struct stringset *set, const char *str)
++{
++	unsigned int low = 0, high = set->ss_count;
++
++	if (WARN_ON_ONCE(!set->ss_finalized))
++		return false;
++	/*
++	 * Open-coded rather than bsearch() to call strcmp() directly,
++	 * avoiding an indirect comparator call per search step.
++	 */
++	while (low < high) {
++		unsigned int mid = low + (high - low) / 2;
++		int cmp = strcmp(str, set->ss_strings[mid]);
++
++		if (cmp == 0)
++			return true;
++		if (cmp < 0)
++			high = mid;
++		else
++			low = mid + 1;
++	}
++	return false;
++}
++EXPORT_SYMBOL_GPL(stringset_is_member);
++
++/**
++ * stringset_copy - Duplicate strings to another stringset
++ * @dest: An unallocated, initialized stringset to be filled
++ * @src: An initialized, finalized stringset to be copied from
++ * @gfp: Memory allocation flags
++ *
++ * @dest must be initialized -- via STRINGSET_INIT, DEFINE_STRINGSET,
++ * stringset_init(), or a prior stringset_destroy() -- and must not yet
++ * have storage allocated. An already-allocated @dest is a caller error:
++ * the copy warns and returns failure without modifying @dest.
++ *
++ * @src must be finalized: a copy reproduces @src's sorted, queryable
++ * state, so copying an unfinalized stringset warns and returns failure.
++ *
++ * On success @dest is populated and ready for use; no call to
++ * stringset_finalize() is required. On any other failure @dest is left as an
++ * empty, finalized stringset, so callers can safely run queries against it
++ * without first checking the return value.
++ *
++ * Return:
++ * * %true: All strings in @src were copied to @dest
++ * * %false: A failure occurred; @dest is empty and finalized, or
++ *   unchanged if it already had storage allocated
++ */
++bool stringset_copy(struct stringset *dest, const struct stringset *src, gfp_t gfp)
++{
++	unsigned int i;
++
++	if (WARN_ON_ONCE(dest->ss_strings))
++		return false;
++	if (WARN_ON_ONCE(!src->ss_finalized))
++		goto out_fail;
++	if (src->ss_count && !stringset_alloc(dest, src->ss_count, gfp))
++		goto out_fail;
++	for (i = 0; i < src->ss_count; i++) {
++		char *entry = kstrdup(src->ss_strings[i], gfp);
++
++		if (!entry)
++			goto out_fail;
++		dest->ss_strings[dest->ss_count++] = entry;
++	}
++	/* src is finalized and thus sorted, so dest is too */
++	dest->ss_finalized = true;
++	return true;
++
++out_fail:
++	stringset_destroy(dest);
++	dest->ss_finalized = true;
++	return false;
++}
++EXPORT_SYMBOL_GPL(stringset_copy);
++
++/**
++ * stringset_intersects - Report if there are common strings
++ * @set1: An initialized and finalized stringset
++ * @set2: Another initialized and finalized stringset
++ *
++ * Uses merge-style comparison of two sorted arrays for O(N+M)
++ * complexity. Both stringsets must have been finalized first; a
++ * query on an unfinalized stringset warns and returns %false.
++ *
++ * Return:
++ * * %true: @set1 and @set2 have at least one common string
++ * * %false: @set1 and @set2 have no strings in common, or either
++ *   stringset is not finalized
++ */
++bool stringset_intersects(const struct stringset *set1, const struct stringset *set2)
++{
++	unsigned int i = 0, j = 0;
++
++	if (WARN_ON_ONCE(!set1->ss_finalized) ||
++	    WARN_ON_ONCE(!set2->ss_finalized))
++		return false;
++	while (i < set1->ss_count && j < set2->ss_count) {
++		int cmp = strcmp(set1->ss_strings[i], set2->ss_strings[j]);
++
++		if (cmp == 0)
++			return true;
++		if (cmp < 0)
++			i++;
++		else
++			j++;
++	}
++	return false;
++}
++EXPORT_SYMBOL_GPL(stringset_intersects);
 
-Changes in v2:
-- Drop v1's 1/9, sent ahead of the set per Jeff and now merged.
-- Adopt the pinned hr_file/fput lifetime model.
-- Adapt to the errno-valued handshake status (hp_done takes int).
-- Rename "tagset" to "stringset" throughout (Hannes)
-- Warn and return false when a query precedes stringset_finalize().
-- Add a patch with KUnit tests for stringset.
-- Split the hp_done session-tags argument into its own patch.
-- Collect the session tags before taking the completion gate.
-- Pass ownership of the tag set to handshake_finish_complete().
-- Add handshake_session_tag_len(), shared with the NFSD parser.
-- Add KUnit tests for session-tag collection.
-- Check the file reference count in the completion-gate KUnit case.
-- Rename the ACCEPT cap attribute MAX_TAGS to MAX_SESSION_TAGS.
-- Publish the saved tags with smp_wmb() and test_bit_acquire().
-- Deny a tagged export on the non-mTLS arms of check_xprtsec_policy().
-- Extract nfsd_nl_parse_allow_tags() from the netlink export parser.
-- Build stringset only when a consumer selects CONFIG_STRINGSET.
-- Free the session tags as soon as hp_done() returns.
-- Report a rejected session tag or allow-tag through the extack.
-- Show allow_tags in /proc/fs/nfsd/exports.
-- Record the client address and XID in nfsd_export_tags_denied.
-- Link to v1: https://patch.msgid.link/20260605-tls-session-tags-v1-0-47bd1d94d552@oracle.com
-
----
-Chuck Lever (10):
-      handshake: Add tags to "done" downcall
-      lib: Add a "stringset" data structure
-      lib: Add KUnit tests for the stringset data structure
-      handshake: Add a session-tags argument to the TLS done callback
-      handshake: Pick up session tags passed during the DONE downcall
-      handshake: Add a kunit test for the completion gate
-      handshake: Advertise the session-tag cap to user space
-      SUNRPC: Copy the TLS session tags when they are available
-      NFSD: Implement export tagging
-      NFSD: Add allow_tags to the netlink export interface
-
- Documentation/core-api/index.rst           |   1 +
- Documentation/core-api/stringset.rst       | 243 ++++++++++++++++++++++
- Documentation/netlink/specs/handshake.yaml |  23 +++
- Documentation/netlink/specs/nfsd.yaml      |  10 +
- Documentation/networking/tls-handshake.rst |  62 +++++-
- MAINTAINERS                                |   8 +
- drivers/nvme/host/tcp.c                    |   3 +-
- drivers/nvme/target/tcp.c                  |   3 +-
- fs/nfsd/Kconfig                            |   1 +
- fs/nfsd/export.c                           | 194 +++++++++++++++++-
- fs/nfsd/export.h                           |   9 +
- fs/nfsd/netlink.c                          |   4 +-
- fs/nfsd/netlink.h                          |   3 +-
- fs/nfsd/trace.h                            |  27 +++
- include/linux/stringset.h                  | 191 +++++++++++++++++
- include/linux/sunrpc/svc_xprt.h            |   7 +-
- include/net/handshake.h                    |  50 ++++-
- include/uapi/linux/handshake.h             |   4 +
- include/uapi/linux/nfsd_netlink.h          |   1 +
- lib/Kconfig                                |  12 ++
- lib/Kconfig.debug                          |   6 +
- lib/Makefile                               |   1 +
- lib/stringset.c                            | 191 +++++++++++++++++
- lib/tests/Makefile                         |   1 +
- lib/tests/stringset_kunit.c                | 317 +++++++++++++++++++++++++++++
- net/Kconfig                                |   1 +
- net/handshake/genl.c                       |   5 +-
- net/handshake/handshake-test.c             | 316 ++++++++++++++++++++++++++++
- net/handshake/handshake.h                  |   9 +
- net/handshake/netlink.c                    | 110 +++++++++-
- net/handshake/request.c                    |  61 +++++-
- net/handshake/tlshd.c                      |  10 +-
- net/sunrpc/Kconfig                         |   1 +
- net/sunrpc/svc_xprt.c                      |  11 +-
- net/sunrpc/svcauth_unix.c                  |  14 +-
- net/sunrpc/svcsock.c                       |  63 +++++-
- net/sunrpc/xprtsock.c                      |   4 +-
- tools/net/ynl/Makefile.deps                |   3 +-
- 38 files changed, 1934 insertions(+), 46 deletions(-)
----
-base-commit: 9cecd5856d2c3dae5f6b1b0b45fabdbf4ed256e2
-change-id: 20260512-tls-session-tags-9d0042583f44
-
-Best regards,
---  
-Chuck Lever <cel@kernel.org>
+-- 
+2.56.0
 
 
