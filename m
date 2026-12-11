@@ -2,63 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C76606A31A
-	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 08:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7D4606A31A
+	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 08:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Ski3+LK;
-	dkim=pass (1024-bit key) header.d=easystack.cn header.i=@easystack.cn header.a=rsa-sha256 header.s=default header.b=WH2rbHIU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NUc3FpnQ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zAqkvWwg;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ncqmn26c;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zAqkvWwg;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ncqmn26c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+goFobJ6Njcitl2U02wpeAc6xOIFjg6swJ0aWl8oSi8=; b=3Ski3+LKmLqT23ybiK/tgJLxxS
-	T7U3HFYATycVAnr/XrM9yHujy0xkiq/HYD80fP2ejT7lzUsqN3Lm+JMoB4tRkD9r1lfHlb7EXVF+e
-	yVtwtgTZNpjIA7Xz4rcBrLW19hW8aZgiTZudjTAvkKEv8SkbHZAh/wgIPbt0GyaIk7UDUT3uzo5rj
-	kwByWQ82RqVLwc3NuPm9xFWy6sJt4f4PdasARbcMizw1ji53q4OOzumAme8+/M/nUTIGu6kBCCs75
-	mIuBPzlsLmKof2UjEXGWVTYpK7hWmdjBBxVSC3WzjZb2C6HhIGqrdqeq6+Wr7ThEADyNNspQtezT7
-	VuyERPwg==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0u592LhIWLCneX0fm+XSSvPbJg9YCgATC8H9n5qeyac=; b=NUc3FpnQL8Jprb
+	q9bL/hnCBoMgpuwr4yFuOvQvkhGxnXVJV1pAlQWeYDUIPZwSDj+Du8bvp8BNpofRZDwUM0MpWRm7s
+	S0xl1yQoqgMNnb9zqesjV2P3MAC99jeAITT4zlsvtHu+E72QxVDMzDOy+cYWZWuj0Sx+xjcTqcvvf
+	ybk3HKxwf0MVRb+Jl+izelNkjqNEvmJ6kQlUXuoeNFDqcYlVgePcUrR0EHBMLnPT9ea7Q/qyzoFnX
+	fh4scsaXA6H/xB3FWxHIce0Rw26AmRHYGenIsmjgXv6rkoMuhgHLAvPL12523YK/Kg1tARdBdQhIJ
+	Ur953sG8yz48YOiKGAYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvjd-0000000022d-1Quu;
-	Fri, 11 Dec 2026 08:12:09 +0000
-Received: from mail-m3280.qiye.163.com ([220.197.32.80])
+	id 1xbvrn-000000002Ue-33P5;
+	Fri, 11 Dec 2026 08:20:35 +0000
+Received: from smtp-out1.suse.de ([2a07:de40:b251:101:10:150:64:1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvjZ-0000000021N-36bT
+	id 1xbvrl-000000002Sw-0Kaw
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 08:12:07 +0000
-Received: from littetime.. (unknown [218.94.118.90])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 26b8d41d2;
-	Fri, 11 Dec 2026 16:11:53 +0800 (GMT+08:00)
-From: "jingtao.liang" <jingtao.liang@easystack.cn>
-To: linux-nvme@lists.infradead.org
-Cc: hch@lst.de,
-	sagi@grimberg.me,
-	kch@nvidia.com,
-	stable@vger.kernel.org,
-	jingtao.liang@easystack.cn
-Subject: [PATCH] nvmet-rdma: avoid use-after-free in discovery address lookup
-Date: Fri, 11 Dec 2026 16:11:48 +0800
-Message-ID: <20261211081148.1726460-1-jingtao.liang@easystack.cn>
-X-Mailer: git-send-email 2.43.0
+	Fri, 11 Dec 2026 08:20:34 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 65BC021E41;
+	Fri, 11 Dec 2026 08:20:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796977228; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0u592LhIWLCneX0fm+XSSvPbJg9YCgATC8H9n5qeyac=;
+	b=zAqkvWwgUmhk/YXVMWng6wTOWZvo1hgYzV7gHin6mFgRxtHywDdN366fK5kt9hSj+iEf9W
+	x3vnzKidYOqz8Ruwhef1c1kjI+yWzpn+aPvahgY98s+LGiIG3be656fpgfjaRk/oEsWjTb
+	SYJ3uP12xkAWQNSovwwjSr1xaT6go50=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796977228;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0u592LhIWLCneX0fm+XSSvPbJg9YCgATC8H9n5qeyac=;
+	b=Ncqmn26c7cqd6SFrJUthuHfJEOkYeurenoa5MAf+XTaw4Bd6c/d+YZiiCXB3V5amkp4g+/
+	69cugaikHTeqeuAg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796977228; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0u592LhIWLCneX0fm+XSSvPbJg9YCgATC8H9n5qeyac=;
+	b=zAqkvWwgUmhk/YXVMWng6wTOWZvo1hgYzV7gHin6mFgRxtHywDdN366fK5kt9hSj+iEf9W
+	x3vnzKidYOqz8Ruwhef1c1kjI+yWzpn+aPvahgY98s+LGiIG3be656fpgfjaRk/oEsWjTb
+	SYJ3uP12xkAWQNSovwwjSr1xaT6go50=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796977228;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0u592LhIWLCneX0fm+XSSvPbJg9YCgATC8H9n5qeyac=;
+	b=Ncqmn26c7cqd6SFrJUthuHfJEOkYeurenoa5MAf+XTaw4Bd6c/d+YZiiCXB3V5amkp4g+/
+	69cugaikHTeqeuAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 65CC71352E;
+	Fri, 11 Dec 2026 08:20:27 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 8WqkDkuyG2uFdgAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 11 Dec 2026 08:20:27 +0000
+Message-ID: <ea3f8e73-b465-4ca4-80e7-c8e8b0ee916e@suse.de>
+Date: Fri, 11 Dec 2026 09:20:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org, Martin Belanger <martin.nvme.dev@gmail.com>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
+ <20261211022427.GA2514083@google.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261211022427.GA2514083@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa264289f4f022ekunm68dd103edd22a
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFJQjdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQ0MfVk1LHh0aH08dSkpCT1YVFA
-	kWGhdVGRETFhoSFyQUDg9ZV1kYEgtZQVlJSkNVQk9VSkpDVUJLWVdZFhoPEhUdFFlBWUtVVkpVS1
-	VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=WH2rbHIUf9V3rBglIiRWV5foEF9qTbNldPTjDNa14/1YvhQDotGdQk+A9TPOUy//0FRRZ/kwYtKjtoibb/KpFDERuktXTZzI7LfWX0dC5YFiK4FI4/po2JsHyYyN4t6C8FR+EYywB8XP9exdD6PVn1MR3HcQYHNdDqpA+q5WB4w=; s=default; c=relaxed/relaxed; d=easystack.cn; v=1;
-	bh=+goFobJ6Njcitl2U02wpeAc6xOIFjg6swJ0aWl8oSi8=;
-	h=date:mime-version:subject:message-id:from;
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org,lists.infradead.org,vger.kernel.org,gmail.com];
+	RCVD_COUNT_TWO(0.00)[2];
+	TAGGED_RCPT(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.79
+X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_001206_249808_0253A3F5 
-X-CRM114-Status: GOOD (  13.72  )
+X-CRM114-CacheID: sfid-20261211_002033_434657_B42CFB94 
+X-CRM114-Status: GOOD (  43.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,104 +150,148 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing a listening RDMA port disconnects its queues asynchronously and
-frees the transport-private port without waiting for outstanding
-requests. A Discovery Get Log Page request can still be executing on one
-of those queues after nport->priv has been freed.
+On 12/11/26 3:24 AM, Eric Biggers wrote:
+> On Thu, Dec 10, 2026 at 12:15:05PM +0100, Hannes Reinecke wrote:
+>> And, of course, I'd be happy to address any other issues you might have.
+> 
+> Using the keyring to pass keys by serial is okay if really needed.  The
+> main question is whether NVMe needs to hold 'struct key' at runtime.
+> 
+It needs access to the dhchap secret. And the main point if this series
+is to use 'struct key' to hold it, and _not_ the private nvme_dhchap_key 
+structure.
 
-nvmet_rdma_disc_port_addr() dereferences that private port and its
-listening CM ID to check whether the listener uses a wildcard address.
-This can access freed memory or a cleared CM ID while building the
-discovery log.
+> I still think the simplest design is to look up the key once when the
+> connect option or sysfs/configfs attribute is written.  The kernel would
+> copy the decoded secret into 'struct nvme_dhchap_key', then call
+> key_put() right away.
+> 
+Yes, but that would be counter the original idea of this patchset...
 
-An OFED 25.10 deployment on a 6.6-based arm64 kernel hit a NULL pointer
-dereference at address 0x20 with the following trace (timestamps omitted):
+> This is how dm-crypt and fscrypt-provisioning work.  It keeps the
+> keyrings subsystem out of the runtime authentication path, and it avoids
+> keyring lifetime issues on reconnect and re-authentication, where key
+> revocation, expiry, or keyring teardown would otherwise break later
+> authentication.
+> 
+Well, I could to that, and reduce the patchset to do the key conversion
+during option parsing / configfs update.
+But then I would need to carry the key serial for externally provisioned
+keys _anyway_, as I would need to present that one in sysfs / configfs.
+Meaning I now have to carry an _additional_ entry in the structures,
+which _both_ are capable of carrying the same information.
+So from my POV switching over to 'struct key' is better here.
 
-  Workqueue: ib-comp-wq ib_cq_poll_work [ib_core]
-  pc : inet_addr_is_any+0x28/0xd8
-  lr : nvmet_rdma_disc_port_addr+0x38/0x98 [nvmet_rdma]
-  Call trace:
-   inet_addr_is_any+0x28/0xd8
-   nvmet_rdma_disc_port_addr+0x38/0x98 [nvmet_rdma]
-   nvmet_execute_disc_get_log_page+0x1b4/0x368 [nvmet]
-   nvmet_rdma_execute_command+0x80/0x168 [nvmet_rdma]
-   nvmet_rdma_handle_command+0x1dc/0x330 [nvmet_rdma]
-   nvmet_rdma_recv_done+0x98/0x178 [nvmet_rdma]
-   __ib_process_cq+0xa4/0x188 [ib_core]
-   ib_cq_poll_work+0x38/0xb8 [ib_core]
-   process_one_work+0x180/0x3e0
-   worker_thread+0x240/0x3b8
-   kthread+0xf0/0x108
-   ret_from_fork+0x10/0x20
+> It still meets both of your requirements:
+> 
+> - Secrets stay out of command lines, connect strings, config files, and
+>    sysfs/configfs output.
+> 
+> - External provisioning still works the same way: an external daemon
+>    loads write-only keys into the keyring, and nvme-cli or
+>    nvme-keysd/nvme-discd only passes the key serial.  New connections
+>    automatically pick up any updated key from the keyring.
+> 
+> - For external rotation on the target, nvmet_host is already per host
+>    NQN.  nvmet_setup_auth() reloads the key on each connection or
+>    re-authentication, so rotating a key is a single configfs write.
+> 
+> - For external rotation on the host, userspace can scan sysfs for
+>    controllers matching the rotated key and write the key serial.  This
+>    works for controllers in a reconnect loop too, since sysfs store
+>    updates the key even when the controller is not live.
+> 
+>    This is no worse than keyctl update for live controllers or rollback.
+>    keyctl update does not trigger re-authentication by itself, so
+>    userspace already has to iterate matching controllers via sysfs and
+>    handle partial failures either way.  The only case where keyctl update
+>    avoids touching sysfs is if you wait for controllers to reconnect on
+>    their own.
+> 
+> The tradeoff is just some extra glue in userspace.
+> nvme-keysd/nvme-discd or a helper needs sysfs/configfs access to push
+> rotations to existing controllers, and it has to account for concurrent
+> connects.
+> 
+> Even if you stick with holding 'struct key' so the kernel picks up
+> keyctl updates automatically, several issues raised on v6 are still
+> unaddressed in v8:
+> 
+> - Raw secrets shouldn't be put in ".nvme".
+> 
+Hmm. I guess I could use the 'struct key' as the reference instead
+of the key serial, that would avoid the need for having to store
+auto-generated keys in the keyring.
 
-Cache the wildcard-address flag in the queue when it is allocated, while
-the listening port is still valid. Use the flag and the request queue's
-connection CM ID in discovery address lookup, so the callback no longer
-needs the transport-private listening port. Queue teardown waits in
-nvmet_sq_destroy() for outstanding requests before destroying that CM
-ID. Keep returning the configured traddr for explicit listening
-addresses.
+> - "dhchap" keys should be write-only, with no ->read method.
+> 
+This is actually a compat mechanism to be consistent with current
+usage of 'dhchap_secret' and 'dhchap_ctrl_secret' sysfs attributes.
+Current user-space expects it, so changing that will break userspace.
 
-Fixes: 4c6526858810 ("nvmet: don't return "any" ip address in discovery log page")
-Cc: stable@vger.kernel.org
-Signed-off-by: jingtao.liang <jingtao.liang@easystack.cn>
----
- drivers/nvme/target/rdma.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+I'd be happy to get rid of that, too ...
 
-diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-index f386c38..c104368 100644
---- a/drivers/nvme/target/rdma.c
-+++ b/drivers/nvme/target/rdma.c
-@@ -114,6 +114,7 @@ struct nvmet_rdma_queue {
- 	int			send_queue_size;
- 
- 	struct list_head	queue_list;
-+	bool			listen_any;
- };
- 
- struct nvmet_rdma_port {
-@@ -1495,6 +1496,8 @@ nvmet_rdma_alloc_queue(struct nvmet_rdma_device *ndev,
- 	queue->dev = ndev;
- 	queue->cm_id = cm_id;
- 	queue->port = port->nport;
-+	/* Discovery requests can outlive the listening RDMA port. */
-+	queue->listen_any = inet_addr_is_any(&port->addr);
- 
- 	spin_lock_init(&queue->state_lock);
- 	queue->state = NVMET_RDMA_Q_CONNECTING;
-@@ -2050,14 +2053,13 @@ static void nvmet_rdma_remove_port(struct nvmet_port *nport)
- static void nvmet_rdma_disc_port_addr(struct nvmet_req *req,
- 		struct nvmet_port *nport, char *traddr)
- {
--	struct nvmet_rdma_port *port = nport->priv;
--	struct rdma_cm_id *cm_id = port->cm_id;
-+	struct nvmet_rdma_rsp *rsp =
-+		container_of(req, struct nvmet_rdma_rsp, req);
-+	struct nvmet_rdma_queue *queue = rsp->queue;
- 
--	if (inet_addr_is_any(&cm_id->route.addr.src_addr)) {
--		struct nvmet_rdma_rsp *rsp =
--			container_of(req, struct nvmet_rdma_rsp, req);
--		struct rdma_cm_id *req_cm_id = rsp->queue->cm_id;
--		struct sockaddr *addr = (void *)&req_cm_id->route.addr.src_addr;
-+	if (queue->listen_any) {
-+		struct sockaddr *addr =
-+			(void *)&queue->cm_id->route.addr.src_addr;
- 
- 		sprintf(traddr, "%pISc", addr);
- 	} else {
+> - nvmet's dhchap_key and dhchap_ctrl_key configfs attributes should be
+>    mode 0600.
+> 
+Not an issue, will be doing that.
 
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+> - ".nvme" key description lookup should be dropped.  Userspace can
+>    resolve descriptions to serials.
+> 
+You are right, the key description is pretty meaningless for
+auto-generated dhchap keys. I just added it for completeness,
+so I guess I can drop it.
+
+> New issues since v6:
+> 
+> - Key lookup should use lookup_user_key(serial, 0, KEY_NEED_SEARCH) so
+>    permission checks aren't bypassed.  Sashiko already flagged this and
+>    it was wrongly dismissed (all callers of nvme_auth_extract_key() run
+>    in userspace syscall context, not a kernel task).
+> 
+Okay, can do that. Was actually a carry-over from the patch series;
+before the patch introducing key parsing on the command line / configfs
+we did run in kernel context. But okey, I'll be switching over to that.
+
+> - If keeping 'struct key', then nvmf_ctrl_options and nvmet_host should
+>    hold a 'struct key *' instead of a bare serial number.
+> 
+See above. Will be doing that.
+
+> - Overloading the host's dhchap_secret and the target's dhchap_key with
+>    serials, descriptions, and raw secrets creates parsing ambiguities.
+>    Separate key-serial options like tls_key=%d would be much cleaner.
+> 
+I primarily did that to act as a drop-in replacement with current 
+userspace. But sure I could introduce additional options.
+
+> With these changes, DH-HMAC-CHAP no longer needs ".nvme" at all.  That
+> should simplify the series considerably, and copying the secret out up
+> front would simplify it even further.
+> 
+See above for the reasoning why I would like to stay with 'struct key'.
+
+> Please also send the independent patches 2-5 and 12 separately.
+> 
+Sure, can do.
+
+Thanks for your feedback. Much appreciated.
+
+Cheers,
+
+Hannes
 -- 
-2.43.0
-
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
