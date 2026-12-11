@@ -2,96 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F72F606A680
-	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 11:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FABE606A334
+	for <linux-nvme@archiver.kernel.org>; Fri, 11 Dec 2026 11:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dDGNeHs2;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TkFYJTJW;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JD0RerEI;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TkFYJTJW;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JD0RerEI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uxv+noev;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LOleI0E8;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QNYha37h;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o+f5tXDR;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=exb7CggK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=scotalJ814BiHUm2rfE0lWaBZJTKJKR/JMEag44e2og=; b=dDGNeHs2j7B2kF
-	7/D/pL7ixtZ+i93Nl1Tt/SPLou9jgUJbtt9wISONoDRf6tgOBvZBVxEAeH1pZx2y7FncFibMeOZBs
-	jUWjxi8fFGF2Zi0IsMH8686KPy55QmTktP4NBe+gQZ5LiJKAw2c08tm0qk24j0y94St2rR3MXc4O+
-	ngvYuznqJxKti1M/u3Qxq7uY+itPadlhLVktCDLDX77X43VOYPGNfHlT+ZEv38zsWdo8C1DP1e9hc
-	WcQlTazleo/xhh99V+AGDP+hUCD+rdR1CEiyBITPUE9jxof1l9W2yFI4cK7N68y2psbQED3PYnvG/
-	kj913mZLYbyY0zIrXLYg==;
+	List-Owner; bh=iywvNAuYJpl2lDrh90a1kNBYZLc443PVW3pxI6pou5c=; b=uxv+noevd/P4+I
+	mFES5NEoDew9dyJmucsksFG4uNI8aeym60uLTgod5hd1I/HbQoHyfpOZv3YQzQcWQTr+99fEmOlRd
+	yf2l94o8eDiQUsEy76W98ZjO3FXERYPSmQonTmLmFiaUt7ey1qqP8ehKYXIDb6ffXRaGLgnDSm7G8
+	lxgvNPoAg6feDCn9CNiRDghnESRZ6OIYtwwCnD6K5e4F/Ib74iQESe6ByIIKTR5napNEPN79v+fCz
+	fM/UxG8dTY7DJEP+7m9CxsrX0nThHPOd/VuCbMDJ/Z3AJHUd263kkcmkIm+S+3iWWg4LPGdqQEjM/
+	fUtorfWDg0tbbj5P1nKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbylq-00000000YCv-3pu0;
-	Fri, 11 Dec 2026 11:26:38 +0000
+	id 1xbypV-00000000YxC-3LwY;
+	Fri, 11 Dec 2026 11:30:25 +0000
 Received: from smtp-out1.suse.de ([195.135.223.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbylk-00000000YCG-23uk
+	id 1xbypS-00000000YwA-1mco
 	for linux-nvme@lists.infradead.org;
-	Fri, 11 Dec 2026 11:26:33 +0000
+	Fri, 11 Dec 2026 11:30:23 +0000
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 88397220C0;
-	Fri, 11 Dec 2026 11:26:26 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 9497D21F13;
+	Fri, 11 Dec 2026 11:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796988386; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796988617; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=scotalJ814BiHUm2rfE0lWaBZJTKJKR/JMEag44e2og=;
-	b=TkFYJTJWXHtTIjuVIgDavMxoiI85ZGxGMb/C7eZ25XNEvJZysZYJta3cyQHBslXPq3N6jo
-	dHb1OQzPFwguq4R59Nk5i7tE2CAjoReSE+G6UvfQF3CS3rmWfpwqd1MiMQoSzmTR/n8cKZ
-	tQhygetpSUpzzW2PiIf0LRpCMncx/AQ=
+	bh=iywvNAuYJpl2lDrh90a1kNBYZLc443PVW3pxI6pou5c=;
+	b=LOleI0E8/FItdi46W910JO61pj1OOkot4/ajQtDse84y9Rrn07Huj5NoX7UXsIt+jt36Hx
+	po7hnyoeqMBqhWINUKC0UYZCwmjvOBZ2oFCWgW7LbfbC9lE/ocxw5m/MwwLSJrfD5cO0uQ
+	30EP1pQsvaV5KHZzaTqKjvsBUHG5RJg=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796988386;
+	s=susede2_ed25519; t=1796988617;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=scotalJ814BiHUm2rfE0lWaBZJTKJKR/JMEag44e2og=;
-	b=JD0RerEI+KgUfopzisNrzwLDUV1YHXQx5A4ACO7PzJxfyNXMwY0vhcPKgLyUrFvYLNfmDX
-	HYOQU34Jp8Xa3iCQ==
+	bh=iywvNAuYJpl2lDrh90a1kNBYZLc443PVW3pxI6pou5c=;
+	b=QNYha37hBILOQvejnyquxgNHjSQ0ldATrTQ2sWEQ1cW9vdUv+8xeMk3hRxSF7P6qvr/28u
+	q6/FIP5S3+GL5EBw==
 Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796988386; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796988616; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=scotalJ814BiHUm2rfE0lWaBZJTKJKR/JMEag44e2og=;
-	b=TkFYJTJWXHtTIjuVIgDavMxoiI85ZGxGMb/C7eZ25XNEvJZysZYJta3cyQHBslXPq3N6jo
-	dHb1OQzPFwguq4R59Nk5i7tE2CAjoReSE+G6UvfQF3CS3rmWfpwqd1MiMQoSzmTR/n8cKZ
-	tQhygetpSUpzzW2PiIf0LRpCMncx/AQ=
+	bh=iywvNAuYJpl2lDrh90a1kNBYZLc443PVW3pxI6pou5c=;
+	b=o+f5tXDRp/3Zah+pHAV3Q5vP4Aeq2XJsRt6S0ke7vWk1/wFzFXiLy84uUeroEWaVbmdMwp
+	wm2/AcKvMB9Cen3coYHsh6hFgX4WWfMOKwUDfxRXGAFOkE3069jB9MCEK6tvTl9gUKXx9C
+	KB8lb1BWRfrfbmDyy3koQVJssHauxnA=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796988386;
+	s=susede2_ed25519; t=1796988616;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=scotalJ814BiHUm2rfE0lWaBZJTKJKR/JMEag44e2og=;
-	b=JD0RerEI+KgUfopzisNrzwLDUV1YHXQx5A4ACO7PzJxfyNXMwY0vhcPKgLyUrFvYLNfmDX
-	HYOQU34Jp8Xa3iCQ==
+	bh=iywvNAuYJpl2lDrh90a1kNBYZLc443PVW3pxI6pou5c=;
+	b=exb7CggKzsBZ0n5nqp1S8jWz7wOKEd1jYqc5454Qalv6F3ZiQpxsgXZ3xjQrHIgHlOq7eo
+	sOmgp4h8Xic1yEDg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 190511344D;
-	Fri, 11 Dec 2026 11:26:26 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CBCF61344D;
+	Fri, 11 Dec 2026 11:30:13 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id SGPtN+HdG2t6QQAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 11 Dec 2026 11:26:26 +0000
-Message-ID: <d3baff6b-43b0-43a9-b485-b6f92aa00ebc@suse.de>
-Date: Fri, 11 Dec 2026 12:26:25 +0100
+	id 6vbdIsXeG2tRRQAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 11 Dec 2026 11:30:13 +0000
+Message-ID: <a45baf2c-e8a5-4887-b52c-815b33d083af@suse.de>
+Date: Fri, 11 Dec 2026 12:30:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 1/4] tls: move the key install out of
- do_tls_setsockopt_conf()
+Subject: Re: [PATCH RFC net-next 2/4] tls: let an in-kernel handler process
+ post-handshake messages
 To: martin.nvme.dev@gmail.com, Sabrina Dubroca <sd@queasysnail.net>,
  John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
  Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
@@ -109,10 +109,10 @@ Cc: Willem de Bruijn <willemb@google.com>,
  drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
  linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
 References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
- <20261210-keyupdate-handshake-rfc-v1-1-42c927f5b26c@gmail.com>
+ <20261210-keyupdate-handshake-rfc-v1-2-42c927f5b26c@gmail.com>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-1-42c927f5b26c@gmail.com>
+In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-2-42c927f5b26c@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spam-Score: -11.79
@@ -140,11 +140,11 @@ X-Spamd-Result: default: False [-11.79 / 50.00];
 	RCVD_COUNT_TWO(0.00)[2];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
 X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_032632_818611_7683E9F7 
-X-CRM114-Status: GOOD (  10.74  )
+X-CRM114-CacheID: sfid-20261211_033022_624005_79892318 
+X-CRM114-Status: GOOD (  13.89  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -167,18 +167,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/10/26 8:11 PM, Martin Belanger via B4 Relay wrote:
 > From: Martin Belanger <martin.belanger@dell.com>
 > 
-> The next patch lets the kernel install TLS 1.3 keys for KeyUpdate.
-> Use one function for both, so that such a key takes the same path as
-> a key set with the TLS_TX or TLS_RX socket option, including device
-> offload.
+> After a handshake through net/handshake, a kernel consumer owns the
+> socket. A KeyUpdate from the peer then stops the connection: no user
+> space reads the record or installs the next key.
 > 
-> No functional change.
+> Add struct tls_handshake_ops. A handler attached with
+> tls_set_handshake_ops() gets each received handshake record, provides
+> the KeyUpdate to send, and derives the next keys. kTLS sends the
+> record and installs the keys at the correct place in the record stream,
+> under its own locks. A record the handler consumes does not reach the
+> reader. The handler can set a record limit for the TX key; kTLS asks
+> for a record to send before the first record over the limit.
+> 
+> Only TLS 1.3 sockets with software crypto in both directions accept a
+> handler. A key set with TLS_TX or TLS_RX removes the handler, because
+> its secrets no longer match.
 > 
 > Signed-off-by: Martin Belanger <martin.belanger@dell.com>
 > ---
->   net/tls/tls.h      |   3 ++
->   net/tls/tls_main.c | 117 +++++++++++++++++++++++++++++++----------------------
->   2 files changed, 71 insertions(+), 49 deletions(-)
+>   include/net/tls.h  |  89 ++++++++++++++++++++++
+>   net/tls/tls_main.c |  17 ++++-
+>   net/tls/tls_sw.c   | 217 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+>   3 files changed, 320 insertions(+), 3 deletions(-)
 > 
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
