@@ -2,98 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683AE606A31A
-	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 12:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387CE606A31A
+	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 12:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S9F5oDvD;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8YuGk0x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QGlvyZL2;
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=iWoMn1CT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=712AtSkS9yWfCFHgfWM9xFEv3k2zp+Ntdi1xnQMqV3Q=; b=S9F5oDvDxj1/lmRCaULvhLd++w
-	2PwMBbGYsvFQYw4s9mRZNz6cZqtnFpiA0mChiFnB6VknKZVmie7dchoRTbXgfVCCNi8iQ88AJCPjH
-	ucRHaQB9jVzRWBmbRLgbMoI86P997kkoij3ayz/nzbF/kDbf9DgqdJ+S2Oj0+hsmmpC1lWpIWtqhf
-	yJJtOihruc8gyqcMwkcdLTA3K/4cddbv0s1cREjETtUxZ3nPvYuP8IJpG1m5KBC4fVl8J3Rxs6nKE
-	vPj567ENsICxzV609E26VBW19CqtdzSW0wlsU8unxbUNJm3ZBMswGjgWb+i4wSvkSCY6FK2jzY6Cl
-	fJPqR43g==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=MW7FQIlJ1HJmiD0BFAeYCqCfUPmOpdzM0QLiS9EpzCc=; b=QGlvyZL2PDFMke
+	iI/IuvDX5c3hWbAuVLNvqC2GQXQf4K1o0oJRoMh478dletWlTTv9/mmjAcPl/cSE9AP10EhxRmRND
+	uVv0ZPqK8jqw+Og1gjZjY+4bM80OUc1p83mFh6x09v2i8s1V3YI5nLgblKoIWC9a5SfJ5/qulcKZy
+	K69d9TXuyQx/k2iU80xX7kg5uEfmCDfIeiffSBpaWtx9H6ofJMtk55/qE7VhBNuhkHj3mALvRDylr
+	odbBcZUIqEHmvcErkDrbSrUcwyYu2j13R2kvHDAcAsMHomLYVy1gHP9SQhfAzF552ZmgCa6ABL7X/
+	7bOL/Qiw4G2XvpMc/sAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcLw0-000000030Mf-2axO;
-	Sat, 12 Dec 2026 12:10:40 +0000
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+	id 1xcLxv-000000030Ya-3JkN;
+	Sat, 12 Dec 2026 12:12:41 +0000
+Received: from esa3.hgst.iphmx.com ([216.71.153.141])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcLvq-000000030ME-2cQD
+	id 1xcLxT-000000030Vx-49pW
 	for linux-nvme@lists.infradead.org;
-	Sat, 12 Dec 2026 12:10:32 +0000
-Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f02ec4e3c1so2378715ad.0
-        for <linux-nvme@lists.infradead.org>; Sat, 12 Dec 2026 04:10:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797077429; x=1797682229; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=712AtSkS9yWfCFHgfWM9xFEv3k2zp+Ntdi1xnQMqV3Q=;
-        b=e8YuGk0xbDjIjAI2K72IerzEw2JTnjovvNAKjlR2+S4JMUJ9DVabVQzPO+6/kwNpj1
-         yQ10QjN9gdqHcCUftyNwoH0/7dsHoKfvu3RTenBRE+yDJkLg/yl0xwWQI7tGtxnHgaEd
-         Mw1xDinS4oS73lPW7jrxR8+5qiuSQgGsYxlOjHalpfFhLLZqnvAFs4h56Zbgb/Gm3Kg6
-         N0aDtdufg3AB5u8S2X+/mCYKfqeEqTCL+knzFcHIcORGV4FplZxiyp3LNTQHmKH5qdvs
-         8SrsOCjqjZj46jaHLeWdM8sBfSoyrhEVtKNpuyO3bQPvgQ+BKm9Ee4TT2Ps1K2TIhCDH
-         P72g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797077429; x=1797682229;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=712AtSkS9yWfCFHgfWM9xFEv3k2zp+Ntdi1xnQMqV3Q=;
-        b=XtXodOLR7G/tphTqDAWSMRtJtQPIAWGFm/Qmgmiag7mYhd2/jBFhvjXy18E0YsOUrU
-         zg8ysa5HVlpXq4UMIzbbN3D2ah48rkFhWt3f9YQgeadFfRbiuhnYaGhoBWLdaj6S7moA
-         iwR5erERD1+lxfQD70DEpF4WiSDoTrsejY9RmyDjubeZqX2GnElWKd7NBcS6vAPbTeHC
-         KUMYQJ/SjTccDRV7n1TxdW6pyQQ9c/vI+FDZ2yJaOd/o7rR9yhPsT3KkKBrye39RF2dh
-         nQHqwvV3QmWpqCRAWl8/+TEEASvAQe2TM+jrAc8Y/QJ5kT3ZAEB0ml8XURjWlak8WgDk
-         3IRw==
-X-Gm-Message-State: AB4q+uEOkw/WEemoZG6mPUpxbg/fPejfDwVBxt2VW1UJS+L7+i5omLh8
-	KeFN9E2Uv4Oi44y7k6JtK889tB0zcda8Rm7G6doJ73j1kmat2RbIJKY1eH7otl1B
-X-Gm-Gg: AZFdTZcPm73nD54pKxkfz83OeRZsQ7fIy6eqBKhYoDBpH3v4UcHnPPyKB1gN7UUOG4B
-	KdHS++bmJTUpxo4CpuotDZTadw1Oo+ivI9S/17GFu7vZ62xKVwo1/PqjI5Hish9cg1fpFydjwTj
-	iJ9y7v7gbcNf2ElLFeuXEo7zOZquvvcD5gtIcdGcUzHmlSHWIarcF9RiEZSc27Qr8hGzz4AhsDm
-	QOWrhlHBfqYGhdHTKF4r/UPLf0wSTOwSdL9Q1HuKae5Sl1EFNyjLeG50oDjuBKWyUooWjiy1smL
-	IrXaRsUXVx3DKkyyJQIEiKnNGqHDws/l2yhTp5HUgC7kbtr87qv39aVzNHmsGtIkwmXSirJ2QQK
-	xiSKi8fHTcEO0MSskUv8wFDOWrKBNhPpt5mBZ8fD+PQgV8mThvKf669JKT0iqyiWuEwmy5FwHCl
-	aSWx96STU3BcJu7Ejfs9ZDnm6Fh/6SRW8X1/bg+QdA/qgwCSruCm2EdBdHU4Eh4qbUwesmaK7/m
-	8Hrh5tX157RlM2QlepbhL0bSUh0tnhlQIDuYdxSdY3QBm2UJWUK4j41tyOxLQmLpgsooGnYz9BP
-	wIMuuS0idZ7QdZy7loSebxKXIU7PkzBGKubQUqAL03GWQpagebNdIweUOJgNxt22I3GMM61CJLd
-	9YyJ8UZIKjRQvxHeCVHRa/ebKEEp7Q0Y+oksk
-X-Received: by 2002:a17:902:f601:b0:2f0:7d6d:4a09 with SMTP id d9443c01a7336-2f49a81ae9fmr30823585ad.1.1797077429020;
-        Sat, 12 Dec 2026 04:10:29 -0800 (PST)
-Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078d61sm1989755ad.26.2026.12.12.04.10.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:10:28 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: linux-nvme@lists.infradead.org
-Cc: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
+	Sat, 12 Dec 2026 12:12:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1797077541; x=1828613541;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=UgNBKFhEVPvftNeegjDBTfdv34B+p8wy2wkbL4lTWBI=;
+  b=iWoMn1CTvWIuaMf2s38RoJqQVKGxT+Y4G1DXZPCe48sn/ISctML8AVbj
+   Oc0G6QetndtRtkG/VAxz/zPdKd8+x7LeeoFWm/2rPie3YG7HkIHATr8EV
+   H+5eGmJQ7irM7/fimOIQ/Ft5lBUydU81NLJ+FGpp2tlb1rL9mvz7SdYfH
+   z56uDD5o6QHruY4vmYmUE998eAxwaSd15LSmbNkS5h55vs3TrGBP4FB3Z
+   czau6zScyFx1ui1EnR3H0CuRMqVHk1nXVDTviJgy2bZO7YIN+dznQpbyn
+   lnCGvs0UFygtxZ0mLr+SbJQXW42PBtrvcJx2ICGnaLMuWPg1PCt2Cr7cc
+   w==;
+X-CSE-ConnectionGUID: lAJeIGI1Q1G0bMLY1bSp+Q==
+X-CSE-MsgGUID: BzKCdMmGQRK5/IpPxsahKQ==
+X-IronPort-AV: E=Sophos;i="6.29,96,1794844800"; 
+   d="scan'208";a="163142991"
+Received: from uls-op-cesaip01.wdc.com (HELO uls-op-esad1-o.wdc.com) ([199.255.45.14])
+  by ob1.hgst.iphmx.com with ESMTP; 12 Dec 2026 20:12:16 +0800
+X-CSE-ConnectionGUID: EG+HgwQFQRm77aZKBiAf7A==
+X-CSE-MsgGUID: DYqKP+niRSqcIiHkJTwWsw==
+Received: from uls-op-esai1-o.wdc.com ([10.248.3.45])
+  by uls-op-esad1-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 12 Dec 2026 04:12:06 -0800
+X-CSE-ConnectionGUID: 2o6XhHRcT5Czg3C8GhY6Ig==
+X-CSE-MsgGUID: ZMMVqfqcRjedWH9LHsGesw==
+WDCIronportException: Internal
+Received: from unknown (HELO shindev.ssa.fujisawa.hgst.com) ([10.149.67.30])
+  by uls-op-esai1-o.wdc.com with ESMTP; 12 Dec 2026 04:12:05 -0800
+From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+To: linux-nvme@lists.infradead.org,
+	Keith Busch <kbusch@kernel.org>
+Cc: Christoph Hellwig <hch@infradead.org>,
 	Sagi Grimberg <sagi@grimberg.me>,
-	John Garry <john.garry@linux.dev>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvme: log ignored AWUPF once per controller
-Date: Sat, 12 Dec 2026 20:10:03 +0800
-Message-ID: <20261212121003.325290-1-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Surabhi Gogte <sgogte@purestorage.com>,
+	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Subject: [PATCH v2 2/5] nvmet-rdma: track the ESTABLISHED event with a separate flag
+Date: Sat, 12 Dec 2026 21:11:58 +0900
+Message-ID: <20261212121201.1189846-3-shinichiro.kawasaki@wdc.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261212121201.1189846-1-shinichiro.kawasaki@wdc.com>
+References: <20261212121201.1189846-1-shinichiro.kawasaki@wdc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_041030_727965_25AE658D 
-X-CRM114-Status: GOOD (  16.69  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261212_041212_904978_11E51D64 
+X-CRM114-Status: GOOD (  16.80  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,94 +87,85 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit ac30cd304347 ("nvme: stop using AWUPF") stopped using the
-controller AWUPF, and said it would "log an info message per NS" to
-help users. The message uses dev_info_once(), so it is printed once
-per boot, for whichever controller is probed first.
+Since the commit 000a9f4492ab ("nvmet-rdma: disconnect only established
+queues"), __nvmet_rdma_queue_disconnect() calls rdma_disconnect() only
+for a queue in the LIVE state. The LIVE state tells that the rdma_cm
+ESTABLISHED event was handled, because nvmet_rdma_queue_established()
+moves the queue to LIVE.
 
-On a host with several AWUPF-only controllers, only one of them shows
-up in the log. Under QEMU, with two such controllers, the message
-named nvme1. nvme0 had the same 4 KiB atomic write limit and left no
-trace.
+However, the following patches are going to defer the transition to the
+LIVE state to a work item, and keep the queue CONNECTING while the work
+executes the first commands. So the LIVE state will no longer tell
+whether the event was handled. This means that a queue disconnected
+while the work executes its commands would skip rdma_disconnect(). Then
+the teardown could wait for the RDMA operations started by the work
+until the transport retry timeout.
 
-Print the message once per controller instead. A new bit in
-ctrl->flags records that it was printed, so more namespaces, rescans
-and controller resets do not repeat it. Once per namespace would
-repeat for every namespace on every rescan, and AWUPF is a controller
-field.
+To prepare for deferring the transition to the LIVE state, add the flag
+'established'. Set the flag in nvmet_rdma_queue_established(), and check
+it instead of the LIVE state. No functional change.
 
-Tested under QEMU 10.2.1 and virtme-ng on arm64, with three
-controllers: two report only AWUPF (one of them has two namespaces),
-one reports NAWUPF.
-
-  Before: one message, for nvme1.
-  After:  one message each for nvme0 and nvme1, none for nvme2.
-          A reset and a rescan of nvme0 print nothing new.
-
-Not tested on real drives.
-
-Claude Code (Claude Opus 5.5, an AI coding assistant) found the
-mismatch between the commit message and the code, and wrote this
-change, this changelog and the QEMU test. I reviewed the change, ran
-the test and checked the results.
-
-Fixes: ac30cd304347 ("nvme: stop using AWUPF")
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+Signed-off-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 ---
-Applies to nvme-7.5.
+ drivers/nvme/target/rdma.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Daniel Gomez's "Support for Multiple Atomicity Mode" series [1] edits
-the lines just above this change. Whichever of the two goes in second
-fails a plain git am, but applies with git am -3. Both orders give the
-same tree.
-
-[1] https://lore.kernel.org/r/20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com
-
- drivers/nvme/host/core.c | 7 ++++---
- drivers/nvme/host/nvme.h | 1 +
- 2 files changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 1b6ca9fadbca..53a29f3db5b5 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2077,9 +2077,10 @@ static u32 nvme_configure_atomic_write(struct nvme_ns *ns,
- 		if (id->nabspf)
- 			boundary = (le16_to_cpu(id->nabspf) + 1) * bs;
- 	} else {
--		if (ns->ctrl->awupf)
--			dev_info_once(ns->ctrl->device,
--				"AWUPF ignored, only NAWUPF accepted\n");
-+		if (ns->ctrl->awupf &&
-+		    !test_and_set_bit(NVME_CTRL_AWUPF_IGNORED, &ns->ctrl->flags))
-+			dev_info(ns->ctrl->device,
-+				 "AWUPF ignored, only NAWUPF accepted\n");
- 		atomic_bs = bs;
+diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
+index 86efc63885e1..9fd0ed43fc01 100644
+--- a/drivers/nvme/target/rdma.c
++++ b/drivers/nvme/target/rdma.c
+@@ -95,6 +95,7 @@ struct nvmet_rdma_queue {
+ 	struct nvmet_rdma_srq   *nsrq;
+ 	spinlock_t		state_lock;
+ 	enum nvmet_rdma_queue_state state;
++	bool			established;
+ 	struct nvmet_cq		nvme_cq;
+ 	struct nvmet_sq		nvme_sq;
+ 
+@@ -1691,6 +1692,7 @@ static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
+ 		goto out_unlock;
  	}
+ 	queue->state = NVMET_RDMA_Q_LIVE;
++	queue->established = true;
  
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 3d24cd414714..131553226afe 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -345,6 +345,7 @@ enum nvme_ctrl_flags {
- 	NVME_CTRL_SKIP_ID_CNS_CS	= 4,
- 	NVME_CTRL_DIRTY_CAPABILITY	= 5,
- 	NVME_CTRL_FROZEN		= 6,
-+	NVME_CTRL_AWUPF_IGNORED		= 7,
- };
+ 	while (!list_empty(&queue->rsp_wait_list)) {
+ 		struct nvmet_rdma_rsp *cmd;
+@@ -1710,7 +1712,7 @@ static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
  
- /* event bits in nvme_ctrl::events */
-
-base-commit: 23d20e47c809c0cdacee1f7950edb6f2cbc1591b
+ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ {
+-	bool disconnect = false, live = false;
++	bool disconnect = false, established = false;
+ 	unsigned long flags;
+ 
+ 	pr_debug("cm_id= %p queue->state= %d\n", queue->cm_id, queue->state);
+@@ -1729,7 +1731,7 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ 		}
+ 		fallthrough;
+ 	case NVMET_RDMA_Q_LIVE:
+-		live = queue->state == NVMET_RDMA_Q_LIVE;
++		established = queue->established;
+ 		queue->state = NVMET_RDMA_Q_DISCONNECTING;
+ 		disconnect = true;
+ 		break;
+@@ -1748,7 +1750,7 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ 		 * release work: ib_drain_qp() moves the queue pair to the error
+ 		 * state, which ends the connection.
+ 		 */
+-		if (live)
++		if (established)
+ 			rdma_disconnect(queue->cm_id);
+ 		queue_work(nvmet_wq, &queue->release_work);
+ 	}
 -- 
-2.53.0
+2.56.0
 
 
