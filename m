@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87864606A325
-	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 15:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B421606A327
+	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 15:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQbwNN2I;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kRcd0T5Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E6hQfeEL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rp0WCSGV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2+ySxORGrQBbS9x2GvE0GF5JB2RY+9LjhlCpJWoAJFQ=; b=uQbwNN2IMsCBPz
-	nKnr1nNycFUfQxnYzzvn2nkmRpkjYKsocyI+hzVn+Jcd5GqxiYxWwjZbrHKBxwdzh5in20NkSyWH/
-	A4FSeiWkhl09zTSoPv9GVL+nI7JJLoz/+dq528uzer+78e+5Hq3ZPhK6Z0R8gWdizyh7SmCKIQCMh
-	/Zhmy69qpjnmRQ/le167AUeFOouy+ewZnmRXtA4d7+sdfc7txvNp/ORt2MpLQIXlASUmaEhE1TzBf
-	vZRZvXBlwqBnf5oi52n3JmVqa89ek/RMQCWDQhB0aN3G3OAGTJB/6SVzEOUjTroarsy2q/3usfu6k
-	fNi+MyWFaFvpyQ3dKUEw==;
+	List-Owner; bh=odEIhO8OWG0Fh1KbIK/lfa8fpL7SQZXtvm4Rx507MB8=; b=E6hQfeELm+ffRk
+	oiRnLkCC6r1ohym6Q6NUSc6lPXo7+69jquRaBPDC6NVMIKBlXgbpnMnaBc9TNIFtqPPZ/6De/QHHt
+	FUjpiNmprqp+7dmH3PVd3xVpuXZ+axhLr+WyiZucLaG4OBIkrl87Ienj6TmGBU3DnhnnRU8qNsNdA
+	8ezqwOPGlamXRk0ZE1gNGA70/0g+8v0dEoc7JV148JQrvtPHc+9fvDXEN+gYxeZdSYSCdTmA98ecl
+	uxeb0qnAVqvIs8d3WnfJD0U0Fda2V+C661SHpZZOz/QSspmeMQZRGHXcDB/PPRaUDvRboEDTmohS+
+	Kl5G3VDjOvMMAHjwOoMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPKr-00000003GWo-3xIX;
-	Sat, 12 Dec 2026 15:48:33 +0000
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+	id 1xcPKu-00000003GYh-1l1a;
+	Sat, 12 Dec 2026 15:48:36 +0000
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPKn-00000003GW1-0z5D
+	id 1xcPKq-00000003GWk-2oHz
 	for linux-nvme@lists.infradead.org;
-	Sat, 12 Dec 2026 15:48:30 +0000
-Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f037bc348dso15875575ad.0
-        for <linux-nvme@lists.infradead.org>; Sat, 12 Dec 2026 07:48:29 -0800 (PST)
+	Sat, 12 Dec 2026 15:48:34 +0000
+Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f066274caeso12712565ad.2
+        for <linux-nvme@lists.infradead.org>; Sat, 12 Dec 2026 07:48:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797090508; x=1797695308; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797090512; x=1797695312; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2+ySxORGrQBbS9x2GvE0GF5JB2RY+9LjhlCpJWoAJFQ=;
-        b=kRcd0T5Zwe4VU00nlUSzKzEC+fBfUnttC+yGI//1afibRMYkCOguBDBjbx7Vs2B92N
-         YRoFd4irhN5lOfEmLp481iAKTj9PAwBCnNaFwwSabvPEJDGt9cG/qB/2zxaEx6/Ty/BM
-         S0EtKGbRJpj4KXe1ZPOZanVO2wXm5WKd7vN6ocbf2T+Hh146Y3sUjHvqlDD7wzDTXQu+
-         slID0G/RfBgmieaNCl/HiB72G+CdpsaHOPGZWfqbcyg4S4K5B5af1PGpq0qNGcGO94MK
-         6gzMQ0CNaAT3dTs1p4Hxt/fWZWaSd93bBcgU3tor8gQSAdGhzBI5EM2BtMz9yCSu6LSe
-         dBwA==
+        bh=odEIhO8OWG0Fh1KbIK/lfa8fpL7SQZXtvm4Rx507MB8=;
+        b=rp0WCSGV4UKyvGyxhYxBePDCxcaXsQBx7afus86xA9u7+Fp9S4cnHkZnHpuZ27Jpsg
+         Dg+Q0zGNGddu8wozUAZgnSc5YOTZZPjPTdoBLDLu3BEs5XVT0q2+YMF7pFG/6ptsUmdG
+         npRIVmmzeJgODu/ZYSCtR2KjLLhzZHspI+g0Dz2oc4zcDzt13yoc5Ia2KiCVrPrBYpZH
+         1+0z7Kf8KUlsoYp0qpTY8Iir/LytePxrd2KjrcfAMVgYbj9Pec2LsBs11iOUMuq0o34s
+         XRHCL5p0Udw8G2wlmYRSmpaKxgvO6dBn4P+hGxid/WyLgm2dzU7E79jLT58aGoeDnQ2R
+         XwkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797090508; x=1797695308;
+        d=1e100.net; s=20260707; t=1797090512; x=1797695312;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2+ySxORGrQBbS9x2GvE0GF5JB2RY+9LjhlCpJWoAJFQ=;
-        b=iCU68YfLyIallHwU/yiOqIwfmdFNKh0V/1KGsu3ro/A32+buxLiGdDp/RoBTuKp2Af
-         OyggM1G9EOJNr2FJNGO+9paNQ6yqjHu2YlH6VhO4f8w389FUs7cN4//20DimkK4OrzM2
-         YynHfEh/VIRKHegvh0YmJVGKXFFlh17p0bnk3IItd1O3bHlzpd+kWCJX72gYBjrAx+T0
-         9LTBeUZ0byUkKyMHKJhiWHOZOX+KYA5A4WUrEUAToySDv3JqGxbnjUlP5T+W3R7KdoxU
-         Rp1UTtwdzFJAzLXGfbozJmFrnxVfQdOVf9xSlnF47n5u6mBg0E+wzV/ctJV2ce3JY9YI
-         O1/Q==
-X-Gm-Message-State: AB4q+uEytD883jESXnOXCw8h3mOSGdpNjKzUzNVXm9YE295GQuO+psDL
-	VtO5S24CnmW550YMm7oqZVmVhnIr4OWroVA8HPRE1lR8DBIkUY1q2V7QTqQZrw==
-X-Gm-Gg: AZFdTZea8WVDqdzX7KC7n1md2Gl8XYwm9siNDjXKuNR5PfHioe03/z5Mwc+CqGR6qBb
-	4g2Q/6K0AxEt0EBg40jLBfNVrVPCTRgxeVCcxqXq57oO/AhTLjyWeh3Vu835sH32hO5aAUXQ0fl
-	5USi15Zuk/dPitAU4p4voIvNQf5DU8dq7Bijop0Sp9q7JdR6QlERV3Uiz8UmYLwj6KzPa8ySHnQ
-	7pWTjw6K/IUo1JlCwXt+53TYrWx7o7YdvFimWIwHmyJasRA1DpBIx3na0b9FdAih8bu1nmTe3td
-	Ym36sRp5i6/OsLwStmxeEB0B7R6yNSK5ubTEev6DQjLgfmn8pBqPDx4B+1H8TBwwl4wV4+FocZS
-	b7cS2SvkIt8alRY8yrfW4nTObGJNKvqaMpJmqJtytW0b1EYUBK9bjan4DnrTCAH32FxN4xpqmmW
-	4/lGqKdLET+gGGmPcPnX3QSuMz3BUsWOqV7/pjfWQUcK+YhU+As2notFVKvzhf/RT1kYHR4oASR
-	1VbRYUv9tEAaajX4bYfCT/BVK1JDsRxzbR8TIjFyejXEPC3+VqLozatIJT4MBcvgrvIr/TYgLgG
-	m7JLnO3nIjl2iKqeNty0Ryf9JbdsRfaUlJ39uxAxUWbaiMj36+t2DnzNEQnAe5+fyhp1QcVVlFR
-	x6vLAdi1ptIms18S22VWDnQHM7LICJY6+d+THGzJU7ryojiUlYcpvrRw0e86XLA==
-X-Received: by 2002:a17:902:e80a:b0:2ef:f37c:723 with SMTP id d9443c01a7336-2f49f52898cmr17988855ad.9.1797090508335;
-        Sat, 12 Dec 2026 07:48:28 -0800 (PST)
+        bh=odEIhO8OWG0Fh1KbIK/lfa8fpL7SQZXtvm4Rx507MB8=;
+        b=WNZS8JPwDhJoA+L8aG5tWuWVSFK7K60KKWc9Ba1WXEIW2y7XkCjZ0T9gjJSURrS+ps
+         l3wlZJhO4N3f80jr61A8gsbIjaSOLVagP1/OznAMg3WLOJ1dPMsFt2RyHqN2cm55+HBV
+         K9Wl27hkBQ5NMY08rpoaQtZe09499kQ4K3F52heH6NtCfOjMLRGxUSGaHUemFZqUItwf
+         xe+4OcMIuX8H95dQtW6p/6ymPNO9zU4GlWJP+3CyEw1sVz5iIqnJ9oS7TUr65Z7hFhq+
+         AF506wCISkekI0oiH+yKpdwbG7I6RBdnlCP1LVULFU+G0gEVemSjPsf/tFRCWOzlsBpM
+         ZVLQ==
+X-Gm-Message-State: AB4q+uEnQY8z5zwHRfCb2LRk7F3Oikn2gi60JMESPGSgqzaSqZHB00YG
+	8DORWKbiYp4Mur5Xk05ErzPIqGiM0S4qVgzWjTTm42se43jt5ZSdQ7icOlw4NA==
+X-Gm-Gg: AZFdTZdQfIagX9L6qZyXsptKIZTLmPToxnH7wjDisZj0aeDt5rqIoJrLjThxRNlYV6u
+	QreCtdxyoG0oKN+P88xYtcS43q+/3KRuNxDBfHONGO25Js+YFoCbH1eizpQiQD06SvDIudx2BUM
+	AhZt/obyjJOpkb7tsjJMsEfzGX2lCerJmr+MP5yTvtWEWTJjySbEKcwgVRzyKrN2T+RZNhFtS8r
+	xhUGDhXqfwvx/UpzyIB6hLAwqFkq/EaYE0gvn62I/hlXBR/dhQfDp4IF2k0Mb+vCZCWQMj3EGlG
+	ANb/mxsg1w44AN1tGOPUBX1otSV1IXDe/jPxH+WpAOhM8nuIRKDxWZnOxcwwvjqIyb/BHMpUbHG
+	fc23Nz9XLfdxxgD3wtnz2XBRv6FwFvWkyjM7mOwFFGUawSL0k5616h5Wyz6H6KeYyjeYNY3xkIg
+	5Wd69KnqwVC5hfyxrKGdVkNQcKPpLZ71giKgChC2CWhxzGMasTyOQRcbYlvATJs+Oyc9667imoy
+	BZo2aGu6YeDOjZIrWi1RTaV2F9O/eLHX2XTHk1UC6gxdZjF55MlS6er1a6LDGEdl6H8YOEcfOkw
+	RjN949sR1GzgO7wUhv1GHpzvcRXW2fp8PDXRRtsmcxwEU+uh+DSs6St20XUz4uMwVkJ7kiu/7Ti
+	U906CSE7jWGvv3CnZNtlqF5sWvCnLc87mxqqjSD2pKER6nW6Qv+T/0PR1HSX5GA==
+X-Received: by 2002:a17:903:350d:b0:2ed:3057:4f79 with SMTP id d9443c01a7336-2f4a92b4865mr9090415ad.20.1797090511733;
+        Sat, 12 Dec 2026 07:48:31 -0800 (PST)
 Received: from localhost.localdomain ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm4994275ad.16.2026.12.12.07.48.25
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm4994275ad.16.2026.12.12.07.48.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:48:27 -0800 (PST)
+        Sat, 12 Dec 2026 07:48:31 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: linux-nvme@lists.infradead.org
 Cc: hare@kernel.org,
@@ -79,9 +79,9 @@ Cc: hare@kernel.org,
 	sagi@grimberg.me,
 	kch@nvidia.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] nvmet-auth: serialize the controller authentication state
-Date: Sat, 12 Dec 2026 22:48:00 +0700
-Message-ID: <20261212154801.1981-2-ihopenre@gmail.com>
+Subject: [PATCH v2 2/2] nvmet-auth: fail the transaction when the hash was changed
+Date: Sat, 12 Dec 2026 22:48:01 +0700
+Message-ID: <20261212154801.1981-3-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.3
 In-Reply-To: <20261212154801.1981-1-ihopenre@gmail.com>
 References: <20261212154801.1981-1-ihopenre@gmail.com>
@@ -89,8 +89,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_074829_284166_7277E938 
-X-CRM114-Status: GOOD (  17.36  )
+X-CRM114-CacheID: sfid-20261212_074833_580968_0D85DBAB 
+X-CRM114-Status: GOOD (  26.90  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,159 +110,154 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DH-HMAC-CHAP keys, the hash and the DH group are kept in struct
-nvmet_ctrl and shared by all queues of a controller, while each queue
-processes its authentication commands from its own context.
-sq->auth_lock only serializes the commands of a single queue.
+The hash negotiated for DH-HMAC-CHAP is kept per controller in
+ctrl->shash_id, but the challenge values belong to a queue:
+sq->dhchap_c1 is allocated with the digest size of the hash in use when
+the challenge is sent, and sq->dhchap_c2 with the one in use when the
+reply is received.
 
-An AUTH_Negotiate on the admin queue restarts the authentication and
-calls nvmet_setup_auth(), which frees ctrl->host_key and ctrl->ctrl_key
-and installs new ones.  A DH-HMAC-CHAP_Reply processed on another queue
-of the same controller at that time still uses the old key:
+nvmet_auth_negotiate() falls back to a hash offered by the host and
+writes it to ctrl->shash_id, so an AUTH_Negotiate on one queue changes
+the hash under a transaction which is in progress on another queue.
+If queue 0 got its challenge for SHA-256 and queue 1 then negotiates
+SHA-512, a DH-HMAC-CHAP_Reply with hl = 64 on queue 0 passes the length
+check and nvmet_auth_host_hash() reads 64 bytes from the 32 byte C1:
 
-  BUG: KASAN: slab-use-after-free in nvme_auth_transform_key+0x315/0x350
+  BUG: KASAN: slab-out-of-bounds in nvmet_auth_host_hash+0x3ae/0x820
+  Read of size 64 at addr ffff8880034957c0 by task kworker/0:1H/94
   Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
   Call Trace:
-   nvme_auth_transform_key
    nvmet_auth_host_hash
    nvmet_execute_auth_send
    nvmet_tcp_io_work
-  Freed by task 72:
-   kfree
-   nvmet_setup_auth
-   nvmet_execute_auth_send
+  Allocated by task 72:
+   __kmalloc_noprof
+   nvmet_execute_auth_receive
+   nvmet_tcp_try_recv_pdu
    nvmet_tcp_io_work
+  allocated 32-byte region [ffff8880034957c0, ffff8880034957e0)
 
 The host does not have to be authenticated for this: a Connect for an
 I/O queue is accepted while the admin queue is still unauthenticated,
-and both queues take authentication commands.  It only has to use the
-NQN of a host which has a DH-HMAC-CHAP key configured.
+and both queues take authentication commands.
 
-Add a mutex to the controller and hold it for as long as an
-authentication command is processed.  It nests inside sq->auth_lock.
-Take it around the initial nvmet_setup_auth() as well, since the
-controller is already on the list of its subsystem by then and an I/O
-queue can attach to it.
-
-The mutex is not placed under CONFIG_NVME_TARGET_AUTH so that
-nvmet_alloc_ctrl() needs no #ifdef.
+Remember in the queue which hash its challenge was generated for, and
+fail the transaction with "hash unusable" when the controller uses
+another one by the time the reply, the Success1 request or Success2
+arrives.  These are all the places where C1, C2 and the session key are
+used.  Success2 is the last message from the host, which does not read
+a Failure1 after it, so a mismatch there ends the transaction with
+Failure2.  The buffer length for Success1 is checked against the hash
+of the transaction, so that the host gets the Failure1 rather than an
+"invalid field" error.  The check relies on ctrl->auth_lock to keep
+ctrl->shash_id stable while a command is processed.
 
 This was found by code review with the help of an AI coding assistant
-(Claude), which also drafted this patch. The use-after-free was
+(Claude), which also drafted this patch. The out-of-bounds read was
 reproduced under KASAN over nvmet-tcp on v7.4-rc3 and no longer shows
 with this patch applied.
 
 Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Cc: stable@vger.kernel.org
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
- drivers/nvme/target/auth.c             | 2 ++
- drivers/nvme/target/core.c             | 3 +++
- drivers/nvme/target/fabrics-cmd-auth.c | 6 ++++++
- drivers/nvme/target/nvmet.h            | 2 ++
- 4 files changed, 13 insertions(+)
+ drivers/nvme/target/fabrics-cmd-auth.c | 35 ++++++++++++++++++++++++--
+ drivers/nvme/target/nvmet.h            |  1 +
+ 2 files changed, 34 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index a4a2a5cfd823..305b5e46f77f 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -152,6 +152,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
- 	struct nvmet_host *host = NULL;
- 	struct nvme_dhchap_key *host_key, *ctrl_key = NULL;
- 
-+	lockdep_assert_held(&ctrl->auth_lock);
-+
- 	down_read(&nvmet_config_sem);
- 	if (nvmet_is_disc_subsys(ctrl->subsys))
- 		goto out_unlock;
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index e31d65228c11..66d936c8cb12 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -1654,6 +1654,7 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 	if (!ctrl)
- 		goto out_put_subsystem;
- 	mutex_init(&ctrl->lock);
-+	mutex_init(&ctrl->auth_lock);
- 
- 	ctrl->port = args->port;
- 	ctrl->ops = args->ops;
-@@ -1740,7 +1741,9 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 
- 	nvmet_start_keep_alive_timer(ctrl);
- 
-+	mutex_lock(&ctrl->auth_lock);
- 	dhchap_status = nvmet_setup_auth(ctrl, args->sq, false);
-+	mutex_unlock(&ctrl->auth_lock);
- 	if (dhchap_status) {
- 		pr_err("Failed to setup authentication, dhchap status %u\n",
- 		       dhchap_status);
 diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 34c2e14d0bd9..fe068dd5d450 100644
+index fe068dd5d450..b9a40a08f44d 100644
 --- a/drivers/nvme/target/fabrics-cmd-auth.c
 +++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -269,6 +269,7 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
- 	u8 dhchap_status;
- 
- 	mutex_lock(&req->sq->auth_lock);
-+	mutex_lock(&ctrl->auth_lock);
- 
- 	if (req->cmd->auth_send.secp != NVME_AUTH_DHCHAP_PROTOCOL_IDENTIFIER) {
- 		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
-@@ -297,6 +298,7 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
- 	}
- 	if (unlikely(tl != req->transfer_len)) {
- 		pr_debug("%s: transfer length mismatch (%u)\n", __func__, tl);
-+		mutex_unlock(&ctrl->auth_lock);
- 		mutex_unlock(&req->sq->auth_lock);
- 		nvmet_check_transfer_len(req, tl);
- 		return;
-@@ -444,6 +446,7 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
- 		nvmet_ctrl_fatal_error(ctrl);
- 
- complete:
-+	mutex_unlock(&ctrl->auth_lock);
- 	mutex_unlock(&req->sq->auth_lock);
- 	nvmet_req_complete(req, status);
+@@ -43,6 +43,15 @@ void nvmet_auth_sq_init(struct nvmet_sq *sq)
+ 	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
  }
-@@ -564,6 +567,7 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
- 	u16 status = 0;
  
- 	mutex_lock(&req->sq->auth_lock);
-+	mutex_lock(&ctrl->auth_lock);
++/*
++ * Tell whether the controller still uses the hash that the challenge of the
++ * transaction on this queue was generated for.
++ */
++static bool nvmet_auth_hash_unchanged(struct nvmet_req *req)
++{
++	return req->sq->dhchap_hash_id == req->sq->ctrl->shash_id;
++}
++
+ static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
+ {
+ 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
+@@ -379,6 +388,26 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
+ 			NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
+ 		goto done_kfree;
+ 	}
++	/*
++	 * The challenge values of this transaction have the length of the
++	 * hash they were generated for.  Any queue can make the controller
++	 * switch to another hash, so do not go on with a different one.
++	 */
++	if ((data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_REPLY ||
++	     data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2) &&
++	    !nvmet_auth_hash_unchanged(req)) {
++		req->sq->authenticated = false;
++		req->sq->dhchap_status = NVME_AUTH_DHCHAP_FAILURE_HASH_UNUSABLE;
++		/*
++		 * Success2 is the last message of the host, it does not read
++		 * a Failure1 afterwards, so end the transaction right here.
++		 */
++		if (data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
++			req->sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_FAILURE2;
++		else
++			req->sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_FAILURE1;
++		goto done_kfree;
++	}
  
- 	if (req->cmd->auth_receive.secp != NVME_AUTH_DHCHAP_PROTOCOL_IDENTIFIER) {
- 		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
-@@ -592,6 +596,7 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
- 	}
- 	if (unlikely(al != req->transfer_len)) {
- 		pr_debug("%s: transfer length mismatch (%u)\n", __func__, al);
-+		mutex_unlock(&ctrl->auth_lock);
- 		mutex_unlock(&req->sq->auth_lock);
- 		nvmet_check_transfer_len(req, al);
- 		return;
-@@ -653,6 +658,7 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
- 		nvmet_auth_sq_free(req->sq);
- 		nvmet_ctrl_fatal_error(ctrl);
- 	}
-+	mutex_unlock(&ctrl->auth_lock);
- 	mutex_unlock(&req->sq->auth_lock);
- 	nvmet_req_complete(req, status);
- }
+ 	switch (data->auth_id) {
+ 	case NVME_AUTH_DHCHAP_MESSAGE_REPLY:
+@@ -477,6 +506,7 @@ static int nvmet_auth_challenge(struct nvmet_req *req, void *d, u32 al)
+ 	req->sq->dhchap_c1 = kmalloc(data->hl, GFP_KERNEL);
+ 	if (!req->sq->dhchap_c1)
+ 		return -ENOMEM;
++	req->sq->dhchap_hash_id = ctrl->shash_id;
+ 	get_random_bytes(req->sq->dhchap_c1, data->hl);
+ 	memcpy(data->cval, req->sq->dhchap_c1, data->hl);
+ 	if (ctrl->dh_tfm) {
+@@ -503,6 +533,8 @@ static int nvmet_auth_success1(struct nvmet_req *req, void *d, u32 al)
+ 	data->auth_id = NVME_AUTH_DHCHAP_MESSAGE_SUCCESS1;
+ 	data->t_id = cpu_to_le16(req->sq->dhchap_tid);
+ 	data->hl = hash_len;
++	if (!nvmet_auth_hash_unchanged(req))
++		return NVME_AUTH_DHCHAP_FAILURE_HASH_UNUSABLE;
+ 	if (req->sq->dhchap_c2) {
+ 		if (!ctrl->ctrl_key) {
+ 			pr_warn("ctrl %d qid %d no ctrl key\n",
+@@ -532,7 +564,6 @@ static void nvmet_auth_failure1(struct nvmet_req *req, void *d, int al)
+ 
+ u32 nvmet_auth_receive_data_len(struct nvmet_req *req)
+ {
+-	struct nvmet_ctrl *ctrl = req->sq->ctrl;
+ 	u32 al = le32_to_cpu(req->cmd->auth_receive.al);
+ 	u32 min_len;
+ 
+@@ -546,7 +577,7 @@ u32 nvmet_auth_receive_data_len(struct nvmet_req *req)
+ 	case NVME_AUTH_DHCHAP_MESSAGE_SUCCESS1:
+ 		min_len = sizeof(struct nvmf_auth_dhchap_success1_data);
+ 		if (req->sq->dhchap_c2)
+-			min_len += nvme_auth_hmac_hash_len(ctrl->shash_id);
++			min_len += nvme_auth_hmac_hash_len(req->sq->dhchap_hash_id);
+ 		break;
+ 	default:
+ 		min_len = sizeof(struct nvmf_auth_dhchap_failure_data);
 diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index e33884a81efc..fbd28c7177ec 100644
+index fbd28c7177ec..de8a75b487e9 100644
 --- a/drivers/nvme/target/nvmet.h
 +++ b/drivers/nvme/target/nvmet.h
-@@ -308,6 +308,8 @@ struct nvmet_ctrl {
- 	struct nvme_error_slot	slots[NVMET_ERROR_LOG_SLOTS];
- 	bool			pi_support;
- 	bool			concat;
-+	/* serializes the authentication state of all queues */
-+	struct mutex		auth_lock;
- #ifdef CONFIG_NVME_TARGET_AUTH
- 	struct nvme_dhchap_key	*host_key;
- 	struct nvme_dhchap_key	*ctrl_key;
+@@ -170,6 +170,7 @@ struct nvmet_sq {
+ 	u8			sc_c;
+ 	u8			dhchap_status;
+ 	u8			dhchap_step;
++	u8			dhchap_hash_id;
+ 	u8			*dhchap_c1;
+ 	u8			*dhchap_c2;
+ 	u32			dhchap_s1;
 -- 
 2.53.0
 
