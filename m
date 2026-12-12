@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C0A606A31D
-	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 03:24:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C33606A31D
+	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 03:24:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i04rADP3;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jMLX0bN5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mnmy2fcd;
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aQVN20lW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,83 +14,83 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=; b=i04rADP3w1czjghJ9ylqd2Eohu
-	8/+FuGMUjQzVx5iPv5o2TdXwv5VOIx/kpWWW4fURz1rFH4lSWehO0n5S3wdLsGWQnHjN4GBHYiyF4
-	6daUcqQGZOYsfb6q9weJg1/EnRTRlmgITydUuhYRsb8vcXG394bOExSndTRD3WCDn5uTYGV0A4uaE
-	NwrxrSa5qFhZGmtG4LwCe7M1Ji4vwBQbIRlTg8tEXRtFnh4aPp5oUmK7NIPqh0SDLpvxB47R+s/9w
-	ht1lxpRrRTy5EWOmk9KSg7/r0Qy4ceHTpY3lHmPHO63RoRIa++REoulO5FRkdNfFEdfZtbwyTOPnv
-	ERhtQ2pQ==;
+	bh=LlXmGihwcgW9Dgq7L/ZOWDJ0bYA4Yk0d4S84gciAQCw=; b=Mnmy2fcdL8s/q2X0qN5Urh5UvR
+	CNFnG63NzzqdE8NjN9NlwJJkdLead2vAvLuPWIvs4PwhKsk3FsyzV6ifnCNVtg6D1r4pCbxcjAota
+	ivI3GB7RbRTZIAz1lnZqHrp5CiQZj2ltdmHpkhGj7eQf8zf4I3tWHE1jCpe5VQGhHO0EpM2aZaCoe
+	XNhxmrxkY4W17CzL81YYMoZCZeGh54Bn1dbOzItRj8UmVn1KqGQ8aFgOmMEXWSnp5B2FT6Eo/CGXg
+	Vl4ss0cs8KTqPw5t/Zlo/F5sjA6oAaCCwX414X83R69ERsjQSFfwsmHU8nh3iMjQL8UBZm+EfCosq
+	BpKEkljw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDiy-00000002ORO-0YtR;
-	Sat, 12 Dec 2026 03:24:40 +0000
-Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
+	id 1xcDj0-00000002OSt-2AZQ;
+	Sat, 12 Dec 2026 03:24:42 +0000
+Received: from mail-qk1-x72a.google.com ([2607:f8b0:4864:20::72a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDiu-00000002ONR-0iCB
+	id 1xcDiw-00000002OOo-0Qa5
 	for linux-nvme@lists.infradead.org;
-	Sat, 12 Dec 2026 03:24:38 +0000
-Received: by mail-qt1-x834.google.com with SMTP id d75a77b69052e-5364042eecfso21050401cf.2
-        for <linux-nvme@lists.infradead.org>; Fri, 11 Dec 2026 19:24:35 -0800 (PST)
+	Sat, 12 Dec 2026 03:24:40 +0000
+Received: by mail-qk1-x72a.google.com with SMTP id af79cd13be357-94961b68685so125615585a.3
+        for <linux-nvme@lists.infradead.org>; Fri, 11 Dec 2026 19:24:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045875; x=1797650675; darn=lists.infradead.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045877; x=1797650677; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=;
-        b=jMLX0bN5cBc4OioFdx12juZWEaVpfs+Kukf2ECu2oTbxT9OTSrD/eEJiPzr9aKgivN
-         I6wsfv8Wqqv7T780dOLMTnEp4am0LO2cwNJPnkt2DCAMI7fVBUNhDdvHJe3EC0SDPGvb
-         7Et6giJkrXRevanMIhsxozZerXk+DJCABgO3HaztLmAma7zBpf3JIoVTzZCz4LVWVIpx
-         Ir5VCowsKsdXsIbGi1jd1TK8/Cf7T0ZTy1vFe5clerTYvZoAXYdd3/numuveWpJdQW7W
-         x7fbxqbV0fgg0f/lVkW3C0pcALxycwa3bZTghxHmkRUJeTSpAK+WLtYUlrFspNg2Uz2B
-         dD5g==
+        bh=LlXmGihwcgW9Dgq7L/ZOWDJ0bYA4Yk0d4S84gciAQCw=;
+        b=aQVN20lWLuh9t7XGfJ+YfjiCpCifGSnZ7Sgts1DIhu8hiFQFzJSAFIw48J5ZM8Dsm6
+         m9TXO/LAEDZQAD2YyIANRexVml1qkYIAF1AX9sZjQMT9Elz+9XXzDkL44PpzkX0gFb/f
+         BknfUIu3Jlfy3kk0FYz3o4cV7mWPvLUaSbfovSkzhptLzTXyZwODYwIRnU+RSJRqMTgQ
+         zvAuvrYrP99eadyNwjTVso9Cbu6T2+W/LpiDLFfK2V4i1mlpTj+vmoMraXXC/5TrWqlV
+         uXnZn5eyxQ8bslfFCrICbcqqwfGWeRbvFNY03+mBxcjG2UTYJ3+d2KhyQXVAVpb9bqZS
+         ZlJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797045875; x=1797650675;
+        d=1e100.net; s=20260707; t=1797045877; x=1797650677;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=;
-        b=oEXOZpBOPBv0zFwe2Qlx1LVhvWQ0K5x9zCRRE/xlVdnWBOtFKOZdXsDAJQniyqKXYN
-         ZmQIZn6csem+LJK6Z8as0Bns5ScmmXbwYEYP31Y0Foqz+augY9OjDICe4Qq0xa6kQc0q
-         3ZQjY7b8It0t6MlbATO+wiN8RzgsvO+Lpzx4x3J6W78Ls4KGoIcyWjHZcHsd0HfoSB4X
-         Qt7F+W92+vDzi9i72SAAp3kJBG6GTq0feGeppVusntC9JliWQcOfeCWgFlWsY4VDO9Y5
-         3kT84knY3bjFixQBbf8Up1RNobsMgFNw+NAfAsawOjsFjZD/ETDYsrDTdSN2/pryU/FE
-         fVIA==
-X-Forwarded-Encrypted: i=1; AL+hErGTtDbDGd33ArTG045C6hzC/SHXshIrsFfE4o6k9rkhX7BsI9Cm/oSa4ufpaZ2CyE4z9jbqIOpWKQ0s@lists.infradead.org
-X-Gm-Message-State: APuU4Z9h+xa8JUkYTgh9sZrvCOEMf5K8WZeAar9hwAC5/Jh7KYvurwEk
-	ojIFo6uTwvUoyaJa32QPXtX1WpzNGEDT378R5uNFCA43KrdiG3ifS4kp1C8cBK5ZY6U=
-X-Gm-Gg: AZFdTZcr03c9i3JdmlePb9aapa+pPMGc2N6VwGupaNiR4QlAWmzxOB0+AUe8Tkc+2qC
-	ZZ7LSVPe8x9T/iyx7o5IR1+K+rM+BUQOqyDfD+pOHAdeIHHt3WOgDGX30A8rQgy33AB27jjyl07
-	u9lwuIW2NyF84A3IC5utOk4SciWc2TNL+ybcFB+Hvqf40IlL9lmfKogRxQG5bTXfA3dvB/atqpw
-	Y8u8jIdPHPNK7NpBafES/w6cF9X49GCneIHsIANZTmBgWYjfodx5W2WTM82SteVGwLU+jjmcW4O
-	0zfFzLoiMITv7TQo8mfwnXleyBbyc1OZkQwkjQPRnLgxtMOnC7zp7x945cK6U5e17ZVXlqDjS1V
-	79bXof/M6auRIGNLfCwnhFNrg61y8ndZAarv0anki63i0rxcizm2y8Qg1A5zax1Qr9HZnYYUsAI
-	TIsbMWfhzf7+2vvypSccC4LsOoDRVpEdeD1mb+hASMynj4RcnS0EIeSqMwGdnXLNfM01Lbo3aTB
-	CLY84pZXqUEMCAHGIcL2MC5t6O3rh5B7ZJoxN9pX5ULJz9q6GJt12u/SyW88J4O66jhhNqNpUOc
-	l5lrYZhx5/xbShRc4PY9VQ1RE27juLF1QmmjwlWxXkC7X25Sl85O3RGz3Nz8t3BnX9tTE5fP6A3
-	98w==
-X-Received: by 2002:ac8:598d:0:b0:55e:2a9b:1f3c with SMTP id d75a77b69052e-55ea9d722a3mr4305561cf.23.1797045874924;
-        Fri, 11 Dec 2026 19:24:34 -0800 (PST)
+        bh=LlXmGihwcgW9Dgq7L/ZOWDJ0bYA4Yk0d4S84gciAQCw=;
+        b=p73lCRNHJobYBpCcmqPwJC/6TKv5WViOGP+s0pXXwSb5f4NTCu1Vb9vPMQiIzKyvPm
+         Cm86wP4JbDPvVn0PwKq7LqasdD+T8CgZrpde3j9UIDyKYtTeCQKG0/AO41DARCPmj3H6
+         2pamLG1roJMKAJvpsYZ5nD14yHMjC8/QGqU2yNGzUT6Bhu+jdcREM0hrt4mP230tN02c
+         sVFsdzaVfEa5O1/9ZwXMaTM1o0t7ySE5VwXe9JBf1Y3GpJlPLwVEPTI0/DwcQsade2W8
+         lRnEjhMHbJnYr79yl6PN4TsQiVv+hSql438jqb6fuDD8w8eTSxCNDagwsCqJkvnoG4lQ
+         jk9g==
+X-Forwarded-Encrypted: i=1; AL+hErHtL/zUFa7VtPiQfqQvOpok/ZLKkOj6VirAU4E0uSpQ6+hORqMvdNC0E5O0cFb4vG9xXaWdNzDIpXra@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ZusjKouoZ9pik4+zTWXlYLxit1Fhvlelgt23CkGsm0dtOxRRO
+	tFo+VGvKVr+zYBa80GQUXfC0cdpgMlC1jwYDNiZEbshB88VMyQZrvH1q5IP6niKfYQ4=
+X-Gm-Gg: AZFdTZeeJedUW0gtiToOWPC//rxRf2igmsOyoSaDCFiTN4rsU5cWht6dFyROnnU4nx5
+	+tFbm2pVoxmi2ePjjNh1DqZ1d2stWBpHbMs8hyRVWj3wBECaOuNpaDddd+8j3EutDqfy2eWgGU2
+	iLnCACJoxXLZtgTltL21pHaz8SP+sPKZ85g8Moty8J24sTT3kYXODosO+UD+bGzS7+dSnQPRWn6
+	jLOhlx21SYJUnwA9MQiAfzoXO/kS4jyU/sNox1/pKAWndJIJkCuVMqX9BVjA+Bd1WU0w6ZetUc/
+	Gqoc8kCVzs/zHGuGIbrJiiuJjWo21zYh/kToEnqWn6PvbFq0gmwT9x3+gDuQcC+B7I1TcPJsVNn
+	RSqkineQs8iiaxAV8ZMFWRPrKuC/QoxfpjcTm/seOTp9XPeR6FZxFPaqJn/c6rvFKh4gYLQOt5B
+	0vqv444Ql10ZnG2v5xSMQmRpdwfuWxXOKSBJWqym5MzScTGRfPuIJUia3ufIxixwuQ76xv/qqIl
+	UEcVMvGeMHcfGFo6vJYv22nveqrL9fWWRkhhzB1BdATMvCQQiGf0wklNaIFbaFkz+OqeE3W+5OB
+	TrIfS65yjNeE+mYN0rjslBV4v/Nchy72BzZ7ZEO4ZcrAYSI2OvB5rvHZnwi1ds+Eabt4OjB27Nx
+	XiQ==
+X-Received: by 2002:a05:620a:7004:b0:94a:d8ed:ad7f with SMTP id af79cd13be357-94afdf3cd4dmr38877685a.70.1797045876711;
+        Fri, 11 Dec 2026 19:24:36 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:dd5e:58b9:ee7a:d349])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a776d2esm29725191cf.20.2026.12.11.19.24.34
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be0fb8sm380722485a.11.2026.12.11.19.24.36
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 19:24:34 -0800 (PST)
+        Fri, 11 Dec 2026 19:24:36 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Hannes Reinecke <hare@suse.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Keith Busch <kbusch@kernel.org>,
 	linux-nvme@lists.infradead.org,
+	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet: reject TCP ports with TREQ required and no TLS
-Date: Fri, 11 Dec 2026 22:24:33 -0500
-Message-ID: <20261212032433.8960-1-bugs@stellman-greene.com>
+Subject: [PATCH] nvmet-rdma: reject inline data on admin queues
+Date: Fri, 11 Dec 2026 22:24:35 -0500
+Message-ID: <20261212032435.8982-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_192436_242726_154DFA02 
-X-CRM114-Status: GOOD (  10.95  )
+X-CRM114-CacheID: sfid-20261211_192438_630805_48EE9047 
+X-CRM114-Status: GOOD (  12.20  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,61 +112,93 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-It's possible for a TCP port's configuration to have TREQ set to
-required and SECTYPE set to none. nvmet_enable_port() accepts this
-configuration, leaving the port accepting plaintext connections even
-though discovery tells hosts that they need to use TLS. Have
-nvmet_enable_port() return -EINVAL if a TCP port requires TLS but
-doesn't have TLS 1.3 configured.
+Admin queues don't have inline pages, but nvmet_rdma_map_sgl_inline()
+doesn't check whether the command is on an admin queue before mapping
+inline data. In testing, this caused a kernel Oops in
+nvmet_copy_from_sgl():
 
-The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-Quality Playbook, an LLM-driven code review tool:
+[   37.875755] Unable to handle kernel paging request at virtual address ffff700200000000
+[   37.875758] KASAN: probably wild-memory-access in range [0xffff801000000000-0xffff801000000007]
+[   37.875760] Mem abort info:
+[   37.875760]   ESR = 0x0000000096000005
+[   37.875761]   EC = 0x25: DABT (current EL), IL = 32 bits
+[   37.875763]   SET = 0, FnV = 0
+[   37.875763]   EA = 0, S1PTW = 0
+[   37.875764]   FSC = 0x05: level 1 translation fault
+[   37.875765] Data abort info:
+[   37.875766]   ISV = 0, ISS = 0x00000005, ISS2 = 0x00000000
+[   37.875766]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
+[   37.875767]   GCS = 0, Overlay = 0, DirtyBit = 0
+[   37.875768] swapper pgtable: 4k pages, 48-bit VAs, pgdp=0000000044d58000
+[   37.875770] [ffff700200000000] pgd=0000000000000000, p4d=10000001000b6403, pud=0000000000000000
+[   37.875774] Internal error: Oops: 0000000096000005 [#1]  SMP
+[   37.884829] Modules linked in:
+[   37.885258] CPU: 4 UID: 0 PID: 119 Comm: kworker/4:1H Not tainted 7.4.0-rc6 #1 PREEMPT(full)
+[   37.886350] Hardware name: linux,dummy-virt (DT)
+[   37.886723] Workqueue: ib-comp-wq ib_cq_poll_work
+[   37.887293] pstate: 21400005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[   37.888171] pc : kasan_check_range+0x98/0x1a8
+[   37.888711] lr : __asan_memcpy+0x3c/0xa0
+[   37.889124] sp : ffff800080eb7710
+[   37.889537] x29: ffff800080eb7710 x28: dfff800000000000 x27: ffff0000ecc2b230
+[   37.890260] x26: 1ffff000101d6ee8 x25: 0000000000000001 x24: ffff0000ed244800
+[   37.890897] x23: 0000000000000400 x22: ffff0000ed244800 x21: ffff801000000000
+[   37.891690] x20: ffffde780dbc7320 x19: 0000000000000400 x18: 1fffe0001c096d48
+[   37.892199] x17: ffffde780e8cb6a8 x16: ffffde780e8c926c x15: ffffde780e8b53c8
+[   37.892702] x14: ffffde780d432dbc x13: 0000000000000000 x12: ffff700200000080
+[   37.893130] x11: 1ffff0020000007f x10: ffff70020000007f x9 : dfff800000000000
+[   37.893560] x8 : ffff8010000003ff x7 : 0000000000000080 x6 : ffff700200000000
+[   37.893990] x5 : ffff801000000000 x4 : ffff700200000000 x3 : ffffde780dbc7320
+[   37.894426] x2 : 0000000000000000 x1 : 0000000000000400 x0 : ffff700200000080
+[   37.894883] Call trace:
+[   37.895045]  kasan_check_range+0x98/0x1a8 (P)
+[   37.895315]  sg_copy_buffer+0xf0/0x1b8
+[   37.895548]  sg_pcopy_to_buffer+0x14/0x20
+[   37.895791]  nvmet_copy_from_sgl+0x70/0x104
+[   37.896052]  nvmet_execute_admin_connect+0x204/0x544
+[   37.896350]  nvmet_rdma_execute_command+0x1e0/0x334
+[   37.896647]  nvmet_rdma_handle_command+0x378/0x9e0
+[   37.896937]  nvmet_rdma_recv_done+0x288/0x794
+[   37.897201]  __ib_process_cq+0xc8/0x1a0
+[   37.897434]  ib_cq_poll_work+0x48/0x148
+[   37.897667]  process_one_work+0x5f0/0xcb8
+[   37.897912]  worker_thread+0x3ac/0xaa0
+[   37.898147]  kthread+0x36c/0x41c
+[   37.898345]  ret_from_fork+0x10/0x20
+[   37.898566] Code: 14000004 91002084 eb04001f 540006e0 (f9400086)
+[   37.898930] ---[ end trace 0000000000000000 ]---
+
+Reject inline data on admin queues by returning SGL Invalid Offset.
+
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Fixes: eb398812bd04 ("nvmet: Set 'TREQ' to 'required' when TLS is enabled")
+Fixes: 8f000cac6e7a ("nvmet-rdma: add a NVMe over Fabrics RDMA target driver")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: the port
-answered plaintext before the fix; linking failed with EINVAL after.
+Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN, sending the
+Connect from a modified host: Oops before, SGL Invalid Offset after.
 
 A reproducer is available on request.
 
- Documentation/ABI/stable/configfs-nvmet | 3 ++-
- drivers/nvme/target/core.c              | 6 ++++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ drivers/nvme/target/rdma.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/ABI/stable/configfs-nvmet b/Documentation/ABI/stable/configfs-nvmet
-index 36b587404ee7..6c2aeebbb9c3 100644
---- a/Documentation/ABI/stable/configfs-nvmet
-+++ b/Documentation/ABI/stable/configfs-nvmet
-@@ -26,7 +26,8 @@ Description:
- 		addr_treq: Shows or sets the transport security requirements.
- 		Accepted values: "not specified", "required",
- 		"not required". For TCP with TLS1.3, "not specified" is
--		rejected.
-+		rejected. A TCP port with "required" needs TLS1.3 to be
-+		enabled.
+diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
+index f386c388da18..42d0dda0e589 100644
+--- a/drivers/nvme/target/rdma.c
++++ b/drivers/nvme/target/rdma.c
+@@ -877,6 +877,8 @@ static u16 nvmet_rdma_map_sgl_inline(struct nvmet_rdma_rsp *rsp)
+ 	/* no data command? */
+ 	if (!len)
+ 		return 0;
++	if (!rsp->queue->host_qid)
++		return NVME_SC_SGL_INVALID_OFFSET | NVME_STATUS_DNR;
  
- 		All attributes require the port to be disabled before
- 		modification.
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index e31d65228c11..88c032f85248 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -322,6 +322,12 @@ int nvmet_enable_port(struct nvmet_port *port)
- 
- 	if (port->disc_addr.trtype == NVMF_TRTYPE_MAX)
- 		return -EINVAL;
-+	if (port->disc_addr.trtype == NVMF_TRTYPE_TCP &&
-+	    nvmet_port_secure_channel_required(port) &&
-+	    port->disc_addr.tsas.tcp.sectype != NVMF_TCP_SECTYPE_TLS13) {
-+		pr_err("TCP port with treq 'required' needs TLS 1.3\n");
-+		return -EINVAL;
-+	}
- 
- 	ops = nvmet_transports[port->disc_addr.trtype];
- 	if (!ops) {
+ 	nvmet_rdma_use_inline_sg(rsp, len, off);
+ 	rsp->flags |= NVMET_RDMA_REQ_INLINE_DATA;
 -- 
 2.53.0
 
