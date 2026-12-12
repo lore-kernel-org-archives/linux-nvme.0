@@ -2,79 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34892606A331
-	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 08:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683AE606A31A
+	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 12:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W2vVYNHv;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=WV3h+6xq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S9F5oDvD;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8YuGk0x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Subject:Cc:To:
-	From:Mime-Version:Date:Message-ID:Reply-To:Content-Transfer-Encoding:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ituGYorOZwSMvbm5VtrSYMVfa6mYW0S26eFpcek9Dq8=; b=W2vVYNHvh5cet7hgcsjUCID82P
-	ii9pgdhT7y+JVowYR9uBODAPGSinHn43GuJu1Yd5meP4D8/eqI1W3AaMLCt1/uf3USrNMAWKd8bUn
-	nKMZlGPYGxBGMYz1XGBKzJWj9GwgwLH5rsShsv5d35Vg+ciSmFQ/X8kL7XiqSfvdmLftn4BJFzCjc
-	HBxgHWi/bQUL2wGJEYIx1NVGzKKk+nOpkAFJeRN24T2ykQt/EO5eZjiBUDWtMpVkYkFgycbnFw4cC
-	/Iju+su5oeuvQhaV4sOJpFsFkxUsf0yoaCynFFfgWxGw2ij/6nBXdvGTX09/9yMYENX7/ceaA3poV
-	JaZ5fBSw==;
+	bh=712AtSkS9yWfCFHgfWM9xFEv3k2zp+Ntdi1xnQMqV3Q=; b=S9F5oDvDxj1/lmRCaULvhLd++w
+	2PwMBbGYsvFQYw4s9mRZNz6cZqtnFpiA0mChiFnB6VknKZVmie7dchoRTbXgfVCCNi8iQ88AJCPjH
+	ucRHaQB9jVzRWBmbRLgbMoI86P997kkoij3ayz/nzbF/kDbf9DgqdJ+S2Oj0+hsmmpC1lWpIWtqhf
+	yJJtOihruc8gyqcMwkcdLTA3K/4cddbv0s1cREjETtUxZ3nPvYuP8IJpG1m5KBC4fVl8J3Rxs6nKE
+	vPj567ENsICxzV609E26VBW19CqtdzSW0wlsU8unxbUNJm3ZBMswGjgWb+i4wSvkSCY6FK2jzY6Cl
+	fJPqR43g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcI4r-00000002fFb-026J;
-	Sat, 12 Dec 2026 08:03:33 +0000
-Received: from mxhk.zte.com.cn ([160.30.148.35])
+	id 1xcLw0-000000030Mf-2axO;
+	Sat, 12 Dec 2026 12:10:40 +0000
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcI4n-00000002fF7-3o9O
+	id 1xcLvq-000000030ME-2cQD
 	for linux-nvme@lists.infradead.org;
-	Sat, 12 Dec 2026 08:03:32 +0000
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jmf8F49hYz8Xrnt;
-	Sat, 12 Dec 2026 16:03:25 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797062605;
-	bh=VsBn/DtTWu0kwjARxgyCRCxITCcCfajqSgjSwsKmCgE=;
-	h=Date:From:To:Cc:Subject;
-	b=WV3h+6xqsfY01UNaWFKO7Yj59YKCHYN3T/tSvqQbxjtvB2sl9nX5XGnvjp+euzE1d
-	 0dtfdvq2ZNMuF2M2z8G7NZ/VGPN2psG/0OZpCM6OAyW+6QgmuGoHos0Ua5scDxNbwZ
-	 QveeHYyiuDfBfC/YOkwIzVdmbL64bDSVf7keEQaL7h5JCF+RroDAOhnDf9VTLMjQyq
-	 r730MJ+afg4+MF/jOd6xaFOW5stX2ZnMx00qmvvWufQ77O0H9CeUw4RgdqxR27oPBP
-	 WeXLe0r6rGuiBRCwZKGE5+6u17RtWBQRsfTcNuoC9lDg7JChXhxR22Y5v5Fx7W0TN3
-	 fGQ4tQXCK3XsA==
-Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl1.zte.com.cn with SMTP id 6BC83Jcx056961;
-	Sat, 12 Dec 2026 16:03:19 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Sat, 12 Dec 2026 16:03:21 +0800 (CST)
-X-Zmail-TransId: 2afa6b1cffc973e-61809
-X-Mailer: Zmail v1.0
-Message-ID: <20261212160321829IiLzJZHW7tIxAKQaoFeF_@zte.com.cn>
-Date: Sat, 12 Dec 2026 16:03:21 +0800 (CST)
+	Sat, 12 Dec 2026 12:10:32 +0000
+Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f02ec4e3c1so2378715ad.0
+        for <linux-nvme@lists.infradead.org>; Sat, 12 Dec 2026 04:10:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797077429; x=1797682229; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=712AtSkS9yWfCFHgfWM9xFEv3k2zp+Ntdi1xnQMqV3Q=;
+        b=e8YuGk0xbDjIjAI2K72IerzEw2JTnjovvNAKjlR2+S4JMUJ9DVabVQzPO+6/kwNpj1
+         yQ10QjN9gdqHcCUftyNwoH0/7dsHoKfvu3RTenBRE+yDJkLg/yl0xwWQI7tGtxnHgaEd
+         Mw1xDinS4oS73lPW7jrxR8+5qiuSQgGsYxlOjHalpfFhLLZqnvAFs4h56Zbgb/Gm3Kg6
+         N0aDtdufg3AB5u8S2X+/mCYKfqeEqTCL+knzFcHIcORGV4FplZxiyp3LNTQHmKH5qdvs
+         8SrsOCjqjZj46jaHLeWdM8sBfSoyrhEVtKNpuyO3bQPvgQ+BKm9Ee4TT2Ps1K2TIhCDH
+         P72g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797077429; x=1797682229;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=712AtSkS9yWfCFHgfWM9xFEv3k2zp+Ntdi1xnQMqV3Q=;
+        b=XtXodOLR7G/tphTqDAWSMRtJtQPIAWGFm/Qmgmiag7mYhd2/jBFhvjXy18E0YsOUrU
+         zg8ysa5HVlpXq4UMIzbbN3D2ah48rkFhWt3f9YQgeadFfRbiuhnYaGhoBWLdaj6S7moA
+         iwR5erERD1+lxfQD70DEpF4WiSDoTrsejY9RmyDjubeZqX2GnElWKd7NBcS6vAPbTeHC
+         KUMYQJ/SjTccDRV7n1TxdW6pyQQ9c/vI+FDZ2yJaOd/o7rR9yhPsT3KkKBrye39RF2dh
+         nQHqwvV3QmWpqCRAWl8/+TEEASvAQe2TM+jrAc8Y/QJ5kT3ZAEB0ml8XURjWlak8WgDk
+         3IRw==
+X-Gm-Message-State: AB4q+uEOkw/WEemoZG6mPUpxbg/fPejfDwVBxt2VW1UJS+L7+i5omLh8
+	KeFN9E2Uv4Oi44y7k6JtK889tB0zcda8Rm7G6doJ73j1kmat2RbIJKY1eH7otl1B
+X-Gm-Gg: AZFdTZcPm73nD54pKxkfz83OeRZsQ7fIy6eqBKhYoDBpH3v4UcHnPPyKB1gN7UUOG4B
+	KdHS++bmJTUpxo4CpuotDZTadw1Oo+ivI9S/17GFu7vZ62xKVwo1/PqjI5Hish9cg1fpFydjwTj
+	iJ9y7v7gbcNf2ElLFeuXEo7zOZquvvcD5gtIcdGcUzHmlSHWIarcF9RiEZSc27Qr8hGzz4AhsDm
+	QOWrhlHBfqYGhdHTKF4r/UPLf0wSTOwSdL9Q1HuKae5Sl1EFNyjLeG50oDjuBKWyUooWjiy1smL
+	IrXaRsUXVx3DKkyyJQIEiKnNGqHDws/l2yhTp5HUgC7kbtr87qv39aVzNHmsGtIkwmXSirJ2QQK
+	xiSKi8fHTcEO0MSskUv8wFDOWrKBNhPpt5mBZ8fD+PQgV8mThvKf669JKT0iqyiWuEwmy5FwHCl
+	aSWx96STU3BcJu7Ejfs9ZDnm6Fh/6SRW8X1/bg+QdA/qgwCSruCm2EdBdHU4Eh4qbUwesmaK7/m
+	8Hrh5tX157RlM2QlepbhL0bSUh0tnhlQIDuYdxSdY3QBm2UJWUK4j41tyOxLQmLpgsooGnYz9BP
+	wIMuuS0idZ7QdZy7loSebxKXIU7PkzBGKubQUqAL03GWQpagebNdIweUOJgNxt22I3GMM61CJLd
+	9YyJ8UZIKjRQvxHeCVHRa/ebKEEp7Q0Y+oksk
+X-Received: by 2002:a17:902:f601:b0:2f0:7d6d:4a09 with SMTP id d9443c01a7336-2f49a81ae9fmr30823585ad.1.1797077429020;
+        Sat, 12 Dec 2026 04:10:29 -0800 (PST)
+Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078d61sm1989755ad.26.2026.12.12.04.10.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:10:28 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: linux-nvme@lists.infradead.org
+Cc: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	John Garry <john.garry@linux.dev>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] nvme: log ignored AWUPF once per controller
+Date: Sat, 12 Dec 2026 20:10:03 +0800
+Message-ID: <20261212121003.325290-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
-        <linux-nvme@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSBudm1ldDogcmVqZWN0IGFuIG92ZXJmbG93aW5nIFNMQkEgaW4gdGhlIGJkZXYgSS9PIGNvbW1hbmRz?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL: mse-fl1.zte.com.cn 6BC83Jcx056961
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Sat, 12 Dec 2026 16:03:25 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1CFFCD.000/4jmf8F49hYz8Xrnt
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_000330_467889_1FD9A451 
-X-CRM114-Status: GOOD (  19.78  )
+X-CRM114-CacheID: sfid-20261212_041030_727965_25AE658D 
+X-CRM114-Status: GOOD (  16.69  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,275 +104,94 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Commit ac30cd304347 ("nvme: stop using AWUPF") stopped using the
+controller AWUPF, and said it would "log an info message per NS" to
+help users. The message uses dev_info_once(), so it is printed once
+per boot, for whichever controller is probed first.
 
-nvmet_lba_to_sect() shifts the host supplied LBA into a 512-byte sector
-without checking that the shift fits.  For a 4 KiB block size an LBA of
-2^61 wraps to sector 0, and the read, write, discard, write zeroes, zone
-append and zone management handlers then operate on LBA 0 instead of
-rejecting the command; the block layer sees a valid bio and the command
-completes with NVME_SC_SUCCESS.
+On a host with several AWUPF-only controllers, only one of them shows
+up in the log. Under QEMU, with two such controllers, the message
+named nvme1. nvme0 had the same 4 KiB atomic write limit and left no
+trace.
 
-Commit bcd5316e708d ("nvmet: use overflow-safe range checks in the file
-backend") added an overflow-safe range check to the file backend.  The
-bdev backend still converts first, and its read and write path never
-compares the result with the namespace size.
+Print the message once per controller instead. A new bit in
+ctrl->flags records that it was printed, so more namespaces, rescans
+and controller resets do not repeat it. Once per namespace would
+repeat for every namespace on every rescan, and AWUPF is a controller
+field.
 
-Move that check into nvmet.h, make the byte offset output optional, and
-use it in the bdev read, write, discard, write zeroes, zone append and
-zone management paths before using the converted address.  Return
-NVME_SC_LBA_RANGE for an overflowing or out-of-range LBA when completing
-the command directly, as the existing zone management capacity check
-does.  If discard has already queued a bio, report the failure through
-the existing bio error path.
+Tested under QEMU 10.2.1 and virtme-ng on arm64, with three
+controllers: two report only AWUPF (one of them has two namespaces),
+one reports NAWUPF.
 
-For zone management send and zone append, use the shared helper to check
-only the starting LBA.  The existing device capacity and zone-start
-alignment checks remain in place, and the block layer checks the range
-of the zone operation or append.  Checking the full extent before
-alignment could return NVME_SC_LBA_RANGE for an in-range, unaligned SLBA
-in the last zone, where the alignment check returns NVME_SC_INVALID_FIELD.
+  Before: one message, for nvme1.
+  After:  one message each for nvme0 and nvme1, none for nvme2.
+          A reset and a rescan of nvme0 print nothing new.
 
-The same issue in the file backend was assigned CVE-2026-143511.
+Not tested on real drives.
 
-Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
-Cc: stable@kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Claude Code (Claude Opus 5.5, an AI coding assistant) found the
+mismatch between the commit message and the code, and wrote this
+change, this changelog and the QEMU test. I reviewed the change, ran
+the test and checked the results.
+
+Fixes: ac30cd304347 ("nvme: stop using AWUPF")
+Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
+Applies to nvme-7.5.
 
-Changes in v2:
-- Drop the ineffective `error_slba` assignment in the bdev discard check;
-  without `error_loc` the error log is skipped, and `blk_to_nvme_status()`
-  zeroes `error_slba` for `nvme_cmd_dsm` when a bio was already queued
-  (Sashiko).
-- Pass 0 as the length to `nvmet_check_lba_range()` in the ZNS send and
-  append paths, keeping the capacity/alignment checks, so an unaligned
-  SLBA in the last zone stays `NVME_SC_INVALID_FIELD` (Sashiko).
+Daniel Gomez's "Support for Multiple Atomicity Mode" series [1] edits
+the lines just above this change. Whichever of the two goes in second
+fails a plain git am, but applies with git am -3. Both orders give the
+same tree.
 
-v1: https://lore.kernel.org/all/20261209221813508XoToKpfkxOEERQV7rRXNq@zte.com.cn/
+[1] https://lore.kernel.org/r/20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com
 
-Tested on next-20261130 (QEMU/TCG guest) with a 4 KiB null_blk namespace
-exported over nvmet-loop.
+ drivers/nvme/host/core.c | 7 ++++---
+ drivers/nvme/host/nvme.h | 1 +
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-The guest writes 4 KiB at SLBA 0x2000000000000000 and then reads LBA 0:
-
-  unpatched                            patched
-  write status=0x0, LBA 0 = 0xaa       write status=0x4080, LBA 0 = 0x00
-
-The unpatched target shifts 2^61 by three bits, wraps to sector 0 and
-reports success; the patched target returns NVME_SC_LBA_RANGE.  The
-read/write path is unchanged in v2; the discard and ZNS changes are
-compile-tested only (no runtime for those paths).
-
- drivers/nvme/target/io-cmd-bdev.c | 23 ++++++++++++++++++++++-
- drivers/nvme/target/io-cmd-file.c | 27 +++++++--------------------
- drivers/nvme/target/nvmet.h       | 21 +++++++++++++++++++++
- drivers/nvme/target/zns.c         | 20 ++++++++++++++++++++
- 4 files changed, 70 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/nvme/target/io-cmd-bdev.c b/drivers/nvme/target/io-cmd-bdev.c
-index 72618dced191..f52813f6cb47 100644
---- a/drivers/nvme/target/io-cmd-bdev.c
-+++ b/drivers/nvme/target/io-cmd-bdev.c
-@@ -271,6 +271,14 @@ static void nvmet_bdev_execute_rw(struct nvmet_req *req)
- 		return;
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 1b6ca9fadbca..53a29f3db5b5 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2077,9 +2077,10 @@ static u32 nvme_configure_atomic_write(struct nvme_ns *ns,
+ 		if (id->nabspf)
+ 			boundary = (le16_to_cpu(id->nabspf) + 1) * bs;
+ 	} else {
+-		if (ns->ctrl->awupf)
+-			dev_info_once(ns->ctrl->device,
+-				"AWUPF ignored, only NAWUPF accepted\n");
++		if (ns->ctrl->awupf &&
++		    !test_and_set_bit(NVME_CTRL_AWUPF_IGNORED, &ns->ctrl->flags))
++			dev_info(ns->ctrl->device,
++				 "AWUPF ignored, only NAWUPF accepted\n");
+ 		atomic_bs = bs;
  	}
  
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->rw.slba),
-+				   nvmet_rw_data_len(req), NULL)) {
-+		req->error_slba = le64_to_cpu(req->cmd->rw.slba);
-+		req->error_loc = offsetof(struct nvme_rw_command, slba);
-+		nvmet_req_complete(req, NVME_SC_LBA_RANGE | NVME_STATUS_DNR);
-+		return;
-+	}
-+
- 	if (req->cmd->rw.opcode == nvme_cmd_write) {
- 		opf = REQ_OP_WRITE | REQ_SYNC | REQ_IDLE;
- 		if (req->cmd->rw.control & cpu_to_le16(NVME_RW_FUA))
-@@ -392,6 +400,12 @@ static void nvmet_bdev_execute_discard(struct nvmet_req *req)
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 3d24cd414714..131553226afe 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -345,6 +345,7 @@ enum nvme_ctrl_flags {
+ 	NVME_CTRL_SKIP_ID_CNS_CS	= 4,
+ 	NVME_CTRL_DIRTY_CAPABILITY	= 5,
+ 	NVME_CTRL_FROZEN		= 6,
++	NVME_CTRL_AWUPF_IGNORED		= 7,
+ };
  
- 		nr_sects = (sector_t)le32_to_cpu(range.nlb) <<
- 			   (ns->blksize_shift - 9);
-+		if (!nvmet_check_lba_range(req, le64_to_cpu(range.slba),
-+					   (u64)nr_sects << SECTOR_SHIFT,
-+					   NULL)) {
-+			status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+			break;
-+		}
- 		__blkdev_issue_discard(ns->bdev,
- 				nvmet_lba_to_sect(ns, range.slba), nr_sects,
- 				GFP_KERNEL, &bio);
-@@ -438,9 +452,16 @@ static void nvmet_bdev_execute_write_zeroes(struct nvmet_req *req)
- 	if (!nvmet_check_transfer_len(req, 0))
- 		return;
- 
--	sector = nvmet_lba_to_sect(req->ns, write_zeroes->slba);
- 	nr_sector = (((sector_t)le16_to_cpu(write_zeroes->length) + 1) <<
- 		(req->ns->blksize_shift - 9));
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
-+				   (u64)nr_sector << SECTOR_SHIFT, NULL)) {
-+		req->error_slba = le64_to_cpu(write_zeroes->slba);
-+		req->error_loc = offsetof(struct nvme_rw_command, slba);
-+		nvmet_req_complete(req, NVME_SC_LBA_RANGE | NVME_STATUS_DNR);
-+		return;
-+	}
-+	sector = nvmet_lba_to_sect(req->ns, write_zeroes->slba);
- 
- 	ret = __blkdev_issue_zeroout(req->ns->bdev, sector, nr_sector,
- 			GFP_KERNEL, &bio, 0);
-diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
-index f3bec4073e13..49b13136876b 100644
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -121,19 +121,6 @@ static void nvmet_file_io_done(struct kiocb *iocb, long ret)
- 	nvmet_req_complete(req, status);
- }
- 
--static bool nvmet_file_check_lba_range(struct nvmet_req *req, u64 slba,
--				       u64 len, loff_t *pos)
--{
--	u64 pos64;
--
--	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
--	    pos64 > req->ns->size || len > req->ns->size - pos64)
--		return false;
--
--	*pos = pos64;
--	return true;
--}
--
- static void nvmet_file_io_complete(struct kiocb *iocb, long ret)
- {
- 	kiocb_end_write_iter(iocb);
-@@ -154,9 +141,9 @@ static bool nvmet_file_execute_io(struct nvmet_req *req, int ki_flags)
- 	if (req->f.mpool_alloc && nr_bvec > NVMET_MAX_MPOOL_BVEC)
- 		is_sync = true;
- 
--	if (unlikely(!nvmet_file_check_lba_range(req,
--						 le64_to_cpu(req->cmd->rw.slba),
--						 req->transfer_len, &pos))) {
-+	if (unlikely(!nvmet_check_lba_range(req,
-+					    le64_to_cpu(req->cmd->rw.slba),
-+					    req->transfer_len, &pos))) {
- 		ret = -ENOSPC;
- 		goto complete;
- 	}
-@@ -315,8 +302,8 @@ static void nvmet_file_execute_discard(struct nvmet_req *req)
- 
- 		if (check_shl_overflow((u64)le32_to_cpu(range.nlb),
- 				       req->ns->blksize_shift, &len64) ||
--		    !nvmet_file_check_lba_range(req, le64_to_cpu(range.slba),
--					len64, &offset)) {
-+		    !nvmet_check_lba_range(req, le64_to_cpu(range.slba),
-+					   len64, &offset)) {
- 			req->error_slba = le64_to_cpu(range.slba);
- 			status = errno_to_nvme_status(req, -ENOSPC);
- 			break;
-@@ -371,8 +358,8 @@ static void nvmet_file_write_zeroes_work(struct work_struct *w)
- 
- 	if (check_shl_overflow((u64)le16_to_cpu(write_zeroes->length) + 1,
- 			       req->ns->blksize_shift, &len64) ||
--	    !nvmet_file_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
--				len64, &offset)) {
-+	    !nvmet_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
-+				   len64, &offset)) {
- 		nvmet_req_complete(req, errno_to_nvme_status(req, -ENOSPC));
- 		return;
- 	}
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index e33884a81efc..4a35ef673fb7 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -16,6 +16,7 @@
- #include <linux/mutex.h>
- #include <linux/uuid.h>
- #include <linux/nvme.h>
-+#include <linux/overflow.h>
- #include <linux/configfs.h>
- #include <linux/rcupdate.h>
- #include <linux/blkdev.h>
-@@ -962,6 +963,26 @@ static inline sector_t nvmet_lba_to_sect(struct nvmet_ns *ns, __le64 lba)
- 	return le64_to_cpu(lba) << (ns->blksize_shift - SECTOR_SHIFT);
- }
- 
-+/*
-+ * Check a host LBA and byte length against the namespace before converting
-+ * the LBA to a byte offset.  The conversion is overflow checked so that a
-+ * large LBA cannot wrap around to a valid offset.  @pos is optional and is
-+ * only filled in on success.
-+ */
-+static inline bool nvmet_check_lba_range(struct nvmet_req *req, u64 slba,
-+					 u64 len, loff_t *pos)
-+{
-+	u64 pos64;
-+
-+	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
-+	    pos64 > req->ns->size || len > req->ns->size - pos64)
-+		return false;
-+
-+	if (pos)
-+		*pos = pos64;
-+	return true;
-+}
-+
- static inline bool nvmet_use_inline_bvec(struct nvmet_req *req)
- {
- 	return req->transfer_len <= NVMET_MAX_INLINE_DATA_LEN &&
-diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
-index 3575047dd0c2..bc0b39b3c41a 100644
---- a/drivers/nvme/target/zns.c
-+++ b/drivers/nvme/target/zns.c
-@@ -156,6 +156,12 @@ static u16 nvmet_bdev_validate_zone_mgmt_recv(struct nvmet_req *req)
- 	sector_t sect = nvmet_lba_to_sect(req->ns, req->cmd->zmr.slba);
- 	u32 out_bufsize = (le32_to_cpu(req->cmd->zmr.numd) + 1) << 2;
- 
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->zmr.slba), 0,
-+				   NULL)) {
-+		req->error_loc = offsetof(struct nvme_zone_mgmt_recv_cmd, slba);
-+		return NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+	}
-+
- 	if (sect >= get_capacity(req->ns->bdev->bd_disk)) {
- 		req->error_loc = offsetof(struct nvme_zone_mgmt_recv_cmd, slba);
- 		return NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-@@ -516,6 +522,13 @@ static void nvmet_bdev_zmgmt_send_work(struct work_struct *w)
- 		goto out;
- 	}
- 
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->zms.slba),
-+				   0, NULL)) {
-+		req->error_loc = offsetof(struct nvme_zone_mgmt_send_cmd, slba);
-+		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+		goto out;
-+	}
-+
- 	if (sect >= get_capacity(bdev->bd_disk)) {
- 		req->error_loc = offsetof(struct nvme_zone_mgmt_send_cmd, slba);
- 		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-@@ -588,6 +601,13 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 		return;
- 	}
- 
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->rw.slba),
-+				   0, NULL)) {
-+		req->error_loc = offsetof(struct nvme_rw_command, slba);
-+		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+		goto out;
-+	}
-+
- 	if (sect >= get_capacity(req->ns->bdev->bd_disk)) {
- 		req->error_loc = offsetof(struct nvme_rw_command, slba);
- 		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
+ /* event bits in nvme_ctrl::events */
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+base-commit: 23d20e47c809c0cdacee1f7950edb6f2cbc1591b
 -- 
-2.27.0
+2.53.0
+
 
