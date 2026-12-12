@@ -2,59 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 509BD606A31A
-	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 13:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067E7606A31A
+	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 14:13:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kv+dAiHN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOIJQ3pX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I07MuXRX;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XoZpd1y1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=i3hR24eVUPVNn4NsecEVjHZ0QhQ1vYGKVHCtJA59JNc=; b=Kv+dAiHNgeu4P2
-	TvueYHbBMFsZ7zYMbCFkq698uATQbcC8Z4KwMmOtFsNV4+h6uiNAKIo8/bcSSlI8e4bT1Gqj3hpUE
-	bFNPGpfxEZsS0X7Q7dWBcCRXehZDlqubPsiWXPem5UWchIqvS+Zc2FD3KY2Rchqq8wpbHdfmlFCVw
-	xP8+qZGbMGNYic5eKfHoj9V1nIBKpLQUaUyHSo1JhZEpgy0iYS5MWM8x5u9gLVgNFI/uqG/dcJpGl
-	5Nzg9pzyCv0w5zhi7K5OfWDLbodJN/GC3HHURMDzvBZy/9tTuEVRaY9XjLpfGYfyQaeEVXYstEU8r
-	z+vXoZNYzgUdCo/gcIyw==;
+	List-Owner; bh=v/wVenB+ma9cIHjNouSKOyUSvq5abL4Btc4wGNSZWhw=; b=I07MuXRXgtYibz
+	MewF7bHqk2opflVpPn4R0EiwCRiVO+l9dFuxiRKtgUtOS1reFLvy63YNx1sfGEV/Rn1On38lTUr8y
+	tMUJ3NK8LnYS6vxW9BpDUCSU96X5B3rQxiIp7wWUCYCikPA0PnVaEJUIobYuaj9WBrlZdtqz00qFu
+	bhgalzRYxgRjkZ5qgz78Ya7ai2v0IMFmIrFfbqPchEddWVc5Vd8nAfTh1Bw5bsNwM7xSfKHNZQltV
+	OjnAooMOkocLjbRc5IesM+0PbYqSmU7TUuAFaUrm3WnGXzKfpWgpXMyR3rg+wNUa0dA+bWNTWknt4
+	zvgD/z96LOTjx/VqjoqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcMoK-000000035cy-3IfO;
-	Sat, 12 Dec 2026 13:06:48 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcNrA-000000039hS-3av4;
+	Sat, 12 Dec 2026 14:13:48 +0000
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcMoJ-000000035cs-0T9K
+	id 1xcNr7-000000039h7-3nk2
 	for linux-nvme@lists.infradead.org;
-	Sat, 12 Dec 2026 13:06:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 12CCE60D80;
-	Sat, 12 Dec 2026 13:06:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9271F00936;
-	Sat, 12 Dec 2026 13:06:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080805;
-	bh=i3hR24eVUPVNn4NsecEVjHZ0QhQ1vYGKVHCtJA59JNc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jOIJQ3pX7XqHO8CS/YPW38BChxh06PsWcK5ihNz7ZogSZHuLIEC0fx90rjQTuTkoo
-	 xkbdyqwwFmftCSYUwKZdeYAcKvZAyn4sknGboRdT7R/scrIbFGw83UW9OSrTKa7+55
-	 H8mK8BEfztgop41nHevDMc3Fsj4jDF4dJUEVFqQ6iFipilA9HXnFwCC1kHylmEGwjL
-	 yJIJB4UPhbiXlYB2bPt8l4ZUHt9k8PZ2B54K5P4VAc0umb5QxIYhyUOfTrmEhRTEVf
-	 wtWjGt3iySoxTKyLYoDHysq2BleSBSmgND6WCi5j79/UKnjfQAxFg59HRGf4Izcq7x
-	 S7VC+V3WRKk8g==
-Message-ID: <sashiko-outbox-265570@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12] nvme-tcp: stop a queue that never went live
-To: "Yehyeong Lee" <yhlee@isslab.korea.ac.kr>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261212124110.355936-1-yhlee@isslab.korea.ac.kr>
-References: <20261212124110.355936-1-yhlee@isslab.korea.ac.kr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Sat, 12 Dec 2026 14:13:47 +0000
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC4j0613328030;
+	Sat, 12 Dec 2026 14:13:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=v/wVen
+	B+ma9cIHjNouSKOyUSvq5abL4Btc4wGNSZWhw=; b=XoZpd1y1KkmXvtI3hJy8dG
+	WM+EYD8orH2Iz6JVZJmOxwvH8y7/7lcCNRwa9WliawSOXlrubajlDjuvDxmvytDs
+	zMK1ES+OdTs/93OQ7hS1hN+rgp6BpLZNxIaI3EYo1xUe3bTLGGOMrqaWT6m8Icn8
+	OYUJ7V6oD7/JMESL2QN1Jn2ZUywUNtJJyB4idnih1jHS8txSgttYxMhb/eJvtCSv
+	V8Bcf/9pANH/T+vKu+m+WmYvH0bG1rj+X+vHVyo381t2wCVIzo+EKxmFQxVFjMcL
+	4lvNbmdP154SGHNa/ymytyJNH4P4eYnGBI1y/wWNtM1hfW9YwgTCwtSwL2hOHd6A
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygm1kjq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 12 Dec 2026 14:13:26 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCAOlg6426997;
+	Sat, 12 Dec 2026 14:13:25 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jgym91q41-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sat, 12 Dec 2026 14:13:25 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BCEDOl157213390
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sat, 12 Dec 2026 14:13:24 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 859CF5805D;
+	Sat, 12 Dec 2026 14:13:24 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B8EED58043;
+	Sat, 12 Dec 2026 14:13:20 +0000 (GMT)
+Received: from [9.61.177.59] (unknown [9.61.177.59])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sat, 12 Dec 2026 14:13:20 +0000 (GMT)
+Message-ID: <df2e27a9-b720-4461-a9a1-13e32ee8bc9e@linux.ibm.com>
+Date: Sat, 12 Dec 2026 19:43:19 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:06:44 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] nvme: log ignored AWUPF once per controller
+To: Chung-Wei Lan <zwwe1f@gmail.com>, linux-nvme@lists.infradead.org
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        John Garry <john.garry@linux.dev>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Daniel Gomez <da.gomez@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261212121003.325290-1-zwwe1f@gmail.com>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261212121003.325290-1-zwwe1f@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b1d5686 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=pGLkceISAAAA:8
+ a=VnNF1IyMAAAA:8 a=8Ldq0EhYzkhZFH4VQ18A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ZFCuvEgW191zXg0WAnZkpEhY4ebwCl_4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA1NSBTYWx0ZWRfX97f0dCsncsBM
+ tZcDm9MWS+A7vMLtrOpzIJHckHhjCJ4d2LsPhX9xqUdtR3uB/EezyAdZ2jSMXro+3wigr8m5Ugg
+ d9NnSqCuwf7MM42aPJ/TcD2yVa7tES4=
+X-Proofpoint-GUID: yLChOjn14AxQ6PF4imJr-QzrotZtua8r
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA1NSBTYWx0ZWRfXwqswAx2iFN8m
+ vo9dp7xHqJ0PF72CWWaACpUus3WJhRLmgNRtF4f5IO96j4+QFJareHxOuIN6iRWCAToU03MjaPC
+ q6tyVjtl1iy633JLekjhILAz81KUYx0MnGl5vyAHWBXQLBwHolotz3+/REstZGLYvyVq6pE8RA9
+ JX/G5BZZZY/hOCaEwNcqjJXs8jBVHnR5liILnx4xc1008MD6P/YAR7tEMl72Zemx6T1xdBn1GUj
+ TUdOB9AOycPzUh9RTP8yM8S+EyAS6cTwDBi3Qyr1lo07rkr3UmRDu72P+dmjk/NgqBx3hr85/g+
+ XIoYSu05CWDjujlRtG7RSGI8yXUa4pJXcHGdkAS4iRwfcBR92Lp8tNb0KPvwViuk879gf4YIC8N
+ PDEk8eAJ4oesal1fSVY1jF59Vb3njfTOLupXnpTmXPksyiASauZcooO5K7FQdLkj0fNG/xCUaP8
+ ai6upatDT685YVGXiWg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612120055
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_061346_100083_DD4AC4B7 
+X-CRM114-Status: GOOD (  17.57  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,201 +125,50 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] nvme-tcp: nvme_tcp_queue_rq() leaves stale nvme_request on host
-  path error
-- [Medium] nvme-tcp: fabrics_q and connect_q synced too early during
-  queue teardown
-- [Medium] nvme-tcp: nvme_tcp_start_queue() stops queue without holding
-  queue_lock
-- [Medium] nvme-tcp: connect timeout race leaves permanently dead queue
-  on LIVE ctrl
---
+On 12/12/26 5:40 PM, Chung-Wei Lan wrote:
+> Commit ac30cd304347 ("nvme: stop using AWUPF") stopped using the
+> controller AWUPF, and said it would "log an info message per NS" to
+> help users. The message uses dev_info_once(), so it is printed once
+> per boot, for whichever controller is probed first.
+> 
+> On a host with several AWUPF-only controllers, only one of them shows
+> up in the log. Under QEMU, with two such controllers, the message
+> named nvme1. nvme0 had the same 4 KiB atomic write limit and left no
+> trace.
+> 
+> Print the message once per controller instead. A new bit in
+> ctrl->flags records that it was printed, so more namespaces, rescans
+> and controller resets do not repeat it. Once per namespace would
+> repeat for every namespace on every rescan, and AWUPF is a controller
+> field.
+> 
+> Tested under QEMU 10.2.1 and virtme-ng on arm64, with three
+> controllers: two report only AWUPF (one of them has two namespaces),
+> one reports NAWUPF.
+> 
+>    Before: one message, for nvme1.
+>    After:  one message each for nvme0 and nvme1, none for nvme2.
+>            A reset and a rescan of nvme0 print nothing new.
+> 
+> Not tested on real drives.
+> 
+> Claude Code (Claude Opus 5.5, an AI coding assistant) found the
+> mismatch between the commit message and the code, and wrote this
+> change, this changelog and the QEMU test. I reviewed the change, ran
+> the test and checked the results.
+> 
+> Fixes: ac30cd304347 ("nvme: stop using AWUPF")
+> Signed-off-by: Chung-Wei Lan<zwwe1f@gmail.com>
 
-commit 6573568ba5812253291794a47b9e852640fa06f9
-Author: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Looks good to me:
 
-nvme-tcp: stop a queue that never went live
-
-This commit tracks queue started state separately from NVME_TCP_Q_LIVE
-so that nvme_tcp_complete_timed_out() stops queues whose connect or
-authentication command timed out before going live.  It also flushes
-receive and send paths during queue stop, fails dispatches to stopped
-queues with nvme_host_path_error(), and syncs connect_q and fabrics_q
-before freeing queues.
-
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index 8a5040b3cb7ac..1d227fbe0d5aa 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
-
-[ ... ]
-
-> @@ -2368,9 +2388,16 @@ static int nvme_tcp_start_queue(struct nvme_ctrl *=
-nctrl, int idx)
->  		ret =3D nvmf_connect_admin_queue(nctrl);
-> =20
->  	if (!ret) {
-> -		set_bit(NVME_TCP_Q_LIVE, &queue->flags);
-> -	} else {
-> -		if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags))
-> +		mutex_lock(&queue->queue_lock);
-> +		/* a timeout may have stopped the queue while it connected */
-> +		if (test_bit(NVME_TCP_Q_STARTED, &queue->flags))
-> +			set_bit(NVME_TCP_Q_LIVE, &queue->flags);
-> +		else
-> +			ret =3D -ECONNRESET;
-> +		mutex_unlock(&queue->queue_lock);
-> +	}
-
-[Severity: Medium]
-Can a racing connect timeout still stop the queue after
-nvme_tcp_start_queue() releases queue_lock, leaving a permanently dead
-I/O queue on a live controller?
-
-CPU0                                   CPU1
-nvme_tcp_start_queue()                 nvme_tcp_timeout()
-  nvmf_connect_io_queue() returns 0      ctrl state !=3D NVME_CTRL_LIVE
-  mutex_lock(&queue->queue_lock)         nvme_tcp_complete_timed_out()
-  set_bit(NVME_TCP_Q_LIVE)                 nvme_tcp_stop_queue_nowait()
-  mutex_unlock(&queue->queue_lock)           /* waits on queue_lock */
-nvme_tcp_setup_io_queues() returns 0         mutex_lock(&queue->queue_lock)
-ctrl transitions to NVME_CTRL_LIVE           clear NVME_TCP_Q_LIVE/STARTED
-                                             __nvme_tcp_stop_queue()
-                                             mutex_unlock(&queue->queue_loc=
-k)
-nvme_tcp_queue_rq()
-  !test_bit(NVME_TCP_Q_STARTED)  <-- permanent host path error
-
-Because nvme_tcp_setup_io_queues() does not sync ctrl->connect_q or
-recheck queue liveness on the success path, the controller transitions to
-NVME_CTRL_LIVE with that queue stopped.  Once live, nvme_check_ready()
-returns true unconditionally, so the new !test_bit(NVME_TCP_Q_STARTED)
-check in nvme_tcp_queue_rq() fails every request on that queue with
-NVME_SC_HOST_PATH_ERROR without ever triggering nvme_tcp_error_recovery().
-
-> +	if (ret) {
-> +		if (test_and_clear_bit(NVME_TCP_Q_STARTED, &queue->flags))
->  			__nvme_tcp_stop_queue(queue);
->  		dev_err(nctrl->device,
->  			"failed to connect queue: %d ret=3D%d\n", idx, ret);
-
-[Severity: Medium]
-Does calling __nvme_tcp_stop_queue() here without holding
-queue->queue_lock break stop serialization with
-nvme_tcp_stop_queue_nowait()?
-
-CPU0                                CPU1
-nvme_tcp_start_queue()              nvme_tcp_complete_timed_out()
-  test_and_clear_bit(Q_STARTED)       nvme_tcp_stop_queue_nowait()
-  __nvme_tcp_stop_queue()               mutex_lock(&queue->queue_lock)
-    /* io_work still running */         Q_STARTED already clear
-                                        queue->tls_enabled =3D false  <-- r=
-ace
-                                        mutex_unlock(&queue->queue_lock)
-                                      nvme_tcp_wait_queue()
-                                      blk_mq_complete_request()  <-- early
-
-If a connect or authentication error races with a timeout,
-nvme_tcp_stop_queue_nowait() observes NVME_TCP_Q_STARTED already clear,
-disables queue->tls_enabled while io_work is still running on a kTLS
-socket, and returns to complete the timed-out request before
-__nvme_tcp_stop_queue() finishes shutting down the socket and draining
-io_work and send_mutex.  Taking queue->queue_lock around the clear and
-__nvme_tcp_stop_queue() call would preserve the serialization.
-
-[ ... ]
-
-> @@ -2685,6 +2720,8 @@ static void nvme_tcp_teardown_admin_queue(struct nv=
-me_ctrl *ctrl,
->  {
->  	nvme_quiesce_admin_queue(ctrl);
->  	blk_sync_queue(ctrl->admin_q);
-> +	if (ctrl->fabrics_q)
-> +		blk_sync_queue(ctrl->fabrics_q);
->  	nvme_tcp_stop_queue(ctrl, 0);
->  	nvme_cancel_admin_tagset(ctrl);
->  	if (remove) {
-
-[Severity: Medium]
-Is blk_sync_queue(ctrl->fabrics_q) called too early here, before queue 0
-is stopped and the admin tagset is cancelled?
-
-nvme_quiesce_admin_queue() only quiesces ctrl->admin_q, and
-nvme_tcp_error_recovery_work() does not call nvme_auth_stop() until after
-nvme_tcp_teardown_admin_queue().  A concurrent authentication request on
-ctrl->fabrics_q can still pass nvme_tcp_queue_rq() and re-arm the timeout
-timer after blk_sync_queue() returns:
-
-CPU0                                CPU1
-nvme_tcp_teardown_admin_queue()
-  blk_sync_queue(ctrl->fabrics_q)
-                                    nvme_auth_submit() -> nvme_tcp_queue_rq=
-()
-                                      nvme_start_request()  /* arms timer */
-  nvme_tcp_stop_queue(ctrl, 0)
-  nvme_cancel_admin_tagset(ctrl)
-                                    nvme_tcp_timeout()
-                                      nvme_tcp_wait_queue()
-                                        test_bit(NVME_TCP_Q_ALLOCATED)
-  nvme_tcp_free_queue(ctrl, 0)
-    clear NVME_TCP_Q_ALLOCATED
-    __fput_sync(queue->sock->file)
-    queue->sock =3D NULL
-                                        sk_wmem_alloc_get(queue->sock->sk)
-                                          <-- NULL deref / use-after-free
-
-nvme_tcp_stop_io_queues() has the same ordering problem for
-ctrl->connect_q, which uses BLK_FEAT_SKIP_TAGSET_QUIESCE and is synced
-before nvme_cancel_tagset() runs in nvme_tcp_teardown_io_queues().
-Syncing both queues after tagset cancellation, as
-nvme_tcp_configure_admin_queue() already does, would close this window.
-
-[ ... ]
-
-> @@ -3174,6 +3211,8 @@ static blk_status_t nvme_tcp_queue_rq(struct blk_mq=
-_hw_ctx *hctx,
-> =20
->  	if (!nvme_check_ready(&queue->ctrl->ctrl, rq, queue_ready))
->  		return nvme_fail_nonready_command(&queue->ctrl->ctrl, rq);
-> +	if (unlikely(!test_bit(NVME_TCP_Q_STARTED, &queue->flags)))
-> +		return nvme_host_path_error(rq);
-> =20
->  	ret =3D nvme_tcp_setup_cmd_pdu(ns, rq);
->  	if (unlikely(ret))
-
-[Severity: High]
-Does returning nvme_host_path_error(rq) here leave stale nvme_request
-state on normal block I/O requests?
-
-Unlike fabrics commands initialized by nvme_init_request(), fresh block
-I/O requests reuse blk-mq PDUs without clearing nvme_req(rq) until
-nvme_setup_cmd() or nvme_fail_nonready_command() runs.  If a normal I/O
-passes nvme_check_ready() and then sees NVME_TCP_Q_STARTED cleared by a
-concurrent nvme_tcp_stop_queue_nowait(), nvme_host_path_error() completes
-it with stale nvme_req(rq)->flags and retries from the previous user of
-the tag.
-
-Stale NVME_MPATH_IO_STATS and NVME_MPATH_CNT_ACTIVE flags cause
-nvme_mpath_end_request() to underflow multipath inflight accounting, and
-a stale retries count at nvme_max_retries causes nvme_decide_disposition()
-to complete the request with an error instead of failing over or retrying.
-Non-multipath I/O during reset also bypasses nvme_fail_nonready_command()'s
-BLK_STS_RESOURCE deferral and immediately burns retries.  Calling
-nvme_fail_nonready_command() (or nvme_clear_nvme_request() when
-RQF_DONTPREP is not set) avoids consuming stale request state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212124110.3559=
-36-1-yhlee@isslab.korea.ac.kr?part=3D1
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
 
