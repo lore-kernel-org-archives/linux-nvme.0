@@ -2,62 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4125C606A31A
-	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 14:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1867D606A31A
+	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 14:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v2EJ9FsE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfOXQ3CC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gVjfyGtX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCVHwG+k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZGgJ04z4a9HEuqnqy6/Yw+f7+rw/zJecUCqjL0lFFM0=; b=v2EJ9FsEsl4kU/
-	xXf6VEdg0It7Ah8DEyBkV7L7nEfVIhUltt2iLcy+9wkHrPAWtOt7AM1KZA77FrgoyTKCCJ6V2SQNy
-	xWUQogKNWkYOzJ4Gc80ZiIU7ws1p7WYfDsujlfU655jKlPYVnDERm2lbfguXaMRHTbso24Ux0ib59
-	M0znF2Az/WurSVR+LM2sC0uXDq4encHWzNYOPkeqwOnkrPZ62boXzNr4rFmmopH95SevRwh/atVUx
-	tAyjxQji6Dw+qD0/MRhREE0ch3u+TA4KsPKztlD7X8EMMa28vEnExvploF04F7NyoXZFfXNYD3ZwG
-	7JsrhAmciZQxAaGmGCzA==;
+	List-Owner; bh=zxDmdv7WSZWY2z6R+kcInVwwnseRmQUQemhFh8Og/kM=; b=gVjfyGtXnjGyTh
+	Kj9KQ2Ni1bxLX1HlDQaPTnwFr8YSjEO4cImqcXfUCOd6ywbxsEY6EjqVjp/PzXFLWBpy+NMn6V1kz
+	9RJLcMr+mFB9DkDsm1BLEoNVVrxrF7v3VmQLD6Pdf7vjJzNgviJjMfmmXAzZlwoiiCiYZa2nde+h1
+	/kEQtbyYCjOJUs7evPjKF72+f4+8y1NTB7fKpbCoQ3X3tbXSxDDjEiW606nQIyuoZMQz/6N+7fFy2
+	+C2013gKkSqcnvBVzJQy+zqUkj38IQxV3mzX+URvmylouEu6rC865wjXzH7pnGse2wF2krF7NM93V
+	g0axzzcOC8DFkRRba+Kw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOPK-00000003CIJ-3H0c;
-	Sat, 12 Dec 2026 14:49:06 +0000
+	id 1xcOPL-00000003CJ7-2D9g;
+	Sat, 12 Dec 2026 14:49:07 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcOPG-00000003CG8-1qcW
+	id 1xcOPH-00000003CG9-0ast
 	for linux-nvme@lists.infradead.org;
-	Sat, 12 Dec 2026 14:49:02 +0000
+	Sat, 12 Dec 2026 14:49:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 36C1B4047B
+	by sea.source.kernel.org (Postfix) with ESMTP id E211B4398B
 	for <linux-nvme@lists.infradead.org>; Sat, 12 Dec 2026 14:49:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BF21F01568;
-	Sat, 12 Dec 2026 14:49:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935531F00936;
+	Sat, 12 Dec 2026 14:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797086942;
-	bh=ZGgJ04z4a9HEuqnqy6/Yw+f7+rw/zJecUCqjL0lFFM0=;
+	bh=zxDmdv7WSZWY2z6R+kcInVwwnseRmQUQemhFh8Og/kM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hfOXQ3CCmNZt0dv0835xt5ueyPES3Vi+EauDfK8tlazGdZ1ozG54HLKz/ugE35Stz
-	 /O+7JMsUhF+mrk/EjSuKhImQ9WHwjjFv8A2LVgCGsPK9yUtp6WtFnBQWfBambLZRzm
-	 lOU/mTYmliV1Adv6eWpnF5OJ8o9pb89lauq4Rf7gnSh5o4IG+kpB048tX8TgzJYRGk
-	 dbRQa6jB84URP+8dOE416JJVRsoDZvgIPA72IhD5scm4/bGqTXgWTiSPJVP0BJ7Uro
-	 vjX6IKgNwuN86v1bMgUAFDbI72FZGiVy8MlKQqQGNuldDEnv+nI5doCX+UpPxJ18sk
-	 /P4wgM8n0Pw+w==
-Message-ID: <sashiko-outbox-265665@kernel.org>
+	b=mCVHwG+kfK6/4msLRnjplDbFiJw8RQs/kT50uXyUL2Feq9r9RGyh2gMwezNpnMYvg
+	 I+X7yPkw5bCN+8e5BlTVtCLJyhyYlG7gCrQbeia4rxu0aebb0cOaLJ3apv+RPirvtt
+	 zigUox79UFgbZgr9JdjAA8Cx99kubSK+aLb4NFHQMp2KTqP2YpQJm3CgtJ6uuGhXOE
+	 3S0EmItccXZ8RCvlYA8Ep0nx5Y3hsiAiLJxZnOXaS7TsHNB94WtRmgQSzSPLwTICiQ
+	 r5q6sdcOQb25i+m7hlPVN2ApgVnjWyPudyD/r08JPr7qEBE+yLV3s/GdR19rqUJi7r
+	 mZW+izhmX5nuA==
+Message-ID: <sashiko-outbox-265668@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 06/10] handshake: Add a kunit test for the
- completion gate
+Subject: Re: [PATCH net-next v4 09/10] NFSD: Implement export tagging
 To: "Chuck Lever" <cel@kernel.org>
 Cc: linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, "Jeff
  Layton" <jlayton@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-In-Reply-To: <20261211-tls-session-tags-v4-6-849356f6c73c@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-9-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
- <20261211-tls-session-tags-v4-6-849356f6c73c@kernel.org>
+ <20261211-tls-session-tags-v4-9-849356f6c73c@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:49:01 +0000
+Date: Sat, 12 Dec 2026 14:49:02 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,123 +77,88 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] handshake: deferred fput() in handshake_try_complete_test1()
-  risks module UAF
-- [Low] handshake: early KUNIT_ASSERT aborts leak tags and strand req in
-  new test
+- [Medium] nfsd: missing acquire barrier on CACHE_VALID in
+  svc_export_show()
+- [Low] nfsd: tags_parse() accesses internal stringset field
+  ss_finalized
 --
 
-commit 9fac7bbd05c7775582286c097f0cd3e9f4def63b
+commit cc3ac6e2b9900991d13646d13ea65d515dae7991
 Author: Chuck Lever <cel@kernel.org>
 
-handshake: Add a kunit test for the completion gate
+NFSD: Implement export tagging
 
-This commit exports handshake_try_complete() and
-handshake_finish_complete() for KUnit and adds
-handshake_try_complete_test1() to verify that the completion gate fires
-hp_done once and exposes transferred session tags.
+This commit adds an allow_tags export option so NFSD can restrict mTLS
+exports to sessions carrying at least one matching handshake tag, and
+exposes configured tags via /proc/fs/nfsd/exports.
 
-> diff --git a/net/handshake/handshake-test.c b/net/handshake/handshake-tes=
-t.c
-> index b4a56c4350bda..d0d42caa6f3d7 100644
-> --- a/net/handshake/handshake-test.c
-> +++ b/net/handshake/handshake-test.c
-> @@ -465,6 +465,93 @@ static void handshake_req_cancel_test3(struct kunit =
-*test)
+> diff --git a/fs/nfsd/export.c b/fs/nfsd/export.c
+> index 80824d7f45e40..a11207d25305e 100644
+> --- a/fs/nfsd/export.c
+> +++ b/fs/nfsd/export.c
 
 [ ... ]
 
-> +static void handshake_try_complete_test1(struct kunit *test)
+> @@ -1287,6 +1289,52 @@ static int xprtsec_parse(char **mesg, char *buf, s=
+truct svc_export *exp)
+>  	return 0;
+>  }
+> =20
+> +static int tags_parse(char **mesg, char *buf, struct stringset *tags)
 > +{
-> +	unsigned long fcount_before;
-> +	struct handshake_req *req, *next;
-> +	struct handshake_net *hn;
-> +	struct socket *sock;
-> +	struct file *filp;
-> +	struct net *net;
-> +	DEFINE_STRINGSET(tags);
-> +	bool first, second;
+> +	unsigned int i, listsize;
 > +	int err;
 > +
-> +	/* Arrange */
-> +	handshake_try_complete_done_count =3D 0;
-> +	handshake_try_complete_saw_tag =3D false;
-> +
-> +	KUNIT_ASSERT_TRUE(test, stringset_alloc(&tags, 1, GFP_KERNEL));
-> +	KUNIT_ASSERT_TRUE(test, stringset_add_dup(&tags, "alpha", GFP_KERNEL));
-> +
-> +	req =3D handshake_req_alloc(&handshake_req_alloc_proto_count, GFP_KERNE=
-L);
-> +	KUNIT_ASSERT_NOT_NULL(test, req);
-> +
-> +	err =3D __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
-> +			    &sock, 1);
-> +	KUNIT_ASSERT_EQ(test, err, 0);
-> +
-> +	filp =3D sock_alloc_file(sock, O_NONBLOCK, NULL);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, filp);
-> +	KUNIT_ASSERT_NOT_NULL(test, sock->sk);
-> +	sock->file =3D filp;
-> +
-> +	fcount_before =3D file_count(filp);
-> +	err =3D handshake_req_submit(sock, req, GFP_KERNEL);
-> +	KUNIT_ASSERT_EQ(test, err, 0);
-> +	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before + 1);
-> +
-> +	net =3D sock_net(sock->sk);
-> +	hn =3D handshake_pernet(net);
-> +	KUNIT_ASSERT_NOT_NULL(test, hn);
-> +
-> +	/* Pretend to accept this request */
-> +	next =3D handshake_req_next(hn, HANDSHAKE_HANDLER_CLASS_TLSHD);
-> +	KUNIT_ASSERT_PTR_EQ(test, req, next);
+> +	/* more than one allow_tags */
+> +	if (tags->ss_finalized)
+> +		return -EINVAL;
 
 [Severity: Low]
-Can early KUNIT_ASSERT_* aborts here leak tags and filp, or leave req
-stranded in init_net?
-
-KUNIT_ASSERT_* exits the test kthread immediately without running later
-cleanup, and handshake_finish_complete() does not take ownership of tags
-until the Act section.
-
-If handshake_req_submit() fails, tags and filp are leaked.  If
-handshake_req_next() returns another pending TLSHD request in init_net,
-tags, filp, and that request's file reference are leaked, and req remains
-on init_net's pending list and rhashtable.
-
-Registering cleanup via kunit_add_action_or_reset() (or allocating tags
-just before handshake_finish_complete()) would avoid leaking on setup
-failures.
+Can this use !stringset_is_empty(tags) instead of reading the internal
+ss_finalized field directly?  Because tags_parse() rejects listsize =3D=3D 0
+and aborts parsing on error, any earlier allow_tags clause leaves tags
+non-empty, matching the stringset_is_empty() check in check_allow_tags().
 
 [ ... ]
 
-> +	fput(filp);
-> +}
+> @@ -1514,6 +1591,7 @@ static int svc_export_show(struct seq_file *m,
+>  			}
+>  		}
+>  		show_secinfo(m, exp);
+> +		show_allow_tags(m, &exp->ex_allow_tags);
+>  	}
+>  	seq_puts(m, ")\n");
+>  	return 0;
 
 [Severity: Medium]
-Can this fput(filp) cause a use-after-free if handshake-test is unloaded
-before delayed_fput_work runs?
+Can show_allow_tags() dereference a stale or NULL ss_strings pointer on
+weakly-ordered architectures?
 
-KUnit runs tests in a PF_KTHREAD, so __fput_deferred() defers closing
-filp to delayed_fput_work.  Because CONFIG_NET_HANDSHAKE_KUNIT_TEST is
-tristate and req->hr_proto points to handshake_req_alloc_proto_count
-without a module reference, unloading the module leaves it dangling:
+When /proc/net/rpc/nfsd.export/content is read via c_show() during an
+initial svc_export update, cache_is_valid() skips smp_rmb() if
+CACHE_VALID is still clear.  c_show() still calls svc_export_show(),
+which tests CACHE_VALID with a plain test_bit():
 
-kunit / rmmod                     delayed_fput_work
-handshake_try_complete_test1()
-  fput(filp)
-    schedule_delayed_work(...)
-rmmod handshake-test
-                                  delayed_fput() -> ... ->
-                                    handshake_sk_destruct()
-                                      handshake_req_destroy(req)
-                                        req->hr_proto->hp_destroy
-                                          <-- use-after-free
+CPU0                              CPU1
+svc_export_parse()                c_show()
+  sunrpc_cache_update()             cache_check_rcu() -> cache_is_valid()
+    export_update()                   CACHE_VALID clear -> no smp_rmb()
+      new->ex_allow_tags =3D ...
+    cache_fresh_locked()
+      smp_wmb()
+      set_bit(CACHE_VALID, ...)
+                                    svc_export_show()
+                                      test_bit(CACHE_VALID, ...) =3D=3D true
+                                      show_allow_tags(&exp->ex_allow_tags)
+                                        ss_count > 0, ss_strings =3D=3D NULL
+                                        <-- NULL pointer dereference
 
-Calling __fput_sync(filp) instead, as handshake_req_destroy_test1() does,
-ensures socket and request teardown completes before the test returns.
+Without an acquire barrier pairing with cache_fresh_locked()'s smp_wmb(),
+CPU1 can see CACHE_VALID set and ss_count > 0 while still seeing
+ss_strings =3D=3D NULL in stringset_for_each().  Using
+test_bit_acquire(CACHE_VALID, &h->flags) in svc_export_show() fixes this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-tls-sessio=
-n-tags-v4-0-849356f6c73c@kernel.org?part=3D6
+n-tags-v4-0-849356f6c73c@kernel.org?part=3D9
 
