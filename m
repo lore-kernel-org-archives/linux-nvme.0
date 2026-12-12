@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75F4606A31D
-	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 03:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C0A606A31D
+	for <linux-nvme@archiver.kernel.org>; Sat, 12 Dec 2026 03:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZuADuGuG;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=A0qwtCSv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i04rADP3;
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jMLX0bN5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,83 +14,83 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=; b=ZuADuGuGGdLDcSUYwx3mQRk1Zy
-	zpslg2EqLUonlPQJo1/1Uo9WPi3TQhrwAuQchJMxMSLa3Z9xQjqpIJNfq1KHj5OIFTM2sc4rzntIn
-	yiaqdKIiT4POBK/mHZ5/mGivK5i6R3kdATvoD+YemH/8hXDnxDDh6jocUuc9OE+cz0sKvMyO+Rj4/
-	zfS23/J6nrrNusiMy3H+wE0JIhcJnIg0DPXS3P6GpYnZJnS73dP4lVV/WiVpPG95pQOz3XL1zS+6d
-	X55EGH3FERKdD/+YgLyyFYKfyOoe/vZBUI7nFbXo1rJXN+vZFMrqy8gdrUFWzjcVjnQ/TXKgW+j72
-	VuhfEDVA==;
+	bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=; b=i04rADP3w1czjghJ9ylqd2Eohu
+	8/+FuGMUjQzVx5iPv5o2TdXwv5VOIx/kpWWW4fURz1rFH4lSWehO0n5S3wdLsGWQnHjN4GBHYiyF4
+	6daUcqQGZOYsfb6q9weJg1/EnRTRlmgITydUuhYRsb8vcXG394bOExSndTRD3WCDn5uTYGV0A4uaE
+	NwrxrSa5qFhZGmtG4LwCe7M1Ji4vwBQbIRlTg8tEXRtFnh4aPp5oUmK7NIPqh0SDLpvxB47R+s/9w
+	ht1lxpRrRTy5EWOmk9KSg7/r0Qy4ceHTpY3lHmPHO63RoRIa++REoulO5FRkdNfFEdfZtbwyTOPnv
+	ERhtQ2pQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDiv-00000002OOm-45cW;
-	Sat, 12 Dec 2026 03:24:38 +0000
-Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d])
+	id 1xcDiy-00000002ORO-0YtR;
+	Sat, 12 Dec 2026 03:24:40 +0000
+Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDis-00000002OMy-1WVn
+	id 1xcDiu-00000002ONR-0iCB
 	for linux-nvme@lists.infradead.org;
-	Sat, 12 Dec 2026 03:24:35 +0000
-Received: by mail-qv1-xf2d.google.com with SMTP id 6a1803df08f44-9213f004a14so20231536d6.3
-        for <linux-nvme@lists.infradead.org>; Fri, 11 Dec 2026 19:24:33 -0800 (PST)
+	Sat, 12 Dec 2026 03:24:38 +0000
+Received: by mail-qt1-x834.google.com with SMTP id d75a77b69052e-5364042eecfso21050401cf.2
+        for <linux-nvme@lists.infradead.org>; Fri, 11 Dec 2026 19:24:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045873; x=1797650673; darn=lists.infradead.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797045875; x=1797650675; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
-        b=A0qwtCSvNGWUqd27Lnf+dfPGidJSvxoWGUuocCz3NlD3DgZOcFg5ZAt+6tPTley+mK
-         xaurfGyG87vGGuKlSjMvVjfI2lfnsp4vt16ijRuhacTHmm9tc9641EnacYl5+/82INvp
-         XL6dlIHg54+v3v3X1xzpCuBa+McUuHZuoG63/L3L9eI7ctyk0lPp01vKE63FXU8V8BzB
-         IFJSQDXQ6nl9wVRAnrbno+zojhvrXaGWNFUyYvR/I2WHWWjkjfWLITDKKdCV5BGwShy+
-         ts8xGvPJutCrHPs1EnpBYxrxiMlt+oV2nyrUBMdWXG69jdsT/iKFaxTjZ9ZO0DENyrmu
-         pyKw==
+        bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=;
+        b=jMLX0bN5cBc4OioFdx12juZWEaVpfs+Kukf2ECu2oTbxT9OTSrD/eEJiPzr9aKgivN
+         I6wsfv8Wqqv7T780dOLMTnEp4am0LO2cwNJPnkt2DCAMI7fVBUNhDdvHJe3EC0SDPGvb
+         7Et6giJkrXRevanMIhsxozZerXk+DJCABgO3HaztLmAma7zBpf3JIoVTzZCz4LVWVIpx
+         Ir5VCowsKsdXsIbGi1jd1TK8/Cf7T0ZTy1vFe5clerTYvZoAXYdd3/numuveWpJdQW7W
+         x7fbxqbV0fgg0f/lVkW3C0pcALxycwa3bZTghxHmkRUJeTSpAK+WLtYUlrFspNg2Uz2B
+         dD5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797045873; x=1797650673;
+        d=1e100.net; s=20260707; t=1797045875; x=1797650675;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RxrN8AU5yjcJpVLha3mv8N6rIjJBmYpfVbdLSCj0sYM=;
-        b=qK8PJzOvr/jsMOdnGcGZCiSvngLFJeWCfF2QjX1CFLBx1b2iCOHv/3AT0X+DKyODOt
-         weZrhgxip3T9+2QGMwl51tUc320JBuPC8vEObymiJhLMRX3QmfoIdrUuEgsVMTcBpB89
-         6SIl69AMinH70GTkYfAvohL2XODdiv97cWSl/PMTxFEzeHO8o7DKZwtZ8UJqmswnbMpo
-         9Amax8O2pmgpQjAmybYCvLBxnZhljTP5uQ8dHsFpa5zGoMmNOSYn23bde6+n8yN9jJj5
-         vSixa7RuA1FxADus3o/6ah3Q6PSFeJL6XJOaW4ZusfQEdzSK97fFxcUe8AsBiH8bf/Z2
-         G5Ww==
-X-Forwarded-Encrypted: i=1; AL+hErGNh1KFM/hd55q/mjXcnAm0EL9GaxDv9XMRpk/v30wSl4PjNz1H7sob+ufydTVm30l1V1VsorvSFW2U@lists.infradead.org
-X-Gm-Message-State: AB4q+uG/inisO2qYXlVNvvK7q6gGdPT9kXnTX4TQq1m5KfDWGZuYWhlO
-	cxn6/oFKSQSbpJJWU+bJMEHWKNa/TzW2P5tJbibEpxmAMfE3QmX5Y66Qua1OkE1vRvQ=
-X-Gm-Gg: AZFdTZcNWD7HmMAmJpSzZuKQMyf8Gyeu3krKtx0du27+jdvuo6XXgGLh7qyzE2kJIe3
-	Sf51OXP8e5VTvjrPHfX9usQmFr6Uv70aWH8YtDayrCUjSHOQyFDgzN4Zte1ifOYjL4bWR9hTiAP
-	4xRQVX91qkpC/+d2M6AkKTaq0avBmZCBDXtJFVkEn0bb7oymoiepqxFJXWbaxHVG71QmHgaGvVu
-	1pXMwi6lc7t9Bcuw3Vt09YvSAT+T+MLPRTen63ZGMLYO56cyOSoJPsQiVnPmOq27eNeFbKsIVv0
-	2zhsj8fdHsur8MTYX63++G4qXYReBnH6r8GNhtl1KxrQAtbLwZ50FWAoYe7ZgQtZGuwTwza2Sw0
-	E2Op9eDj7K/cNDRl847kdL8zrT8WnmY99MbUSEHOWp0YV5KYG81SGorl9T1srZKtBM/lhhLqeGX
-	LM72Koiv0Q14yr+gbghxwfRl9stiTAkBCCJnvo3dUjuD7J69XSg+p3dgAYyDGcXqqcwA0u/S+b8
-	uibXMXjpcOVdEGk2pKbXNJolhSFByATFVah0FUVNE2d84XPR6U5vb2OMbdht2l81f5rdqVYnPh5
-	58KFistde8zIWXP/Z/wkIB7qFI8CBranR4wAIqxobvX33oGktUN8A6LZhDRaIEvGc5ctK/aFxwq
-	yFw==
-X-Received: by 2002:a05:6214:2301:b0:923:ef3e:b08e with SMTP id 6a1803df08f44-923ef3eb095mr44363356d6.44.1797045873022;
-        Fri, 11 Dec 2026 19:24:33 -0800 (PST)
+        bh=rUTMp2VPyXZcC4HsHcL3idf76GVwr1ERpCx4OKIEbAk=;
+        b=oEXOZpBOPBv0zFwe2Qlx1LVhvWQ0K5x9zCRRE/xlVdnWBOtFKOZdXsDAJQniyqKXYN
+         ZmQIZn6csem+LJK6Z8as0Bns5ScmmXbwYEYP31Y0Foqz+augY9OjDICe4Qq0xa6kQc0q
+         3ZQjY7b8It0t6MlbATO+wiN8RzgsvO+Lpzx4x3J6W78Ls4KGoIcyWjHZcHsd0HfoSB4X
+         Qt7F+W92+vDzi9i72SAAp3kJBG6GTq0feGeppVusntC9JliWQcOfeCWgFlWsY4VDO9Y5
+         3kT84knY3bjFixQBbf8Up1RNobsMgFNw+NAfAsawOjsFjZD/ETDYsrDTdSN2/pryU/FE
+         fVIA==
+X-Forwarded-Encrypted: i=1; AL+hErGTtDbDGd33ArTG045C6hzC/SHXshIrsFfE4o6k9rkhX7BsI9Cm/oSa4ufpaZ2CyE4z9jbqIOpWKQ0s@lists.infradead.org
+X-Gm-Message-State: APuU4Z9h+xa8JUkYTgh9sZrvCOEMf5K8WZeAar9hwAC5/Jh7KYvurwEk
+	ojIFo6uTwvUoyaJa32QPXtX1WpzNGEDT378R5uNFCA43KrdiG3ifS4kp1C8cBK5ZY6U=
+X-Gm-Gg: AZFdTZcr03c9i3JdmlePb9aapa+pPMGc2N6VwGupaNiR4QlAWmzxOB0+AUe8Tkc+2qC
+	ZZ7LSVPe8x9T/iyx7o5IR1+K+rM+BUQOqyDfD+pOHAdeIHHt3WOgDGX30A8rQgy33AB27jjyl07
+	u9lwuIW2NyF84A3IC5utOk4SciWc2TNL+ybcFB+Hvqf40IlL9lmfKogRxQG5bTXfA3dvB/atqpw
+	Y8u8jIdPHPNK7NpBafES/w6cF9X49GCneIHsIANZTmBgWYjfodx5W2WTM82SteVGwLU+jjmcW4O
+	0zfFzLoiMITv7TQo8mfwnXleyBbyc1OZkQwkjQPRnLgxtMOnC7zp7x945cK6U5e17ZVXlqDjS1V
+	79bXof/M6auRIGNLfCwnhFNrg61y8ndZAarv0anki63i0rxcizm2y8Qg1A5zax1Qr9HZnYYUsAI
+	TIsbMWfhzf7+2vvypSccC4LsOoDRVpEdeD1mb+hASMynj4RcnS0EIeSqMwGdnXLNfM01Lbo3aTB
+	CLY84pZXqUEMCAHGIcL2MC5t6O3rh5B7ZJoxN9pX5ULJz9q6GJt12u/SyW88J4O66jhhNqNpUOc
+	l5lrYZhx5/xbShRc4PY9VQ1RE27juLF1QmmjwlWxXkC7X25Sl85O3RGz3Nz8t3BnX9tTE5fP6A3
+	98w==
+X-Received: by 2002:ac8:598d:0:b0:55e:2a9b:1f3c with SMTP id d75a77b69052e-55ea9d722a3mr4305561cf.23.1797045874924;
+        Fri, 11 Dec 2026 19:24:34 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:dd5e:58b9:ee7a:d349])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3eaa31csm35878186d6.19.2026.12.11.19.24.32
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a776d2esm29725191cf.20.2026.12.11.19.24.34
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 19:24:32 -0800 (PST)
+        Fri, 11 Dec 2026 19:24:34 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: Hannes Reinecke <hare@suse.de>,
-	Christoph Hellwig <hch@lst.de>,
+To: Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
+Cc: Hannes Reinecke <hare@suse.de>,
+	Keith Busch <kbusch@kernel.org>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet: require authentication before property get
-Date: Fri, 11 Dec 2026 22:24:32 -0500
-Message-ID: <20261212032432.8938-1-bugs@stellman-greene.com>
+Subject: [PATCH] nvmet: reject TCP ports with TREQ required and no TLS
+Date: Fri, 11 Dec 2026 22:24:33 -0500
+Message-ID: <20261212032433.8960-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_192434_421580_43AB5320 
-X-CRM114-Status: GOOD (  10.01  )
+X-CRM114-CacheID: sfid-20261211_192436_242726_154DFA02 
+X-CRM114-Status: GOOD (  10.95  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,44 +112,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-nvmet_execute_prop_set() checks whether the admin queue has
-authenticated, but nvmet_execute_prop_get() doesn't. In testing, a host
-was able to read CAP on a controller that required authentication
-without authenticating first. Add the same authentication check to
-nvmet_execute_prop_get().
+It's possible for a TCP port's configuration to have TREQ set to
+required and SECTYPE set to none. nvmet_enable_port() accepts this
+configuration, leaving the port accepting plaintext connections even
+though discovery tells hosts that they need to use TLS. Have
+nvmet_enable_port() return -EINVAL if a TCP port requires TLS but
+doesn't have TLS 1.3 configured.
 
 The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
 Quality Playbook, an LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Fixes: eb398812bd04 ("nvmet: Set 'TREQ' to 'required' when TLS is enabled")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: an
-unauthenticated CAP Get returned success before the fix and
-Authentication Required after.
+Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: the port
+answered plaintext before the fix; linking failed with EINVAL after.
 
 A reproducer is available on request.
 
- drivers/nvme/target/fabrics-cmd.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/ABI/stable/configfs-nvmet | 3 ++-
+ drivers/nvme/target/core.c              | 6 ++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
-index 35d8c2abfcaf..8f381dc0fe59 100644
---- a/drivers/nvme/target/fabrics-cmd.c
-+++ b/drivers/nvme/target/fabrics-cmd.c
-@@ -47,6 +47,10 @@ static void nvmet_execute_prop_get(struct nvmet_req *req)
+diff --git a/Documentation/ABI/stable/configfs-nvmet b/Documentation/ABI/stable/configfs-nvmet
+index 36b587404ee7..6c2aeebbb9c3 100644
+--- a/Documentation/ABI/stable/configfs-nvmet
++++ b/Documentation/ABI/stable/configfs-nvmet
+@@ -26,7 +26,8 @@ Description:
+ 		addr_treq: Shows or sets the transport security requirements.
+ 		Accepted values: "not specified", "required",
+ 		"not required". For TCP with TLS1.3, "not specified" is
+-		rejected.
++		rejected. A TCP port with "required" needs TLS1.3 to be
++		enabled.
  
- 	if (!nvmet_check_transfer_len(req, 0))
- 		return;
-+	if (!nvmet_check_auth_status(req)) {
-+		nvmet_req_complete(req, NVME_SC_AUTH_REQUIRED | NVME_STATUS_DNR);
-+		return;
+ 		All attributes require the port to be disabled before
+ 		modification.
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c11..88c032f85248 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -322,6 +322,12 @@ int nvmet_enable_port(struct nvmet_port *port)
+ 
+ 	if (port->disc_addr.trtype == NVMF_TRTYPE_MAX)
+ 		return -EINVAL;
++	if (port->disc_addr.trtype == NVMF_TRTYPE_TCP &&
++	    nvmet_port_secure_channel_required(port) &&
++	    port->disc_addr.tsas.tcp.sectype != NVMF_TCP_SECTYPE_TLS13) {
++		pr_err("TCP port with treq 'required' needs TLS 1.3\n");
++		return -EINVAL;
 +	}
  
- 	if (req->cmd->prop_get.attrib & 1) {
- 		switch (le32_to_cpu(req->cmd->prop_get.offset)) {
+ 	ops = nvmet_transports[port->disc_addr.trtype];
+ 	if (!ops) {
 -- 
 2.53.0
 
