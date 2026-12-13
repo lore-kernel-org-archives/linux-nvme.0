@@ -2,60 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450BE606A31A
-	for <linux-nvme@archiver.kernel.org>; Sun, 13 Dec 2026 01:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E7C606A31D
+	for <linux-nvme@archiver.kernel.org>; Sun, 13 Dec 2026 03:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GnBsfu04;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kb9ouWis
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jZs64YP+;
+	dkim=pass (2048-bit key) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eypkIMda
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
-	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NbEY5isJ793K5ivregVRi2jhfll9hYxZEH1XFUBJlI0=; b=GnBsfu04ZOU+6W
-	ruy7fYhdwcDplcvyI/Yqu6fvg+bExrYbgfHcw3aWOGk78xnXHtGYP83zG2lK9rULVr/tYB+Zpgz01
-	taxjhPYdsrvsl/vp3RPgARpcjqn/S73u4DjoP6oxv3y+cw7rBPzQjYjRpAi7lM5hwdgGvnXuMLd6q
-	2AUa1fxV8d7HdQHu9uT+DHDmQgJ6k6iCCTUY3/UN1pFx52b83YqDZxFes4Auq5wJlp9bzKVfZ249X
-	aC8qDsCRbpyE/YjLZH05vVoNwvy8IEmn9vdhZlZ2pxlpr7pG8dpnWc6I77rBLDLWKc6v9XSLR96Sw
-	00p95i7W2tJqnDF4oCuA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qPQtKjwSPQWKeIuB2TcwcNpQgGAVXLH7gtC+FFxXGfE=; b=jZs64YP+KRStVoUSmwDS6F0EzK
+	4bnGPOpA6krsu+KKxuaC2W4ZFFTT0Fo0ELnVn2lbtZ0jqTFrrtDfhLzw44U8PN5yfBAK/eAyXzUqD
+	mtRacssy7A1BqPa5hP8EZN4qx5UmiG+IvdwnVwjGKttGq16zQVT13cQFXYrTJzZTRzowtXMae5OIZ
+	qoAbvQvjsdE02IzOpmpa46EjsUbyvZXMJs8H5k6Z4383Ij+NtoyBhCoYz86iV5sRo8m16Nu9Vulgz
+	/jlJxiTDw9puPtUITyE0Qah1a6fUN4yolpQNJ/HAMxVKZKWo4rDADugVkJoR8DE9LVRVV/zm+lBQG
+	WnzUiuOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYc9-00000003rrH-2kFG;
-	Sun, 13 Dec 2026 01:43:01 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcaa4-00000003w5m-2Yqn;
+	Sun, 13 Dec 2026 03:49:00 +0000
+Received: from mail-pg1-x52c.google.com ([2607:f8b0:4864:20::52c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYc8-00000003rrA-0w0U
+	id 1xcaa1-00000003w5S-1RUf
 	for linux-nvme@lists.infradead.org;
-	Sun, 13 Dec 2026 01:43:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 34E7F437F3;
-	Sun, 13 Dec 2026 01:42:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032611F00936;
-	Sun, 13 Dec 2026 01:42:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797126179;
-	bh=NbEY5isJ793K5ivregVRi2jhfll9hYxZEH1XFUBJlI0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=kb9ouWisnwoqrgqJxyeXepszBsU56QGUR4oPgy9Qb5HV/2fcMfpECiUxhSFkxikmh
-	 EWIpvULXRUwtHfh0+QYKpc4NxvcfWknYI05mmVnKeBFscVRDsVGzk/IOBy9XBlh04E
-	 2VQ4AxSj7u8VWykZi0PpMtHKfeYDT0KAuiosm4+qsBqik0/ciIPGHeQaXBfK7nTcJx
-	 5SgEBvtOR3gdOsAF8YP4qeGr44oy6RMA0lJSXIw52OGrpiG6urL2D85KH7+dgTt0TQ
-	 48iVvPnYq44Q0aUycxtFloUpnmao8tRx1W9F0cP7+MJIIfsbOU42UWB+msT3aN5ta1
-	 aLfNGg6qYmC7g==
-Message-ID: <sashiko-outbox-266181@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] nvmet-auth: fail the transaction when the hash was
- changed
-To: "Lee Seong Hyeon" <ihopenre@gmail.com>, linux-nvme@lists.infradead.org
-In-Reply-To: <20261213013009.244493-3-ihopenre@gmail.com>
-References: <20261213013009.244493-1-ihopenre@gmail.com>
- <20261213013009.244493-3-ihopenre@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Sun, 13 Dec 2026 03:48:59 +0000
+Received: by mail-pg1-x52c.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so70572a12.1
+        for <linux-nvme@lists.infradead.org>; Sat, 12 Dec 2026 19:48:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1797133735; x=1797738535; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qPQtKjwSPQWKeIuB2TcwcNpQgGAVXLH7gtC+FFxXGfE=;
+        b=eypkIMdadkQ9RJDC1IxMOm/kQ6o1KW60GnPr5U6sp5ALpR91r5zqcJku2AWtzaCDqt
+         Ey31kheadl/jFCwOLxbMxu10tUn4WDvhAuD2a7ZqiBCapjjncd2u8zJO1Cu5YiGj093A
+         By4KK2mdYJZ4jt3+MLAZybGuK0JaHpqA/2Qzw+MENJG5ijHf+MWajK5L0qWNnTNc0iU/
+         sO5Uwq6azdJjpUAOWoEHDA12BvaC8xiavEWmQUpB9/TzLBtCIJlZZOrwG8GXtJNG2Z1o
+         dpGeExjZpW1GjA6K4Cycfo8C+uqc45eDC2DMwShAS9tlK8njY+U3KIrOCVII9EpGbarD
+         JMbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797133735; x=1797738535;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qPQtKjwSPQWKeIuB2TcwcNpQgGAVXLH7gtC+FFxXGfE=;
+        b=aJRay6xYVnScxaoHiMSu1zPmXQE2d8C8VDmpwHiS+hzCVks+M2yCk7BTMk/lDs0tYj
+         zETFf/vc2uGU9hSfwmgnauBXI/ri2QlF9retX/RgLm0JyI1ksdA7UvKXUQh8Ctypl9Ci
+         HEHOWnlSGCy4lbOct44lINxxbwVPjVOt6m9uLE/Jk0+LABKj9af3f8C7Rbx19ME1Xe5X
+         PM8EUmYcQdZ9fw2vcmbu1RnSUhyjxKq6GwYfSO/CpTRImcsp9YWIrwgqgJOIHz/KEapO
+         hS3RPAwNOQxyBrQLnFanPcJKdbpAlfhXCpZrwO5kZ9b0Ft+Jd5fUcp2FE2DnDdF1G8g5
+         HkfA==
+X-Forwarded-Encrypted: i=1; AL+hErF5/IrV8/i/2WAN8s7gzFDUeJC3Ru1dvQRMYAQ5+ZLy7jswKAuvR3vlvD2nLCbBPDysd0UE3uIgPi0z@lists.infradead.org
+X-Gm-Message-State: AB4q+uHkTpY5EnoUpbzEQR/5cSOoNqBgJ/IZw7RtMyLeIdxm3E8TD4cP
+	1w22R/QC5pcMHEdoHaxrgdNKmdH6is2KDEJF04ddWS0jRRMKj6JYRaUE/fnnIT+aeEK6AVapD6a
+	aH2xY9wg=
+X-Gm-Gg: AZFdTZf1M6sKkkikGxYm6H6a8LNYdPqNgxdzWjqw1bk/Qx9fJ1TAJAffE8oAuEg22MZ
+	yYSK7c2X7DxWZmoUkDr+0J1+7EnWB1UEDK3v5r8niiAsNdodY6vfC9uJ2YABvRPRdB0VWl6ee0k
+	LpvO7ZRrxkTWqStr/UvDzKnc7SemNylTqFwieL93VPdJUc8VSOq5NsPycvsbWPqVokNMYt//h3J
+	E18w9gBmpGgGXJxZbxKh+OmIy9SB4D9kH/dY586mawsOVe+KEu79y0UkMAJiQFcIpE7QPxKgZ85
+	g61YjwT6U9xXTrxxmPR0BrVPJLszOhK4Wzz72s1ZAIQxrQWMSG9D3cyWJKIESsN8BBPQjUVNMsX
+	JQTojI9AJRaRGZIf/6ePFhtmyoD2xWkFsRiFjoKvrcCJTHY/3QZRUf4ls8xzLcvYTIq58CIpWom
+	PF5PWmSbPxb7Mubxslpl1CF32EdmesmRN7Wi/oEtEm0xqzNKRHRh7s9wSAmWB2O3SzRVoftVOqa
+	tTmWVUQZv4JLaE5mWTu9/8MzlodnsW+tnfoPsNzRTuCV4DFdZ2+bGGIcrTB4Tl+/O+7Cw+yXwmN
+	ccj14CpNtpQhVUWXLAeUn7/6u1tGL0OQhsRRXz5w2uwy5mUMCKDhZEHDeuq1IJ+4wArfy2fCmMv
+	waM5feGmmf8ERBplhaqiWowORIr1CVbVzJgUSEQ==
+X-Received: by 2002:a17:90b:4b:b0:3ac:ffb8:1809 with SMTP id 98e67ed59e1d1-3b8e06d01fbmr2125634a91.39.1797133735498;
+        Sat, 12 Dec 2026 19:48:55 -0800 (PST)
+Received: from yhlee-960QFG.Davolink ([2406:5900:1044:110c:3615:487a:e6ec:82f2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc431b44sm6163975a91.4.2026.12.12.19.48.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 19:48:55 -0800 (PST)
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+To: axboe@kernel.dk,
+	linux-block@vger.kernel.org
+Cc: hch@lst.de,
+	kbusch@kernel.org,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] block: don't hold the RCU read lock across ->poll in iocb_bio_iopoll()
+Date: Sun, 13 Dec 2026 12:48:47 +0900
+Message-ID: <20261213034847.723872-1-yhlee@isslab.korea.ac.kr>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 01:42:58 +0000
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_194857_518220_6C5B9321 
+X-CRM114-Status: GOOD (  20.12  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,103 +102,139 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] nvmet-auth: unsynchronized ctrl->shash_id allows
-  cross-queue TOCTOU OOB
-- [Medium] nvmet-auth: commit message cites nonexistent ctrl->auth_lock
---
+iocb_bio_iopoll() calls into ->poll with the RCU read lock held.
+nvme-tcp's ->poll handler takes the socket lock, which may sleep:
 
-commit 7e871aeddb52a99a8588009920357f3495498ea7
-Author: Lee Seong Hyeon <ihopenre@gmail.com>
+  BUG: sleeping function called from invalid context at net/core/sock.c:3910
+  in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 154, name: x1poll
+  RCU nest depth: 1, expected: 0
+  locks held by x1poll/154: 4
+   #1: (rcu_read_lock){....}-{1:3}, at: iocb_bio_iopoll+0x25/0x130
+   #3: (sk_lock-AF_INET-NVME){+.+.}-{0:0}, at: nvme_tcp_try_recv+0xcb/0x520
+  Call Trace:
+   __might_resched+0x31c/0x520
+   lock_sock_nested+0x47/0xd0
+   nvme_tcp_try_recv+0xcb/0x520
+   nvme_tcp_poll+0x141/0x3f0
+   blk_hctx_poll+0xf0/0x1f0
+   bio_poll+0x1a4/0x480
+   iocb_bio_iopoll+0x78/0x130
+   io_do_iopoll+0x4f0/0xd20
 
-nvmet-auth: fail the transaction when the hash was changed
+The RCU read side is only there to keep @bio from being freed while it is
+dereferenced, because the bio cache uses SLAB_TYPESAFE_BY_RCU.  It is not
+what keeps the queue, the hardware queues or the requests alive: the
+q_usage_counter reference does that.  The hctx array is only reallocated
+once a queue freeze has completed, which cannot happen while that
+reference is held.
 
-This commit records the hash ID used to generate a queue's challenge in
-sq->dhchap_hash_id and fails the authentication transaction if
-ctrl->shash_id has changed by the time the reply or Success1 request is
-handled.  It also transitions the queue to the Failure1 step when building
-Success1 fails.
+So for the blk-mq case resolve the device, the queue and the cookie under
+RCU, grab the queue reference, and drop the RCU read lock before polling.
+A stale cookie is only a hint and is already handled by blk_mq_poll(), and
+nothing past the rcu_read_unlock() dereferences the bio or the block
+device.  The passthrough path dropped its RCU read lock for the same
+reason in commit a7a7dabb5dd7 ("nvme: core: don't hold rcu read lock in
+nvme_ns_chr_uring_cmd_iopoll").
 
-> The check relies on
-> ctrl->auth_lock to keep ctrl->shash_id stable while a command is
-> processed.
+Bio based drivers are passed the bio itself in ->poll_bio, so that case
+keeps the RCU read lock.
 
-[Severity: Medium]
-Is this locking claim accurate?  struct nvmet_ctrl has no auth_lock field;
-auth_lock is a per-queue mutex on struct nvmet_sq, so holding it does not
-prevent another queue from modifying ctrl->shash_id.
+Fixes: 3e08773c3841 ("block: switch polling to be bio based")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+---
+nvme-tcp is where I hit this, but the contract looks like the real
+problem: ->poll is documented as "called to poll for completion of a
+specific tag", and nothing tells a driver that it runs inside an RCU
+read-side critical section.
 
-> diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target=
-/fabrics-cmd-auth.c
-> index 8b60065cbc2d9..719c83c1a8e06 100644
-> --- a/drivers/nvme/target/fabrics-cmd-auth.c
-> +++ b/drivers/nvme/target/fabrics-cmd-auth.c
-> @@ -43,6 +43,15 @@ void nvmet_auth_sq_init(struct nvmet_sq *sq)
->  	sq->dhchap_step =3D NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
->  }
-> =20
-> +/*
-> + * Tell whether the controller still uses the hash that the challenge of=
- the
-> + * transaction on this queue was generated for.
-> + */
-> +static bool nvmet_auth_hash_unchanged(struct nvmet_req *req)
-> +{
-> +	return req->sq->dhchap_hash_id =3D=3D req->sq->ctrl->shash_id;
-> +}
+Two things I would like direction on:
 
-[Severity: Critical]
-Can concurrent authentication on two queues still bypass
-nvmet_auth_hash_unchanged() and trigger slab-out-of-bounds reads and writes?
+ - This does not fix bio based dm stacked on nvme-tcp.  dm_poll_dm_io()
+   polls the clone with bio_poll() from inside ->poll_bio, so that poll
+   still runs inside the caller's RCU read-side critical section, and I
+   measured that the warning remains there with this patch applied.
+   Should ->poll_bio get a way to pin the dm_io and drop the RCU read
+   lock, or should nvme-tcp's ->poll decline to block instead?
 
-Because auth_lock is per-queue while ctrl->shash_id is shared across the
-controller, another queue running nvmet_auth_negotiate() can overwrite
-ctrl->shash_id after the check passes.  An unauthenticated remote host can
-open both queues and race them:
+ - With CONFIG_PREEMPT_RCU=n the RCU read lock disables preemption, so
+   the same path goes on to "BUG: scheduling while atomic" and to the
+   warnings that follow from a clobbered preempt count; in one run out of
+   two here it ended in a refcount_t underflow and a panic in an
+   unrelated task, which I did not chase any further.
 
-CPU0 (queue 0)                    CPU1 (queue 1)
-nvmet_execute_auth_send()
-  mutex_lock(&sq0->auth_lock)
-  nvmet_auth_hash_unchanged()
-  nvmet_auth_reply()
-    nvmet_auth_host_hash()
-      shash_len check (32)
-      challenge =3D kmalloc(32)
-                                  nvmet_execute_auth_send()
-                                    mutex_lock(&sq1->auth_lock)
-                                    nvmet_auth_negotiate()
-                                      ctrl->shash_id =3D SHA-512
-      nvme_auth_augmented_challenge(ctrl->shash_id, ..., challenge, 32)
-        <-- 32-byte slab-OOB write
+ block/blk-core.c | 36 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 33 insertions(+), 3 deletions(-)
 
-nvme_auth_augmented_challenge() writes the full digest size of
-ctrl->shash_id (64 bytes) into the 32-byte challenge buffer without checking
-hlen, causing a 32-byte heap buffer overflow.  Even without DH, switching
-ctrl->shash_id after nvmet_auth_hash_unchanged() lets nvmet_auth_host_hash()
-read 64 bytes from a 32-byte dhchap_c1 or write 64 bytes into a 32-byte
-response buffer.
+diff --git a/block/blk-core.c b/block/blk-core.c
+index 2ee079c1ce150e..222c411d82b6b0 100644
+--- a/block/blk-core.c
++++ b/block/blk-core.c
+@@ -1030,6 +1030,9 @@ EXPORT_SYMBOL_GPL(bio_poll);
+ int iocb_bio_iopoll(struct kiocb *kiocb, struct io_comp_batch *iob,
+ 		    unsigned int flags)
+ {
++	struct block_device *bdev;
++	struct request_queue *q;
++	blk_qc_t cookie;
+ 	struct bio *bio;
+ 	int ret = 0;
+ 
+@@ -1050,15 +1053,42 @@ int iocb_bio_iopoll(struct kiocb *kiocb, struct io_comp_batch *iob,
+ 	 * For cases 2) and 3) above the RCU grace period ensures that bi_bdev
+ 	 * is still allocated. Because partitions hold a reference to the whole
+ 	 * device bdev and thus disk, the disk is also still valid.  Grabbing
+-	 * a reference to the queue in bio_poll() ensures the hctxs and requests
+-	 * are still valid as well.
++	 * a reference to the queue ensures the hctxs and requests are still
++	 * valid as well.
+ 	 */
+ 	rcu_read_lock();
+ 	bio = READ_ONCE(kiocb->private);
+-	if (bio)
++	if (!bio)
++		goto out_unlock;
++
++	bdev = READ_ONCE(bio->bi_bdev);
++	cookie = READ_ONCE(bio->bi_cookie);
++	if (!bdev || cookie == BLK_QC_T_NONE)
++		goto out_unlock;
++
++	q = bdev_get_queue(bdev);
++	if (!queue_is_mq(q)) {
++		/* ->poll_bio is passed @bio, which only RCU keeps alive */
+ 		ret = bio_poll(bio, iob, flags);
++		goto out_unlock;
++	}
++
++	blk_flush_plug(current->plug, false);
++	if (!percpu_ref_tryget(&q->q_usage_counter))
++		goto out_unlock;
++
++	/*
++	 * The queue reference keeps the hctxs and the requests alive, and
++	 * nothing below dereferences @bio or @bdev, so ->poll may sleep.
++	 */
+ 	rcu_read_unlock();
+ 
++	ret = blk_mq_poll(q, cookie, iob, flags);
++	blk_queue_exit(q);
++	return ret;
++
++out_unlock:
++	rcu_read_unlock();
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(iocb_bio_iopoll);
+-- 
+2.43.0
 
-Two other windows remain: nvmet_auth_challenge() reads ctrl->shash_id when
-sizing dhchap_c1 and again when saving sq->dhchap_hash_id, and
-nvmet_auth_success1() computes data->hl from ctrl->shash_id while buffer d
-is sized from sq->dhchap_hash_id and nvmet_auth_ctrl_hash() re-reads
-ctrl->shash_id.
-
-Either serialize ctrl->shash_id under a controller-wide lock and snapshot it
-once per operation, or store the negotiated hash per queue in
-sq->dhchap_hash_id without mutating ctrl->shash_id across queues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213013009.2444=
-93-3-ihopenre@gmail.com?part=3D1
 
