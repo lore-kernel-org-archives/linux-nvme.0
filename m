@@ -2,61 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7612606A32C
-	for <linux-nvme@archiver.kernel.org>; Sun, 13 Dec 2026 06:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39774606A31D
+	for <linux-nvme@archiver.kernel.org>; Sun, 13 Dec 2026 06:54:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3cBILAal;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Qx5IDAjP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4iHVu6cH;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=BHnLNZV4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Subject:Message-Id:From:Cc:Mime-Version:Date:To:Content-Type:Reply-To:
+	Message-Id:Subject:Cc:From:Content-Type:Mime-Version:Date:To:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2elK4nh5YZW5iK7wOLoKaxroRry+ALkDLLV8BVCf3ws=; b=3cBILAalQnF9NmSeX9KRgoKRG2
-	yoIYhIHsrNLqbShos5s2/ACV+amCIn8uOVsPwGp0uAG1rUwjc7WMjRaWnaHrSJ7fUw29lplt705pD
-	PRI54Rtf1VEWgEnTyiaVKpNvrps7kGFCeE4M3dlXcrJlGO0yPgEMSFQ4qnz51jFzXehNq+dJTHobR
-	JKwoDf2P1iktiZi2o0rvgmSi46Hrz0OBVlSbZ1fIL9b55PNZngkKtk2YFmKnJfYO63JoBxuYUpT1M
-	3YQn6msV1eBiiSUrUMtstoV2FTev+FwGt2aBqywlk1iooXd3PU69SSxre+0hj76h9GQnGsVVPw7lf
-	SPJlbzwg==;
+	bh=ibEGR6NKEZNZQiZBi32oSQUsBXUO2JZa+h8wm72Rj3I=; b=4iHVu6cH5bMEDt8kEayL198s6L
+	xw8cJhWLNnwG8DoCaR6UmEjQyr/nv3UlpPDXCVsWN4ev1dadk/bawrj5wrrmTmkOmfae59RP9ePoK
+	xLPwBo9xaIkZwqLV1EfI05/DYkrA0WCum4mlJJat0hICmseztPbczzga94wX2PiGdNI8u0P1CWnP9
+	KgEb+0EXecuCkB3YKpThB8y9FWLK+8eQjIJefijYpjTvzRtKPKxjH+2KNPE+QJClKuTPkpnapQI6v
+	vvyDCgGE/90et6kvsAt5lWvG6uJQDgSR2rBi1P5LtQX8uq48kDq1uNpz803ZyoqxSNOk+OhIKLitq
+	LXTZyXSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcdKS-000000041zP-3CIY;
-	Sun, 13 Dec 2026 06:45:04 +0000
-Received: from va-1-111.ptr.blmpb.com ([209.127.230.111])
+	id 1xcdTC-000000042NA-0SwD;
+	Sun, 13 Dec 2026 06:54:06 +0000
+Received: from va-1-115.ptr.blmpb.com ([209.127.230.115])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcdKQ-000000041yj-0dVw
+	id 1xcdT9-000000042Mm-39HZ
 	for linux-nvme@lists.infradead.org;
-	Sun, 13 Dec 2026 06:45:03 +0000
+	Sun, 13 Dec 2026 06:54:05 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797144293; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797144836; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=2elK4nh5YZW5iK7wOLoKaxroRry+ALkDLLV8BVCf3ws=;
- b=Qx5IDAjP+2lp8KJiFHL4+k4mQmsp60gaOr6bq7qldauzGmnuX9n7QJ+R7Ec5D+lI2mUmpy
- uhByd95CxWjwrbdaPXGl3dIiMO1zqxoyN7FGkQv3Ckfabqa0dJRUtWUsox5qfFK92oWM6W
- vBKOggiCCPNpwAC5ZxFIRnIjNac3dhPCwWSzXjjjy88bGXAE6hK3ESeRol+Ya4Unn5bUpj
- UkI931VVU26Lp5u8E4ao64sO6iKBF9a1rYPd3B/p2C0uaiYcsHaa/TZFSH80jX+6pBKDV5
- m9ujGDfwbTo+dOwtpRLcHFjV3QMOPPG1cSY+bBG0jEYR/4StI7em03Ma9+1F2w==
-X-Original-From: Jiahao Luo <luojiahao.fs@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+ bh=ibEGR6NKEZNZQiZBi32oSQUsBXUO2JZa+h8wm72Rj3I=;
+ b=BHnLNZV4jCuVkV3468gmQ9c0xBALCjkcGG3LAPsjZsT3ve7eaeeMUvSJpwtJmO+RkcfGpA
+ mi8uL20OZCI6bIAD0GjZIo+W5Gph/GeXrIzlQSPxoNaSlyT1GuKruvhRCcm/2E027DkyRD
+ QGUMFJ/VPLIw4PNgdX/U7SYNIP8TyJLh8mLg89lnwLSFmSPrmlh/+Z2Mqc4G8Ox1zrx0ms
+ +7U1cfv50exuk+ok3sXAJhnJfldZlqCa08oL72yDFXpdRE3l5Xi6XOli0anAGAZwDsnX+k
+ 7/G53wLxobJwOmNO92AyJcB/UVaM2onJzfm2NMPtL/07PnbJn9fLH/AWXwsktw==
 To: <linux-nvme@lists.infradead.org>
-Date: Sun, 13 Dec 2026 14:44:37 +0800
+Date: Sun, 13 Dec 2026 14:53:43 +0800
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-Cc: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>, 
-	"Jiahao Luo" <luojiahao.fs@bytedance.com>, 
-	"TRAE CLI" <traecli@bytedance.com>
 X-Mailer: git-send-email 2.20.1
+Content-Type: text/plain; charset=UTF-8
 From: "Jiahao Luo" <luojiahao.fs@bytedance.com>
-Message-Id: <20261213064437.3879623-1-luojiahao.fs@bytedance.com>
-Subject: [PATCH] nvme-sysfs: avoid overflow in ctrl_loss_tmo_show()
+Cc: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>, 
+	"Jiahao Luo" <luojiahao.fs@bytedance.com>
+Subject: [PATCH v2] nvme-sysfs: avoid overflow in ctrl_loss_tmo_show()
+X-Original-From: Jiahao Luo <luojiahao.fs@bytedance.com>
+Message-Id: <20261213065343.3890162-1-luojiahao.fs@bytedance.com>
+X-Lms-Return-Path: <lba+26b1e4103+58e1e8+lists.infradead.org+luojiahao.fs@bytedance.com>
 Content-Transfer-Encoding: 7bit
-X-Lms-Return-Path: <lba+26b1e3ee3+674d6c+lists.infradead.org+luojiahao.fs@bytedance.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_224502_265848_6A2929EF 
-X-CRM114-Status: GOOD (  11.45  )
+X-CRM114-CacheID: sfid-20261212_225403_908410_1AFA9F63 
+X-CRM114-Status: GOOD (  12.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,8 +100,11 @@ Reproduced in QEMU with an nvme-tcp controller:
 
 With this patch the attribute reports 2147483647 instead.
 
+Changes since v1:
+  - Remove a Co-authored-by trailer with an undeliverable
+    address.
+
 Fixes: 764075fdcb2f ("nvme: expose reconnect_delay and ctrl_loss_tmo via sysfs")
-Co-authored-by: TRAE CLI <traecli@bytedance.com>
 Signed-off-by: Jiahao Luo <luojiahao.fs@bytedance.com>
 ---
  drivers/nvme/host/sysfs.c | 11 +++++++++--
