@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB113606A329
-	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 06:48:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAEA606A327
+	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 06:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HBA3Un79
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IPcYtcAm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -13,42 +13,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=HBA3Un79atxw377421CHKoSa+p
-	h5705XnO8Xq3jJqoWuEjuz0aQ3OMk3y4h/TJmgQW7pZWXeBp/5K9aA7ZzJlkiuC5qZCHAZyLu6lR8
-	eAIdDcWFlADBJM6I6CGONvK9XxNLLsiLMooweK7a010jqNeEDV9noEygcJAR0cGdqL+edXU3TPPAD
-	Ywr8BQ0UhVSwH6msfmh8SfVDNnWV90rgmOqLPswBp/tvym2091LRXexaXLRaKk2+bc9whJufJubOZ
-	QV1pM7Tr3yg+zQt2IuwVXkuNb3p/yb6O9aSGP/Vxb9Yo5I+8wfTNVhqSeLzLEn0y6xreevyQlSDoG
-	Fa0lj90Q==;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=IPcYtcAmyCu9JGKy3BJSJylrey
+	7aBDyfqvwRabMuoGxiBMLo0SqBZJtU3Qt8yeeymd84IlwXSR85M6F2EksUkPnVIDMmSMb3F3z6oA2
+	TvG5UpknbZjlFVblG5mYyuu8uQyQfDr9ihIIDZSP82vg7mU/SQg7rJ5gA38P9LWNGeKTvtYIAjMOi
+	SexrAzO9urN4XbtMIOWXwzsd04kQWq9a4ppRamjUwQE+BLLsjlkaNNG78MbiZYs9OUKEoXM7QGpYS
+	vOL3xp1TA+JGQV7Exa0jKVxSuWpKkYfE4eG+AlBcSs38Ny/+MBskqJPtGepR8v7JvPJwqf4NPaVm/
+	rBdqb6qw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xczri-00000006NLA-2nHk;
-	Mon, 14 Dec 2026 06:48:54 +0000
+	id 1xczs5-00000006NQO-3L5V;
+	Mon, 14 Dec 2026 06:49:17 +0000
 Received: from verein.lst.de ([213.95.11.211])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xczrf-00000006NKJ-3bmF
+	id 1xczs3-00000006NPm-3kxy
 	for linux-nvme@lists.infradead.org;
-	Mon, 14 Dec 2026 06:48:53 +0000
+	Mon, 14 Dec 2026 06:49:17 +0000
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 892B768BEB; Mon, 14 Dec 2026 07:48:48 +0100 (CET)
-Date: Mon, 14 Dec 2026 07:48:48 +0100
+	id 7977368BEB; Mon, 14 Dec 2026 07:49:12 +0100 (CET)
+Date: Mon, 14 Dec 2026 07:49:12 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: Andrew Stellman <bugs@stellman-greene.com>
 Cc: Hannes Reinecke <hare@suse.de>, Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
 	Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nvmet-auth: reject a reply whose C2 equals C1
-Message-ID: <20261214064848.GB7653@lst.de>
-References: <20261212032430.8917-1-bugs@stellman-greene.com>
+Subject: Re: [PATCH] nvmet: require authentication before property get
+Message-ID: <20261214064912.GC7653@lst.de>
+References: <20261212032432.8938-1-bugs@stellman-greene.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212032430.8917-1-bugs@stellman-greene.com>
+In-Reply-To: <20261212032432.8938-1-bugs@stellman-greene.com>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_224852_043202_66274434 
-X-CRM114-Status: UNSURE (   8.90  )
+X-CRM114-CacheID: sfid-20261213_224916_075393_07F9346D 
+X-CRM114-Status: UNSURE (   9.00  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
