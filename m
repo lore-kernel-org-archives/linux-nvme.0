@@ -2,119 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A61606A68B
-	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 09:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133A3606A31D
+	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 11:01:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HiGtjv5Q;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YeniwhGP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oUsiPiDp;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HxT0mUN3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=N829mr97;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HxT0mUN3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=N829mr97
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1Yzk06wPAYOfhhymmZlNOzFmoXGwMswEdDPwPlbbNDM=; b=HiGtjv5Q6HkPQp
-	aSolGL9ubZqAAIVM3dSQojBCAOTus4fj2Vre3XXrVRsZ6nCzLW7KNrfhDSxdJ0opN3Hkq1yCtQBgl
-	JN7WjGkvp90Vi6EaUGNh8kxxFAxZilkVSpCYarK41y9OMxjgCeAVYfqAQdCGzryHfGwrTLCRWMMCw
-	OQCRinr4CE5BDoTcPxf0BLfctR5TAY/KnBRNpumPD+ZbxhBR9FpiTV4pmAokCDCEJCKUSDjLsj3AU
-	9GtZAURIkbW/rs6l2KbhMfo1UbgMmE41Z06JcpoBDQgPA+wLY9YeEltp3ufVdYz6rCQD6dvh74P1Q
-	zlvdqaQGZgv7PhbEaU2Q==;
+	List-Owner; bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=; b=oUsiPiDpXxTFWP
+	NuGZLq4O9K4BfAdvE6MmD/PEsc7dfVU/F9rSLkk7BgqzpEo9w4PYrkM9ykuSjQnfvDAHF2FgC3tCZ
+	qrsVUw9MPsQscmnDVBIRA+cjjvCG0Oszc1RzKNCnV0KkAkhX+01ctnxZW+yn+ErfJ4PML4Gq770nP
+	hZLXAslFH+/K8ZO0y+QCp3y1FEMVKqdcOJ0sc3QRvbbXQBZkWgw3Nvar6QvFPw1SOgGLWW+GG/fZx
+	idHzNUGO1zr8VaUeMS0kSqUe1zZ4+v4chAUJPa3a4VgahCzHUlqJAUVjS9x7+7HWCH3p9i1OjlZYE
+	WxcHhV0zzhmkIYN55H1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2aM-000000070VK-1VL7;
-	Mon, 14 Dec 2026 09:43:10 +0000
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	id 1xd3oR-00000007F8V-1MHb;
+	Mon, 14 Dec 2026 11:01:47 +0000
+Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2aJ-000000070U7-3uC0
+	id 1xd3oP-00000007F83-1jsI
 	for linux-nvme@lists.infradead.org;
-	Mon, 14 Dec 2026 09:43:09 +0000
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7V25c3428867;
-	Mon, 14 Dec 2026 09:42:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=1Yzk06
-	wPAYOfhhymmZlNOzFmoXGwMswEdDPwPlbbNDM=; b=YeniwhGP1KPgvPssdCyHaN
-	3oGzTBcrUCXIeKMp+XlrKkInbaED+kQKXyhyEriKPo+Z3N+Gop6tJLkKdGYoHGeo
-	OJSiVA0RSa5KZ0HNCPoxOjXjFCCAlEVV0JuK2vJESrCbj1/FN828r+KzUQ3HEIsh
-	Mbb9UZmP/MbccGfsynJk/8sTfuG71JmV17/vcyYzWdcGV9aLqc6BMT7uWpRLxl9W
-	Kn2NTdHZ9T1lcxcIRZR7LUgrrJib8gAPIiq34AEwZlFsTUYEBJR33KQ/JYKc/fRB
-	j0jqEbFizGVgZFt/0FLR7cZXRbGW6rDov8Jp6B6NEONd7XDhzri7RKINboKgjnGA
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyem8gfq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 09:42:59 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YH6P2009344;
-	Mon, 14 Dec 2026 09:42:58 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjmbp8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 09:42:58 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE9gvrt30540472
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 09:42:57 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7FF1B5805E;
-	Mon, 14 Dec 2026 09:42:57 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 908745805A;
-	Mon, 14 Dec 2026 09:42:54 +0000 (GMT)
-Received: from [9.123.7.57] (unknown [9.123.7.57])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 09:42:54 +0000 (GMT)
-Message-ID: <7be153a7-70fc-44e4-bfdc-a71602f2f543@linux.ibm.com>
-Date: Mon, 14 Dec 2026 15:12:53 +0530
+	Mon, 14 Dec 2026 11:01:46 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5AEDA1FD73;
+	Mon, 14 Dec 2026 11:01:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797246103; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
+	b=HxT0mUN3xGPazN70DgZar94RShXIVjz9U73UBNhit0fxb0kLRXWbBrQRNUA1OW0oyGnEl6
+	mzwbhFl3gE0GqvKz4B/C+D7G9a+7QzRB52zm2S3YvvaK7ZwsZhcjitEPDIhaGBd3ZMCnSD
+	R3umCz8CcJMsibOh5P0TiZB5tKcBzlo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797246103;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
+	b=N829mr97N87rFhygcAxOp1Bdn2wOR1qqbwnhi2QMNVIKbHFG/Hv7akFQQLYQ7koLW0a8Cv
+	aq7vOQFlOupeWVDA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797246103; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
+	b=HxT0mUN3xGPazN70DgZar94RShXIVjz9U73UBNhit0fxb0kLRXWbBrQRNUA1OW0oyGnEl6
+	mzwbhFl3gE0GqvKz4B/C+D7G9a+7QzRB52zm2S3YvvaK7ZwsZhcjitEPDIhaGBd3ZMCnSD
+	R3umCz8CcJMsibOh5P0TiZB5tKcBzlo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797246103;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
+	b=N829mr97N87rFhygcAxOp1Bdn2wOR1qqbwnhi2QMNVIKbHFG/Hv7akFQQLYQ7koLW0a8Cv
+	aq7vOQFlOupeWVDA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1763713353;
+	Mon, 14 Dec 2026 11:01:43 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id R42YOJbMH2uWXAAAD6G6ig
+	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 11:01:43 +0000
+Message-ID: <7f8385c1-4ebf-45ef-b332-4d525716003b@suse.de>
+Date: Mon, 14 Dec 2026 12:01:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] nvme: log ignored AWUPF once per controller
-To: Chung-Wei Lan <zwwe1f@gmail.com>, linux-nvme@lists.infradead.org
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-        Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        John Garry <john.garry@linux.dev>,
-        "Martin K. Petersen" <mkp@kernel.org>,
-        Daniel Gomez <da.gomez@kernel.org>
-References: <20261214-nvme-awupf-v2-1-cef9745f09f1@gmail.com>
+Subject: Re: [PATCH v2] nvmet: reject TCP ports with TREQ required and no TLS
+To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
+ <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261212175854.36801-1-bugs@stellman-greene.com>
 Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261214-nvme-awupf-v2-1-cef9745f09f1@gmail.com>
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261212175854.36801-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfXzn5KPg4AqnIq
- XAZmLGR3bhmcyfcWFefp6DKEp4v8ezUi1W9mJBnl1zH0HdhK1Qrey4b1ivh+JgJAODshxE5Gu8w
- p64IBCrl24fcmCIk1izF/vD3DLg9qr8=
-X-Proofpoint-GUID: TKjUFCHKgR-geHFMiuT_HUq_gsBhI44A
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b1fba23 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=pGLkceISAAAA:8
- a=VnNF1IyMAAAA:8 a=-GbHnXhopB2UqSyUHw0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: sBhf4ezeD1l5vQ0UmrmJz6PRoKKzIy1q
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX+IHbFos6UsqQ
- Y0tcgs7FHUvwHM+sSXIlABPw6FwNWtZA5Ye5qFV+GMxJHewUiRk+9WWQN4MvNUvVDR+1r00i7hd
- qWm+Tnpr7P45btBE97YNdJ15DqED3pb34v9T1v00WftJvkoaORw4jNo9bVJ76cPGil5QPAbKZdU
- UoU0op4AhujYyQO/Z87qGuNY260KxD9DvqzZu44JaLbLPF8PTcm6jYar4TpUeN02iL6jtsFPqES
- 52ScuSzhR2cVwAPSrfYouZXkfFsKmY/jpetv659u3zrFZUhltCo/m4dnDv/oDCXdRsp5q13CRH6
- VftrcP/GlqfpbMrPnAjW5V5yKlB4hfHLIZcSbfROE9v95RsPIhQEyCRgMgJbcubaOHX3JEpl907
- /pOqO3VR+BxHw72ct9Da2MYuNUF+e+eofJ5nUucn7nCRXLmKBKn+lu0Rn/jVpXIoh7pqUJ/MJpR
- brZrw/6cLCkl5oibqwg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140037
+Content-Transfer-Encoding: 8bit
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.998];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_014307_980055_ADF5F6B7 
-X-CRM114-Status: GOOD (  14.69  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261214_030145_606796_8882BC6D 
+X-CRM114-Status: GOOD (  22.94  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,28 +138,85 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 3:06 AM, Chung-Wei Lan wrote:
-> Commit ac30cd304347 ("nvme: stop using AWUPF") added an info message so
-> that users know AWUPF is ignored. It uses dev_info_once(), so only the
-> first controller that ignores AWUPF gets the message. Other controllers
-> that report AWUPF but not NAWUPF get none.
+On 12/12/26 6:58 PM, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
 > 
-> Since AWUPF is a controller field, print the message once per
-> controller. Add a bool to struct nvme_ctrl and set it with cmpxchg(),
-> so that other namespaces, rescans and resets of the same controller do
-> not print it again.
+> It's possible for a TCP port's configuration to have TREQ set to
+> required and SECTYPE set to none. nvmet_enable_port() accepts this
+> configuration, leaving the port accepting plaintext connections even
+> though discovery tells hosts that they need to use TLS. Have
+> nvmet_enable_port() return -EINVAL if a TCP port requires TLS but
+> doesn't have TLS 1.3 configured.
 > 
-> Fixes: ac30cd304347 ("nvme: stop using AWUPF")
-> Signed-off-by: Chung-Wei Lan<zwwe1f@gmail.com>
+> The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+> Quality Playbook, an LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
+> 
+> Fixes: eb398812bd04 ("nvmet: Set 'TREQ' to 'required' when TLS is enabled")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> v2: Move the check after the request_module() block so a concurrent
+> addr_trtype write can't get past it (reported by Sashiko AI review).
+> v1: https://lore.kernel.org/all/20261212032433.8960-1-bugs@stellman-greene.com/
+> 
+> Tested on nvme-7.5 23d20e47c809: with a private 3-second delay, a
+> concurrent addr_trtype write got past v1's check; v2 refused the link.
+> 
+> A reproducer is available on request.
+> 
+>   Documentation/ABI/stable/configfs-nvmet | 3 ++-
+>   drivers/nvme/target/core.c              | 7 +++++++
+>   2 files changed, 9 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/ABI/stable/configfs-nvmet b/Documentation/ABI/stable/configfs-nvmet
+> index 36b587404ee7..6c2aeebbb9c3 100644
+> --- a/Documentation/ABI/stable/configfs-nvmet
+> +++ b/Documentation/ABI/stable/configfs-nvmet
+> @@ -26,7 +26,8 @@ Description:
+>   		addr_treq: Shows or sets the transport security requirements.
+>   		Accepted values: "not specified", "required",
+>   		"not required". For TCP with TLS1.3, "not specified" is
+> -		rejected.
+> +		rejected. A TCP port with "required" needs TLS1.3 to be
+> +		enabled.
+>   
+>   		All attributes require the port to be disabled before
+>   		modification.
+> diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+> index 4a8c1b989f5b..69f9037adea0 100644
+> --- a/drivers/nvme/target/core.c
+> +++ b/drivers/nvme/target/core.c
+> @@ -336,6 +336,13 @@ int nvmet_enable_port(struct nvmet_port *port)
+>   		}
+>   	}
+>   
+> +	if (port->disc_addr.trtype == NVMF_TRTYPE_TCP &&
+> +	    nvmet_port_secure_channel_required(port) &&
+> +	    port->disc_addr.tsas.tcp.sectype != NVMF_TCP_SECTYPE_TLS13) {
+> +		pr_err("TCP port with treq 'required' needs TLS 1.3\n");
+> +		return -EINVAL;
+> +	}
+> +
+>   	if (!try_module_get(ops->owner))
+>   		return -EINVAL;
+>   
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-Looks good to me:
+Cheers,
 
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
