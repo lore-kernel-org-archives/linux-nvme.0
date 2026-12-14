@@ -2,60 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755A7606A31F
-	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 18:59:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87124606A31D
+	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 19:52:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qPKR/UD3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdkW2re9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RqXX9hQ4;
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=CYI4oDxA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ztO4BxJeSjGFcCFGcHR7zEYP8ioLyAu7/2pDEkIIlTc=; b=qPKR/UD3zlUfHA
-	g4jePw+VU1NS2Jem5eDxH8Hbn38Pd9sjX4YYcwOWFwVSuUDKMUDheqFVnxFlsCt0DsB3ODTDFUlQx
-	j12RvrvKXI4RNyZAogqq0rhQNMfOC6cJOAOVWaoR+gFrgHzbRTft2rYZXff+WGXdX6r4QMpgVhCBe
-	YY028PC16z5T3HUI9FCWNfHwfA4XsY8EY/dV/ewUXrcHGTwz0utRLz0UpuSgZjnGIkfXXDByeKoTo
-	/6Nx0alffNXpM51Ow8SnfD9yzstpBt7Ul2e5vWI30gGiC05llt/ATV5QE8Yg0dnEgfQ+/Bn2Zc5WD
-	xDp7mOuTlf28ba1B8yAw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=0Z3IdHckdzW9ahDpFpezp6AE0qFLOAxYk7v5omUimY0=; b=RqXX9hQ4EWsIuXIRIATrHc1Dn/
+	lqSqmfRvTRNghQ5N5EjP4sjo5vnJy4HXorY+59moiLenKqXhMeJsheviEynR8Y5uZPQvuVc6KZwCU
+	hHFnlXIRYiYcMlxuCRQZtL/TjsvobUFtMHW2ASn9OvLP4WbS1/+2D5SmfGe3eSNBE92r2O52eHj25
+	DRwtEaj3ihYgc0cbRkFOfAbtDBjPmbONF/1n8C7UkdUOYLZusvRyxmrt5TYTwMRpEfGxcsec76huB
+	K/9vps6Ri1hwoHy3gLAWV45ePEUFNlre5bqQ3GZ+zu7V1KbwmrzCVIq5nN3m4z42qKimaUAal5ZZX
+	2oTeoysg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBH5-00000008g1L-2CsV;
-	Mon, 14 Dec 2026 18:59:51 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdC6S-00000008lmB-1h7E;
+	Mon, 14 Dec 2026 19:52:56 +0000
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdBH3-00000008g1E-2PFV
+	id 1xdC6Q-00000008llR-1XAi
 	for linux-nvme@lists.infradead.org;
-	Mon, 14 Dec 2026 18:59:49 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E247862375;
-	Mon, 14 Dec 2026 18:59:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 857581F00936;
-	Mon, 14 Dec 2026 18:59:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274788;
-	bh=ztO4BxJeSjGFcCFGcHR7zEYP8ioLyAu7/2pDEkIIlTc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HdkW2re9avwELh3MsJ9YBMFzDlJixu+coDvYQhpv0e/wjMLtjt2FMX3Nl80qIIag+
-	 vczb/ue36St9VA6ko89qQGjgme2ClsODwIpJuuI3nQWnhmR4dLs+gXquIMMGy9AO1+
-	 lnV8DGNnkq494QjmoICvCGtyXE0uZ27kEAgxxhOrEacxvAocbb2t6nCwZdi959zb4Z
-	 7VhqOMgmjDvTeOB+NDjsnSwhgRRm5hMjocEsOhd9RegQ5d3PXtc5Av+EIF0dD5M5tI
-	 OL8F0P/ciYeGlS+/xb2fI3IwqYUKHRfc2rtuPIwXQlVzxRXlGYMOGC81i1pH1FMXPZ
-	 T+sHpNro0JmkA==
-Message-ID: <sashiko-outbox-269317@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/11] block: cache the integrity segment gaps
-To: "Keith Busch" <kbusch@meta.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261214175152.2978421-11-kbusch@meta.com>
+	Mon, 14 Dec 2026 19:52:55 +0000
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJIEr5339970
+	for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 11:52:53 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=0Z3IdHckdzW9ahDpFpezp6AE0qFLOAxYk7v5o
+	mUimY0=; b=CYI4oDxAPo0sUjM2oltP+sMQT0C/ioS+i3lYaZcgmQ2zxTPFG2Oom
+	2JX4UN97ZNBIzMizhWZbHijTfuWPvZjLldSSwYOkEuAVwPeBegQQ7mtIZIfjPyFz
+	lQlc5SabxLtrzlHMKrfpi0bqXCjcJBQ3ttdUjGc1+dhPmzPuDf64apmaa5Sz9+e8
+	1BRrcnmQn+4pLba7V29DV6LI4o5+zv+QFVcWO2hxfHzIKQg7OVpm8MBkNTK0V5Bj
+	aAAuk8RPnJw6bIPAKrZj8tG9ouXhdyagxqBeTN53tj0TYkLpspNPHueNt/BSbJzQ
+	JSd8T+wqbhb7mNc/i7h4ikeg/uesn8LvQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4yaujuj-4
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 11:52:52 -0800 (PST)
+Received: from twshared26732.04.snb2.facebook.com (2620:10d:c085:108::4) by
+ mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 14 Dec 2026 19:52:50 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id C480630AC4414; Mon, 14 Dec 2026 09:52:04 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
+CC: <linux-nvme@lists.infradead.org>, <hch@lst.de>, <mkp@kernel.org>,
+        <joshi.k@samsung.com>, <anuj20.g@samsung.com>,
+        Keith Busch
+	<kbusch@kernel.org>
+Subject: [PATCH 07/11] block: don't bounce user integrity that can be split
+Date: Mon, 14 Dec 2026 09:51:48 -0800
+Message-ID: <20261214175152.2978421-8-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261214175152.2978421-1-kbusch@meta.com>
 References: <20261214175152.2978421-1-kbusch@meta.com>
- <20261214175152.2978421-11-kbusch@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:59:48 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3OCBTYWx0ZWRfX3nbPS+Mu5KJX
+ t2q5Can01rWW0OSr3XiPb/DN68cJpBF0J3bxOYmccZ9XHymMPOuBL6S2t0zvj84kiT/l10zZcdb
+ XAwxiMLPBxsZ17xGVxWjz7y3qrnrCVg=
+X-Proofpoint-ORIG-GUID: zBewtFseeqrLABdafXoymWmcVLcX9XaZ
+X-Authority-Analysis: v=2.4 cv=AIX9oxsx c=1 sm=1 tr=0 ts=6b204914 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=wpfVPzegXHpEFt3DAXn9:22 a=VwQbUJbxAAAA:8 a=SlEGhDIcv-CBt-JTGPkA:9
+X-Proofpoint-GUID: zBewtFseeqrLABdafXoymWmcVLcX9XaZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3OCBTYWx0ZWRfXy0RxkMIs8ad0
+ Oj3VeEWEgZjRM0f3u4UV59myXkyditRW4TnkcIFShFyAfWm4fQ2LEfcCT0c1Mhud6K7XwS1yUOy
+ TdaO5Wo9akKSjzpRp+t47kRotCZRo2dB4oIX1nX5fJ4VuWJ5BddYdHetT61uDK2NXqmrr/wde47
+ oSEc9qBNTdoPR4NunZh6ctdUgyJYB3IThS3117vcnTacle5lQgK6bOrullD3lZ1EGHVjo8ZLirU
+ 1Ti+cbs308i8g8tn1EiuBiSOH01KoW6xVkYPkSd7x07xMc/HpMf7pflyFOAx22JsWuZmnYAnA/s
+ ilg8GOcL2f/CKAOz6w93lkO8u03x6Ls4sOaiLMr3bkwbAMaPCXXBhVqPwWwtvYP8p32eM491DW9
+ snLXPJ4niMTf2sK12pdL+wwFGlEq8cOao3iVYfN62bZOrWjsF5rMO2EZeUO8q+xzgl5RJYwPp/s
+ C0DpwFZ4kbb+eLK52+Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_115254_727349_E7E0CB92 
+X-CRM114-Status: GOOD (  15.28  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,128 +102,119 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] block: bio_integrity_alloc_buf() ignores seg_boundary_mask
-- [High] block: bip_set_single_seg() ignores segment size and boundary
-  limits
---
+From: Keith Busch <kbusch@kernel.org>
 
-commit 1ef7722a19eff3cfc256ad3380ba1b5846259faa
-Author: Keith Busch <kbusch@kernel.org>
+User integrity spanning more than max_integrity_segments is copied into
+a single bounce buffer. Bio splitting now handles that limit, so map the
+user pages directly, unless the request is passthrough or a metadata
+element straddles a vector boundary.
 
-block: cache the integrity segment gaps
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+---
+ block/bio-integrity.c | 26 +++++++++++++++++++++++++-
+ block/blk-merge.c     |  8 --------
+ block/blk.h           |  8 ++++++++
+ 3 files changed, 33 insertions(+), 9 deletions(-)
 
-This commit adds bip_gap_bit and bip_tail_bit fields to
-bio_integrity_payload and populates them while counting integrity
-segments or when taking the single-segment fast paths.
-
-> diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-> index d42ce58fbd13b..9bab78e8cb3b1 100644
-> --- a/block/bio-integrity.c
-> +++ b/block/bio-integrity.c
-> @@ -88,8 +88,8 @@ void bio_integrity_alloc_buf(struct bio *bio, gfp_t gfp=
-, bool zero_buffer)
->  	}
-> =20
->  	bip->bip_vcnt =3D 1;
-> -	bip->bip_nr_segs =3D 1;
->  	bip->bip_iter.bi_size =3D len;
-> +	bip_set_single_seg(bip);
->  }
-
-[Severity: High]
-Can this undercount rq->nr_integrity_segments when the allocated
-integrity buffer crosses lim->seg_boundary_mask?
-
-blk_mq_submit_bio() calls bio_integrity_prep() -> bio_integrity_alloc_buf()
-after __bio_split_to_limits(), so bip_count_segs() is never run on these
-buffers.  max_integrity_io_size() only caps the buffer size to
-min(lim->max_segment_size, BLK_INTEGRITY_MAX_SIZE) without accounting for
-lim->seg_boundary_mask, so a multi-page buffer on a device with a smaller
-dma_boundary (such as scsi_debug with dix=3D1 clustering=3D0, where
-dma_boundary is PAGE_SIZE - 1) spans multiple hardware segments.
-
-Because bip_set_single_seg() sets bip_nr_segs =3D 1, scsi_alloc_sgtables()
-uses the 1-entry inline protection scatterlist and
-blk_rq_map_integrity_sg() writes out of bounds past sgl[0] when
-blk_map_iter_next() splits the buffer at seg_boundary_mask, before
-crashing on BUG_ON(segments > rq->nr_integrity_segments).
-
-[ ... ]
-
-> diff --git a/block/blk.h b/block/blk.h
-> index 51bfd8aeca0db..3af4fbee3d03b 100644
-> --- a/block/blk.h
-> +++ b/block/blk.h
-> @@ -254,6 +254,22 @@ static inline unsigned int bio_split_alignment(struc=
-t bio *bio,
->  	return lim->logical_block_size;
->  }
-> =20
-> +static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
-> +					struct bio_vec *bv)
-> +{
-> +	return bv->bv_offset | (bvprv->bv_offset + bvprv->bv_len);
-> +}
-> +
-> +/* Integrity payloads in a single vector have one segment and no gaps */
-> +static inline void bip_set_single_seg(struct bio_integrity_payload *bip)
-> +{
-> +	struct bio_vec bv =3D mp_bvec_iter_bvec(bip->bip_vec, bip->bip_iter);
-> +
-> +	bip->bip_nr_segs =3D 1;
-> +	bip->bip_gap_bit =3D 0;
-> +	bip->bip_tail_bit =3D ffs(bv.bv_offset + bv.bv_len);
-> +}
-> +
->  #ifdef CONFIG_BLK_DEV_INTEGRITY
->  void blk_flush_integrity(void);
->  void bio_integrity_free(struct bio *bio);
-> @@ -485,7 +501,7 @@ static inline struct bio *__bio_split_to_limits(struc=
-t bio *bio,
->  			return bio_split_rw(bio, lim, nr_segs);
->  		*nr_segs =3D 1;
->  		if (bio_integrity(bio))
-> -			bio_integrity(bio)->bip_nr_segs =3D 1;
-> +			bip_set_single_seg(bio_integrity(bio));
->  		return bio;
->  	case REQ_OP_ZONE_APPEND:
->  		return bio_split_zone_append(bio, lim, nr_segs);
-
-[Severity: High]
-Does __bio_split_to_limits() assume a single integrity bio_vec always fits
-in one hardware segment?
-
-bio_may_need_split() checks lim->max_fast_segment_size for the data
-bio_vec, but for the integrity payload it only tests whether
-bip->bip_iter.bi_size fits inside a single bio_vec.  A multi-page
-integrity bio_vec (for example from a compound folio via
-bio_integrity_map_iter() -> bvec_from_pages()) can exceed
-lim->max_segment_size or cross lim->seg_boundary_mask and still take the
-fast path into bip_set_single_seg().
-
-On a SCSI DIX host, caching bip_nr_segs =3D 1 causes scsi_alloc_sgtables()
-to allocate only the 1-entry inline protection scatterlist, so
-blk_rq_map_integrity_sg() writes past sgl[0] into adjacent slab memory
-before hitting BUG_ON(segments > rq->nr_integrity_segments).  Caching
-bip_gap_bit =3D 0 also hides the internal segment split from DMA IOVA
-coalescing checks.
-
-Checking bv->bv_len + bv->bv_offset > lim->max_fast_segment_size for the
-integrity bio_vec in bio_may_need_split() would route these bios through
-the segment-counting path.
-
+diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+index 704ed759bc1fb..11f0b49f51a92 100644
+--- a/block/bio-integrity.c
++++ b/block/bio-integrity.c
+@@ -427,6 +427,29 @@ unsigned int __bio_integrity_max_split_bytes(struct =
+bio *bio)
+ 	return (bytes / bi->metadata_size) << bi->interval_exp;
+ }
+=20
++/*
++ * Bio splitting can keep the integrity payload within the segment limit=
+ if
++ * every vector boundary falls between the metadata of two split units.
++ */
++static bool bio_integrity_splittable(struct request_queue *q, struct bio=
+ *bio,
++		struct bio_vec *bv, unsigned int nr_bvecs)
++{
++	unsigned int unit =3D bio_integrity_bytes(&q->limits.integrity,
++			bio_split_alignment(bio, &q->limits) >> SECTOR_SHIFT);
++	unsigned int i, offset =3D 0;
++
++	if (blk_op_is_passthrough(bio->bi_opf) ||
++	    !queue_max_integrity_segments(q))
++		return false;
++
++	for (i =3D 0; i < nr_bvecs - 1; i++) {
++		offset +=3D bv[i].bv_len;
++		if (offset % unit)
++			return false;
++	}
++	return true;
++}
++
+ int bio_integrity_map_user(struct bio *bio, struct iov_iter *iter)
+ {
+ 	struct request_queue *q =3D bdev_get_queue(bio->bi_bdev);
+@@ -491,7 +514,8 @@ int bio_integrity_map_user(struct bio *bio, struct io=
+v_iter *iter)
+ 				   &is_p2p);
+ 	if (pages !=3D stack_pages)
+ 		kvfree(pages);
+-	if (nr_bvecs > queue_max_integrity_segments(q))
++	if (nr_bvecs > queue_max_integrity_segments(q) &&
++	    !bio_integrity_splittable(q, bio, bvec, nr_bvecs))
+ 		copy =3D true;
+ 	if (is_p2p)
+ 		bio->bi_opf |=3D REQ_NOMERGE;
+diff --git a/block/blk-merge.c b/block/blk-merge.c
+index 0eaafa06744c9..9c15601348ed1 100644
+--- a/block/blk-merge.c
++++ b/block/blk-merge.c
+@@ -306,14 +306,6 @@ static bool bvec_split_segs(const struct queue_limit=
+s *lim,
+ 	return len > 0 || bv->bv_len > max_len;
+ }
+=20
+-static unsigned int bio_split_alignment(struct bio *bio,
+-		const struct queue_limits *lim)
+-{
+-	if (op_is_write(bio_op(bio)) && lim->zone_write_granularity)
+-		return lim->zone_write_granularity;
+-	return lim->logical_block_size;
+-}
+-
+ static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
+ 					struct bio_vec *bv)
+ {
+diff --git a/block/blk.h b/block/blk.h
+index 20da3f3a5a334..51bfd8aeca0db 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -246,6 +246,14 @@ static inline unsigned int blk_queue_get_max_sectors=
+(struct request *rq)
+ 	return q->limits.max_sectors;
+ }
+=20
++static inline unsigned int bio_split_alignment(struct bio *bio,
++		const struct queue_limits *lim)
++{
++	if (op_is_write(bio_op(bio)) && lim->zone_write_granularity)
++		return lim->zone_write_granularity;
++	return lim->logical_block_size;
++}
++
+ #ifdef CONFIG_BLK_DEV_INTEGRITY
+ void blk_flush_integrity(void);
+ void bio_integrity_free(struct bio *bio);
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214175152.2978=
-421-1-kbusch@meta.com?part=3D10
+2.52.1
+
+
 
