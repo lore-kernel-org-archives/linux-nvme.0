@@ -2,111 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133A3606A31D
-	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 11:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB0A606B0E0
+	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 11:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oUsiPiDp;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HxT0mUN3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=N829mr97;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HxT0mUN3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=N829mr97
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WSlD8j3F;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TN+49fRQ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZKN0fGKZ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xh/0d0LP;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=usCH4aLx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=; b=oUsiPiDpXxTFWP
-	NuGZLq4O9K4BfAdvE6MmD/PEsc7dfVU/F9rSLkk7BgqzpEo9w4PYrkM9ykuSjQnfvDAHF2FgC3tCZ
-	qrsVUw9MPsQscmnDVBIRA+cjjvCG0Oszc1RzKNCnV0KkAkhX+01ctnxZW+yn+ErfJ4PML4Gq770nP
-	hZLXAslFH+/K8ZO0y+QCp3y1FEMVKqdcOJ0sc3QRvbbXQBZkWgw3Nvar6QvFPw1SOgGLWW+GG/fZx
-	idHzNUGO1zr8VaUeMS0kSqUe1zZ4+v4chAUJPa3a4VgahCzHUlqJAUVjS9x7+7HWCH3p9i1OjlZYE
-	WxcHhV0zzhmkIYN55H1w==;
+	List-Owner; bh=BO7XTwAyrNjZcqD6KIYsFnao4VXWdoOeFWiHnXSRwkc=; b=WSlD8j3FQyWHsE
+	+wGkunXN3+edGPJFrrgF3bBKA1H00NpvN2eOYQpXrlwZvmJxuAMBk+TzFz1cKokN3En3AH86Q0qMU
+	wPchGBAjuNbttcfcyW/Kmzt1zNwXU4+1aSQCQ4v/DBdL1n9X8n+Ou8NA8581hDNyzOxPpTS0NJ6uz
+	yjGvQ4XoTXDEiaBbOp9V5wLi8o1acyarYdtd6sI3IMAAwfg4zLB1dSNCpZE7XV577zm5rsatvitRy
+	I67/pfCUsdeNTas1H2ta8JVob47JWu4CyyesVvaoK9jrstICq0J6Qf7pGmLfDwPsfn20Qu6Y+RTe0
+	qQt7XmeY/VJZ+s87R8BA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3oR-00000007F8V-1MHb;
-	Mon, 14 Dec 2026 11:01:47 +0000
-Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
+	id 1xd3vO-00000007HZc-2MgD;
+	Mon, 14 Dec 2026 11:08:58 +0000
+Received: from smtp-out1.suse.de ([195.135.223.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3oP-00000007F83-1jsI
+	id 1xd3um-00000007GlU-2UEB
 	for linux-nvme@lists.infradead.org;
-	Mon, 14 Dec 2026 11:01:46 +0000
+	Mon, 14 Dec 2026 11:08:25 +0000
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5AEDA1FD73;
-	Mon, 14 Dec 2026 11:01:43 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 9DA59227D2;
+	Mon, 14 Dec 2026 11:08:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797246103; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797246498; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
-	b=HxT0mUN3xGPazN70DgZar94RShXIVjz9U73UBNhit0fxb0kLRXWbBrQRNUA1OW0oyGnEl6
-	mzwbhFl3gE0GqvKz4B/C+D7G9a+7QzRB52zm2S3YvvaK7ZwsZhcjitEPDIhaGBd3ZMCnSD
-	R3umCz8CcJMsibOh5P0TiZB5tKcBzlo=
+	bh=BO7XTwAyrNjZcqD6KIYsFnao4VXWdoOeFWiHnXSRwkc=;
+	b=TN+49fRQzJDtsCMdMVSvcAGUFe/CI20BgmJwraR+SeANvmkmwFjb0eUJDYwNK76oNoCZph
+	KEbzXzCcQ86SYoL5O7D5/bAr86YbXmrokZDJ6W9UcYbS05ceGHW0WNWZwbzFhWJywvboz2
+	QDd9/P/ZHJMKO5zBZrakBGGATBHsyFk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797246103;
+	s=susede2_ed25519; t=1797246498;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
-	b=N829mr97N87rFhygcAxOp1Bdn2wOR1qqbwnhi2QMNVIKbHFG/Hv7akFQQLYQ7koLW0a8Cv
-	aq7vOQFlOupeWVDA==
-Authentication-Results: smtp-out2.suse.de;
+	bh=BO7XTwAyrNjZcqD6KIYsFnao4VXWdoOeFWiHnXSRwkc=;
+	b=ZKN0fGKZClEYfi06JltMjjnuepaU7pmXGK61EdowCYqeTNTElocdKO+xMXBXMjCexYxShG
+	KTfsjneTKmD+8gAw==
+Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797246103; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797246497; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
-	b=HxT0mUN3xGPazN70DgZar94RShXIVjz9U73UBNhit0fxb0kLRXWbBrQRNUA1OW0oyGnEl6
-	mzwbhFl3gE0GqvKz4B/C+D7G9a+7QzRB52zm2S3YvvaK7ZwsZhcjitEPDIhaGBd3ZMCnSD
-	R3umCz8CcJMsibOh5P0TiZB5tKcBzlo=
+	bh=BO7XTwAyrNjZcqD6KIYsFnao4VXWdoOeFWiHnXSRwkc=;
+	b=xh/0d0LP5ZNFSkkyvAERjPUbaFj4os4F2JbT7DTcyXF5tMZRHhor+qud+IWCkA04L7HYQJ
+	Bv8Nne0uKGdb8EA7pxZZk/wzKEaFkTmieJXkLbYOZVUlsoH1l2EAduyD/+rStXqFhkl2xD
+	KAl/4B5gQ+VBOu0sOHkXhYRZBUycTnk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797246103;
+	s=susede2_ed25519; t=1797246497;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=w6RjOR/JoJjnR3u5ZrtQM5dcuo4UnX7e4b2IFjjN3Qo=;
-	b=N829mr97N87rFhygcAxOp1Bdn2wOR1qqbwnhi2QMNVIKbHFG/Hv7akFQQLYQ7koLW0a8Cv
-	aq7vOQFlOupeWVDA==
+	bh=BO7XTwAyrNjZcqD6KIYsFnao4VXWdoOeFWiHnXSRwkc=;
+	b=usCH4aLx9zfDlfuKkLP33EPmHS2fgwPeyH39lK7+pmOhdQWJUZw+S51GLhPRvt3tje9w6Z
+	V8b6FZGLOK+tg8BA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1763713353;
-	Mon, 14 Dec 2026 11:01:43 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0089C13353;
+	Mon, 14 Dec 2026 11:08:16 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id R42YOJbMH2uWXAAAD6G6ig
-	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 11:01:43 +0000
-Message-ID: <7f8385c1-4ebf-45ef-b332-4d525716003b@suse.de>
-Date: Mon, 14 Dec 2026 12:01:42 +0100
+	id vTEaISDOH2upYgAAD6G6ig
+	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 11:08:16 +0000
+Message-ID: <c306dddc-e503-431f-aafb-bcb2f3ebbd82@suse.de>
+Date: Mon, 14 Dec 2026 12:08:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] nvmet: reject TCP ports with TREQ required and no TLS
+Subject: Re: [PATCH] nvmet-auth: reject a reply whose C2 equals C1
 To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
  <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
  Chaitanya Kulkarni <kch@nvidia.com>
 Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
  linux-kernel@vger.kernel.org
-References: <20261212175854.36801-1-bugs@stellman-greene.com>
+References: <20261212032430.8917-1-bugs@stellman-greene.com>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261212175854.36801-1-bugs@stellman-greene.com>
+In-Reply-To: <20261212032430.8917-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -13.29
 X-Spamd-Result: default: False [-13.29 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.998];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	XM_UA_NO_VERSION(0.01)[];
@@ -122,12 +121,13 @@ X-Spamd-Result: default: False [-13.29 / 50.00];
 	FROM_EQ_ENVFROM(0.00)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -13.29
 X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_030145_606796_8882BC6D 
-X-CRM114-Status: GOOD (  22.94  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_030821_041200_10874CEF 
+X-CRM114-Status: GOOD (  19.14  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,69 +146,46 @@ X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/12/26 6:58 PM, Andrew Stellman wrote:
+On 12/12/26 4:24 AM, Andrew Stellman wrote:
 > From: Andrew Stellman <astellman@stellman-greene.com>
 > 
-> It's possible for a TCP port's configuration to have TREQ set to
-> required and SECTYPE set to none. nvmet_enable_port() accepts this
-> configuration, leaving the port accepting plaintext connections even
-> though discovery tells hosts that they need to use TLS. Have
-> nvmet_enable_port() return -EINVAL if a TCP port requires TLS but
-> doesn't have TLS 1.3 configured.
+> The DH-HMAC-CHAP spec requires the controller to fail authentication if
+> the host sends back the same challenge it received from the controller.
+> nvmet_auth_reply() doesn't check for this. Compare C2 with C1 and return
+> NVME_AUTH_DHCHAP_FAILURE_FAILED if they match.
 > 
 > The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
 > Quality Playbook, an LLM-driven code review tool:
 > https://github.com/andrewstellman/quality-playbook
 > The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 > 
-> Fixes: eb398812bd04 ("nvmet: Set 'TREQ' to 'required' when TLS is enabled")
+> Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 > Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 > ---
-> v2: Move the check after the request_module() block so a concurrent
-> addr_trtype write can't get past it (reported by Sashiko AI review).
-> v1: https://lore.kernel.org/all/20261212032433.8960-1-bugs@stellman-greene.com/
-> 
-> Tested on nvme-7.5 23d20e47c809: with a private 3-second delay, a
-> concurrent addr_trtype write got past v1's check; v2 refused the link.
+> Tested on mainline 03b7d7c0643b in arm64 QEMU with KASAN: a test-only
+> host change sent C2 equal to C1, accepted before and rejected after.
 > 
 > A reproducer is available on request.
 > 
->   Documentation/ABI/stable/configfs-nvmet | 3 ++-
->   drivers/nvme/target/core.c              | 7 +++++++
->   2 files changed, 9 insertions(+), 1 deletion(-)
+>   drivers/nvme/target/fabrics-cmd-auth.c | 4 ++++
+>   1 file changed, 4 insertions(+)
 > 
-> diff --git a/Documentation/ABI/stable/configfs-nvmet b/Documentation/ABI/stable/configfs-nvmet
-> index 36b587404ee7..6c2aeebbb9c3 100644
-> --- a/Documentation/ABI/stable/configfs-nvmet
-> +++ b/Documentation/ABI/stable/configfs-nvmet
-> @@ -26,7 +26,8 @@ Description:
->   		addr_treq: Shows or sets the transport security requirements.
->   		Accepted values: "not specified", "required",
->   		"not required". For TCP with TLS1.3, "not specified" is
-> -		rejected.
-> +		rejected. A TCP port with "required" needs TLS1.3 to be
-> +		enabled.
->   
->   		All attributes require the port to be disabled before
->   		modification.
-> diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-> index 4a8c1b989f5b..69f9037adea0 100644
-> --- a/drivers/nvme/target/core.c
-> +++ b/drivers/nvme/target/core.c
-> @@ -336,6 +336,13 @@ int nvmet_enable_port(struct nvmet_port *port)
->   		}
+> diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
+> index 34c2e14d0bd9..7f9f42592788 100644
+> --- a/drivers/nvme/target/fabrics-cmd-auth.c
+> +++ b/drivers/nvme/target/fabrics-cmd-auth.c
+> @@ -216,6 +216,10 @@ static u8 nvmet_auth_reply(struct nvmet_req *req, void *d, u32 tl)
+>   			 __func__, ctrl->cntlid, req->sq->qid);
+>   		return NVME_AUTH_DHCHAP_FAILURE_FAILED;
 >   	}
->   
-> +	if (port->disc_addr.trtype == NVMF_TRTYPE_TCP &&
-> +	    nvmet_port_secure_channel_required(port) &&
-> +	    port->disc_addr.tsas.tcp.sectype != NVMF_TCP_SECTYPE_TLS13) {
-> +		pr_err("TCP port with treq 'required' needs TLS 1.3\n");
-> +		return -EINVAL;
-> +	}
-> +
->   	if (!try_module_get(ops->owner))
->   		return -EINVAL;
->   
+> +	if (data->cvalid && req->sq->dhchap_c1 &&
+> +	    !crypto_memneq(data->rval + data->hl, req->sq->dhchap_c1,
+> +			   data->hl))
+> +		return NVME_AUTH_DHCHAP_FAILURE_FAILED;
+>   	req->sq->dhchap_s2 = le32_to_cpu(data->seqnum);
+>   	if (data->cvalid) {
+>   		req->sq->dhchap_c2 = kmemdup(data->rval + data->hl, data->hl,
+
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
 Cheers,
