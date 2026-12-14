@@ -2,98 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB202606A32E
-	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 16:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE84B606A31D
+	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 16:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Sl6iJG+;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MUORseVI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m23GABbT;
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FjWlIQ2H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SXYnDomoMZh5REn8wN/zqIxXXjtMaUguwq1ZiAMuYkk=; b=1Sl6iJG+SzVC4y
-	1aw71xacCcnwAmac6FgI/owMed5eQz5za73pqsQguyzZx8P5V4FP6xA/DQpw3acgJgcxq3Y67Skqz
-	jH5dpFmOA4TtPM4hukzSVSHJpwvQL+51ShBJsy7dHhnruhBpzjbENBsi3YxOM+PIei1aIMSsIZVd4
-	hi47+ctyNxFJ5Y3nh5U9BQV/ZSj2BdztCOo2Xi/FZOEO6Ik9fLRk/ytQ62jl97uVbwjDZRtZ4IGH/
-	51p9/tfRUowNlQCZZ+/8dU0oEa7Y9BXXfOr5tp9KcQMb0I+UjodHJUrXWWi6Xyxo7h2caeSl9vUtm
-	EapSuLwXKMLPmBg//WWg==;
+	List-Owner; bh=KtEexPAgY6ovF1tV2CjEHIdwznCh9RlmH52WQ5c6GIw=; b=m23GABbTcHeUHt
+	jons4ZAyXIY9+ERsxo1Xrp17WmcNoUT8cXXm258DLhc9JtEYiaAQKyFsQ1myMx07vt2B9bn4to4D7
+	6TXGagTqUKuv7ES5p8Ye23UFmRGOZdJz9gWVRHHPpglnOsNmK3FE+67VoW/DxhEqZ7YO4EcR1zjTP
+	4i8BTeLn+eurGF1vxNHL1YpiR2WGRL1CS21x2YQc4M0EcKS4wO/svqf2mMbN+wFGiI1d1TR/rXaep
+	haYYTu1MnQPhTiHfdZ2WpNMFOi76CtT+wFNPRs74jaKHkFeyCDagJ5qBMZ14hc6tkussL7dNPGuER
+	+UGy0e+ilGO6z+swV6wQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd906-00000008CbT-1YSc;
-	Mon, 14 Dec 2026 16:34:10 +0000
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30] helo=mx0a-00082601.pphosted.com)
+	id 1xd90E-00000008ClY-2OrF;
+	Mon, 14 Dec 2026 16:34:18 +0000
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd903-00000008CYC-31Sr
+	id 1xd909-00000008CfO-4BZZ
 	for linux-nvme@lists.infradead.org;
-	Mon, 14 Dec 2026 16:34:08 +0000
-Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAPHH2027372
-	for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 08:34:06 -0800
+	Mon, 14 Dec 2026 16:34:16 +0000
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGACpI3981944
+	for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 08:34:13 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=SXYnDomoMZh5REn8wN/zqIxXXjtMaUguwq1Zi
-	AMuYkk=; b=MUORseVI8XlvJEZFkRuoMezAOApC1RPPFfzMMyat0OaeifmippzHe
-	btupDsH9iXM6L+ZnAadUqWTnceMBgKAiXkWrL2FG1U3p/IaXUrHSJLnhEqnFfrhz
-	kvPgqQeFJFd5wPcrrNWiWK48Hi2mLHwdgIWWhwAs57+FFHiB61dkCoN68JNrAw6b
-	KH6Fv2jspJKW9sKUp/DgFBeU0ZVRYJUEOdsvYhdNRyBUuVwSp/yl5wDjs28idUTZ
-	/m/w+Vk468NZyrSSFfM9nFQYqEo50uMB4Ny+z5BmXgj7l0gaXQrbQjuUsU4ILX4W
-	9kHIERQ/sXM4lbRfPE/xLPEq0E15DUWmg==
+	pps82601-s2048-2026-q3; bh=KtEexPAgY6ovF1tV2CjEHIdwznCh9RlmH52WQ
+	5c6GIw=; b=FjWlIQ2HaiHhMGPV0FXWw34UIULwvWPCKGzdqCMmnZEOss/uhRDuX
+	uB8Buq0NQvajTzVt1lQXd2xlq2eZ4IdulP4lWnxdTLay9/zoWggqoilpi8HS1LNT
+	xzndCPT97bHw8cPKZDId3Z+pURR6187csLmvcvcV3QzLj7pB7ZLnz1ClytinD1Qf
+	WvYmZCYoFx8Ki0ootWfr4Jqt86yy9NySvKOK9kJSKBP3dK7qOYsj5GNUxOWaz3oT
+	xJmxofAM1fDYWQylgRu/KlS9askCXe0jgzUZiyODF5SHndLMm6WQG704bhna3I2T
+	shHDpUoGm4N+JJSWDVhVVbn2lsaS/Vu0g==
 Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0089730.ppops.net (PPS) with ESMTPS id 4jh2msa8g0-1
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4nfhx1e-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 08:34:06 -0800 (PST)
-Received: from twshared39890.34.frc3.facebook.com (2620:10d:c085:208::f) by
+	for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 08:34:12 -0800 (PST)
+Received: from twshared39890.34.frc3.facebook.com (2620:10d:c085:208::7cb7) by
  mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 16:34:05 +0000
+ 15.2.2562.57; Mon, 14 Dec 2026 16:34:11 +0000
 X-ThriftRelayHost: devbig197.nha3.facebook.com
 Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 227FF30AA4A9F;
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 9AF7130AA4AA2;
 	Mon, 14 Dec 2026 08:33:46 -0800 (PST)
 From: Keith Busch <kbusch@meta.com>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Weidong Wang <weidongw@illinois.edu>
-CC: Jens Axboe <axboe@kernel.dk>, <linux-nvme@lists.infradead.org>,
-        <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261210-kbug-l2563-v1-1-74034b0a3e56@illinois.edu>
-References: <20261210-kbug-l2563-v1-1-74034b0a3e56@illinois.edu>
-Subject: Re: [PATCH] nvmet: read the subsystem pointer before dropping
- nvmet_config_sem
-Message-ID: <179726602613.2108814.12975741725909121615.b4-ty@meta.com>
+To: <linux-nvme@lists.infradead.org>,
+        jingtao.liang
+	<jingtao.liang@easystack.cn>
+CC: <hch@lst.de>, <sagi@grimberg.me>, <kch@nvidia.com>,
+        <stable@vger.kernel.org>
+In-Reply-To: <20261211081148.1726460-1-jingtao.liang@easystack.cn>
+References: <20261211081148.1726460-1-jingtao.liang@easystack.cn>
+Subject: Re: [PATCH] nvmet-rdma: avoid use-after-free in discovery address
+ lookup
+Message-ID: <179726602663.2108814.875231213658152918.b4-ty@meta.com>
 Date: Mon, 14 Dec 2026 08:33:46 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.13.0
-X-Authority-Analysis: v=2.4 cv=GuPXaU1C c=1 sm=1 tr=0 ts=6b201a7e cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX++DaHSka/q80
+ cW+Mfx5/Neym3l+lWzjd2v+BeC4xOjY+mqCEI8Wm2qRq+2W7kSlSxydWn8eRITcTF8maneL3ia6
+ kPwcWE9D7FV9qYDod4wVdS6b/lLqyCs=
+X-Authority-Analysis: v=2.4 cv=d+xgWhjE c=1 sm=1 tr=0 ts=6b201a84 cx=c_pps
  a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=855S8uPTkML1Oy45N9_h:22
- a=VwQbUJbxAAAA:8 a=FZkZM2evt9gJDU4wo3UA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: tvrOTPCuCHkNWO-MWeWMW3yiLL4p7Oss
-X-Proofpoint-ORIG-GUID: tvrOTPCuCHkNWO-MWeWMW3yiLL4p7Oss
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfXyWX0SMLXfCw2
- Ns8XU2elkf2s/dp8C1XEkiu89J4Xz40ZUL/FZSqb6shONuvYYcb65Vh0OGjU22/sqe62P2+jIFb
- 6BYaOh+vVtn5S8u6OcmwdIbfAb5kDIU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX1ZSo2y3JzeRR
- XzWVXpl34REgU5UuSLBoijf0cu9P2QN+mpwdsBsjk7g6CRH3qahZ4L/0ZeOPIAS1Jq936NrKpt+
- gaRvXEFQMTMP4YdkDrdQwn3F+Ki33AvoV70x/6YdmaSTQxF+9ooumHJzXYdBvp/OHwAB8mM0Vwu
- lHxU4l49KAy9a5In6mIzLq8fswzWIUrzKmTc9jFxXQQ0HtY6mL3XTRoCRABsZERNa/Jo4kWGQqA
- 7rtBjYvnlNdcyUB3/x9x6SeO1j3b+5P+6q0uDbAFPd7PTAzMj7D1kOFShsTM6JWpbztNePPcqfa
- s5paIO+mpl27S5kuDmOhJfHjXZE8iPob+4Cg9CL5GduPFuVO2u0uqUzGDaH0Ht3jZGlb8awCb5/
- deGmHqd/pEFDWLMBtu4oBWoAsjypeUCtt0HC8LhU0FPTBLmTBDYH2k4onW3Q3vsaUpX5fnBE29P
- PTFxKeJxJtgbL3eg5qg==
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22
+ a=VwQbUJbxAAAA:8 a=PH407EuKhPcQsCQTZAcA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-ORIG-GUID: Z6Z91pyJMWhNA1FmTHoYq7JEgZA6qlI6
+X-Proofpoint-GUID: Z6Z91pyJMWhNA1FmTHoYq7JEgZA6qlI6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX4dM7encqxfgo
+ 5PvdnTFWeFSIGA8tQcus6rL0CF8waFO1s/6i8n2AqVGe7idQICsNBJuA3XR8k5p1/hCS3uVVfVi
+ f6D/+Y0GEGYCxKKvWolJqOCIZ0UjvfTHuf8KZQoWgLYw7Yg8gOXbTGhgY7+NHvMg0aZyVTaG3ic
+ PB/Qh5Ui+KiXfOCYsOGnrekT8Hj8QgkftmAnD2RVyYFCgD/p6B4naAwpJ5TEXT65AAr4zxxCqWl
+ LQaHHDtoT0FAWKdfLSqvc+hI9tJWmK4J2vbD2elr3ZVxMnlyvrgtNLk2LxV/VHLoDA63P7kFcy/
+ D1Vp9ZXCdtXzkNUBpn5/3wfS7aBihzWeKakpIVWWRWsmepPZiHlRLYVqxwJBNl1xYBE3WBSZMaz
+ WO/Bh62Ed1nwiPVK+nQ18KIS83fTEJw30kfp2eJMKl1/IEqDoY4/09Sw7QEhSYjHEVm3k1ZaBsI
+ P6irTGTGtlHAYavYswg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_083407_893393_EDEF342B 
-X-CRM114-Status: GOOD (  10.17  )
+X-CRM114-CacheID: sfid-20261214_083414_163759_3EA2C35C 
+X-CRM114-Status: UNSURE (   9.08  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,20 +113,23 @@ X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 19:17:53 -0600, Weidong Wang wrote:
-> nvmet_find_get_subsys() takes a reference on the subsystem, drops
-> nvmet_config_sem and then returns p->subsys, which reads the
-> nvmet_subsys_link again. nvmet_port_subsys_drop_link() can free that
-> link as soon as the semaphore is released, so a host connect racing
-> with removal of the port's subsystem link reads freed memory. Save the
-> pointer while the semaphore is held.
+On Fri, 11 Dec 2026 16:11:48 +0800, jingtao.liang wrote:
+> Removing a listening RDMA port disconnects its queues asynchronously and
+> frees the transport-private port without waiting for outstanding
+> requests. A Discovery Get Log Page request can still be executing on one
+> of those queues after nport->priv has been freed.
+> 
+> nvmet_rdma_disc_port_addr() dereferences that private port and its
+> listening CM ID to check whether the listener uses a wildcard address.
+> This can access freed memory or a cleared CM ID while building the
+> discovery log.
 > 
 > [...]
 
 Thanks, applied to nvme-7.5.
 
-[1/1] nvmet: read the subsystem pointer before dropping nvmet_config_sem
-      commit: 7adefb8156e8e3879e868c6c320070fd01c1fe50
+[1/1] nvmet-rdma: avoid use-after-free in discovery address lookup
+      commit: 378c9b623aa08cfdb22f80261ea8440471c3261e
 --
 Keith Busch <kbusch@kernel.org>
 
