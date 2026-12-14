@@ -2,72 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A926606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C956606A332
 	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 23:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f2kZkHr3;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MfCtipYW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GcJS9WmT;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I3fT5m1F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0vz54CkcYtmL0LZDZOM4yZRsqY4VXKrcSN40axecF7Y=; b=f2kZkHr39oHDtMBA2+i7LrHmM4
-	HE6oRAA9hJl2vs4Uf0sc4unWfM3BAV8eISpnRQrz6uXRjwBYV4NMiLdHD9fCZpNjmnqf0P8XxzSxx
-	o9TxHKGL7AWGWtCxdolwd1umQpxKyKzJe3Owoql6BBKvhqSt03P+4u5EkIcLjVpl8TGShTcPZ1tfA
-	0RTBcIUZ+Ii2Kr5oD9RjEhmZqfFRwGTSokZITD2++zZ2HfLui7bL07/OeLDXstA+1mBwYleYgTNFL
-	o5ye21xnRyVgxv5YJJduZq9eP0ypmEyEGXWlRPJqXuGLzWx5sANwFZoGLGgbcoVc5u1nrsBgrbjJV
-	gCfg/Qew==;
+	bh=AXogB97E1FPLvRipGCoLYufJOCGgc1suuQ/3pj3jSCc=; b=GcJS9WmTQBje3Gm7uVVnWGruG1
+	tesdhcLQthfNqUmWVEMHaAtSMu8jrKpjUTLA9G8YcPM1tfvbhZwM+/bsFSIWhlI+eaCw8YPAKbzaM
+	sWIO+5QeW8T6y54ns7J5Dh58enJ5D8kCw0AVxXTQp1lGF6kqLU2kz9ahzBSbABw41JquVKt+f8WkI
+	eDo8yh9MAkalykkiE+XdnGUEBzm6EGUfHemxy0EiLJcmx7+IDR+zDtkiODW3O3L7rpSuZYpVJApnY
+	OH2yYdpTcL9sUg6FtV/V46Qqj5O7qIW3PCTzzXiiINDqGYSwiVYGESDvss4B9O85JJxqqa6XEHP42
+	4BVwfcjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFil-00000009FVV-1GXD;
-	Mon, 14 Dec 2026 23:44:43 +0000
-Received: from mail-oa1-x47.google.com ([2001:4860:4864:20::47])
+	id 1xdFin-00000009FWR-0u4t;
+	Mon, 14 Dec 2026 23:44:45 +0000
+Received: from mail-dy1-x1348.google.com ([2607:f8b0:4864:20::1348])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFii-00000009FUN-3OeM
+	id 1xdFik-00000009FUr-0xff
 	for linux-nvme@lists.infradead.org;
-	Mon, 14 Dec 2026 23:44:42 +0000
-Received: by mail-oa1-x47.google.com with SMTP id 586e51a60fabf-49dd26d6f07so88245fac.0
-        for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 15:44:39 -0800 (PST)
+	Mon, 14 Dec 2026 23:44:44 +0000
+Received: by mail-dy1-x1348.google.com with SMTP id 5a478bee46e88-386df943355so361621eec.1
+        for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 15:44:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291878; x=1797896678; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0vz54CkcYtmL0LZDZOM4yZRsqY4VXKrcSN40axecF7Y=;
-        b=MfCtipYWtwh149avM8cGsVWL2vLOrTfHIZecMDw5JJPxtRu97s+nW93bTQNShz0f+P
-         4a7j/6Cs7lTLWPh8Q9sLQaUNucD4X8yzIpECe93njfF0459RDj3yW8caI3/vRmd214WO
-         ZMOZWfX1vz6okRJWDOFpRNLEaeJJvxGvHsR7Z9G4LYgbEwDUfroo2aRCKDv76Q3xS3lk
-         5Ixcm+DmATjJSSEldSQYmyj0k0A/H/EhWvx2otTNct+ThOHWKf8p0uIUNOLUDa9SEyKh
-         da53LUIU55yW98r+tUMkrc6SAcGi6JLvhzuMsK13oAUioS1cTBOz+652bVCwKqt1YJ0n
-         3tBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291878; x=1797896678;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797291881; x=1797896681; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0vz54CkcYtmL0LZDZOM4yZRsqY4VXKrcSN40axecF7Y=;
-        b=BPQGM0OugJkaxVyc72IbTMrW77rrGpL4GUw7z2PV/D6ggNkJIRP0xL7yXJLoJGqJZa
-         xpaa8atuITRb4O7vDuQgg+pCxFdKhC9JHYedQGPhDkCCV1OHO6Gj+RcDIY6DZ/T0uvDL
-         Iow/oa+6x+NQxdIfXwsW2lDMK6GvzoRg986WE101szD6JW2w6Zp5uDdcKau7c46y9427
-         7Iu3NDXIFPkTUBEsJdsdMwanWfqSG78w44UZkHuYvddyNqj7sqA5s88ja9K4RxdSiwqa
-         XgwbKi0ME5uudDLcccztrEFoUmqIBzfHgF1vEtHpJZ4hnShC5Uxo1aCSA7chG1WLIVEK
-         d3Jw==
-X-Forwarded-Encrypted: i=1; AL+hErFnxmTm8uU+UqS2FykpY0yqdmoyxnb+jqeP3Sz1xyiSa6ljLP8VNk4E+2f8eyPLTGiubwi+b9Svi2yP@lists.infradead.org
-X-Gm-Message-State: APuU4Z8tjfX06ey1S3t+SLfmWIoYDtVASCyLCWu7+DhD89BqgeThRuGb
-	3LWl8+N4m4JmpByrgDoqyTBLzfX/63f+Sz330dtm5Ee+a0bPQZXF2oSQohYHbq5kf54zIJZ5paC
-	zbtJtK8Q4dA==
-X-Received: from ooel18.prod.google.com ([2002:a05:6820:312:b0:71d:9e4c:1a24])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:80c6:b0:71d:fad1:5d69
- with SMTP id 006d021491bc7-71dfad15eb5mr145597eaf.30.1797291878328; Mon, 14
- Dec 2026 15:44:38 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:44:32 -0800
+        bh=AXogB97E1FPLvRipGCoLYufJOCGgc1suuQ/3pj3jSCc=;
+        b=I3fT5m1FueTMTUqSoQmEFiAnkbBUY5tyaNZBGUwKSubYKyYTqEjBxOKaXG8kMqKYS5
+         OkBQ3OoLrq1n2QkDplFllF1d0nHSq3m3dY3KDx0oD0g5n1n1vPqyr1D9rtmjlnh14PVN
+         BCWKsD8JtH9wnjlN7sbADqZoPHloeuH2MLbNwgNQrfCdWBg8vkla7kvNe4C8WNAKGVed
+         9g9OGoiORCoHFDZbu2Cu/RlPLE0Dcab/9Z8zNWJLXR4STyJ2MmN7ZquBKZ2dIf4VgukY
+         US0JlkQ82i/sStpacvNwHwfbuFvsxZYgTugDh728tJydTrRaTn/4UasbnitVNfQdua1z
+         vNBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291881; x=1797896681;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AXogB97E1FPLvRipGCoLYufJOCGgc1suuQ/3pj3jSCc=;
+        b=GP7BvnE73NpuR3OdvYHcBl862lmHwF9dKil9mgUZQfEF54Boqp54nJiUKksls3NGLm
+         xL/rPejzIk3uokZ/HbySxyzNWYPwTxjvg2qka+tPDZMmmBAPOjCbrEo89B7TqjfovYu8
+         BU+XTues+uYs+UF3fVU1pyWiPR/7GH224u3voLOCN0mUkwx2ThzCG9KMaHWjPSE+OsMz
+         yIHoNrYfOoTIwCBGH4RDOphec4sq8FHDOMmApwasBaaadvdizIy0Bzqa5t/xfCMa9sMk
+         37a1UaUQFK6W/xQzEu58DsA8Anhm15ca997h5Fw0VCpF9lqeicD45pRlRikaSj6GGHnu
+         pyUA==
+X-Forwarded-Encrypted: i=1; AL+hErFFKi3JM484bcKJ0vTk/Ai5PfaG8qffY1FMUTSBKruiZFrtjkr6/q4aPwdC10V5KFEyoyKD+uBj4wLe@lists.infradead.org
+X-Gm-Message-State: APuU4Z+2VHg9hSSb5/BeAC66CY7tA1A5Q7zFaAAnDwAAgJ/kKPPrlFkk
+	cfO6BTiQOKZ5ZN7Idpggz4YIfgdAtQ+bf3XazI3OWmN2x2m347kuyo8IJM2yRw70qS5C+OzXXXH
+	Pe8MG5llpzA==
+X-Received: from dled7-n2.prod.google.com ([2002:a05:701b:42c7:20b0:1b5:25e:958b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2213:b0:1b7:735d:e4e
+ with SMTP id a92af1059eb24-1b78226913emr561028c88.1.1797291880177; Mon, 14
+ Dec 2026 15:44:40 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:44:33 -0800
+In-Reply-To: <20261214234435.2843203-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261214234435.2843203-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214234435.2843203-1-irogers@google.com>
-Subject: [PATCH v5 0/3] perf pmu: Add tool-provided NVMe PMU
+Message-ID: <20261214234435.2843203-2-irogers@google.com>
+Subject: [PATCH v5 1/3] perf build: Add libnvme feature detection
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -81,8 +84,8 @@ Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzh
 	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_154440_871533_E14DE673 
-X-CRM114-Status: GOOD (  18.42  )
+X-CRM114-CacheID: sfid-20261214_154442_304265_4A88E12F 
+X-CRM114-Status: GOOD (  21.38  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,231 +97,241 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-27.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds a tool-provided PMU for NVMe controllers using libnvme,
-following the same pattern as the existing tool, hwmon, and drm PMUs.
-Each discovered controller is exposed as an 'nvme_<ctrl>' PMU (with
-alias '<ctrl>', e.g. 'nvme_nvme0' and 'nvme0') providing events from
-standard NVMe log pages: SMART / Health Information, Endurance Group
-Information, Flexible Data Placement (FDP) Statistics, Error
-Information, and Zoned Namespaces (ZNS) Changed Zones.
+Introduce a feature check for libnvme using pkg-config so that the
+tool-provided NVMe PMU can be conditionally compiled when libnvme (1.4+
+with FDP and ZNS APIs) is available.
 
-Motivation / Use Cases
-======================
-While standalone tools such as nvme-cli can dump individual log pages on
-demand, exposing NVMe controller log metrics as a perf tool PMU allows
-storage metrics (host/media bytes written, write amplification and FDP
-efficiency, read/write command counts, controller busy time, error
-counters, and device temperature) to be sampled on a unified timeline
-alongside CPU hardware counters, kernel/block events, uncore counters,
-and hwmon/drm sensors in 'perf stat' (including interval mode '-I', CSV
-'-x', JSON '-j', and perf metric formulas), without custom wrapper
-scripts. As with hwmon_pmu and drm_pmu, NVMe controller discovery is
-gated behind PERF_TOOL_PMU_TYPE_NVME_MASK so targeted event lookups skip
-NVMe scanning, and Admin Get Log Page probing is deferred until NVMe
-events are actually enumerated or opened.
+Add libnvme to FEATURE_TESTS_EXTRA, FEATURE_DISPLAY, and
+FEATURE_DUMP_EXTRA, and invoke $(call feature_check,libnvme) under
+ifndef NO_LIBNVME in tools/perf/Makefile.config so hosts without
+libnvme-dev/libnvme-devel preserve the test-all.bin fast path while
+FEATURES_DUMP= builds still record feature-libnvme. Pass --static to
+pkg-config when LDFLAGS contains -static and query $(PKG_CONFIG) in
+tools/build/feature/Makefile so both static perf builds and standalone
+feature builds link cleanly.
 
-Example Output
-==============
-Listing available NVMe events (unsupported log pages on the controller
-are marked deprecated and hidden from default 'perf list'):
+Wire HAVE_LIBNVME_SUPPORT / NO_LIBNVME into builtin-check.c,
+Documentation/perf-check.txt, Makefile.perf, tests/make, and
+scripts/install-build-deps.sh.
 
- $ perf list nvme
-
- List of pre-defined events (to be used in -e or -M):
-
- nvme:
-   smart_crit_comp_time
-        [Critical composite temperature time. Unit: nvme_nvme0]
-   smart_ctrl_busy_time
-        [Controller busy time. Unit: nvme_nvme0]
-   smart_data_units_read
-        [Data units read (in 1000s of 512-byte units). Unit: nvme_nvme0]
-   smart_data_units_written
-        [Data units written (in 1000s of 512-byte units). Unit: nvme_nvme0]
-   smart_host_read_commands
-        [Host read commands. Unit: nvme_nvme0]
-   smart_host_write_commands
-        [Host write commands. Unit: nvme_nvme0]
-   smart_media_errors
-        [Media errors. Unit: nvme_nvme0]
-   smart_num_err_log_entries
-        [Number of error log entries. Unit: nvme_nvme0]
-   smart_power_cycles
-        [Power cycles. Unit: nvme_nvme0]
-   smart_power_on_hours
-        [Power on hours. Unit: nvme_nvme0]
-   smart_temperature
-        [Temperature. Unit: nvme_nvme0]
-   smart_unsafe_shutdowns
-        [Unsafe shutdowns. Unit: nvme_nvme0]
-   smart_warning_temp_time
-        [Warning temperature time. Unit: nvme_nvme0]
-
- $ perf list --details nvme_nvme0/smart_temperature/
-
- List of pre-defined events (to be used in -e or -M):
-
- nvme:
-   smart_temperature
-        [Temperature. Unit: nvme_nvme0]
-     nvme_nvme0/config=0x20001/
-
-Interval 'perf stat' output (captured with mocked libnvme SMART log
-responses on /dev/nvme0):
-
- $ perf stat -a -I 500 -e smart_temperature,smart_data_units_read,\
-   smart_data_units_written,smart_host_read_commands,\
-   smart_host_write_commands -- sleep 1
- #           time             counts unit events
-      0.500432960                311 K    smart_temperature
-      0.500432960         36,864,000 B    smart_data_units_read
-      0.500432960         12,288,000 B    smart_data_units_written
-      0.500432960                900      smart_host_read_commands
-      0.500432960                270      smart_host_write_commands
-      1.001068028                311 K    smart_temperature
-      1.001068028         36,864,000 B    smart_data_units_read
-      1.001068028         12,288,000 B    smart_data_units_written
-      1.001068028                900      smart_host_read_commands
-      1.001068028                270      smart_host_write_commands
-
-Changes in v5:
-- Address Sashiko feedback on v4 across all three patches:
-  - Build / feature detection: move libnvme to FEATURE_TESTS_EXTRA +
-    FEATURE_DUMP_EXTRA (preserving test-all.bin fast path), use
-    --static-aware $(PKG_CONFIG) in tools/build/feature/Makefile and
-    tools/perf/Makefile.config, include <stddef.h> and probe libnvme
-    1.4+ FDP/ZNS APIs in test-libnvme.c, and wire libnvme/NO_LIBNVME
-    into builtin-check.c, Documentation/perf-check.txt, Makefile.perf,
-    tests/make, and scripts/install-build-deps.sh.
-  - Fix Endurance Group data_units_read, data_units_written, and
-    media_units_written scale back to 512000B (1000s of 512-byte units)
-    matching NVMe log page 09h and nvmet_execute_get_log_page_endgrp().
-  - Check evsel__is_retire_lat() before evsel__is_nvme() in
-    evsel__read_counter() and NULL-guard evsel->core.fd in
-    evsel__nvme_pmu_read() to avoid crashing on :R modifiers.
-  - Set pmu.is_uncore = true and evsel->core.system_wide = true for NVMe
-    events (and use counter->core.threads in builtin-stat.c's
-    read_counter_cpu()), fixing -C event drops, -p multi-thread count
-    inflation, and per-thread FD/ioctl fan-out; handle EMFILE with
-    rlimit__increase_nofile().
-  - Implement enable/disable snapshotting and monotonic accumulated
-    state in evsel->nvme.state (handling --delay, --control,
-    enable_on_exec, disable read errors, <not counted> when never
-    enabled, and controller counter resets without interval underflow).
-  - Auto-discover the controller's ZNS namespace ID (NVME_CSI_ZNS)
-    instead of querying namespace-scoped ZNS log page 0xBF with
-    NVME_NSID_ALL.
-  - Remove #include <libnvme.h> from nvme_pmu.h, skip non-matching NVMe
-    PMUs in perf list before Admin ioctl probing (via skip_pmu
-    callback), leave events visible when probing fails with
-    -EACCES/-EPERM, propagate broken NVMe group leader failures, skip
-    evsel__fallback() for NVMe PMUs, and share short-window log-page
-    snapshots across sibling events.
-  - Update unit tests for 512000B endurance scaling, REFCNT_CHECKING=1,
-    CPU/thread scoping, NULL core.fd reads, never-enabled reads, disable
-    error propagation, evsel__fallback(), and broken group leaders.
-
-Changes in v4:
-https://lore.kernel.org/linux-perf-users/20261214215445.1896086-1-irogers@google.com/
-- Rebase cleanly onto perf-tools-next (resolving context drift in
-  tools/perf/tests/Build).
-- Address Sashiko feedback on v3:
-  - Handle evsel__is_nvme() in evsel__enable*()/evsel__disable*() so
-    PERF_EVENT_IOC_ENABLE/DISABLE ioctls are not issued on /dev/nvmeX
-    fds, and avoid treating NVMe fds as perf_event_open group leaders or
-    setting PERF_FORMAT_GROUP on non-NVMe members in mixed groups.
-  - Preserve errno across all error paths in evsel__nvme_pmu_open() and
-    avoid setting threads->err_thread on controller-wide errors.
-  - Provide TEST_CASE_REASON("not compiled in") / TEST_SKIP stub test
-    cases when built without libnvme, and add unit test coverage for
-    open error handling, enable/disable, and mixed groups.
-
-Changes in v3:
-https://lore.kernel.org/linux-perf-users/20261113191234.2509964-1-irogers@google.com/
-- Remove accidental internal tracking tags from commit messages
-  (Christoph Hellwig).
-- Document use cases and include actual 'perf list' and 'perf stat'
-  example output in the cover letter and Patch 2 commit message, and
-  document NVMe events in Documentation/perf-list.txt (Christoph
-  Hellwig, Namhyung Kim).
-- Rely on $(FEATURE_CHECK_LDFLAGS-libnvme) from pkg-config when building
-  test-libnvme.bin instead of hardcoding -lnvme, and add test-libnvme.bin
-  to FILES in tools/build/feature/Makefile.
-- Report smart_temperature in native Kelvins ('1K') to avoid unsigned
-  uint64_t underflow on sub-zero Celsius or 0 K readings; metrics can
-  convert Kelvin to Celsius.
-- Support advertised 'config=0x...' raw encodings, 'event=<name>', and
-  standard event qualifiers ('name=', 'metric-id=', 'cpu='), and guard
-  NULL term->config when formatting parse errors.
-- Check xyarray__new() allocation failure (-ENOMEM), propagate initial
-  log read errors (-EPERM / -EOPNOTSUPP) in evsel__nvme_pmu_open(), and
-  bound incremental open error unwind by start_cpu_map_idx.
-- Use an aligned union of NVMe log structures in nvme_pmu__read_val(),
-  use valid Endurance Group ID 1 (0 is reserved in NVMe) for Endurance
-  Group and FDP logs, wire up perf_pmus__find_by_type() for NVMe PMU
-  types, and propagate nvme_pmu__check_alias() errors in
-  perf_pmu__check_alias().
-- Expand unit tests to cover alias PMUs, 'event=', 'config=0x...',
-  'name=' qualifiers, unit/scale checks, and invalid term rejection.
-
-Changes in v2:
-https://lore.kernel.org/linux-perf-users/20260609165726.786694-1-irogers@google.com/
-- Include test-libnvme.c in test-all.c and add libnvme to
-  FEATURE_PKG_CONFIG.
-- Use get_unaligned_le*() helpers when reading NVMe log fields.
-- Move baseline initial_values xyarray from tool-owned evsel->priv into
-  struct evsel's tool union (evsel->nvme.initial_values) and free it in
-  evsel__exit().
-
-v1:
-https://lore.kernel.org/linux-perf-users/20260609070348.541964-1-irogers@google.com/
-
-Ian Rogers (3):
-  perf build: Add libnvme feature detection
-  perf pmu: Implement tool-provided NVMe PMU
-  perf tests: Add NVMe PMU event parsing test
-
- tools/build/Makefile.feature             |    2 +
- tools/build/feature/Makefile             |    4 +
- tools/build/feature/test-libnvme.c       |   24 +
- tools/perf/Documentation/perf-check.txt  |    1 +
- tools/perf/Documentation/perf-list.txt   |   10 +-
- tools/perf/Makefile.config               |   16 +-
- tools/perf/Makefile.perf                 |    2 +
- tools/perf/builtin-check.c               |    1 +
- tools/perf/builtin-list.c                |   22 +
- tools/perf/builtin-stat.c                |   11 +-
- tools/perf/scripts/install-build-deps.sh |    6 +
- tools/perf/tests/Build                   |    1 +
- tools/perf/tests/builtin-test.c          |    1 +
- tools/perf/tests/make                    |    4 +-
- tools/perf/tests/nvme_pmu.c              |  596 ++++++++++++
- tools/perf/tests/tests.h                 |    1 +
- tools/perf/util/Build                    |    1 +
- tools/perf/util/evsel.c                  |   44 +-
- tools/perf/util/evsel.h                  |    4 +
- tools/perf/util/nvme_pmu.c               | 1069 ++++++++++++++++++++++
- tools/perf/util/nvme_pmu.h               |  161 ++++
- tools/perf/util/parse-events.c           |   12 +-
- tools/perf/util/pmu.c                    |   17 +
- tools/perf/util/pmu.h                    |    8 +-
- tools/perf/util/pmus.c                   |   31 +-
- tools/perf/util/pmus.h                   |    1 +
- tools/perf/util/print-events.h           |    2 +
- 27 files changed, 2030 insertions(+), 22 deletions(-)
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/build/Makefile.feature             |  2 ++
+ tools/build/feature/Makefile             |  4 ++++
+ tools/build/feature/test-libnvme.c       | 24 ++++++++++++++++++++++++
+ tools/perf/Documentation/perf-check.txt  |  1 +
+ tools/perf/Makefile.config               | 16 +++++++++++++++-
+ tools/perf/Makefile.perf                 |  2 ++
+ tools/perf/builtin-check.c               |  1 +
+ tools/perf/scripts/install-build-deps.sh |  6 ++++++
+ tools/perf/tests/make                    |  4 +++-
+ 9 files changed, 58 insertions(+), 2 deletions(-)
  create mode 100644 tools/build/feature/test-libnvme.c
- create mode 100644 tools/perf/tests/nvme_pmu.c
- create mode 100644 tools/perf/util/nvme_pmu.c
- create mode 100644 tools/perf/util/nvme_pmu.h
 
+diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
+index c010049d9720..b7dfc6fb822f 100644
+--- a/tools/build/Makefile.feature
++++ b/tools/build/Makefile.feature
+@@ -118,6 +118,7 @@ FEATURE_TESTS_EXTRA :=                  \
+          hello                          \
+          babeltrace2-ctf-writer         \
+          libcapstone                    \
++         libnvme                        \
+          libcheck                       \
+          libbfd-liberty                 \
+          libbfd-liberty-z               \
+@@ -144,6 +145,7 @@ FEATURE_DISPLAY ?=              \
+          libdw                  \
+          glibc                  \
+          libelf                 \
++         libnvme                \
+          libnuma                \
+          numa_num_possible_cpus \
+          python-module          \
+diff --git a/tools/build/feature/Makefile b/tools/build/feature/Makefile
+index 359da8b98bc5..e64f61539655 100644
+--- a/tools/build/feature/Makefile
++++ b/tools/build/feature/Makefile
+@@ -25,6 +25,7 @@ FILES=                                          \
+          test-cxa-demangle.bin                  \
+          test-libcap.bin			\
+          test-libelf.bin                        \
++         test-libnvme.bin                       \
+          test-libelf-getphdrnum.bin             \
+          test-libelf-gelf_getnote.bin           \
+          test-libelf-getshdrstrndx.bin          \
+@@ -148,6 +149,9 @@ $(OUTPUT)test-libcap.bin:
+ $(OUTPUT)test-libelf.bin:
+ 	$(BUILD) -lelf
+ 
++$(OUTPUT)test-libnvme.bin:
++	$(BUILD) $(shell $(PKG_CONFIG) --libs --cflags libnvme 2>/dev/null)
++
+ $(OUTPUT)test-eventfd.bin:
+ 	$(BUILD)
+ 
+diff --git a/tools/build/feature/test-libnvme.c b/tools/build/feature/test-libnvme.c
+new file mode 100644
+index 000000000000..91c9f0313322
+--- /dev/null
++++ b/tools/build/feature/test-libnvme.c
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
++#include <stddef.h>
++#include <libnvme.h>
++
++int main(void)
++{
++	struct nvme_fdp_stats_log fdp_log;
++	struct nvme_zns_changed_zone_log zns_log;
++	nvme_root_t r = nvme_scan(NULL);
++
++	if (r) {
++		nvme_host_t h = nvme_first_host(r);
++		nvme_subsystem_t s = h ? nvme_first_subsystem(h) : NULL;
++		nvme_ctrl_t c = s ? nvme_subsystem_first_ctrl(s) : NULL;
++		nvme_ns_t n = c ? nvme_ctrl_first_ns(c) : NULL;
++
++		if (n && nvme_ns_get_csi(n) == NVME_CSI_ZNS) {
++			nvme_get_log_zns_changed_zones(-1, nvme_ns_get_nsid(n), true, &zns_log);
++			nvme_get_log_fdp_stats(-1, 1, 0, sizeof(fdp_log), &fdp_log);
++		}
++		nvme_free_tree(r);
++	}
++	return 0;
++}
+diff --git a/tools/perf/Documentation/perf-check.txt b/tools/perf/Documentation/perf-check.txt
+index 1406a41c5d09..98949c5ca1ec 100644
+--- a/tools/perf/Documentation/perf-check.txt
++++ b/tools/perf/Documentation/perf-check.txt
+@@ -57,6 +57,7 @@ feature::
+                 libelf                  /  HAVE_LIBELF_SUPPORT
+                 libLLVM                 /  HAVE_LIBLLVM_SUPPORT
+                 libnuma                 /  HAVE_LIBNUMA_SUPPORT
++                libnvme                 /  HAVE_LIBNVME_SUPPORT
+                 libopencsd              /  HAVE_CSTRACE_SUPPORT
+                 libpfm4                 /  HAVE_LIBPFM
+                 libslang                /  HAVE_SLANG_SUPPORT
+diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+index 576afb8ebfb6..3a319ac15ecb 100644
+--- a/tools/perf/Makefile.config
++++ b/tools/perf/Makefile.config
+@@ -1130,6 +1130,20 @@ ifndef NO_CAPSTONE
+   endif
+ endif
+ 
++ifndef NO_LIBNVME
++  $(call feature_check,libnvme)
++  ifeq ($(feature-libnvme), 1)
++    LIBNVME_PKG_CONFIG_FLAGS := $(if $(findstring -static,${LDFLAGS}),--static)
++    CFLAGS += -DHAVE_LIBNVME_SUPPORT $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --cflags libnvme 2>/dev/null)
++    LDFLAGS += $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --libs-only-L libnvme 2>/dev/null)
++    EXTLIBS += $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --libs-only-l libnvme 2>/dev/null)
++    $(call detected,CONFIG_LIBNVME)
++  else
++    $(warning No libnvme found, disables NVMe PMU support, please install libnvme-dev/libnvme-devel)
++    NO_LIBNVME := 1
++  endif
++endif
++
+ ifdef EXTRA_TESTS
+     $(call detected,CONFIG_EXTRA_TESTS)
+     CFLAGS += -DHAVE_EXTRA_TESTS
+@@ -1378,7 +1392,7 @@ $(foreach feat,$(FEATURE_TESTS),$(shell echo "$(call feature_assign,$(feat))" >>
+ # Features checked outside FEATURE_TESTS aren't part of the test-all fast
+ # path, so they have to be checked explicitly and recorded here too,
+ # otherwise a FEATURES_DUMP= build silently disables them.
+-FEATURE_DUMP_EXTRA := llvm-perf rust jvmti jvmti-cmlr
++FEATURE_DUMP_EXTRA := llvm-perf rust jvmti jvmti-cmlr libnvme
+ ifeq ($(FEATURES_DUMP),)
+ $(foreach feat,$(FEATURE_DUMP_EXTRA),$(shell echo "$(call feature_assign,$(feat))" >> $(FEATURE_DUMP_FILENAME)))
+ endif
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index 8e69c3570644..3597cbad5204 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -84,6 +84,8 @@ include ../scripts/utilities.mak
+ # Define NO_CAPSTONE if you do not want libcapstone support
+ # for disasm engine.
+ #
++# Define NO_LIBNVME if you do not want libnvme support for the NVMe PMU.
++#
+ # Define NO_LZMA if you do not want to support compressed (xz) kernel modules
+ #
+ # Define NO_LIBBPF if you do not want BPF support
+diff --git a/tools/perf/builtin-check.c b/tools/perf/builtin-check.c
+index 1e43e097e7a7..5d78ca0d5cee 100644
+--- a/tools/perf/builtin-check.c
++++ b/tools/perf/builtin-check.c
+@@ -50,6 +50,7 @@ struct feature_status supported_features[] = {
+ 	FEATURE_STATUS("libelf", HAVE_LIBELF_SUPPORT),
+ 	FEATURE_STATUS("libLLVM", HAVE_LIBLLVM_SUPPORT),
+ 	FEATURE_STATUS("libnuma", HAVE_LIBNUMA_SUPPORT),
++	FEATURE_STATUS("libnvme", HAVE_LIBNVME_SUPPORT),
+ 	FEATURE_STATUS("libopencsd", HAVE_CSTRACE_SUPPORT),
+ 	FEATURE_STATUS("python-module", HAVE_PYTHON_MODULE_SUPPORT),
+ 	FEATURE_STATUS("libpfm4", HAVE_LIBPFM),
+diff --git a/tools/perf/scripts/install-build-deps.sh b/tools/perf/scripts/install-build-deps.sh
+index 3e53c7bf0f85..10005701db03 100755
+--- a/tools/perf/scripts/install-build-deps.sh
++++ b/tools/perf/scripts/install-build-deps.sh
+@@ -155,6 +155,9 @@ fedora_pkg_for() {
+ 	libcapstone)
+ 		echo "capstone-devel"
+ 		;;
++	libnvme)
++		echo "libnvme-devel"
++		;;
+ 	python-module)
+ 		echo "python3-devel"
+ 		;;
+@@ -314,6 +317,9 @@ debian_pkg_for() {
+ 	libcapstone)
+ 		echo "libcapstone-dev"
+ 		;;
++	libnvme)
++		echo "libnvme-dev"
++		;;
+ 	python-module)
+ 		echo "python3-dev"
+ 		;;
+diff --git a/tools/perf/tests/make b/tools/perf/tests/make
+index 18878132c095..c1f2db58c2a4 100644
+--- a/tools/perf/tests/make
++++ b/tools/perf/tests/make
+@@ -102,6 +102,7 @@ make_libunwind      := LIBUNWIND=1
+ make_no_backtrace   := NO_BACKTRACE=1
+ make_no_libcapstone := NO_CAPSTONE=1
+ make_libcapstone_dlopen := LIBCAPSTONE_DLOPEN=1
++make_no_libnvme     := NO_LIBNVME=1
+ make_no_libnuma     := NO_LIBNUMA=1
+ make_no_libbionic   := NO_LIBBIONIC=1
+ make_no_libbpf	    := NO_LIBBPF=1
+@@ -138,7 +139,7 @@ make_minimal        += NO_DEMANGLE=1 NO_LIBELF=1 NO_BACKTRACE=1
+ make_minimal        += NO_LIBNUMA=1 NO_LIBBIONIC=1 NO_LIBDW=1
+ make_minimal        += NO_LIBBPF=1
+ make_minimal        += NO_SDT=1 NO_JVMTI=1 NO_LIBZSTD=1
+-make_minimal        += NO_CAPSTONE=1
++make_minimal        += NO_CAPSTONE=1 NO_LIBNVME=1
+ 
+ override FEATURE_OUTPUT := $(shell mktemp -d)
+ ifeq ($(FEATURE_OUTPUT),)
+@@ -237,6 +238,7 @@ run += make_libunwind
+ run += make_no_backtrace
+ run += make_no_libcapstone
+ run += make_libcapstone_dlopen
++run += make_no_libnvme
+ run += make_no_libnuma
+ run += make_no_libbionic
+ run += make_no_libbpf
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
