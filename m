@@ -2,132 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD073606A31D
-	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 13:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07951606A32D
+	for <linux-nvme@archiver.kernel.org>; Mon, 14 Dec 2026 14:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cd53ki7L;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KcW7UPAL;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BpPtSqEc;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sAybNGUl;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=myyvppGc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rhstxfdP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fECZ4Q2H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=; b=Cd53ki7LgXHhtO
-	qD4iVRqIFJZ5I/58SRugVpEp1iisXvojM1B4g94DHaXURLysujr+Q19MIgDqHqmsZpYMKhFwSeeG8
-	v4RcrK8UHAQlZwEnYHTRp0x50e6G2EQIvjdPklnATo2BdsxIAW5bb9X58K6rH3z42reqxoJvlFWoo
-	rUu0Pp/WmKdAqvDAi0tLQTJ954n2nYXmtaHpveZ1Oi3i0pBMlJ4mvzCq32m4xZo3nN9eJJLVRUQzU
-	/G8TEtCly7ZKloWjvjPFi4qSJHYlbk5QtNREuAG8tkmb0WxAtHQLt39V98D5o4s3OLn8wo5Nbp3bS
-	u2gWINBd5qi6YSxBg/bA==;
+	List-Owner; bh=JIwxR26KaBrMyGyfSyttdfcXZekEnVsA7njz4FGBAQ4=; b=rhstxfdPqc3Cz7
+	8M68ayQFj3bRRNfBmpj2s0rCzKI8CSHw9ZNqgCbKe2Ca2TGxdjYDcC59UqnAF3DRrs16BZWH+3KFH
+	TtmJMVPhqwvxsmuVdCpqnK027JNvGFOihlLbf+jW/U7H+/Iwd8JRaNHt3CgtTV/v68rou4uASXBdh
+	cQvpTCz5UUXSjTXbjoPRB8vsfqCXM328RdPsE+q5dYzptgTudiCGD0O1AgieSWPalKeVcWq/Jzuml
+	1QIiEQZ5gJK2nucVoHBrbi7JPEoKhJuszWiGCSxMrXWKgqhsfc3/a0M4VlAXRCCdDB0bh5/tzZk2U
+	hN7jczI12MMr4OtA22Xw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6UE-00000007kZK-3VKk;
-	Mon, 14 Dec 2026 13:53:06 +0000
-Received: from smtp-out1.suse.de ([195.135.223.130])
+	id 1xd75Q-00000007pYn-1RG9;
+	Mon, 14 Dec 2026 14:31:32 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6UA-00000007kXk-1x1F
+	id 1xd75O-00000007pXx-2lRk
 	for linux-nvme@lists.infradead.org;
-	Mon, 14 Dec 2026 13:53:04 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 789862272A;
-	Mon, 14 Dec 2026 13:52:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797256380; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
-	b=KcW7UPALk1DDIrB0KIjzko90hNyOC2uivj3whdSe//Y8ROw+GwRbqkeE1fA7m/cwxg7nFD
-	M7tqP/znEs1DKao4ZcInVBqMeOZbsI5YHi9kpiQxMs0nsT3I80e2Y8HNKt3l5TdQgU+qP8
-	RdCCWZasTLDHgDM+7wSjbB/SuGf6AtM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797256380;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
-	b=BpPtSqEctktywpqQSzpNzHIa6GlVQqvqBiNaSZcvzSKac43sA/Iuh3Ks+e/i77wUZ61c8s
-	NBrSfxZqGdNDU5BA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797256377; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
-	b=sAybNGUlm/jshi/IrHOd897X+t39b0KzJg2huVaJ7HTfCpW9W+eF3sQ/S/VzC2g4HGneAL
-	k2XK0oWYiX+BmQWr/jUtensHQ2p9Nj0VYfq1TuAyPlkFW6EdKWCowZ/nkrXl9sabTx+oQ/
-	b6K5ig3lyABQslGGKX7McKMNPQjgVss=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797256377;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
-	b=myyvppGcBi4uVZXOHfap5zc6nbJTyXuiATbepJMqF36nTaVrMuUrWSEcEK3hyvcniXGyai
-	MzeJRRcBXCm5uHDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 37FFE1344F;
-	Mon, 14 Dec 2026 13:52:57 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3WGEBLn0H2tzFQAAD6G6ig
-	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 13:52:57 +0000
-Message-ID: <20e95ba7-ff3a-4fa2-bb8b-d47dc8964c7b@suse.de>
-Date: Mon, 14 Dec 2026 14:52:56 +0100
+	Mon, 14 Dec 2026 14:31:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 54DC4447A3
+	for <linux-nvme@lists.infradead.org>; Mon, 14 Dec 2026 14:31:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FDF1F01565;
+	Mon, 14 Dec 2026 14:31:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797258690;
+	bh=JIwxR26KaBrMyGyfSyttdfcXZekEnVsA7njz4FGBAQ4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=fECZ4Q2HMFC+kNyXdfigpQIBPyFi8Ax83TrnNYxFlGWtXsM/LxQW6RZqLmBfBq6X6
+	 EI7fbl0fYV46cCGIwIsuI9uPAJJqh46iqJPo1cKJ0XJDihf3rK0uRN8Uh1ZUaEstGe
+	 wpstDJAbgP8Mcm/PXZmemlDWcGzZkMrQUcceEBooA1GKPd0d0pjiBA9ve3l2mHHf6P
+	 Kros3Tc34fMLZO28gf1ToLI5o5eM7RHjrZWxRQTt+nUVQ9bG2oFM6atd+JoBriNgo8
+	 AiVQN9+rTyLFBxcdeQP10+90l4hkI0C/6LKv3qPYchvUUoAgjLZs/tWeW86/m99m2D
+	 3YyR8wc2Ul3FQ==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id A21B4780043;
+	Mon, 14 Dec 2026 09:31:29 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 09:31:29 -0500
+X-ME-Sender: <xms:wf0fa_2vES3u8HP-i543bzMWS5SMQV7IZ2yDrNwmWlNE9I6upz-3lw>
+    <xme:wf0fa44QcJONT44sxIiwrA4HN2gA_DAVYYliW-B9xppOsWyo8iDi4A0f39EaPPjbq
+    SpBPo7y3IVKEijc7SrZqbdjTnfqkWWLQlwkyWMDnQi2tNrBIXWRAOj4>
+X-ME-Proxy-Cause: dmFkZTEm7l78P6cX8s7pTE7FBNYKxPHTnQyv1LWxFMHqVIXO+hTCf2kHfO9nmhpS4dHxtH
+    lBhdotBmM7kEfuS1ivWAtc2TRiEOfHyAWEeL4BHtT31y5A64JGBTvVRsBpISOKqowrPzk5
+    8QBYuxn/ByVCefctmm/tJS3uucGgDeE+6uXZAhFJSujQs2MqZH582tU/apwIvoF1j6Aq4x
+    RiS/Uia9DTo2pldfYjw1F1/XrV0Atp+arl22Y+BBkx/fEhI+SptcaBp7ovyGM//CKtVZUc
+    d2ZAB0mKlBk+ymtM3f1SeTkqb6eEn12g6LIt57Gm+b8aIE3DGpjhQNCCpu5+uobvhygAn+
+    WchPunzsRG1pV10Y2p1mTd3la0guJFZKOsmAOfkJmNArGH45XpXG37qpOmb/2BpDGcTSxX
+    oaXZkWAlmhv2BZw3kGBLJrTMZ/j/vsieT9hYFQZetSE9WW1+Gpjw83hXkGPTumE26TC3s2
+    L832D68UTCfLUEgakf9zgUsNnSLDoEfhbgomePMmvU1lrQR/V6fxuTaYSGqjDpX8y6+jPC
+    vXklV6lxpnlXlKL5Hl78ygKUG8xjKNpnuPNJFXozLonwCeJi9bbf9nkZW9GnUi6ytd/xsh
+    sJBij0LdAO3xbdtc2WmfQZQNqgK9qywM4LxThfSsFHUjseVmJ9I5eVT6ZPUA
+X-ME-Proxy: <xmx:wf0fa0E2S502aVn2S2CDmLiV_EfaBba8OJUT1a9KSWX-TqSUEbF7AQ>
+    <xmx:wf0fa9w1Uv9IOkwhMw6bEFNPyIT30w-KUpDcCHHgo5_Oh4yfuQZtyw>
+    <xmx:wf0fa-2SO8qQTSw8vpTGynAdA87NYzNE4eib03Q_vLVALfNHZA1igA>
+    <xmx:wf0fa9pjphGsQohbh2Zr-I1N04UhbfQdszt8sUVuknTIYCzqj_GcmA>
+    <xmx:wf0fa7WYLI72yuZhM5VYM9BugX9pJCocfnAJ0rGQqvmfzvjUGSRhVTGQ>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 79B5EF6008B; Mon, 14 Dec 2026 09:31:29 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] nvmet-auth: keep PSK inputs until AUTH_Success2
-To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
- <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261211184452.74067-1-bugs@stellman-greene.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261211184452.74067-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Score: -13.29
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Level: 
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_055302_947368_2AE352C3 
-X-CRM114-Status: GOOD (  20.70  )
-X-Spam-Score: -4.4 (----)
+X-ThreadId: ApGF2MyXXhkF
+Date: Mon, 14 Dec 2026 09:31:09 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Keith Busch" <kbusch@kernel.org>, "Sagi Grimberg" <sagi@grimberg.me>,
+ "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>,
+ linux-nvme@lists.infradead.org
+Cc: "David Hildenbrand" <david@kernel.org>, "Josef Bacik" <josef@bacik.io>,
+ "Hannes Reinecke" <hare@kernel.org>, linux-kernel@vger.kernel.org
+Message-Id: <20261214113736.31744-2-mason@kernel.org>
+In-Reply-To: <20261214113736.31744-1-mason@kernel.org>
+References: <20261214113736.31744-1-mason@kernel.org>
+Subject: [PATCH v2 1/3] nvme-tcp: copy data if splicing it fails
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,76 +96,68 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 7:44 PM, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> nvmet_execute_auth_receive() frees C1, C2 and the session key after
-> AUTH_Success1, so nvmet_auth_insert_psk() fails with -EINVAL and no TLS
-> PSK is generated when a host requests secure channel concatenation with
-> bidirectional authentication. Keep them until AUTH_Success2 and free
-> them in nvmet_auth_expired_work() if the transaction expires.
-> 
-> The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-> Quality Playbook, an LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-> OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
-> 
-> Fixes: fa2e0f8bbc68 ("nvmet-tcp: support secure channel concatenation")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> ---
-> Tested with a host patched to request bidirectional concat: the
-> -EINVAL is gone with the fix, but no TLS connection was completed.
-> 
-> A reproducer is available on request.
-> 
->   drivers/nvme/target/fabrics-cmd-auth.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-> index 34c2e14d0bd9..5a212463b65f 100644
-> --- a/drivers/nvme/target/fabrics-cmd-auth.c
-> +++ b/drivers/nvme/target/fabrics-cmd-auth.c
-> @@ -29,6 +29,7 @@ static void nvmet_auth_expired_work(struct work_struct *work)
->   		 __func__, sq->ctrl->cntlid, sq->qid, sq->dhchap_tid);
->   	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
->   	sq->dhchap_tid = -1;
-> +	nvmet_auth_sq_free(sq);
->   out_unlock:
->   	mutex_unlock(&sq->auth_lock);
->   }
-> @@ -647,7 +648,8 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
->   	status = nvmet_copy_to_sgl(req, 0, d, al);
->   	kfree(d);
->   done:
-> -	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
-> +	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2 &&
-> +	    !(ctrl->concat && req->sq->dhchap_s2))
->   		nvmet_auth_sq_free(req->sq);
->   	else if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_FAILURE1) {
->   		nvmet_auth_sq_free(req->sq);
+nvme-tcp corrupts data on disk when writing a page that has reached the
+folio refcount limit.
 
-Ah, _that_ was the problem.
-I had wondered ...
+TCP refuses to splice such a page, so nvme-tcp sends the PDU header but
+not the data:
 
-Thanks for the fix!
+    nvme_tcp_try_send()
+      nvme_tcp_try_send_cmd_pdu()   /* sends the header */
+      nvme_tcp_try_send_data()
+        tcp_sendmsg()
+          skb_splice_from_iter()    /* -EFAULT */
+      nvme_tcp_fail_request()
 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+The controller then treats the next PDU as the data.
 
-Cheers,
+The fix used here is to let TCP copy the data if it can't splice it.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ drivers/nvme/host/tcp.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+index 8a5040b3cb7ac8..0d5b75b992bcee 100644
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -1235,6 +1235,7 @@ static int nvme_tcp_try_send_data(struct nvme_tcp_request *req)
+ 	struct nvme_tcp_queue *queue = req->queue;
+ 	int req_data_len = req->data_len;
+ 	u32 h2cdata_left = req->h2cdata_left;
++	bool copy = false;
+ 
+ 	while (true) {
+ 		struct bio_vec bvec;
+@@ -1253,12 +1254,17 @@ static int nvme_tcp_try_send_data(struct nvme_tcp_request *req)
+ 		else
+ 			msg.msg_flags |= MSG_MORE;
+ 
+-		if (!sendpages_ok(page, len, offset))
++		if (copy || !sendpages_ok(page, len, offset))
+ 			msg.msg_flags &= ~MSG_SPLICE_PAGES;
+ 
+ 		bvec_set_page(&bvec, page, len, offset);
+ 		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
+ 		ret = sock_sendmsg(queue->sock, &msg);
++		if (unlikely(ret == -EFAULT && !copy)) {
++			/* TCP can't take a page reference, so copy the data */
++			copy = true;
++			continue;
++		}
+ 		if (ret <= 0)
+ 			return ret;
+ 
+
 
