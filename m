@@ -2,62 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB17606A31D
-	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 02:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB5A606A33E
+	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 02:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a7GGJbxx;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rIpTM5Fi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t0JS94ut;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMlqz9Ao
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=n87sZ6U0rEp7TC0hZSCZWhwm1sC1FcWp7b+WqAp5nlA=; b=a7GGJbxxSbedpOrNCyuUYeCd70
-	MfqeOBFr79vO/F0SNsnzgsWYJARkZCfZEfTCmHIa+Rk08/WS+3bBkoxTzyfwC50dhtwuFmmArcaLb
-	VM1j13+0ITqKVdEa58HdO3PGOWv1AHo/OYe9BRRuNIk3fboLj5CK5jxqfd8+eK9ApJRPwHNOTjBE0
-	cDz6x6Z1We86EprAzR8Hhx67Gfcxg1usyclGi7SyPFDeeMClP+boU1lxrerh+ZIUvwY5c5Le/zbMy
-	cj8d0tW8o35APWeXY+WGeRG/poEcWH11EiqMPohm3anEHaeUdUK8KubtkNJ4oA3lKH62IW737STzx
-	OQjNnUGQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=NfO96I+40ACvg+veagquJS+1wo1QMQnWIPRrKXMx1rI=; b=t0JS94utCJEYD7
+	uRQ2rirjVaL2qyR7JBZHsM1dwss+9WN6FRkqvDLR7J1glYGLQXl+TqGuPyiPCCxtrLWhHOvKuQT2p
+	1sTwfw1lS3r/qS+ht8O7uO6eS4FEA3hha3LsVVokLo8UNz3ZrHvxrEcaCCZsE7RoDoWuoOAQIOnKH
+	cX+LLSXOk84J6bLD19RZAFiIIP1QrsBXDpuaY0uoKA3GDg/dYgeZcTCGC6AfqusHBJ0kOlLVfqwjT
+	7SbXxaqY8GZrVDjx53fAqQj6z+SyIPKabj4qZ8XkQ8t6Z1s5uk+FvBnZULfvIjeFATksgCSKYfHTi
+	0dxPO/khhHRAbijVdbVw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIMR-00000009RqL-0YVc;
-	Tue, 15 Dec 2026 02:33:51 +0000
-Received: from out30-99.freemail.mail.aliyun.com ([115.124.30.99])
+	id 1xdIPv-00000009SGD-2ejP;
+	Tue, 15 Dec 2026 02:37:27 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIMN-00000009RnM-0EyW
+	id 1xdIPu-00000009SG7-1MS0
 	for linux-nvme@lists.infradead.org;
-	Tue, 15 Dec 2026 02:33:48 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797302024; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=n87sZ6U0rEp7TC0hZSCZWhwm1sC1FcWp7b+WqAp5nlA=;
-	b=rIpTM5Fi3FTbwPyklXM5FekstFcVyxu/0ioqMzVoUoseoLyW71sPGzl6VEO+5yhGUeNkgTK5GQTf+45V8oy9XWa2797tiDOVODsRj9zKcUFjTPdycI5xaXoB3nW1mUQqgmcgWywgQhBUXIM8cknA1wqdmgG5UlZPZEOsYp+Nvgc=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R971e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHLxYPV_1797302023;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHLxYPV_1797302023 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 10:33:43 +0800
-From: Guixin Liu <kanie@linux.alibaba.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Daniel Wagner <dwagner@suse.de>,
-	Hannes Reinecke <hare@suse.de>
+	Tue, 15 Dec 2026 02:37:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 695EB61CD3;
+	Tue, 15 Dec 2026 02:37:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB861F00936;
+	Tue, 15 Dec 2026 02:37:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302245;
+	bh=NfO96I+40ACvg+veagquJS+1wo1QMQnWIPRrKXMx1rI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jMlqz9AoDw0ZyPhGcu5zrGMyMZ9YB3ybgouHLtGAH9+IjNjPckJ+dJXuzzVOMraXk
+	 RaGsNHzb5qmoTBALoerERfqvy5MBFEWGq8pge986NfXYkrVVI1AIb2wLcMWqdGCPPp
+	 AWcEYHRtk4D3YxuZqTG/sFhNAdt1qUqHd3zHtJ0wj5tl9FeiJuZwdB+qHIlZEVmTy5
+	 4VLjaIcVdm/kx6HGFfKh6nHYDknJyain7bbHkV/dyHfcU6q9KPnJcLOoRYfZ9kcj8W
+	 B5bhwbepP2+vPsNzHbtbrDKdT6ivhCbevMfQdocaG9ZQHMwbjudKu3yXCvtL8Kp012
+	 Ht1nwlV4uEBNA==
+Message-ID: <sashiko-outbox-269836@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] nvme: add a tracepoint for ANA state changes
+To: "Guixin Liu" <kanie@linux.alibaba.com>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH v4] nvmet: Synchronize the TLS key debugfs read with admin queue teardown
-Date: Tue, 15 Dec 2026 10:33:39 +0800
-Message-ID: <20261215023339.1547944-1-kanie@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261215022517.1518639-4-kanie@linux.alibaba.com>
+References: <20261215022517.1518639-1-kanie@linux.alibaba.com>
+ <20261215022517.1518639-4-kanie@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_183347_284110_07B589F0 
-X-CRM114-Status: GOOD (  14.79  )
-X-Spam-Score: -17.6 (-----------------)
+Date: Tue, 15 Dec 2026 02:37:24 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,103 +65,105 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-28.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvmet_ctrl_tls_key_show() dereferences ctrl->sqs[0] and its tls_key
-without any synchronization.  The admin queue may not be installed
-yet or be destroyed concurrently, and nvmet_sq_put_tls_key() can drop
-the key reference while a reader is looking at it, leading to NULL or
-use-after-free dereferences.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] nvme: unsynchronized ns->ana_state update in
+  nvme_update_ns_ana_state()
+- [Low] nvme: commit message claims TRACE_DEFINE_ENUM() added in prior
+  commit
+--
 
-Take the admin queue's percpu reference for the duration of the read
-so the queue cannot be torn down, and use ctrl->lock to serialize with
-nvmet_sq_put_tls_key() so the key cannot be dropped mid-read.
+commit 6ab321be0716b777cdfc04c0506381e71b5d3451
+Author: Guixin Liu <kanie@linux.alibaba.com>
 
-Fixes: 316dabe6089fe ("nvmet: add tls_concat and tls_key debugfs entries")
-Cc: stable@vger.kernel.org
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
----
+nvme: add a tracepoint for ANA state changes
 
-Changes since v3:
-- Collect the Reviewed-by tags from Hannes Reinecke and Christoph
-  Hellwig, thanks.
-Link: https://lore.kernel.org/all/20261116075447.1713255-1-kanie@linux.alibaba.com/
+This commit adds the nvme_ana_state tracepoint and emits it from
+nvme_update_ns_ana_state() whenever a namespace path changes ANA state.
 
-Changes since v2:
-- Take the admin queue's percpu reference during the read and use
-  ctrl->lock to serialize with nvmet_sq_put_tls_key(), so the queue
-  and its key cannot go away mid-read (Christoph Hellwig)
-Link: https://lore.kernel.org/all/20261029034306.3626274-1-kanie@linux.alibaba.com/
+> The states are exported with TRACE_DEFINE_ENUM() so that user space
+> tools such as trace-cmd can decode them.
 
-Changes since v1:
-- Simply return 0 when the admin queue is absent in
-  nvmet_queue_tls_keyid() instead of dereferencing it, covering the
-  not-yet-created and already-destroyed windows (Hannes Reinecke)
-Link: https://lore.kernel.org/all/20261028064417.548948-1-kanie@linux.alibaba.com/
----
- drivers/nvme/target/debugfs.c | 15 +++++++++++++--
- drivers/nvme/target/nvmet.h   |  4 ++++
- 2 files changed, 17 insertions(+), 2 deletions(-)
+[Severity: Low]
+Should the five TRACE_DEFINE_ENUM(NVME_ANA_*) declarations be moved into
+this commit from commit "nvme: add a tracepoint for path failover"?
 
-diff --git a/drivers/nvme/target/debugfs.c b/drivers/nvme/target/debugfs.c
-index e85fe1d4c9f8..cc451e25ea1d 100644
---- a/drivers/nvme/target/debugfs.c
-+++ b/drivers/nvme/target/debugfs.c
-@@ -136,8 +136,19 @@ NVMET_DEBUGFS_ATTR(nvmet_ctrl_host_traddr);
- static int nvmet_ctrl_tls_key_show(struct seq_file *m, void *p)
- {
- 	struct nvmet_ctrl *ctrl = m->private;
--	key_serial_t keyid = nvmet_queue_tls_keyid(ctrl->sqs[0]);
--
-+	struct nvmet_sq *sq = ctrl->sqs[0];
-+	key_serial_t keyid = 0;
-+
-+	/*
-+	 * Pin the admin queue against teardown, and serialize with
-+	 * nvmet_sq_put_tls_key() so the key cannot be dropped mid-read.
-+	 */
-+	if (sq && percpu_ref_tryget_live(&sq->ref)) {
-+		mutex_lock(&ctrl->lock);
-+		keyid = nvmet_queue_tls_keyid(sq);
-+		mutex_unlock(&ctrl->lock);
-+		percpu_ref_put(&sq->ref);
-+	}
- 	seq_printf(m, "%08x\n", keyid);
- 	return 0;
- }
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index e315f1c24e73..24df9e4a1e1c 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -957,13 +957,17 @@ static inline void nvmet_req_bio_put(struct nvmet_req *req, struct bio *bio)
- #ifdef CONFIG_NVME_TARGET_TCP_TLS
- static inline key_serial_t nvmet_queue_tls_keyid(struct nvmet_sq *sq)
- {
-+	if (!sq)
-+		return 0;
- 	return sq->tls_key ? key_serial(sq->tls_key) : 0;
- }
- static inline void nvmet_sq_put_tls_key(struct nvmet_sq *sq)
- {
- 	if (sq->tls_key) {
-+		mutex_lock(&sq->ctrl->lock);
- 		key_put(sq->tls_key);
- 		sq->tls_key = NULL;
-+		mutex_unlock(&sq->ctrl->lock);
- 	}
- }
- #else
--- 
-2.43.7
+This diff does not add any TRACE_DEFINE_ENUM() lines; they were added in
+the previous patch even though it does not reference NVME_ANA_* values.
+Cherry-picking or backporting this commit on its own would break symbolic
+ANA state decoding in trace-cmd.
 
+[ ... ]
+
+> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+> index cab93fbb903d6..29b659177c251 100644
+> --- a/drivers/nvme/host/multipath.c
+> +++ b/drivers/nvme/host/multipath.c
+> @@ -908,8 +908,14 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl=
+, void *data,
+>  static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
+>  		struct nvme_ns *ns)
+>  {
+> -	ns->ana_grpid =3D le32_to_cpu(desc->grpid);
+> -	ns->ana_state =3D desc->state;
+> +	enum nvme_ana_state old_state =3D ns->ana_state;
+> +	enum nvme_ana_state new_state =3D desc->state;
+> +	u32 grpid =3D le32_to_cpu(desc->grpid);
+> +
+> +	ns->ana_grpid =3D grpid;
+> +	ns->ana_state =3D new_state;
+> +	if (old_state && old_state !=3D new_state)
+> +		trace_nvme_ana_state(ns, grpid, old_state, new_state);
+
+[Severity: Medium]
+Can this read-modify-write of ns->ana_state race with a concurrent ANA
+update and emit a bogus trace event or overwrite a newer state?
+
+nvme_alloc_ns() publishes ns on ctrl->namespaces before calling
+nvme_mpath_add_disk().  nvme_mpath_add_disk() snapshots desc under
+ctrl->ana_lock, then drops ctrl->ana_lock before calling
+nvme_update_ns_ana_state().  Meanwhile, nvme_ana_work() can walk
+ctrl->namespaces under ctrl->ana_lock and update ns->ana_state first:
+
+CPU0                               CPU1
+nvme_alloc_ns()
+  nvme_ns_add_to_ctrl_list(ns)
+  nvme_mpath_add_disk(ns, ...)
+    mutex_lock(&ctrl->ana_lock)
+    /* desc.state =3D NVME_ANA_OPTIMIZED */
+    nvme_parse_ana_log(...)
+    mutex_unlock(&ctrl->ana_lock)
+                                   nvme_ana_work()
+                                     ...
+                                     mutex_lock(&ctrl->ana_lock)
+                                     nvme_update_ns_ana_state()
+                                       ns->ana_state =3D NVME_ANA_INACCESSI=
+BLE
+                                     mutex_unlock(&ctrl->ana_lock)
+    nvme_update_ns_ana_state(&desc, ns)
+      old_state =3D NVME_ANA_INACCESSIBLE
+      ns->ana_state =3D NVME_ANA_OPTIMIZED  <-- stale overwrite
+      trace_nvme_ana_state(...)           <-- inverted event
+
+This leaves the path in a stale state and emits an inverted
+NVME_ANA_INACCESSIBLE -> NVME_ANA_OPTIMIZED trace event; if both paths
+read old_state =3D=3D 0 concurrently, the real state transition is dropped.
+
+Updating ns->ana_grpid, ns->ana_state, and emitting the tracepoint while
+still holding ctrl->ana_lock, and running the live-activation and sysfs
+link steps after dropping the lock, would serialize the updates without
+risking a deadlock in nvme_mpath_set_live().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215022517.1518=
+639-1-kanie@linux.alibaba.com?part=3D3
 
