@@ -2,158 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA2F606A31D
-	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 04:37:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C0C606A31D
+	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 07:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LFDdrkKu;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=MUoZ90Uw;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=IIkR96U6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZeXuuINQ;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rXTZcelh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8nvixSM8xQ09Rn10jUmhunDPhP5bFbxB0GhkkDQH+zo=; b=LFDdrkKu9NZl6IDMwVzFaBD0jb
-	6yUs7TaxmiHLDK+g03F7AP6DuuCJIkQZvnxRNMBMYRXHW4UsKvs+v44V2O/hD6xr8UBxqM4o+xDUC
-	rlmI3LhMOKS2VGdq+wDq/FmcQFxC3YYecOnky/peKZBOdnYLFaIw9L8S33SD6TVX9cck8/2Dv1zu/
-	xSh2sAqEOuC4fPus4NpHvzISJNRFs90YG0DbbUS+6zKXu6iCitdAObn4b3EGUeUkXL0sKsz+0gY5o
-	aKCscisWZYsG2ujybUwUYaL2DzFeW+IUlYQIZ0Ao3ZkrWLzon2iQ/pzHWopsoRrIjALNb0ebfH1MO
-	fgR42ObA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=InN4RWCQkHorRWFQAXEpdFJ6q7mwgZnXwHLWH3BmN3g=; b=ZeXuuINQLCHqxn
+	n7OtenG1bceBrbxXbv2LMT6cUYSgKpJeW7gVh2bBdeSXb4EC+ay/JyLQqZCZys2wRPec0iu95Sd7v
+	MnFhxQxbwcUNKVJ0/uEbYTaohzP+lHwevhlpU3re19nuxcZkuRuc7a3bANSMMvuvJT/OG9pISTQs7
+	SvChLi/niSMwJHjFFOdo7rrL0Co0fQCaZJEWHRTydjyAH5xSeVffgg3J7Hm+MXX/Uf/XW3u/CWgFT
+	0BlHz/JcQCxBm/IFqcMffc05wKLth6SmyNfRR7Sz1UUDYz4tftwEHyvJZ2Mdc8KUKcfe9Sj9+fhUo
+	mPNVhMEOnzTEB3HUpQXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKIF-00000009bcf-2Pqr;
-	Tue, 15 Dec 2026 04:37:39 +0000
-Received: from esa3.hgst.iphmx.com ([216.71.153.141])
+	id 1xdN8j-00000009ogR-21sg;
+	Tue, 15 Dec 2026 07:40:01 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKID-00000009bcK-0kZ7
+	id 1xdN8g-00000009off-2Qh2
 	for linux-nvme@lists.infradead.org;
-	Tue, 15 Dec 2026 04:37:38 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797309457; x=1828845457;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=JQnCxna3svjkj+rDIDxBalbqoGry1ilaMK4itOp/EhU=;
-  b=MUoZ90UwghIcXcRgFUpR3Rt9rC8gLFhvquSZL4MaGLgYhglqXtiuODZN
-   TCV0dVvl5HuatJrLQ++nS26JOA7TKLq2NT5DWGeit6ZiJHw49kCe8YCMl
-   UWtYgQS3Q2Y0z6u1W3wEzhDrhS5t+i5uYvphXlG92cL58wwFPyef8myno
-   Myt1U+Eb7yJXOq4sWYST2HqZdAPvBnGlzFo3OhHtUJsB+Jfc4AyUdfrl6
-   2bUK2d6G2n184pkeAWJcso40QZ19x7sD8TE11Cc/bBx5jW1YzW0Kqesga
-   Y4gq4WzIX+MlcUHGJ8OR1Xwix+oDkLFjjbm+QX3U2+MXzJazeqSy16ARu
-   g==;
-X-CSE-ConnectionGUID: 653M68ugRiy+jBkce0JSPA==
-X-CSE-MsgGUID: orYAZntmTUaHJ829fFvf6g==
-X-IronPort-AV: E=Sophos;i="6.29,102,1794844800"; 
-   d="scan'208";a="163341442"
-Received: from mail-eastus2azon11010010.outbound.protection.outlook.com (HELO BN1PR04CU002.outbound.protection.outlook.com) ([52.101.56.10])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 12:37:36 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VAdD8Vm2QFLVyNdmEz0yDE2h2YJFgshQdVDKfo82QOkAL0L+f26t6iBKm+lJFu2IuMTaKOJ7HOV2P2a4+/2cfg7/ySZ6k3hSXjGwE742gT6C3tGk7n73qrojghDaRJoh9xtk7UAXDA3xIzog2bfFVDHflp19f7bDQ/vB9u3YgjJb2/kA1Zd2bnCeVd46330GxifYySMg1qqvMIFg+C3Veuhd8IEBovqIZ5bTjOFL+1WVo5+hh8Ym0w35M29Uqp0lUw6mFSAVMtzwISXfzagixFLi3RNguwU/avlzS2bDJHlipfp5FhfL/hu+SUYaNHmICKWqGVDZ6vYG8Db4nAocJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8nvixSM8xQ09Rn10jUmhunDPhP5bFbxB0GhkkDQH+zo=;
- b=ivIOSdbmC2ZXVfnjWMnuKsp5+4fM2PGYSVs+u3geAaDQla+YyrSQjjFi9eZAhGtJgg+FAlfCqgd+jZY6TDLTUvdLLgS/FVwSY94d4KISPXp3oI9a6J6HB4T2BPavpekVdF/K1DUuuxpf+QtgFcqYGfmmIz55s4vqdH4diuG8KCufaqHU7EISnvFX606xGGYcbAD4Q7zWo6rxmg64yai/nHwIqAtnurYzgJdpRrR1F08Ty6FB8uT2M9S2GLEf1lZ17IadQr11F9nd3I3puTx3QNOLW2WJRp7EAEkZy8y2/WR0ixFwETG+qSnzqThQGAZfJhLuSvNt00GLb5x/pEcajA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8nvixSM8xQ09Rn10jUmhunDPhP5bFbxB0GhkkDQH+zo=;
- b=IIkR96U6Ej4cgwLZacZouS5PXiyAMqF3VqWYivbY1qO9bSXW3EwdXdMnG7GeJGFkRFtJ23C8m6Fez4Gm7857TWoDMWSpxsgPTy1agcQAop+hhu0I7yArBB8WR6ROpewT9PFTto8C1RaUo1wTvngF36++iuc8d6RT0DdDxPtn3NA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by PH8PR04MB993658.namprd04.prod.outlook.com
- (2603:10b6:510:425::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 04:37:32 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 04:37:32 +0000
-Date: Tue, 15 Dec 2026 13:37:25 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: linux-nvme@lists.infradead.org, Keith Busch <kbusch@kernel.org>, 
-	Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, 
-	Surabhi Gogte <sgogte@purestorage.com>
-Subject: Re: [PATCH v3 3/4] nvmet-rdma: track the ESTABLISHED event with a
- separate flag
-Message-ID: <ayDCpn1fce0SrvIi@shinmob>
-References: <20261213105846.1389508-1-shinichiro.kawasaki@wdc.com>
- <20261213105846.1389508-4-shinichiro.kawasaki@wdc.com>
- <ax-cAx7lLAK88B-I@infradead.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax-cAx7lLAK88B-I@infradead.org>
-X-ClientProxiedBy: TY0PR03CA0004.apcprd03.prod.outlook.com
- (2603:1096:400:97::19) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+	Tue, 15 Dec 2026 07:40:00 +0000
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3U9sl3624897;
+	Tue, 15 Dec 2026 07:39:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=InN4RW
+	CQkHorRWFQAXEpdFJ6q7mwgZnXwHLWH3BmN3g=; b=rXTZcelh0+3fYPGSWXyGFD
+	zvRitVbr6UigHK6r7dbTad050Fga0U2+Nc+NCr0UoxSTf68Oz1w0STZQh77t7R0F
+	QXTeqaNA4eWG3com9WZ06SCUzGwqniU0umBNutuvlM8gDHLnHTXsDYzhewo6w1jB
+	KyFNHP2NeEAoJXIWBHcCjNbDsdnfiLhGGw+TL7fL1buBIUjCaAXrqglbl9rCVWUH
+	T6VEupQe9QNUGJ+UPxyOdr7uVGB+9JKVOzk8aFyIRk8uZ+kO8CvGTrnS561FZviD
+	+f2D/rfv3BN4lTKgAKNHX+JPJE38cn7CnbL8FikgI9M61HcDqScsMziKng1ZQQkA
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpjkcg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 07:39:44 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3JH3h2976915;
+	Tue, 15 Dec 2026 07:39:44 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h0ccj-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 07:39:44 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF7dhs322741520
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 07:39:43 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4B57C58064;
+	Tue, 15 Dec 2026 07:39:43 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5398F58063;
+	Tue, 15 Dec 2026 07:39:40 +0000 (GMT)
+Received: from [9.61.107.98] (unknown [9.61.107.98])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 07:39:40 +0000 (GMT)
+Message-ID: <6375f34a-b221-4f53-b9f5-db3ee917906b@linux.ibm.com>
+Date: Tue, 15 Dec 2026 13:09:36 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|PH8PR04MB993658:EE_
-X-MS-Office365-Filtering-Correlation-Id: e6bc86d5-90a8-4980-cbd6-08df5a652246
-X-LD-Processed: b61c8803-16f3-4c35-9b17-6f65f441df86,ExtAddr
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|1800799024|366016|23010399003|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: IzsYFkcMRHGCoiMy4kh2gX24uA5ASdCV7sNzMFfYAC+ux9U8NXNfKn4qlUxAxm759Z1ttQfWG+X33AuNWRfS76a4ynt8HwjYudB2GW79JYkDhzssQLfLdxpJQunsGNuWCY3r0w/X2p+QX3eoaYO1/eeFVLor4mTV0IicQ51HVHchpTMD6YqQ2wyjukMC/BhjBY5g9W1VRb+4DBiej83GYIRJs7e8ZwDIQVpxrCjo1KSl6jab7fudVaRApMOs7zQkvl20ZbZ8qoAzFvv9ne0sD6qm8Zd5zyfCGHvp6onp4Yp61ykLVGcQzfrc47cq7uu/u9eruCaeyO5K2a+kaIgCLsFned43qRLX4cbfFXCt1I4bP/F1Nn8TJWAJFqVGCtqQw4crmlDY4NWv96qDqZYILO/hzjRAFrSIIL5+xKB1RWkImjTEX516NoIbaC75Mlc+xtW5MNAZCxhWVGPhgcOWS8c92Vx4Xrx59qn4ubLsb/j3N2GNKRDk6HSk+ID0RUulzQ/irOkiD673G96ycpPkxuWqIA7ijgO76SE6+TRI9MjpcgiClMEPldtiNdmujAM5kQBqCaNr7RpXYmKCyzZO4oKiVhoKQaMOgJNVTKo7QjO1T5uQZK0kJZJu3T5e+WfPp06PHYMojb/L/UiXk+xxJIRu+G2cicSjaMdPY/zkn1k=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ri/v7ZhBkt7wj5IitZB8blF1sZsNiLus5+szCut4hE7k4539GXRbsUm5rXww?=
- =?us-ascii?Q?7YbAJMIZePqFZpviNIRK8uJx3g/2Y0p5TNHnc5H2gY1qUYDQSEUXQR3Et4zr?=
- =?us-ascii?Q?8C6gi1RlZqmm0ge8wTYAj42X5kuon7jniGQpjKWcsQZZXrcCHMq42d4NPyeq?=
- =?us-ascii?Q?kCBXicIHRuGmFj6LXoNTwYG32eyPTKQPoDlHcHYofRd+8SoRS9XqvsSdx7n9?=
- =?us-ascii?Q?ehsbwMU+CEP826SZwC4qYPWZrIlvINzJ88pix7jNMKtVBoeV8VzierHLoduc?=
- =?us-ascii?Q?RzzRp+XqKOW4Y0IO4ml5EKZ/EC3027HoduyB6kP+5WwayKXg0pgmUMtFIQvL?=
- =?us-ascii?Q?yRrCTaWS/EgYUlIOVsukUTHLIOiOIMuHjTXD1BL7ri3HnKhp7Ef1wgPfYdKk?=
- =?us-ascii?Q?VzU0dmE2D9qW7zp42nQ2b9pHh86jZF7FoFwLBeFJjiIIr2H+044BdC8G5qrT?=
- =?us-ascii?Q?NYcbsFZt5MVjXD2QQ/rOWGh8U8L+7MueH8j44/fVMUZGVeDQg1y8sa2cj6up?=
- =?us-ascii?Q?GTwxdGwhMHtYxr9S/ENh14bTFeDLZzA0pJovp0N/j3pKSLrdPAFQmvwLqlIr?=
- =?us-ascii?Q?GISW3Iy3PdPBjPnygmLxBBLo1nzYHDnJ3tKeYgLb9tQ2zx7f2eRS/S7L4+Ai?=
- =?us-ascii?Q?nhM7//hG3Nivo9ybV8kk+IOL2P2dx5fsDG/LRvYtEWhkwondhivGJS4hVO9+?=
- =?us-ascii?Q?oTsVxTPn/YUEUPqesLnl4au0l2/Us4QKpw6o0GAZjCW6uDQL/5IH+tSkj3Vj?=
- =?us-ascii?Q?JTiTgBYYY93ecTFJe8Kbd47n7U+p7gLihgpqadaXmaSA7i43+lcLpNLVXOLU?=
- =?us-ascii?Q?k/sH3iTztbr6URTrA34itpBykry1rZQkS4BhwrAYNE9wkCdInX2KQsgDGr9F?=
- =?us-ascii?Q?rqSmwX7m5EyUGWtIgIQQZ/bydpVvG107WFkjZb8qqyGbxRlv8cc/6DHBn2uJ?=
- =?us-ascii?Q?+kHcRNHOo2CNYUqw/ueAxCRZZn3wuqNDKdWIP2Q2932WxInAGQI0W8W9tivO?=
- =?us-ascii?Q?fJ074nfKJPWaaUoFjY3h11G3N9xWZ5nCp0oUe4/HCIIcqa4r01YpyPH+H7S7?=
- =?us-ascii?Q?xnBpMBTbh/X3bs6GatxELdO8ZfktHLKt+qNxoi5iqDeG24bjeC1IsIF2N1VM?=
- =?us-ascii?Q?ORJZBQymDgP7z1ZtNieAwvjbyK9NNto4QfNd9RlyPM4K+cCdLsZ98p5mrNp0?=
- =?us-ascii?Q?V/6mndxdMUkNkGFca4vncQvJYCoLTdHysu8T+0A5N/0iI5trUchRdpU9T2xG?=
- =?us-ascii?Q?VPLnIVduJSknOpjnpkcMl9iV2gryzQ8vnjkf9jOPHUokh8qEJSlVpeZV4IA2?=
- =?us-ascii?Q?t1dhItjtBXD6CbYH1yjoUOTVs6N+HbC22/8EnNTzPzEKLpqPfklzhhluktpu?=
- =?us-ascii?Q?Hd1cnUognfHm24oYg7mkGsYjmISePY75VzfmukqA0dDreXSlo2uhGELfrtQc?=
- =?us-ascii?Q?bMlI6WeeT3BmJQsBaMJffgZOBZ7+au9SSUHhnNAEMqkzgssRUV1yXZbSuQqZ?=
- =?us-ascii?Q?F5XYS2ahsDTyaabqLyL4qi/n4tJwIucTD6xwreUoOVx/5Fsg9h6t36GmcXQu?=
- =?us-ascii?Q?oURfY7i5COq82vyy+QUqa71JC8wOVzM8hYxWxiXaYSJkBFaWMsixdUN5wRGk?=
- =?us-ascii?Q?zPI+cCQc+YTLTsgQGY6iI2iNuTGhlGZmbshx55fAwS1o29dIJq0eDkEF4Y9Q?=
- =?us-ascii?Q?g1GA/BKvWvUrF1B9mVil1ZB5R2gWdR7XBG6zU3fyKFgBhFHUKtqQz+8WPH9T?=
- =?us-ascii?Q?OmervDweEFZwKmkfubBzwYYTCiGkh+o=3D?=
-X-Exchange-RoutingPolicyChecked: IofFhl3a90b8fLsWdD5S7RoxigzIC8l+Wgdrp8+UZuwDuPhr5JoTcWvsb8y1W0nSVpMSe5RKLvsywgMxYKpE7ldLmnyYeQkmfMurvdkRwxBYzkks+vuJpsHx/NKtVwSzbKXx7YJ/HQrGbwV9iQv1O7KzpJxp/KKp7FJBy1Um/Gedeg0yFHMUYsx2JbFF6/8ZY7B4ZzIa84vmh+u6gsMOS/PORUc0yBvD/0ZodSSf4Bt3wXm8HmV3MTOkTxY5pP66Xj++l0AZQxp+p+1vjD8Dkc7bWWdz71QOiEEk21EAfl0bH9g/12SU+CJy/iIsLZE7jB8K4sGRBvM++4P7R2CgKw==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: LvVLpzHRIo3JWVGPDb0/MbFyu3BzYEV/DgitAiwLYaedV1hGPPKitRU/xLGpdnzLJqRuBtNZuxBzIIHxSjM7oetSNNDNNbj5kvr14zhp3RpamHnqYyLEP7HGj0kQyZ2dLaR8auYnhqbX9o2sYlg6eQnNE/zCttTfLH1VMr1Tx6eEt8qhWfKH+FUHeaYcAH6pI1KxfrPAW/+HeXZaPbMdTpQYNcERHKesMXszcO/Qr/Iz4il4Gr5py89/eo64j+eB4C3Z1RiGrcB1dFKTFI3+yqQ0KsnLS5X3ES+rSXuUCAHs+ydP8xFTvdvRkEOHaQUdmRhcbfCOY8dTMcCXfyDEv2giqkcXCBgP6i3QZLgumX0JzqNEYG1Jt7ZOl6x0yETbAjnl52E1sw0GQAfWmYodnsTZUrdjaDopdvU2die8g87dEcw2Y+aYr7x4XyVJGUFR6gX7dmV39pDspLAHlN1i4/TCxYZTEn2mqouRdmoPc/ucEj0qeicWbCY3LpFOOCO9nxxz7ZRkQzZzcSnwyLFJ59sfWDydZovzG8RTz2dlTy5pu3xY9/UDE9KeEbP+t52vaYO7yPd2esaxpi0ILC/VxVHKdFuItryDQ3OENai2NWt19qHcvm/xoAkDg/jZOBSa
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e6bc86d5-90a8-4980-cbd6-08df5a652246
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 04:37:32.4206
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: s8zOhtb8zyM/Zl0P5Dpqm+NQAYtmdRVYeMVoRLXILXf7fiWB8H7ZwEszT49rqdKE26s304To1ABhrQY4kQZv+8/GVXfsMlzQ09C0YljzfR8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR04MB993658
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] nvme: add a tracepoint for path failover
+To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
+        Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi Grimberg <sagi@grimberg.me>, Daniel Wagner <dwagner@suse.de>,
+        Hannes Reinecke <hare@suse.de>
+Cc: linux-nvme@lists.infradead.org
+References: <20261215022517.1518639-1-kanie@linux.alibaba.com>
+ <20261215022517.1518639-3-kanie@linux.alibaba.com>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261215022517.1518639-3-kanie@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: rS5B-9fB2zTQwNuaABjw-RlkJyzhrTMr
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b20eec1 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=SRrdq9N9AAAA:8
+ a=3eNXEHvZGkaWSwl8fkUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfX9L9Bt8TaOPIm
+ RSxUIQ5vJW+otYMUI4zvJ2g/aJOiLscZxFuMj3pRZIRWYRZJe2iRW3dBrh6pSDPeSRGdNkkWkO3
+ wMyigk1mPmDGtzVUBY5lAhB/8dFvyxk=
+X-Proofpoint-ORIG-GUID: oK3mgO4Nxq-yAHH1RT0Bbc4rslrTqy0-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfX2xs9VIeHF9am
+ a3H4+NOh5JozVuRHsXgUKLb1advTzIbowNtzBsKDuO8PwadtqOKw+J/0P63Ek3Mlf6Rbw2o+JXz
+ NFoRx2Gt0fE7ZhljXI5ZeDixBgEM8sYK3hRvd/om4aqDIw1uruLnMFyC0QXOgZ8tq9HtscI88sC
+ ChMm2fxzEzRVqOcioqefB8/Kmjwu0wue/jN27WR3luct3slb4ZGv+rbSSF+I2qMF15VfTAA0a9P
+ OEkQKWUz4+FFUihTOGdVSlWxekHDSBW7fTgFY8JReQQRL52J2ihgK1z7pooP+JUNPYYFTz9Tj0O
+ q4w+6x8AzkU9TtYFF7qje71NPcU7qijgdDS1xHt4/p1qOqONMLY1wn0oicbg/nOhv/3iSADBlZ2
+ OJ1XhNqYTeQ+/iB7aPfhYN6mznx9xqk/dsVvs+PuJOkunOPNt87nIthd9+q/Xu27qv1G9JPJKz0
+ nSFcVKbePHExkh5sotg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150029
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_203737_247497_F2AF6F5E 
-X-CRM114-Status: GOOD (  24.61  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261214_233958_628102_EE79FCBD 
+X-CRM114-Status: GOOD (  28.81  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -164,38 +125,125 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Dec 13, 2026 / 23:34, Christoph Hellwig wrote:
-> On Sun, Dec 13, 2026 at 07:58:45PM +0900, Shin'ichiro Kawasaki wrote:
-> > Since the commit 000a9f4492ab ("nvmet-rdma: disconnect only established
-> > queues"), __nvmet_rdma_queue_disconnect() calls rdma_disconnect() only
-> > for a queue in the LIVE state. The LIVE state tells that the rdma_cm
-> > ESTABLISHED event was handled, because nvmet_rdma_queue_established()
-> > moves the queue to LIVE.
-> > 
-> > However, the following patch is going to defer the transition to the
-> > LIVE state to a work item. So the LIVE state will no longer tell whether
-> > the event was handled. If the queue is disconnected after the
-> > ESTABLISHED event but before the work moves it to LIVE,
-> > rdma_disconnect() would be skipped, and the established connection would
-> > be torn down without being disconnected.
-> > 
-> > To prepare for deferring the transition to the LIVE state, add the flag
-> > 'established'. Set the flag in nvmet_rdma_queue_established(), and check
-> > it instead of the LIVE state. No functional change yet.
+On 12/15/26 7:55 AM, Guixin Liu wrote:
+> When a command fails, nvme_decide_disposition() picks what happens to
+> the request next: complete it with an error, retry it on the same
+> controller, or requeue it on another path.  The nvme_complete_rq event
+> records the status of the failed command, but not which of these was
+> chosen.  A failover therefore looks the same as a retry in the trace,
+> and the controller and path that gave up have to be looked up
+> elsewhere.
 > 
-> Can we fit this into the state machine using another state instead of
-> a separate flag, or am I missing something that would make this
-> hard/impossible?
+> Add a nvme_failover event to nvme_failover_req().  It is emitted before
+> the request status is cleared, so it records the status that triggered
+> the failover along with the failing path, the namespace id and the
+> command.
+> 
+> A request can also fail over before its command was set up, for
+> example while its controller is being deleted.  The event is still
+> emitted for those and then carries whatever command fields the request
+> holds from an earlier submission.  The nvme_setup_cmd event shows
+> whether the command was set up.
+> 
+> Example output:
+> 
+>    nvme_failover: nvme0: disk=nvme0c0n1, qid=26, cmdid=4212, nsid=1,
+>      cmd=nvme_cmd_write, retries=0, flags=0x4, status=0x2303
+> 
+> Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+> ---
+>   drivers/nvme/host/multipath.c |  3 +++
+>   drivers/nvme/host/trace.h     | 43 +++++++++++++++++++++++++++++++++++
+>   2 files changed, 46 insertions(+)
+> 
+> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+> index ae8059366b57d..cab93fbb903d6 100644
+> --- a/drivers/nvme/host/multipath.c
+> +++ b/drivers/nvme/host/multipath.c
+> @@ -8,6 +8,7 @@
+>   #include <linux/vmalloc.h>
+>   #include <trace/events/block.h>
+>   #include "nvme.h"
+> +#include "trace.h"
+>   
+>   bool multipath = true;
+>   static bool multipath_always_on;
+> @@ -151,6 +152,8 @@ void nvme_failover_req(struct request *req)
+>   	unsigned long flags;
+>   	struct bio *bio;
+>   
+> +	trace_nvme_failover(req);
+> +
+>   	nvme_mpath_clear_current_path(ns);
+>   	atomic_long_inc(&ns->failover);
+>   
+> diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
+> index 51914956185a0..25ebcad36c8a1 100644
+> --- a/drivers/nvme/host/trace.h
+> +++ b/drivers/nvme/host/trace.h
+> @@ -177,6 +177,49 @@ TRACE_EVENT(nvme_ctrl_state,
+>   		show_ctrl_state(__entry->new_state))
+>   );
+>   
+> +#ifdef CONFIG_NVME_MULTIPATH
+> +TRACE_EVENT(nvme_failover,
+> +	TP_PROTO(struct request *req),
+> +	TP_ARGS(req),
+> +	TP_STRUCT__entry(
+> +		__array(char, disk, DISK_NAME_LEN)
+> +		__field(int, ctrl_id)
+> +		__field(int, qid)
+> +		__field(u32, nsid)
+> +		__field(u16, cid)
+> +		__field(u8, opcode)
+> +		__field(u8, flags)
+> +		__field(u8, retries)
+> +		__field(u16, status)
+> +	),
+> +	TP_fast_assign(
+> +		struct nvme_ctrl *ctrl = nvme_req(req)->ctrl;
+> +
+> +		__entry->ctrl_id = ctrl->instance;
+> +		__entry->qid = nvme_req_qid(req);
+> +		__entry->nsid = le32_to_cpu(nvme_req(req)->cmd->common.nsid);
+> +		__entry->cid = nvme_req(req)->cmd->common.command_id;
+> +		__entry->opcode = nvme_req(req)->cmd->common.opcode;
+> +		__entry->flags = nvme_req(req)->flags;
+> +		__entry->retries = nvme_req(req)->retries;
+> +		__entry->status = nvme_req(req)->status;
+> +		__assign_disk_name(__entry->disk, req->q->disk);
+> +	),
+> +	TP_printk("nvme%d: %sqid=%d, cmdid=%u, nsid=%u, cmd=%s, retries=%u, flags=0x%x, status=%#x",
+> +		__entry->ctrl_id, __print_disk_name(__entry->disk),
+> +		__entry->qid, __entry->cid, __entry->nsid,
+> +		show_opcode_name(__entry->qid, __entry->opcode, 0),
 
-Thanks for pointing it out. As you say, the separated flag should be replaced
-with another state, like NVMET_RDMA_Q_ESTABLISHED. I will do so in the next
-version. When I worked on v2, I thought that the separated flag was reasonable,
-but that reasoning is no longer valid for this v3 series.
+trace_nvme_setup_cmd() passes "fctype" (last argument) to show_opcode_name().
+But I think using 0 here for "fctype" in show_opcode_name() above is intentional
+because this trace entry should never be reached for fabrics command. If that's
+the case then can we document it either in commit or code?
+
+> +		__entry->retries, __entry->flags, __entry->status)
+> +);
+> +
+> +TRACE_DEFINE_ENUM(NVME_ANA_OPTIMIZED);
+> +TRACE_DEFINE_ENUM(NVME_ANA_NONOPTIMIZED);
+> +TRACE_DEFINE_ENUM(NVME_ANA_INACCESSIBLE);
+> +TRACE_DEFINE_ENUM(NVME_ANA_PERSISTENT_LOSS);
+> +TRACE_DEFINE_ENUM(NVME_ANA_CHANGE);
+> +
+
+I think above enums should belong to the next patch 3/3 in the series.
+
+Thanks,
+--Nilay
+
 
