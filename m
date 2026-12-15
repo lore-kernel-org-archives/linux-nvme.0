@@ -2,140 +2,127 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EFF606A31F
-	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 09:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B035606A31D
+	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 11:00:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3XYiUpsg;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Fti44ygr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6HeWfI5c;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Fti44ygr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6HeWfI5c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=034dUXe3;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1uY4TBfbFP/Ur42dTTIAkEXry4QEaTUl8pFVKcHPWgM=; b=3XYiUpsgTMSeah
-	xVAWy5IXiowM0FIWZBMTQZh5ViK+LyMGLcAmS02T8atWT479pfwg8Ndt+Wou64SE0QIxg/h5WPrss
-	JBmfoOf6m8wGelup5lAj2FzVGPvdsK33JVUV53C2jS5OtsU66dklij/7Wvq8YDeRM+gbCHIgzZ+Br
-	YIKyvGR3xJEMA9hVJlarvJBTWhvUs7386BZ/WS/22OzMjlcmFus87WccKOw6CR3yakp4zbliNnfFC
-	BOMTWUCn7d5VbNsQ0VUZNRBzbdxt7MOwGO/56kaIg5D1ouJD4nd+aAo6GxCYqb7laZrNej0gcB3SF
-	Djhg6ezamIaZ4Srk+pvw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=; b=034dUXe3Vygc5R8CrRo/TBU0Ga
+	tHcrXlwzZnvuUuomIpo+uapDHdRgXRggok8qiGm9griPdKaE5+RMST7NwEyom1kh2WTDfjtmK0CmZ
+	yHLjGFvybfuTcSwlzeKLWqpvvREBMuZE3gqRRP/V5T7ZOp9KPJOak6XqNyk1G6lmq640Scvwcvct6
+	/HSOPQWa/RkyO3/a1Q0smYW1CjPWbAufy3O7Mgtawr3f7vhtm8/l1F4qvTBqzG2bGkA+OtJCYL+fz
+	3Ga6Q18vMrjoNZcj6V4qdmhqxgFOROzDLQ/QTvyV63ruF8yCEWIu+ToBFEBjRKS2OJIkxhyW8Vanw
+	AO2ao6cw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOj1-0000000A27s-3T70;
-	Tue, 15 Dec 2026 09:21:35 +0000
+	id 1xdQGl-0000000AHD2-46VX;
+	Tue, 15 Dec 2026 11:00:31 +0000
 Received: from smtp-out1.suse.de ([195.135.223.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOiy-0000000A26S-0239
+	id 1xdQGg-0000000AHBZ-2yPS
 	for linux-nvme@lists.infradead.org;
-	Tue, 15 Dec 2026 09:21:33 +0000
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	Tue, 15 Dec 2026 11:00:28 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 52B6222243;
-	Tue, 15 Dec 2026 09:21:28 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 31F8522428;
+	Tue, 15 Dec 2026 11:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797326488; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797332423; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1uY4TBfbFP/Ur42dTTIAkEXry4QEaTUl8pFVKcHPWgM=;
-	b=Fti44ygreXtGbZz9SAr5BgVz3AE66thZfX7IlTuDUoO18FOSMDInNzZbSZIxlHeP9fsx06
-	H0wWgj7SELo8DF4gcn72YCFv2vGybdrPSuzUrLBAsDKlNhP+cOM7rKqrD8ILMNwB4WQ0P/
-	MkDakLvekWq80rGw0KTggaLv1XlnlA8=
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=ANt8KtSD2ago+HE/aX6lt2ULm3IpTreGzz4+VIvW9PQ9S/VGgQaHAyTEuyrAzJwPqbS5HO
+	CvsP8h50GC26B+FPi/MrzcWh++nYZIjxTJOPIGz7A8Jy/a+3LF3bgSiDVUS2+SRyGCufln
+	g9DmrHiPg6qKWCPQX2V/HTlnUGgq6rk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797326488;
+	s=susede2_ed25519; t=1797332423;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1uY4TBfbFP/Ur42dTTIAkEXry4QEaTUl8pFVKcHPWgM=;
-	b=6HeWfI5cHEOAmSIuK/mo1j+rCI6PWHGafpnBjZZDxhsnFdTorKW6UbJfTNFIkzh8LVYkbE
-	gW3L9/1Ha0H7qRCw==
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=QLq59k0qhWxvjZYwAnv72f52SfiOsbX1LcUikECwrKGe2/j3Mo3wuWXeYr3Jbt5iUiDpoA
+	WPAIsyEMS9U+6zBQ==
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Fti44ygr;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=6HeWfI5c
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797326488; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797332423; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1uY4TBfbFP/Ur42dTTIAkEXry4QEaTUl8pFVKcHPWgM=;
-	b=Fti44ygreXtGbZz9SAr5BgVz3AE66thZfX7IlTuDUoO18FOSMDInNzZbSZIxlHeP9fsx06
-	H0wWgj7SELo8DF4gcn72YCFv2vGybdrPSuzUrLBAsDKlNhP+cOM7rKqrD8ILMNwB4WQ0P/
-	MkDakLvekWq80rGw0KTggaLv1XlnlA8=
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=ANt8KtSD2ago+HE/aX6lt2ULm3IpTreGzz4+VIvW9PQ9S/VGgQaHAyTEuyrAzJwPqbS5HO
+	CvsP8h50GC26B+FPi/MrzcWh++nYZIjxTJOPIGz7A8Jy/a+3LF3bgSiDVUS2+SRyGCufln
+	g9DmrHiPg6qKWCPQX2V/HTlnUGgq6rk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797326488;
+	s=susede2_ed25519; t=1797332423;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1uY4TBfbFP/Ur42dTTIAkEXry4QEaTUl8pFVKcHPWgM=;
-	b=6HeWfI5cHEOAmSIuK/mo1j+rCI6PWHGafpnBjZZDxhsnFdTorKW6UbJfTNFIkzh8LVYkbE
-	gW3L9/1Ha0H7qRCw==
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=QLq59k0qhWxvjZYwAnv72f52SfiOsbX1LcUikECwrKGe2/j3Mo3wuWXeYr3Jbt5iUiDpoA
+	WPAIsyEMS9U+6zBQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EAD481344F;
-	Tue, 15 Dec 2026 09:21:27 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1E0AB1344F;
+	Tue, 15 Dec 2026 11:00:22 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 5JRlNZcGIWu4GwAAD6G6ig
-	(envelope-from <hare@suse.de>); Tue, 15 Dec 2026 09:21:27 +0000
-Message-ID: <009e2b20-50c5-4fc6-992a-6116e1a1723a@suse.de>
-Date: Tue, 15 Dec 2026 10:21:27 +0100
+	id cOOaAMYdIWvPBQAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Tue, 15 Dec 2026 11:00:22 +0000
+Date: Tue, 15 Dec 2026 11:00:20 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: Chris Mason <mason@kernel.org>
+Cc: Eric Dumazet <edumazet@kernel.org>, 
+	Neal Cardwell <ncardwell@google.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, David Hildenbrand <david@kernel.org>, netdev@vger.kernel.org, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] tcp: fall back to a copy at the folio refcount limit
+Message-ID: <ayEZoV8E4-V3V_J5@pedro-suse.tail5790ac.ts.net>
+References: <20261211172730.32051-1-mason@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] nvme-auth: fix data race on ctrl->transaction
-To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Nilay Shroff <nilay@linux.ibm.com>,
- Daniel Wagner <dwagner@suse.de>
-Cc: linux-nvme@lists.infradead.org
-References: <20261215024142.1568429-1-kanie@linux.alibaba.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261215024142.1568429-1-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 52B6222243
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.50 / 50.00];
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211172730.32051-1-mason@kernel.org>
+X-Spam-Score: -13.30
+X-Spamd-Result: default: False [-13.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:email,suse.de:dkim,alibaba.com:email];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[8];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
 	RCVD_TLS_ALL(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,alibaba.com:email];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
 X-Spam-Level: 
-X-Spam-Score: -13.50
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_012132_205688_66887A24 
-X-CRM114-Status: GOOD (  22.73  )
+X-CRM114-CacheID: sfid-20261215_030026_906187_B759BF39 
+X-CRM114-Status: GOOD (  30.58  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -147,95 +134,92 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 3:41 AM, Guixin Liu wrote:
-> nvme_ctrl_auth_work() queues the DH-HMAC-CHAP exchange of every queue
-> on nvme-auth-wq without waiting for them, so multiple
-> nvme_queue_auth_work() instances run concurrently and all increment
-> ctrl->transaction in nvme_queue_auth_work(). The plain increment is a
-> data race, and the lost updates hand the same transaction id to
-> concurrent queues.
+On Fri, Dec 11, 2026 at 12:42:55PM -0500, Chris Mason wrote:
+> nvme-tcp corrupts data on disk when writing a page that has reached the
+> folio refcount limit.
 > 
-> The counter does not need to be shared at all: the controller only
-> echoes the transaction id within a queue, so a per-queue counter is
-> sufficient. Increment chap->transaction instead, drop the reset in
-> nvme_auth_reset_dhchap() so the id stays monotonic across
-> re-authentication, and remove the now unused ctrl->transaction field.
-> 
-> Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Hannes Reinecke <hare@kernel.org>
-> Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-> ---
-> 
-> Changes since v3:
-> - resend of the nvme-auth patch alone: the nvme-fc fix from the v3
->    series was applied separately (505384850afd)
-> - collect the Reviewed-by tag from Hannes Reinecke, thanks
-> Link: https://lore.kernel.org/all/20261116081211.1757155-1-kanie@linux.alibaba.com/
-> 
-> Changes since v2: reworked per review to use a per-queue counter and
-> drop the shared field entirely (Keith Busch), and the Fixes tag was
-> added (sashiko).  The Reviewed-by on v2 covered the atomic_t version
-> of this change and is dropped.
-> Link: https://lore.kernel.org/all/20261109022646.290792-1-kanie@linux.alibaba.com/
-> 
-> Changes since v1:
-> - use atomic_inc_return() in the nvme-auth patch (Hannes Reinecke)
-> Link: https://lore.kernel.org/all/20261106015842.3534898-1-kanie@linux.alibaba.com/
-> ---
->   drivers/nvme/host/auth.c | 3 +--
->   drivers/nvme/host/nvme.h | 1 -
->   2 files changed, 1 insertion(+), 3 deletions(-)
-> 
-> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-> index 9a3da74dec5a..54f3354ecae9 100644
-> --- a/drivers/nvme/host/auth.c
-> +++ b/drivers/nvme/host/auth.c
-> @@ -644,7 +644,6 @@ static void nvme_auth_reset_dhchap(struct nvme_dhchap_queue_context *chap)
->   	chap->s1 = 0;
->   	chap->s2 = 0;
->   	chap->bi_directional = false;
-> -	chap->transaction = 0;
->   	memset(chap->c1, 0, sizeof(chap->c1));
->   	memset(chap->c2, 0, sizeof(chap->c2));
->   	mempool_free(chap->buf, nvme_chap_buf_pool);
-> @@ -764,7 +763,7 @@ static void nvme_queue_auth_work(struct work_struct *work)
->   		return;
->   	}
->   
-> -	chap->transaction = ctrl->transaction++;
-> +	chap->transaction++;
->   
->   	/* DH-HMAC-CHAP Step 1: send negotiate */
->   	dev_dbg(ctrl->device, "%s: qid %d send negotiate\n",
-> diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-> index 2543e52d6358..e015d3a3e29c 100644
-> --- a/drivers/nvme/host/nvme.h
-> +++ b/drivers/nvme/host/nvme.h
-> @@ -463,7 +463,6 @@ struct nvme_ctrl {
->   	struct nvme_dhchap_queue_context *dhchap_ctxs;
->   	struct nvme_dhchap_key *host_key;
->   	struct nvme_dhchap_key *ctrl_key;
-> -	u16 transaction;
->   #endif
->   	key_serial_t tls_pskid;
->   
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-Cheers,
+The idea looks relatively sane, but:
 
-Hannes
+> TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
+> fails with -EFAULT, even though a copy would work. nvme-tcp then gives
+> up in the middle of a PDU, and the target takes the next PDUs for the
+> rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
+> connection.
+> 
+> skb_splice_from_iter() has no socket to allocate from or wait on, so the
+
+This read a bit confusing. Yes, skb_splice_from_iter() can't allocate. I'm
+not sure you need to mention that.
+
+> fix used here is to switch to TCP's existing copy path. Zerocopy TLS
+> offload still gets the error, which it needs to limit its own page
+> references.
+
+Why?
+
+> 
+> nvme-tcp mishandles other send errors the same way, and that needs a
+> separate fix.
+> 
+> Found by LLM code inspection, and confirmed with LLM generated
+> reproducers on an unmodified kernel. Fixed by LLM, and tested with
+> the reproducers and existing kernel selftests.
+
+What is fixed? nvme-tcp still mishandles send errors, so that wasn't fixed.
+Is there a separate bug? I assume not, or this would be Cc: stable?
+
+> 
+> Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+> David Hildenbrand wanted to fail here instead of copying [1], but that was
+> before nvme-tcp came up.  I posted fixes for nvme-tcp, and Christoph would
+> rather have this part in the networking core [2].
+> 
+> UDP, KCM and AF_UNIX still fail at the limit.  Their callers only report
+> the error, lose a datagram or stop using the socket, so I left them out
+> of this fix.  skb_segment() can also still fail on pages that were
+> already spliced.
+> 
+> [1] https://lore.kernel.org/all/8e4ac3be-8d0e-4846-9577-6c968ceab776@kernel.org/
+> [2] https://lore.kernel.org/all/20261211064715.GC26950@lst.de/
+> 
+>  net/ipv4/tcp.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376a9d2ef9..f4a0afa862ba9c 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -1375,6 +1375,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+>  					tcp_mark_push(tp, skb);
+>  					goto new_segment;
+>  				}
+> +				/* TLS offload needs the error to limit its own
+> +				 * page references.
+> +				 */
+> +				if (err == -EFAULT &&
+> +				    !(flags & MSG_SENDPAGE_DECRYPTED)) {
+
+This is IMO too flimsy, perhaps MSG_ZEROCOPY_OR_FAIL (or some
+less-horribly-named variant) would be good. At least internally.
+
+We're also not falling back on any other zerocopy errors. What makes this
+special?
+
+Perhaps what we want is MSG_ZEROCOPY_MAYFAIL, which users can then use.
+(or the inverse semantic, but I don't think it's useful to switch semantics
+for userspace consumers of zerocopy)
+
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Pedro
 
