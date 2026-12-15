@@ -2,41 +2,42 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59C6606A6A0
-	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 02:25:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB17606A31D
+	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 02:33:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xdjqHHvK;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pFpAE+cS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a7GGJbxx;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rIpTM5Fi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4wWzw7sO/gBCFMVQt/TMpWaNkkcJG9VAsdAxopIkPws=; b=xdjqHHvKSYHsjp
-	FaBXP8jd/Eltyk7IHW5qQrQebrSLF5E5jQKsyOIhddprNF24LZTr89jzGzOMzu/s5I+Rt3cuVKc1T
-	3CHhxkNCOod2kQ2wFZhUQuTaydesklIdRFc8OkUl1j2h75/vuXBcHnY5B0rrrw9673K60L5HTf3y6
-	Qvf6+ZyBXqL8ZJHugzpV1YCi2uXReHCJDio8nIvP6tjAZO7Mwo9IPnSyiTdGOL2fGXDP3acBtAWcI
-	GLz4UzmCAdTlANe3CwNx33hv/N2Z/tVW/dYwIKQRw9YmISzvzn0Hrc4GWTZeUj47YorW/+JFipGUa
-	C4pPlx3o4vPY8MMKZ2tg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=n87sZ6U0rEp7TC0hZSCZWhwm1sC1FcWp7b+WqAp5nlA=; b=a7GGJbxxSbedpOrNCyuUYeCd70
+	MfqeOBFr79vO/F0SNsnzgsWYJARkZCfZEfTCmHIa+Rk08/WS+3bBkoxTzyfwC50dhtwuFmmArcaLb
+	VM1j13+0ITqKVdEa58HdO3PGOWv1AHo/OYe9BRRuNIk3fboLj5CK5jxqfd8+eK9ApJRPwHNOTjBE0
+	cDz6x6Z1We86EprAzR8Hhx67Gfcxg1usyclGi7SyPFDeeMClP+boU1lxrerh+ZIUvwY5c5Le/zbMy
+	cj8d0tW8o35APWeXY+WGeRG/poEcWH11EiqMPohm3anEHaeUdUK8KubtkNJ4oA3lKH62IW737STzx
+	OQjNnUGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIES-00000009QvO-10F5;
-	Tue, 15 Dec 2026 02:25:36 +0000
-Received: from out30-110.freemail.mail.aliyun.com ([115.124.30.110])
+	id 1xdIMR-00000009RqL-0YVc;
+	Tue, 15 Dec 2026 02:33:51 +0000
+Received: from out30-99.freemail.mail.aliyun.com ([115.124.30.99])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIEM-00000009Qt8-26YM
+	id 1xdIMN-00000009RnM-0EyW
 	for linux-nvme@lists.infradead.org;
-	Tue, 15 Dec 2026 02:25:33 +0000
+	Tue, 15 Dec 2026 02:33:48 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797301523; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=4wWzw7sO/gBCFMVQt/TMpWaNkkcJG9VAsdAxopIkPws=;
-	b=pFpAE+cS+a0xCrZBhh5lY2o+PWK/5324MCe8j3nOs9PF5ldkBJ/jVGjpnNft7ZqIrf6/pVQeb8kDxLjt+f6yCFHn563SDqHv+B1HlUWCeC559OZ7wYQawuQXEGsQ32dDlueC0T0qlGmmFLv5Sx7lxlteFuFtejFtcRbjVv9sB98=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R391e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHLxVcS_1797301522;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHLxVcS_1797301522 cluster:ay36)
+	t=1797302024; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=n87sZ6U0rEp7TC0hZSCZWhwm1sC1FcWp7b+WqAp5nlA=;
+	b=rIpTM5Fi3FTbwPyklXM5FekstFcVyxu/0ioqMzVoUoseoLyW71sPGzl6VEO+5yhGUeNkgTK5GQTf+45V8oy9XWa2797tiDOVODsRj9zKcUFjTPdycI5xaXoB3nW1mUQqgmcgWywgQhBUXIM8cknA1wqdmgG5UlZPZEOsYp+Nvgc=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R971e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHLxYPV_1797302023;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHLxYPV_1797302023 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 10:25:22 +0800
+          Tue, 15 Dec 2026 10:33:43 +0800
 From: Guixin Liu <kanie@linux.alibaba.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -46,18 +47,16 @@ To: Keith Busch <kbusch@kernel.org>,
 	Daniel Wagner <dwagner@suse.de>,
 	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH v2 1/3] nvme: add a tracepoint for controller state changes
-Date: Tue, 15 Dec 2026 10:25:15 +0800
-Message-ID: <20261215022517.1518639-2-kanie@linux.alibaba.com>
+Subject: [PATCH v4] nvmet: Synchronize the TLS key debugfs read with admin queue teardown
+Date: Tue, 15 Dec 2026 10:33:39 +0800
+Message-ID: <20261215023339.1547944-1-kanie@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261215022517.1518639-1-kanie@linux.alibaba.com>
-References: <20261215022517.1518639-1-kanie@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_182530_730107_121D006D 
-X-CRM114-Status: GOOD (  11.25  )
+X-CRM114-CacheID: sfid-20261214_183347_284110_07B589F0 
+X-CRM114-Status: GOOD (  14.79  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,93 +77,92 @@ X-Spam-Status: No, score=-28.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Controller state changes leave no record in the trace buffer: a reset
-or a reconnect only shows up in the kernel log, which is hard to
-correlate with the I/O events when debugging stalled or requeued I/O.
+nvmet_ctrl_tls_key_show() dereferences ctrl->sqs[0] and its tls_key
+without any synchronization.  The admin queue may not be installed
+yet or be destroyed concurrently, and nvmet_sq_put_tls_key() can drop
+the key reference while a reader is looking at it, leading to NULL or
+use-after-free dereferences.
 
-Emit a nvme_ctrl_state event from nvme_change_ctrl_state() for every
-successful transition.  The event is recorded while ctrl->lock is held,
-together with the state change itself, so that events of concurrent
-transitions are not reordered.  Transitions that are rejected because
-the controller is not in the expected state are not recorded.
+Take the admin queue's percpu reference for the duration of the read
+so the queue cannot be torn down, and use ctrl->lock to serialize with
+nvmet_sq_put_tls_key() so the key cannot be dropped mid-read.
 
-The states are exported with TRACE_DEFINE_ENUM() so that user space
-tools such as trace-cmd can decode them.
-
-Example output:
-
-  nvme_ctrl_state: nvme0: NVME_CTRL_LIVE -> NVME_CTRL_RESETTING
-  nvme_ctrl_state: nvme0: NVME_CTRL_RESETTING -> NVME_CTRL_CONNECTING
-  nvme_ctrl_state: nvme0: NVME_CTRL_CONNECTING -> NVME_CTRL_LIVE
-
+Fixes: 316dabe6089fe ("nvmet: add tls_concat and tls_key debugfs entries")
+Cc: stable@vger.kernel.org
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 ---
- drivers/nvme/host/core.c  |  1 +
- drivers/nvme/host/trace.h | 39 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 40 insertions(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 436e87ba41d6c..6b717758c3e7d 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -653,6 +653,7 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
- 
- 	if (changed) {
- 		WRITE_ONCE(ctrl->state, new_state);
-+		trace_nvme_ctrl_state(ctrl, old_state, new_state);
- 		wake_up_all(&ctrl->state_wq);
+Changes since v3:
+- Collect the Reviewed-by tags from Hannes Reinecke and Christoph
+  Hellwig, thanks.
+Link: https://lore.kernel.org/all/20261116075447.1713255-1-kanie@linux.alibaba.com/
+
+Changes since v2:
+- Take the admin queue's percpu reference during the read and use
+  ctrl->lock to serialize with nvmet_sq_put_tls_key(), so the queue
+  and its key cannot go away mid-read (Christoph Hellwig)
+Link: https://lore.kernel.org/all/20261029034306.3626274-1-kanie@linux.alibaba.com/
+
+Changes since v1:
+- Simply return 0 when the admin queue is absent in
+  nvmet_queue_tls_keyid() instead of dereferencing it, covering the
+  not-yet-created and already-destroyed windows (Hannes Reinecke)
+Link: https://lore.kernel.org/all/20261028064417.548948-1-kanie@linux.alibaba.com/
+---
+ drivers/nvme/target/debugfs.c | 15 +++++++++++++--
+ drivers/nvme/target/nvmet.h   |  4 ++++
+ 2 files changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/nvme/target/debugfs.c b/drivers/nvme/target/debugfs.c
+index e85fe1d4c9f8..cc451e25ea1d 100644
+--- a/drivers/nvme/target/debugfs.c
++++ b/drivers/nvme/target/debugfs.c
+@@ -136,8 +136,19 @@ NVMET_DEBUGFS_ATTR(nvmet_ctrl_host_traddr);
+ static int nvmet_ctrl_tls_key_show(struct seq_file *m, void *p)
+ {
+ 	struct nvmet_ctrl *ctrl = m->private;
+-	key_serial_t keyid = nvmet_queue_tls_keyid(ctrl->sqs[0]);
+-
++	struct nvmet_sq *sq = ctrl->sqs[0];
++	key_serial_t keyid = 0;
++
++	/*
++	 * Pin the admin queue against teardown, and serialize with
++	 * nvmet_sq_put_tls_key() so the key cannot be dropped mid-read.
++	 */
++	if (sq && percpu_ref_tryget_live(&sq->ref)) {
++		mutex_lock(&ctrl->lock);
++		keyid = nvmet_queue_tls_keyid(sq);
++		mutex_unlock(&ctrl->lock);
++		percpu_ref_put(&sq->ref);
++	}
+ 	seq_printf(m, "%08x\n", keyid);
+ 	return 0;
+ }
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index e315f1c24e73..24df9e4a1e1c 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -957,13 +957,17 @@ static inline void nvmet_req_bio_put(struct nvmet_req *req, struct bio *bio)
+ #ifdef CONFIG_NVME_TARGET_TCP_TLS
+ static inline key_serial_t nvmet_queue_tls_keyid(struct nvmet_sq *sq)
+ {
++	if (!sq)
++		return 0;
+ 	return sq->tls_key ? key_serial(sq->tls_key) : 0;
+ }
+ static inline void nvmet_sq_put_tls_key(struct nvmet_sq *sq)
+ {
+ 	if (sq->tls_key) {
++		mutex_lock(&sq->ctrl->lock);
+ 		key_put(sq->tls_key);
+ 		sq->tls_key = NULL;
++		mutex_unlock(&sq->ctrl->lock);
  	}
- 
-diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
-index 4fb5922ffdac5..51914956185a0 100644
---- a/drivers/nvme/host/trace.h
-+++ b/drivers/nvme/host/trace.h
-@@ -138,6 +138,45 @@ TRACE_EVENT(nvme_async_event,
- 
- #undef aer_name
- 
-+TRACE_DEFINE_ENUM(NVME_CTRL_NEW);
-+TRACE_DEFINE_ENUM(NVME_CTRL_LIVE);
-+TRACE_DEFINE_ENUM(NVME_CTRL_RESETTING);
-+TRACE_DEFINE_ENUM(NVME_CTRL_CONNECTING);
-+TRACE_DEFINE_ENUM(NVME_CTRL_DELETING);
-+TRACE_DEFINE_ENUM(NVME_CTRL_DELETING_NOIO);
-+TRACE_DEFINE_ENUM(NVME_CTRL_DEAD);
-+
-+#define ctrl_state_name(state) { state, #state }
-+#define show_ctrl_state(state)						\
-+	__print_symbolic(state,						\
-+			 ctrl_state_name(NVME_CTRL_NEW),		\
-+			 ctrl_state_name(NVME_CTRL_LIVE),		\
-+			 ctrl_state_name(NVME_CTRL_RESETTING),		\
-+			 ctrl_state_name(NVME_CTRL_CONNECTING),	\
-+			 ctrl_state_name(NVME_CTRL_DELETING),		\
-+			 ctrl_state_name(NVME_CTRL_DELETING_NOIO),	\
-+			 ctrl_state_name(NVME_CTRL_DEAD))
-+
-+TRACE_EVENT(nvme_ctrl_state,
-+	TP_PROTO(struct nvme_ctrl *ctrl, enum nvme_ctrl_state old_state,
-+		 enum nvme_ctrl_state new_state),
-+	TP_ARGS(ctrl, old_state, new_state),
-+	TP_STRUCT__entry(
-+		__field(int, ctrl_id)
-+		__field(enum nvme_ctrl_state, old_state)
-+		__field(enum nvme_ctrl_state, new_state)
-+	),
-+	TP_fast_assign(
-+		__entry->ctrl_id = ctrl->instance;
-+		__entry->old_state = old_state;
-+		__entry->new_state = new_state;
-+	),
-+	TP_printk("nvme%d: %s -> %s",
-+		__entry->ctrl_id,
-+		show_ctrl_state(__entry->old_state),
-+		show_ctrl_state(__entry->new_state))
-+);
-+
- TRACE_EVENT(nvme_sq,
- 	TP_PROTO(struct request *req, __le16 sq_head, int sq_tail),
- 	TP_ARGS(req, sq_head, sq_tail),
+ }
+ #else
 -- 
 2.43.7
 
