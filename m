@@ -2,128 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B035606A31D
-	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 11:00:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B272F606A33A
+	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 14:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=034dUXe3;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kQLyOwGV;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BsWukK5p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=; b=034dUXe3Vygc5R8CrRo/TBU0Ga
-	tHcrXlwzZnvuUuomIpo+uapDHdRgXRggok8qiGm9griPdKaE5+RMST7NwEyom1kh2WTDfjtmK0CmZ
-	yHLjGFvybfuTcSwlzeKLWqpvvREBMuZE3gqRRP/V5T7ZOp9KPJOak6XqNyk1G6lmq640Scvwcvct6
-	/HSOPQWa/RkyO3/a1Q0smYW1CjPWbAufy3O7Mgtawr3f7vhtm8/l1F4qvTBqzG2bGkA+OtJCYL+fz
-	3Ga6Q18vMrjoNZcj6V4qdmhqxgFOROzDLQ/QTvyV63ruF8yCEWIu+ToBFEBjRKS2OJIkxhyW8Vanw
-	AO2ao6cw==;
+	bh=IPpE/ia8h5fGjXrgT6shxZveyj+LzFcSkhAlo3AsA8g=; b=kQLyOwGVxBxlpSsUqHMn41QqZW
+	i5qLwfb1kH7YBy3gDy564J2o9aRewfYdm50umtpaR12O+/w0e9g8FRCRdYB3ZAA0iWVLXm7HJQ2yy
+	tI+dtQw+ALS29tUdpQlB/WR8HROzcvha4VhzeoH9UOUz7M1jrGc/yKyYQpWnMadSgIdPM2ZA4tv7r
+	9yUOJifiqrITMX948onHa6uffX9YcIBSyAr0UGm39oZOa5qZpnex5BGfdMiHOpFOG2/VLRFPrBnT6
+	03+szFzuVfwskt2anBthMaunc22/rK4SGZVk26Iu8aoEsLCuty2YJv0Ztp/YfoOF0rJqtRd9Ja1H6
+	r5tUCdDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQGl-0000000AHD2-46VX;
-	Tue, 15 Dec 2026 11:00:31 +0000
-Received: from smtp-out1.suse.de ([195.135.223.130])
+	id 1xdTy4-0000000Aual-2Kjx;
+	Tue, 15 Dec 2026 14:57:28 +0000
+Received: from out-103.mta1.migadu.com ([2001:41d0:203:375::67] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQGg-0000000AHBZ-2yPS
+	id 1xdTxu-0000000AuWw-09dF
 	for linux-nvme@lists.infradead.org;
-	Tue, 15 Dec 2026 11:00:28 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 31F8522428;
-	Tue, 15 Dec 2026 11:00:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797332423; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
-	b=ANt8KtSD2ago+HE/aX6lt2ULm3IpTreGzz4+VIvW9PQ9S/VGgQaHAyTEuyrAzJwPqbS5HO
-	CvsP8h50GC26B+FPi/MrzcWh++nYZIjxTJOPIGz7A8Jy/a+3LF3bgSiDVUS2+SRyGCufln
-	g9DmrHiPg6qKWCPQX2V/HTlnUGgq6rk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797332423;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
-	b=QLq59k0qhWxvjZYwAnv72f52SfiOsbX1LcUikECwrKGe2/j3Mo3wuWXeYr3Jbt5iUiDpoA
-	WPAIsyEMS9U+6zBQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797332423; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
-	b=ANt8KtSD2ago+HE/aX6lt2ULm3IpTreGzz4+VIvW9PQ9S/VGgQaHAyTEuyrAzJwPqbS5HO
-	CvsP8h50GC26B+FPi/MrzcWh++nYZIjxTJOPIGz7A8Jy/a+3LF3bgSiDVUS2+SRyGCufln
-	g9DmrHiPg6qKWCPQX2V/HTlnUGgq6rk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797332423;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
-	b=QLq59k0qhWxvjZYwAnv72f52SfiOsbX1LcUikECwrKGe2/j3Mo3wuWXeYr3Jbt5iUiDpoA
-	WPAIsyEMS9U+6zBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1E0AB1344F;
-	Tue, 15 Dec 2026 11:00:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id cOOaAMYdIWvPBQAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Tue, 15 Dec 2026 11:00:22 +0000
-Date: Tue, 15 Dec 2026 11:00:20 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Chris Mason <mason@kernel.org>
-Cc: Eric Dumazet <edumazet@kernel.org>, 
-	Neal Cardwell <ncardwell@google.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, David Hildenbrand <david@kernel.org>, netdev@vger.kernel.org, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, Christoph Hellwig <hch@lst.de>, 
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] tcp: fall back to a copy at the folio refcount limit
-Message-ID: <ayEZoV8E4-V3V_J5@pedro-suse.tail5790ac.ts.net>
-References: <20261211172730.32051-1-mason@kernel.org>
+	Tue, 15 Dec 2026 14:57:21 +0000
+X-Envelope-To: linux-nvme@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=T9+dtbSikhg1yQc/R4qnGNSzGqWW7hq33Dzbc6lDXpU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797346629; v=1; x=1797951429;
+ b=BsWukK5pBXaUQOrGJ51fJGGRWlpUEjHd3As0eSgVx9kWFnnV5fUhaz3MqAG0LB1+u2TsU7cl
+ 8iAv2mxepKPnMvuD90LcM26zbWCdvkZOH4NN4uKZ7kPVKoUlVM/3D1mJ5vtaB3UfF8x5n6M7CHu
+ fw/lQCWupRC9mMHzFWo07rP8=
+X-Envelope-To: linux-nvme@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id da90db37b50b949a;
+	Tue, 15 Dec 2026 14:57:07 +0000
+X-Mizu-Trace-ID: da90db37b50b949a
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Tue, 15 Dec 2026 09:57:03 -0500
+Subject: [PATCH v2] nvme-loop: overlap the grace periods of the I/O queue
+ teardown
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211172730.32051-1-mason@kernel.org>
-X-Spam-Score: -13.30
-X-Spamd-Result: default: False [-13.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-feat-nvme-loop-sq-kill-v2-1-23e6a209b99a@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAD5VIWsC/4WNQQ6CMBBFr0K6dgxTG0JdeQ/DosIgE2uLLTYY0
+ rtbuYDL95L//iYiBaYoztUmAiWO7F0BeahEPxl3J+ChsJC1bFCigpHMAi49Caz3M8QXPNhaMJq
+ 00tgq1WhRxnOgkdc9fO0KTxwXHz77T8Kf/ZtMCAg9orrVpjmNLV0su/d6HCiJLuf8BRePMKi8A
+ AAA
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: linux-nvme@lists.infradead.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_030026_906187_B759BF39 
-X-CRM114-Status: GOOD (  30.58  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261215_065718_470398_B82BAD71 
+X-CRM114-Status: GOOD (  16.49  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,92 +73,140 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 12:42:55PM -0500, Chris Mason wrote:
-> nvme-tcp corrupts data on disk when writing a page that has reached the
-> folio refcount limit.
-> 
+Deleting an nvme-loop controller tears down its I/O queues one at a
+time in nvme_loop_destroy_io_queues().  For each queue,
+nvmet_sq_destroy() kills the queue's percpu_ref and waits for the
+switch to atomic mode to be confirmed, which takes an RCU grace period.
 
-The idea looks relatively sane, but:
+With one I/O queue per CPU, a disconnect therefore waits for as many
+grace periods in a row as there are CPUs.  On a 32-CPU guest this is
+most of the time "nvme disconnect" takes.
 
-> TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
-> fails with -EFAULT, even though a copy would work. nvme-tcp then gives
-> up in the middle of a PDU, and the target takes the next PDUs for the
-> rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
-> connection.
-> 
-> skb_splice_from_iter() has no socket to allocate from or wait on, so the
+Split nvmet_sq_destroy() into nvmet_sq_kill() and
+nvmet_sq_destroy_killed(), and have nvme-loop kill all I/O queues
+before finishing any of them, so that their grace periods overlap.
+nvmet_sq_destroy() calls both, so the other transports are unchanged.
 
-This read a bit confusing. Yes, skb_splice_from_iter() can't allocate. I'm
-not sure you need to mention that.
+Disconnecting an nvme-loop controller backed by null_blk 15 times on a
+32-CPU guest, in three rounds booted alternately, takes (median of the
+round medians):
 
-> fix used here is to switch to TCP's existing copy path. Zerocopy TLS
-> offload still gets the error, which it needs to limit its own page
-> references.
+  I/O queues  before (ms)  after (ms)  change
+           4        92.27       72.46    -21%
+          32       263.58       72.80    -72%
 
-Why?
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V1 -> V2:
+- Replace the percpu_ref_is_dying() check in nvmet_sq_destroy() with a
+  separate nvmet_sq_destroy_killed(), which does not race with the
+  confirmation callback (Sashiko review)
 
-> 
-> nvme-tcp mishandles other send errors the same way, and that needs a
-> separate fix.
-> 
-> Found by LLM code inspection, and confirmed with LLM generated
-> reproducers on an unmodified kernel. Fixed by LLM, and tested with
-> the reproducers and existing kernel selftests.
+v1: https://lore.kernel.org/r/20261214-feat-nvme-loop-sq-kill-v1-1-c114b0a63f8e@linux.dev
+---
+ drivers/nvme/target/core.c  | 29 ++++++++++++++++++++++++++++-
+ drivers/nvme/target/loop.c  |  5 ++++-
+ drivers/nvme/target/nvmet.h |  2 ++
+ 3 files changed, 34 insertions(+), 2 deletions(-)
 
-What is fixed? nvme-tcp still mishandles send errors, so that wasn't fixed.
-Is there a separate bug? I assume not, or this would be Cc: stable?
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c119..1c43776adf332 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -987,7 +987,16 @@ u16 nvmet_sq_create(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq,
+ }
+ EXPORT_SYMBOL_GPL(nvmet_sq_create);
+ 
+-void nvmet_sq_destroy(struct nvmet_sq *sq)
++/**
++ * nvmet_sq_kill - start tearing down a submission queue
++ * @sq: queue to tear down
++ *
++ * Stop new requests on @sq without waiting for the grace period that
++ * confirms it.  Callers tearing down many queues kill them all first, so
++ * that the grace periods overlap, and then call nvmet_sq_destroy_killed()
++ * on each.
++ */
++void nvmet_sq_kill(struct nvmet_sq *sq)
+ {
+ 	struct nvmet_ctrl *ctrl = sq->ctrl;
+ 
+@@ -998,6 +1007,17 @@ void nvmet_sq_destroy(struct nvmet_sq *sq)
+ 	if (ctrl && ctrl->sqs && ctrl->sqs[0] == sq)
+ 		nvmet_async_events_failall(ctrl);
+ 	percpu_ref_kill_and_confirm(&sq->ref, nvmet_confirm_sq);
++}
++EXPORT_SYMBOL_GPL(nvmet_sq_kill);
++
++/**
++ * nvmet_sq_destroy_killed - finish tearing down a submission queue
++ * @sq: queue already passed to nvmet_sq_kill()
++ */
++void nvmet_sq_destroy_killed(struct nvmet_sq *sq)
++{
++	struct nvmet_ctrl *ctrl;
++
+ 	wait_for_completion(&sq->confirm_done);
+ 	wait_for_completion(&sq->free_done);
+ 	percpu_ref_exit(&sq->ref);
+@@ -1026,6 +1046,13 @@ void nvmet_sq_destroy(struct nvmet_sq *sq)
+ 		sq->ctrl = NULL; /* allows reusing the queue later */
+ 	}
+ }
++EXPORT_SYMBOL_GPL(nvmet_sq_destroy_killed);
++
++void nvmet_sq_destroy(struct nvmet_sq *sq)
++{
++	nvmet_sq_kill(sq);
++	nvmet_sq_destroy_killed(sq);
++}
+ EXPORT_SYMBOL_GPL(nvmet_sq_destroy);
+ 
+ static void nvmet_sq_free(struct percpu_ref *ref)
+diff --git a/drivers/nvme/target/loop.c b/drivers/nvme/target/loop.c
+index d04be1f41d522..9f644b3c02b23 100644
+--- a/drivers/nvme/target/loop.c
++++ b/drivers/nvme/target/loop.c
+@@ -300,7 +300,10 @@ static void nvme_loop_destroy_io_queues(struct nvme_loop_ctrl *ctrl)
+ 
+ 	for (i = 1; i < ctrl->ctrl.queue_count; i++) {
+ 		clear_bit(NVME_LOOP_Q_LIVE, &ctrl->queues[i].flags);
+-		nvmet_sq_destroy(&ctrl->queues[i].nvme_sq);
++		nvmet_sq_kill(&ctrl->queues[i].nvme_sq);
++	}
++	for (i = 1; i < ctrl->ctrl.queue_count; i++) {
++		nvmet_sq_destroy_killed(&ctrl->queues[i].nvme_sq);
+ 		nvmet_cq_put(&ctrl->queues[i].nvme_cq);
+ 	}
+ 	ctrl->ctrl.queue_count = 1;
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index e33884a81efc9..893078e1ccd5e 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -618,6 +618,8 @@ void nvmet_sq_setup(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, u16 qid,
+ 		u16 size);
+ u16 nvmet_sq_create(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq,
+ 	struct nvmet_cq *cq, u16 qid, u16 size);
++void nvmet_sq_kill(struct nvmet_sq *sq);
++void nvmet_sq_destroy_killed(struct nvmet_sq *sq);
+ void nvmet_sq_destroy(struct nvmet_sq *sq);
+ int nvmet_sq_init(struct nvmet_sq *sq, struct nvmet_cq *cq);
+ 
 
-> 
-> Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> David Hildenbrand wanted to fail here instead of copying [1], but that was
-> before nvme-tcp came up.  I posted fixes for nvme-tcp, and Christoph would
-> rather have this part in the networking core [2].
-> 
-> UDP, KCM and AF_UNIX still fail at the limit.  Their callers only report
-> the error, lose a datagram or stop using the socket, so I left them out
-> of this fix.  skb_segment() can also still fail on pages that were
-> already spliced.
-> 
-> [1] https://lore.kernel.org/all/8e4ac3be-8d0e-4846-9577-6c968ceab776@kernel.org/
-> [2] https://lore.kernel.org/all/20261211064715.GC26950@lst.de/
-> 
->  net/ipv4/tcp.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 80de376a9d2ef9..f4a0afa862ba9c 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -1375,6 +1375,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
->  					tcp_mark_push(tp, skb);
->  					goto new_segment;
->  				}
-> +				/* TLS offload needs the error to limit its own
-> +				 * page references.
-> +				 */
-> +				if (err == -EFAULT &&
-> +				    !(flags & MSG_SENDPAGE_DECRYPTED)) {
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-feat-nvme-loop-sq-kill-a9e949184469
 
-This is IMO too flimsy, perhaps MSG_ZEROCOPY_OR_FAIL (or some
-less-horribly-named variant) would be good. At least internally.
-
-We're also not falling back on any other zerocopy errors. What makes this
-special?
-
-Perhaps what we want is MSG_ZEROCOPY_MAYFAIL, which users can then use.
-(or the inverse semantic, but I don't think it's useful to switch semantics
-for userspace consumers of zerocopy)
-
+Best regards,
 -- 
-Pedro
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
 
