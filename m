@@ -2,138 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9653F606A68A
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 09:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76FA606A329
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 09:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hPLjNSgy;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kVZRtcZC;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VEk2f/E7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kVZRtcZC;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VEk2f/E7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eKGsbGKJ;
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wI1ENSci
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=; b=hPLjNSgyzr8aLw
-	ZnnO0/6KUk/6z0/R59Z4Ot6TdNHqc/tOEHuTcz8uPr+XY2aswc0xccYmgUzPWsWmYQebfa5MA13xm
-	lYL8doRK9KRqON/b7ooHMp8U+FgNW0jUkwBQqab3aKNQvsxs449sAVKJtapsGeAIvHrAD9TDzWBFd
-	7L0X/MHBGldSxheEXWpiP/XO9ylPdvgUR7bCg/pVepXKLFvAGfgN5FpdJJRBhDL2yhTOKMgnXi3V3
-	D9vGmIfdop4LThyT0QH2y7VxqLvhChFJw3MN4/MB3KmeAwNbJIQ1q3T/y+PmwRVjl1IwPM0QHTEb5
-	Rq9yMtuXyauQ74tCsOag==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=hsfYVVb1KMiUI5Vy1r/QI0lPEGaTL3ffWxzc4fNQF18=; b=eKGsbGKJMcyK5TsAxxJtV+y9mM
+	/a/n6PSOrxS8afye502pvuASDztJ31FhhQXu9V21MfOIXcYptU4banPYweSst9TfhWVU939becHvm
+	JWuNZbRBaJcDy+GDB73P3r8hhHR6nrqGGhFcJ4Wl/2BnJnmnCQqlJwJukCkVoSZuAYXIBZOA538zI
+	HZ3lBi0Xv2kqt03eyh7vzvvoHcA3thJ5JMktfz0xj2PHUmyKrqu3PL+gixKHWvpRSsGi2iT3omo/Y
+	NXtOF4ViMEh9P7llur410qq11fxEL712a3vRAlW3rX+b9htC0EBIcPaymOIs/i/r+1CtZGBxR3Fst
+	HVqG4jeA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7U7-0000000GAg1-1g4x;
-	Thu, 17 Dec 2026 09:09:11 +0000
-Received: from smtp-out1.suse.de ([195.135.223.130])
+	id 1xe7lf-0000000GD3i-2EPY;
+	Thu, 17 Dec 2026 09:27:19 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7U4-0000000GAfT-3Vme
-	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 09:09:10 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A9C9521ED3;
-	Thu, 17 Dec 2026 09:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797498546; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=kVZRtcZCTptUgyMOX4sVUUlfFl/cdLEKdSbHT+7te9YLDrJC+bB6gsv9/B8n0UpiLMsKzX
-	YbCW1lkqi/e4W/kC6yoKMsicEYMp7DJ3hacLVsbvHPYm6R/aLVaa47NpsddL21vVYyvgRY
-	A7uEKXayaNYxbOE4qLeSKJLe6De+uSM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797498546;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=VEk2f/E7/vL3JqIisdNNVRPpjfDAWhgkOlC6lwqWCgbPV6q7g4ORLktOAIalgpNL1FzeMS
-	B8dESvc4rmOwXDBQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797498546; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=kVZRtcZCTptUgyMOX4sVUUlfFl/cdLEKdSbHT+7te9YLDrJC+bB6gsv9/B8n0UpiLMsKzX
-	YbCW1lkqi/e4W/kC6yoKMsicEYMp7DJ3hacLVsbvHPYm6R/aLVaa47NpsddL21vVYyvgRY
-	A7uEKXayaNYxbOE4qLeSKJLe6De+uSM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797498546;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=VEk2f/E7/vL3JqIisdNNVRPpjfDAWhgkOlC6lwqWCgbPV6q7g4ORLktOAIalgpNL1FzeMS
-	B8dESvc4rmOwXDBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EDFF813408;
-	Thu, 17 Dec 2026 09:09:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q9TEMrGmI2utSAAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 17 Dec 2026 09:09:05 +0000
-Message-ID: <da447ace-f405-492b-b9ac-7a81e3161ac9@suse.de>
-Date: Thu, 17 Dec 2026 10:08:57 +0100
+	id 1xdQNZ-0000000AIa0-2Mrz;
+	Tue, 15 Dec 2026 11:07:34 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797332862; x=1828868862;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=1sdVqwMppmg4W+WTKQmIlSxQgUwpNJSqwij64oyyCyA=;
+  b=wI1ENSci+Iyscw/HfgOHAzZi9Rpt2wP5RR7kIJ2b2/Ai9ncid5nwAgRD
+   dnutKUgV8IuVvdPAYSSpgDAkAYw1ndWt7u3KopqAky+DfxCN0TVgXswiR
+   +ExbjDxgZyCbyJt5DYrQVIYzjcslM9UHHVXlsvTGPo4TtsEK71gsAZc6U
+   +Pe0OUbB2cQyFZffhqlqsG+QiGXXM9StIjSoPIRhHSk+90ft3HepjS/0Y
+   6JeYugkb1S+asUE986ObnINMrBmGyt1qAkxBHz0DnzKK5xaYa6E4ix1GC
+   J4jt9OWnontH4r+tKMv1qPFHyUqYz2XtBXMhNY0LOva2t10IzjWqm6mdr
+   g==;
+X-CSE-ConnectionGUID: SWwYkNJpSJiNbrtXfX3wiA==
+X-CSE-MsgGUID: u2WfkEN+RH+HJjZjkpY3dw==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
+   d="scan'208";a="67927066"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 04:07:38 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Tue, 15 Dec 2026 04:07:28 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Tue, 15 Dec 2026 04:07:08 -0700
+Date: Tue, 15 Dec 2026 12:07:08 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Fernando Fernandez Mancera <fmancera@suse.de>
+CC: <netdev@vger.kernel.org>, <davem@davemloft.net>, <kuba@kernel.org>, <edumazet@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>, Chuck Lever <cel@kernel.org>, Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen <anthony.l.nguyen@intel.com>, "Przemek Kitszel" <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, "Mark Bloch" <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Steen Hegelund <Steen.Hegelund@microchip.com>, <UNGLinuxDriver@microchip.com>, Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, Arend van Spriel <arend.vanspriel@broadcom.com>, Miri Korenblit <miriam.rachel.korenblit@intel.com>, Keith Busch <kbusch@kernel.org>, "Jens Axboe" <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, "Varun Prakash" <varun@chelsio.com>, "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen" <mkp@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, "Trond Myklebust" <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>, Marek Lindner <marek.lindner@mailbox.org>, Simon Wunderlich <sw@simonwunderlich.de>, Antonio Quartulli <antonio@mandelbit.com>, Sven Eckelmann <sven@narfation.org>, Nikolay Aleksandrov <razor@blackwall.org>, "Pablo Neira Ayuso" <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>, Jamal Hadi Salim <jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "Xin Long" <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>, "Tung Quang Nguyen" <tung.quang.nguyen@est.tech>, Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Krzysztof Kozlowski <krzk@kernel.org>, Qingfang Deng <qingfang.deng@linux.dev>, Julian Braha <julianbraha@gmail.com>, "Ethan Nelson-Moore" <enelsonmoore@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>, Martin KaFai Lau <martin.lau@kernel.org>, "Kuniyuki Iwashima" <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>, <linux-rdma@vger.kernel.org>, <intel-wired-lan@lists.osuosl.org>, <linux-arm-kernel@lists.infradead.org>, <linux-net-drivers@amd.com>, <linux-stm32@st-md-mailman.stormreply.com>, <linux-wireless@vger.kernel.org>, <brcm80211@lists.linux.dev>,
+ <brcm80211-dev-list.pdl@broadcom.com>, <linux-nvme@lists.infradead.org>, <linux-s390@vger.kernel.org>, <linux-scsi@vger.kernel.org>, <target-devel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>, <linux-afs@lists.infradead.org>, <linux-nfs@vger.kernel.org>, <b.a.t.m.a.n@lists.open-mesh.org>, <bridge@lists.linux.dev>, <netfilter-devel@vger.kernel.org>, <coreteam@netfilter.org>, <mptcp@lists.linux.dev>, <lvs-devel@vger.kernel.org>, <rds-devel@oss.oracle.com>, <linux-sctp@vger.kernel.org>, <tipc-discussion@lists.sourceforge.net>, <ipsec@lists.linux.dev>, <linux-security-module@vger.kernel.org>
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to
+ decouple the IPv4 stack
+Message-ID: <20261215110708.oos2kjh4jsl7okur@DEN-DL-M70577>
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 06/11] nvme-common: Separate out keytype 'psk'
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <20261216-dhchap-keyring-v4-v10-6-2aa8028e00fa@kernel.org>
- <sashiko-outbox-273520@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-273520@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-0.999];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -13.29
-X-Spam-Level: 
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_010909_027649_5A9E8BA3 
-X-CRM114-Status: GOOD (  22.29  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261215_030733_617317_D1193C6B 
+X-CRM114-Status: GOOD (  15.86  )
+X-Spam-Score: -5.9 (-----)
+X-Mailman-Approved-At: Thu, 17 Dec 2026 01:27:17 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,134 +85,49 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 5:47 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] nvme-common: NVME_KEYRING=y with NVME_KEYTYPE_PSK=m breaks
->    vmlinux link
-> - [High] nvmet: dropping NVME_KEYRING select breaks vmlinux link and
->    target TLS
-> - [Medium] nvme-common: missing inline on nvme_keyring_validate() stub
->    breaks WERROR
-> --
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
 > 
-> commit 8415b10331445be06305f022c28542a9fb6adbfd
-> Author: Hannes Reinecke <hare@kernel.org>
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
 > 
-> nvme-common: Separate out keytype 'psk'
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
 > 
-> This commit moves the 'psk' keytype definition and its lookup and validation
-> helpers out of drivers/nvme/common/keyring.c into a separate nvme-keytype-psk
-> module selected via CONFIG_NVME_KEYTYPE_PSK.
-> 
->> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
->> index f1639db65fd38..f62b0080d8ab5 100644
->> --- a/drivers/nvme/common/Kconfig
->> +++ b/drivers/nvme/common/Kconfig
->> @@ -3,6 +3,11 @@
->>   config NVME_KEYRING
->>          tristate
->>          select KEYS
->> +       select NVME_KEYTYPE_PSK if NVME_TCP_TLS
->> +
->> +config NVME_KEYTYPE_PSK
->> +       tristate
->> +       select KEYS
-> 
-> [Severity: High]
-> Can this break vmlinux linkage when CONFIG_NVME_KEYRING=y and
-> CONFIG_NVME_KEYTYPE_PSK=m?
-> 
-> With CONFIG_NVME_HOST_AUTH=y, CONFIG_NVME_TCP_TLS=n, CONFIG_NVME_TARGET=m,
-> and CONFIG_NVME_TARGET_TCP_TLS=y, NVME_HOST_AUTH forces CONFIG_NVME_KEYRING=y
-> while NVME_TARGET selects CONFIG_NVME_KEYTYPE_PSK=m.  Because
-> IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK) is true for m, built-in
-> nvme_tls_psk_default() calls nvme_tls_psk_lookup() in modular
-> nvme-keytype-psk.ko, failing the vmlinux link with an undefined reference.
-> 
-> Selecting NVME_KEYTYPE_PSK if NVME_TCP_TLS || NVME_TARGET_TCP_TLS under
-> config NVME_KEYRING avoids the mismatch.
-> 
-Fixed for the next version.
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
 
-> [ ... ]
-> 
->> diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
->> index 69bde270115e2..c0cb0dbc4ff47 100644
->> --- a/drivers/nvme/target/Kconfig
->> +++ b/drivers/nvme/target/Kconfig
->> @@ -4,8 +4,7 @@ config NVME_TARGET
->>   	tristate "NVMe Target support"
->>   	depends on BLOCK
->>   	select CONFIGFS_FS
->> -	select NVME_KEYRING if NVME_TARGET_TCP_TLS
->> -	select KEYS if NVME_TARGET_TCP_TLS
->> +	select NVME_KEYTYPE_PSK if NVME_TARGET_TCP_TLS
->>   	select SGL_ALLOC
-> 
-> [Severity: High]
-> Does dropping "select NVME_KEYRING if NVME_TARGET_TCP_TLS" break both vmlinux
-> linkage and standalone target TLS?
-> 
-> When CONFIG_NVME_TARGET=y and CONFIG_NVME_KEYRING=m (for example with
-> CONFIG_NVME_TCP=m and CONFIG_NVME_TCP_TLS=y), built-in nvmet_ports_make() and
-> nvmet_auth_insert_psk() call nvme_keyring_id() and nvme_tls_psk_refresh() in
-> modular nvme-keyring.ko, failing the vmlinux link.
-> 
-> In a target-only TLS build (CONFIG_NVME_TARGET_TCP_TLS=y with
-> CONFIG_NVME_KEYRING=n), nvme_keyring_id() resolves to the stub returning 0,
-> leaving port->keyring NULL so nvmet_addr_tsas_store() rejects enabling TLS
-> 1.3 with -EINVAL; nvmet_auth_insert_psk() also fails with -ENOTSUPP.
-> 
-> Keeping "select NVME_KEYRING if NVME_TARGET_TCP_TLS" alongside
-> NVME_KEYTYPE_PSK fixes both problems.
-> 
-Fixed for the next version.
+[..]
 
->> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
->> index 5db12c4de1b07..79fc37c2d43e2 100644
->> --- a/include/linux/nvme-keyring.h
->> +++ b/include/linux/nvme-keyring.h
-> 
-> [ ... ]
-> 
->> @@ -35,10 +51,6 @@ static inline key_serial_t nvme_keyring_id(void)
->>   {
->>   	return 0;
->>   }
->> -static inline int nvme_tls_psk_validate_key(struct key *key)
->> -{
->> -	return -EKEYREJECTED;
->> -}
->>   static int nvme_keyring_validate(struct key *keyring)
->>   {
->>   	return -EKEYREJECTED;
-> 
-> [Severity: Medium]
-> Should nvme_keyring_validate() be marked inline like the other stubs in this
-> #else block?
-> 
-> Without inline, compiling a translation unit that includes
-> include/linux/nvme-keyring.h without calling nvme_keyring_validate() (such as
-> the new drivers/nvme/common/keytype-psk.c) with CONFIG_NVME_KEYRING=n triggers
-> -Wunused-function and fails the build under CONFIG_WERROR=y.
-> 
-Already fixed with a previous patch.
+> --- a/drivers/net/ethernet/microchip/sparx5/Kconfig
+> +++ b/drivers/net/ethernet/microchip/sparx5/Kconfig
+> @@ -6,6 +6,7 @@ config SPARX5_SWITCH
+>  	depends on ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST
+>  	depends on PTP_1588_CLOCK_OPTIONAL
+>  	depends on BRIDGE || BRIDGE=n
+> +	depends on IPV4 || !INET
+>  	select PHYLINK
+>  	select PHY_SPARX5_SERDES
+>  	select RESET_CONTROLLER
 
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Acked-by: Daniel Machon <daniel.machon@microchip.com>
 
