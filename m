@@ -2,60 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490E1606A31D
-	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 02:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4019606A32F
+	for <linux-nvme@archiver.kernel.org>; Tue, 15 Dec 2026 02:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oQGwJTGj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRFYdWdG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ldKZhb8W;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=a6BLCTK4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fbnxrhwlxTQkOYF1z6YpSKwReEFyrnOoZjuf9kNkpkk=; b=oQGwJTGjUrreKT
-	58H5+HWPMzm2VxuuSN8+6qVxYt7zEuDC3aTluUlzxijcncNWkBFQec7mAFkNksYTQ1Q/Wc3HtLu49
-	T3kMuTHtFpe3cgAezdZgdHfpPdAI9LKDJ0z0HoM7yuQG1N0Dk6SOP7hHm29BxRw3y/33RlluFZbuA
-	kawrm1D/VLFGkFUh8brNzkQmaz6g1N4e879IWDXzfWCdRJM4dc3DH8PmTtf0CGCYx/WdQjEfgM+h9
-	FeG6ty9FrUUqHtYLBMoVPaY+W99QxWFuwKoTFlcYOiXV6bhlJEs/Xd/A5mYYz59FTPKyL2F+8nC2k
-	iITK7meqMku/6oMY4IIw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=JUe1p07Atcpn/S0jv1QGYNOa3IF5KG3BkZt2s/L62Ok=; b=ldKZhb8WZPv9OCD4YkaKE5rWqi
+	rZW4g+BgxYhQEPInx1fNMDTSpIPO0NGlnKybz9i72H9j/ktkqa1kSYS5xgZblwvnLf9vpc5QVbz8H
+	gElmb5+hPP5KpPKzRFqdCcda1OGgclOGXCRaHBg+oXWXztCJdwjLTjkuZUqptcgkbC/1jhql6nSRL
+	DVb01lw+KC+R2W0gBhY8scI0d5xdCC7h4X682+TK6xQg4ygMM9YWuHPKMkvmqzTrdTF6HwpJolQA6
+	L5r9bDo1A39R6WPgbpZNB8Aql+ikDgqcmi/LoVeOPZW73isvTRe6bwqOBdYBMoWq3WOtyq8yTySdD
+	MpL3BZgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIS1-00000009Sbj-2OdP;
-	Tue, 15 Dec 2026 02:39:37 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdIUF-00000009T7P-14vi;
+	Tue, 15 Dec 2026 02:41:55 +0000
+Received: from out30-113.freemail.mail.aliyun.com ([115.124.30.113])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIRz-00000009SbC-1Kmn
+	id 1xdIUA-00000009T6b-3zvI
 	for linux-nvme@lists.infradead.org;
-	Tue, 15 Dec 2026 02:39:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BCDE5618FB;
-	Tue, 15 Dec 2026 02:39:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605381F00936;
-	Tue, 15 Dec 2026 02:39:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302374;
-	bh=fbnxrhwlxTQkOYF1z6YpSKwReEFyrnOoZjuf9kNkpkk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BRFYdWdGIZalpy1L1RbaH3KH+QLm7B+FT0k9AMfOY24jwOOfhktK53E3jUi71TwtJ
-	 W5ZgmMX8ubHBsB0x1CCUK3tfLPlOC3r1PM9XSD6en/2+mmmZSFqXQElfwqUKkjUbRg
-	 bukGqN2tez53UcQ3nshSuqHX3VdDpl127GZlvXJsgTeYdFcokqHvbLaPzUHwDkqy3K
-	 oRj9mByKNo3D40ZHHCjZTU035jNYOodMYwG4vNQF09h6BtlMuhLzIWCZafNd2FrtKE
-	 oUD5cZZBN6c9LVYVNT+XA+NVgqq4QLDfsGZunLojCRpAg60S1ydO9yU/NBj797F8vm
-	 jjT89YettGLQQ==
-Message-ID: <sashiko-outbox-269840@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] nvme: add a tracepoint for path failover
-To: "Guixin Liu" <kanie@linux.alibaba.com>
+	Tue, 15 Dec 2026 02:41:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797302507; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=JUe1p07Atcpn/S0jv1QGYNOa3IF5KG3BkZt2s/L62Ok=;
+	b=a6BLCTK4te6JcT6Vvcx6AltMb2xIer3af9h9/0OSx8Yqab+HkAYC8qDO1D5jvKKsWtlPZXuDEWqtIdtu/1uASnIyoOUQNtFYV+wZNbIAMSymaEvwt93WwfGCFqWq/Msp+7LYRzfnexw1jkISIMOlQK0rfjA4D5u8lM4dAHB6+Iw=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R951e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHMDjSu_1797302506;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHMDjSu_1797302506 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 10:41:46 +0800
+From: Guixin Liu <kanie@linux.alibaba.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Daniel Wagner <dwagner@suse.de>,
+	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261215022517.1518639-3-kanie@linux.alibaba.com>
-References: <20261215022517.1518639-1-kanie@linux.alibaba.com>
- <20261215022517.1518639-3-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Subject: [PATCH v4] nvme-auth: fix data race on ctrl->transaction
+Date: Tue, 15 Dec 2026 10:41:42 +0800
+Message-ID: <20261215024142.1568429-1-kanie@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 02:39:33 +0000
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_184151_630017_B908D2AB 
+X-CRM114-Status: GOOD (  13.04  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,81 +67,89 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-28.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nvme: trace_nvme_failover() reads stale or zeroed cmd on
-  pre-setup failover
---
+nvme_ctrl_auth_work() queues the DH-HMAC-CHAP exchange of every queue
+on nvme-auth-wq without waiting for them, so multiple
+nvme_queue_auth_work() instances run concurrently and all increment
+ctrl->transaction in nvme_queue_auth_work(). The plain increment is a
+data race, and the lost updates hand the same transaction id to
+concurrent queues.
 
-commit a275d0b13420b646649d68bee975a9fa13cd6495
-Author: Guixin Liu <kanie@linux.alibaba.com>
+The counter does not need to be shared at all: the controller only
+echoes the transaction id within a queue, so a per-queue counter is
+sufficient. Increment chap->transaction instead, drop the reset in
+nvme_auth_reset_dhchap() so the id stays monotonic across
+re-authentication, and remove the now unused ctrl->transaction field.
 
-nvme: add a tracepoint for path failover
+Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
+Cc: stable@vger.kernel.org
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+---
 
-This commit adds the nvme_failover tracepoint in nvme_failover_req() to
-record the failing path, namespace id, command metadata, and status when a
-multipath request fails over.
+Changes since v3:
+- resend of the nvme-auth patch alone: the nvme-fc fix from the v3
+  series was applied separately (505384850afd)
+- collect the Reviewed-by tag from Hannes Reinecke, thanks
+Link: https://lore.kernel.org/all/20261116081211.1757155-1-kanie@linux.alibaba.com/
 
-> diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
-> index 51914956185a0..25ebcad36c8a1 100644
-> --- a/drivers/nvme/host/trace.h
-> +++ b/drivers/nvme/host/trace.h
-> @@ -177,6 +177,49 @@ TRACE_EVENT(nvme_ctrl_state,
->  		show_ctrl_state(__entry->new_state))
->  );
-> =20
-> +#ifdef CONFIG_NVME_MULTIPATH
-> +TRACE_EVENT(nvme_failover,
+Changes since v2: reworked per review to use a per-queue counter and
+drop the shared field entirely (Keith Busch), and the Fixes tag was
+added (sashiko).  The Reviewed-by on v2 covered the atomic_t version
+of this change and is dropped.
+Link: https://lore.kernel.org/all/20261109022646.290792-1-kanie@linux.alibaba.com/
 
-[ ... ]
+Changes since v1:
+- use atomic_inc_return() in the nvme-auth patch (Hannes Reinecke)
+Link: https://lore.kernel.org/all/20261106015842.3534898-1-kanie@linux.alibaba.com/
+---
+ drivers/nvme/host/auth.c | 3 +--
+ drivers/nvme/host/nvme.h | 1 -
+ 2 files changed, 1 insertion(+), 3 deletions(-)
 
-> +	TP_fast_assign(
-> +		struct nvme_ctrl *ctrl =3D nvme_req(req)->ctrl;
-> +
-> +		__entry->ctrl_id =3D ctrl->instance;
-> +		__entry->qid =3D nvme_req_qid(req);
-> +		__entry->nsid =3D le32_to_cpu(nvme_req(req)->cmd->common.nsid);
-> +		__entry->cid =3D nvme_req(req)->cmd->common.command_id;
-> +		__entry->opcode =3D nvme_req(req)->cmd->common.opcode;
-> +		__entry->flags =3D nvme_req(req)->flags;
-> +		__entry->retries =3D nvme_req(req)->retries;
-> +		__entry->status =3D nvme_req(req)->status;
-> +		__assign_disk_name(__entry->disk, req->q->disk);
-> +	),
+diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+index 9a3da74dec5a..54f3354ecae9 100644
+--- a/drivers/nvme/host/auth.c
++++ b/drivers/nvme/host/auth.c
+@@ -644,7 +644,6 @@ static void nvme_auth_reset_dhchap(struct nvme_dhchap_queue_context *chap)
+ 	chap->s1 = 0;
+ 	chap->s2 = 0;
+ 	chap->bi_directional = false;
+-	chap->transaction = 0;
+ 	memset(chap->c1, 0, sizeof(chap->c1));
+ 	memset(chap->c2, 0, sizeof(chap->c2));
+ 	mempool_free(chap->buf, nvme_chap_buf_pool);
+@@ -764,7 +763,7 @@ static void nvme_queue_auth_work(struct work_struct *work)
+ 		return;
+ 	}
+ 
+-	chap->transaction = ctrl->transaction++;
++	chap->transaction++;
+ 
+ 	/* DH-HMAC-CHAP Step 1: send negotiate */
+ 	dev_dbg(ctrl->device, "%s: qid %d send negotiate\n",
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 2543e52d6358..e015d3a3e29c 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -463,7 +463,6 @@ struct nvme_ctrl {
+ 	struct nvme_dhchap_queue_context *dhchap_ctxs;
+ 	struct nvme_dhchap_key *host_key;
+ 	struct nvme_dhchap_key *ctrl_key;
+-	u16 transaction;
+ #endif
+ 	key_serial_t tls_pskid;
+ 
+-- 
+2.43.7
 
-[Severity: Medium]
-Can trace_nvme_failover() log bogus or stale command fields when a request
-fails over before nvme_setup_cmd() runs?
-
-When a controller or queue is not ready, ->queue_rq() calls
-nvme_fail_nonready_command() -> nvme_host_path_error() ->
-__nvme_complete_rq() -> nvme_failover_req() before nvme_setup_cmd()
-populates nvme_req(req)->cmd.
-
-nvme_clear_nvme_request() only clears status, retries, and flags, which is
-why commit bddb911d28d4 ("nvme: skip trace completion for host path errors")
-skipped trace_nvme_complete_rq() on this path.
-
-On a fresh blk-mq tag, the zeroed cmd decodes as nsid=3D0, cmdid=3D0, and
-cmd=3Dnvme_cmd_flush for reads and writes alike.  On a reused tag, it logs
-stale nsid, cmdid, and opcode from an earlier request, including an nsid
-that can contradict disk=3D on the same line.
-
-In nvme_failover_req(), req->q->queuedata is always a valid nvme_ns, so
-ns->head->ns_id can be used directly instead of cmd->common.nsid.  Tracking
-whether nvme_setup_cmd() populated cmd (e.g. via an nvme_request flag)
-would also avoid emitting stale cmdid and opcode values.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215022517.1518=
-639-1-kanie@linux.alibaba.com?part=3D2
 
