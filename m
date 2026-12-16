@@ -2,132 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0B8606A31D
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DE2606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eD5VtGQY;
-	dkim=pass (2048-bit key, unprotected) header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=JEx6atHQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ypBVza2z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tbv8gGGf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDgPY3/z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=T6m794GeqzMRPfTXHzyRYHAddEq3byD6/ajoeOzMPWo=; b=eD5VtGQYAlCVJ0YNZG7FYdVAyB
-	slLYXwgFEfUOaJRbjTiRb/iciCyMX6Ya1vaZ244pvKkg7YdkvV+SxxSaO7ea5ZF5+OFo7F85stnOT
-	t2xbwxJrgZzHaFd2z4FOnACs7rXrcARU7u6WO1YUy1mCnhUb+qGIDwPmATOljAXHXXkXLp1imWVtl
-	dMhdk2lcD/T6yNQAdaGuuOuaysCQpCQ0N+wTDaVkY7wMFoHcRCyLzPc8S2XjjL42a+e6HmVyQvKDN
-	u11qaCJXcXjLaKuHi2Fw8Ru+Rx8ZK8JeW9k9R+ZLVZNl1f0ZQG2DVhVJYOrbAheItz5DzO49iXiZ5
-	XoIYrrbg==;
+	bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=; b=Tbv8gGGfoN6IXMKPpdE/rVUwdZ
+	3YbVZE6wQGCnqTsl8XiSRRhA8A+u4GAgRRRWB/+gkTihSYSx/xM22v++uOklgDs6fSEhc1b0tPOqB
+	y+0cvcpHYtIYgr4Z/YhZTGz+y3gcZ03GH97fA9ht+Ac8T2b8DVMzc/Jo66vibUAhWenXfaw6h4P5A
+	8TpBkyqt697tYvz36K7QPNwLv6QCnnF8g3HpeVC0/KQrpmztBu5KlLL32vn1XDuGKJiZd0fWZSKpm
+	067cqEZRHbbHynjzQaI4FsBAivNC2ac+PK0PER/3yo3Zxqi3SqZtfKQWBdzsyZowu/3qbznpwX4gH
+	g3TeqASw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpBw-0000000DtN0-20kL;
-	Wed, 16 Dec 2026 13:37:12 +0000
-Received: from fhigh-a4-smtp.messagingengine.com ([103.168.172.155])
+	id 1xdpTX-0000000DvzW-0zH0;
+	Wed, 16 Dec 2026 13:55:23 +0000
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpBs-0000000DtLo-2ssM
+	id 1xdpTU-0000000Dvyp-1Jd2
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 13:37:10 +0000
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6C7DC14001EA
-	for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 08:37:05 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Wed, 16 Dec 2026 08:37:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=benboeckel.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1797428224;
-	 x=1797514624; bh=T6m794GeqzMRPfTXHzyRYHAddEq3byD6/ajoeOzMPWo=; b=
-	JEx6atHQINEJdUQqiImuUXirWYI+T6A4UZEGcON8XvN6INSligvm3mUB5J8HZzEM
-	I45SnfMqqTQJQa7nyXPlv1jSKK26NVQ9vVYMhVsljU/rviC+4L+3MLd2n4X9hGqO
-	foLzPL9AOEbviNa+t72y5w4tCrUhQoD2PWbEnifXOZqFpNOHLPxxq9Wn0T8IA8er
-	vFm+8O+QSBzD3X3h8i0+nJh40fIt20Ix7qL2l7R4T7Vm+Icdqm+GRmifoy+Nf+lU
-	0aRIMu/IcA1oIB2/2xRQrIiDf9jJbEaBfyglQtQ6FU5XcElgu7wr6X/iAjDiPrPv
-	xUzNh6Y5PAy59gdFkkxqaA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797428224; x=1797514624; bh=T6m794GeqzMRPfTXHzyRYHAddEq3
-	byD6/ajoeOzMPWo=; b=ypBVza2z1ePNdkc0OfxsUe8fcAapIECkWrTR6LWMGD1s
-	TlUELFUAwOIFPdoYVufGAIjYZP1HZySZXROaxr8J2cUBAep9beRqNdlnEMT21n/3
-	wMYoRa2HbL8IB3okpr5crpBwb+3AtO31x689Er3uemQQp3wODQdyMW7L4TJ0Aw2s
-	1uBpCUEBG0aNRp0Uug5eyv32TVrg0CtuWNWMlqynoObCd662SACHwqEpHLJBPQC6
-	bYp02sY99J6nS+Q78jy5mdawFiceryaz83XZ2RcRGF1dfjkgayn12vImNyGVf3E8
-	Nb8JmyI5p81qCIGCx+jikqCl+GYn3eDD+0YOma/Z5w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=benboeckel.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797428224; d=benboeckel.net;
-	mf=PG1lQGJlbmJvZWNrZWwubmV0Pg==;
-	rt=PGxpbnV4LW52bWVAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:ZZQBqUTeJ//byClVxRDWQCEXGzzveIb1Dcnz/6AFuNW3003
-	7lJ8e+6CPByrNajzK1npOuQcCW55K/LgqWLXBKtaw3kXndRabx+xdJPj+eac6qZU
-	9dPOSsmRkGNK3yHQZnZgWTozpdekI8YhzIeViPOTrvX+gqgCGWITgmvm3Rs7xWxI
-	ZdxQlq0oHDXW3wsshJge+sgaGj0PZ0vcX9jIUvxMCY+bcBGaZnIEkS2eXU6tGwQF
-	JCdLWjH/tW1L76l1eQDdEyegA5Yvxigk+keEHmegKJUIMyLlddI6OqQ0Qr9A6ecn
-	ol9rRdmt7tSixbetvJ2jkCN1b1A2qQS/ANXXIcw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,reply-to,subject,
-	to,user-agent;
-Message-Instance: m=1; h=sha256:Wn8E7FDCexQ4azqmn3i4Qr15ytU+p9SGYWqMZHQQugw=:CPCb9MF01VXYGICllHY7vk9ExmENf6M/W9jQg1fTKpI=;
-X-ME-Sender: <xms:_5MiayvBg_fh6Jo-42krBtyidgSa5ipGF-UVgb4J3gyKmZwFO_FD1g>
-    <xme:_5Mia13LvHN2OSTBgzJ1ry99psnlngaQx-7O7YeMZxJGGiF_pk5NmTAz-HEyDHm7-
-    EE15DltrWYbfgNzEf1VZwy8hievinPPi_1HA_3re_bOCvnRXBtowTtgKg>
-X-ME-Received: <xmr:_5Mia5zdP4HA45eXoV3XRirEvAiQOoO-O_78Oge5pbsdcifcrtnX3Ia4_w>
-X-ME-Proxy-Cause: dmFkZTEvELWZDRx8sweyYU0ItI2DTDK6z/qgop1Fmt/zb1RZkVX+qt5S5hYzzYtVbGLVS6
-    f405KkX9PliHnIHxbjMqrMEhWhBc+PlSlBRLsELCDgGcOUSmdM7YbKGd7fdZE47z3HKCF7
-    VGbNNcvZUcKZyvnByJgz+j2+ObEKkKFXun+4FhE41JSZmYr8XB4NrfwewlPKdrQrQJNuLK
-    Xb+dbJZnm/Io21rwjgFOFBAb8j09SvJ+iWjyxXP4iBwlj7wGxGVRjVv26Qm8QFBJIcle7y
-    hY+qqlhsk3Mm9CJbI2aWIoAk7Oa6b22aX3sJejI4yZzxwSB93s+7nEYIWBzQiahpVX5jav
-    ruAVGO61H+RRMgBeALIcahSRWUnxBGede91Zoxo1A0UD5KEdng8eY33B7BplyugEh+V5Nx
-    gA2K1i/0rblGRcNN3jfXZG8reTOO3sBV26izrYbe6HurCy7RBuLb7KUsPFylt8UY3F0rtj
-    HePtuADLilT6xzdmbhgDA9F2cqKAS2BWNP2+KZY3vZ3Q6ujllge1yFUMiZ+kPBgh2f8Y6C
-    isFtG83EpH7CZW5fZdIcEFbKQH2vh7mKSsecyuFhiC/sRJEcMg3HHjWII9s7QwVuxToeko
-    VIMYsFl9Vo0ayQneeQOoirN9zme2k3RAIF+qhxIgVgbXhAikpu9SNi0yIdIg
-X-ME-Proxy: <xmx:_5MiawUad72KEJMXGw14-O2jaS9CtpDoDB1HWtNd2-kObKHNVElTTg>
-    <xmx:_5Mia7CzfAlcwtRUmFD3aLqBEGZuDOzfpSGbImmdGvpHfcmzo_PJRQ>
-    <xmx:_5Miax5W1yPHkGQnI2gn9Yfe6b9457dWNB8wcNdAuQ4yhm4Djy8gPA>
-    <xmx:_5Mia3uscKAFNKGXO6ZRmnsmUe4NXb6d4OXBUJWLNC_3SlEEOsKJng>
-    <xmx:AJQia_7fxTfxkXfqOqeMo3nt2EvbMTc7hRl8knUuTeorYI_BeNRwFfE9>
-Feedback-ID: iffc1478b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 08:37:03 -0500 (EST)
-Date: Wed, 16 Dec 2026 08:37:00 -0500
-From: Ben Boeckel <me@benboeckel.net>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v9 04/11] Documentation/security/keys: fixup function name
-Message-ID: <ayKT_NCVXxqha0_5@rotor.lan>
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-4-6fa48550137d@kernel.org>
+	Wed, 16 Dec 2026 13:55:21 +0000
+Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b53c453402so139874a91.3
+        for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 05:55:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797429319; x=1798034119; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=;
+        b=YDgPY3/ztSsbyJtM6aFxMpxOTgKl69fpOWV3B4ZlaNQOV7XXFsa3BUxBvTOrLmBn7f
+         HKRtAUP2sMuOB2e8o8zbbQyENuW7Bg2TYGHpc08xsLrwj/lVAY4sJfxjeqMxEyAs8aB/
+         uh63iwWC2HHXOSI/s/772jbDM/N+OpifrZTkuXoMYvWzj17aTXeCl/s4RvtTwTbXa350
+         VYfWtHZM4U8vuvAXMCIfy1I9Yu5VuuUbQGPna597MaOZqTEGZWgYEYmMn6x1Psx+czn3
+         Lq+KSFRQEj0qAKaz0Ssfk1U//YZzHbxn6unsUuWxqbRht7JpPZ6IF+HmAdGpreXz2xcF
+         2eww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429319; x=1798034119;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=;
+        b=WkkJBbWAUUQ4ULMcmD7hfWcF1UOv8gsb5dpnN/o9rz7X1jA2u3A3iC84zFYp3ywziU
+         MdkxvE0J+lDSkKznao6Ri/rfSPMygxfiItzHn3+ucYZO+LSaTyya6Sn6U6B5p/Qv0M73
+         zA25VJvjhN2ZZ/l1AyBdU6dX2Z++UmH3oaYseqgpRIat5rXER5DV0I5eplkYq80nDtiA
+         hAeRVbpSdSjbX+VZ7YDoS00R6Tzzo3G4ImiMCwRob9pNH/t6W1ovwJi9mT0ON3wA6/Ey
+         u+Sk24Sng5K9B6Hqs17SgsMKehgW5DsaFI3u8mr+2KFaPElRUh4nQ9dlch8oq29/NXWA
+         Cxcw==
+X-Forwarded-Encrypted: i=1; AL+hErGv0QH0xeAelgEjNwSk9DRbNgiS5MEGbP7sugkgmdpQYUHCJSxLm+ac4+IMS6wxkEOuXc4Uk1O/c6xI@lists.infradead.org
+X-Gm-Message-State: AB4q+uFlJWOno04ZAU90xTriDyP/LWgUeSeSt46la7QIxKD5emmiqqW1
+	iibcxgivx9mnzS5ZcRs/ZW8sQ2O3UKUit1wM9dvmL9abmBEdc51NhlvS
+X-Gm-Gg: AZFdTZeqJPMGOM8NVbSgZTBoEYVp0p6RVGhi+hixj0EVQOxc4KaIIhHqw2jCtateNOT
+	SOXTN9J4An9AOUxICiKs1XfqYlIOvdDaKjaJHrJHTeusYcR634VFCpztEjnJCnDWa63Y+rroBmi
+	2Crcgo87M32D3nWhHftLstsCtl2ChxqgH8S/xTEDxDSOuqrt2/R/8eSJ0gjJOzW8HNAW34FUCIW
+	NVVvMY31Ai23dP7i6wxI9Suz4IKA/4oUMLwN1uvCd5aazw5DHT33oh8EXHN0gPicEPspL+viLTn
+	TaxLfjPn7PbOOOv11b9l9cQtN9IpRBfohh/0tEKAKaBq0pdjbKx7Mjve9XCj20G4d2CinD7mMkg
+	/3sJ2pIrAWOIQ05Q6ctKS2IDcybTGI1WRc70DHJaGK9G9rttUuYG6MSluijYHpzrdbQcPLrDYWP
+	5w5W1llLGPtYbqbSbQJQh8IkLuu3kLSi+cv/w1VQ7YPDT0cerFlYHV9TENa5tzo3WI60q08zd/1
+	eSjifhzr/Jvxq7mRa/RfaEr91Fajqs18wRS1S1Bs8atKu5Xdor7LhWUIQLwmoo5fRX1AnEA+5wz
+	hJOhQIq+OVzbCZXOnPxJyajwOs7oyS9u2/8nybDehZ34flLK21emgc5hpJJX7dfvmhQKmFNKmc5
+	uk99kZA==
+X-Received: by 2002:a17:90b:398c:b0:3a7:a463:54bb with SMTP id 98e67ed59e1d1-3b9461dd9a6mr4629135a91.5.1797429319190;
+        Wed, 16 Dec 2026 05:55:19 -0800 (PST)
+Received: from lima-ssd.hitronhub.home ([104.28.223.57])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef797055f3sm5281404b3a.16.2026.12.16.05.55.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:55:18 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>,
+	Miklos Szeredi <mszeredi@redhat.com>,
+	Al Viro <viro@zeniv.linux.org.uk>,
+	linux-nvme@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] nvmet: fix the LBA data size of file namespaces on overlayfs
+Date: Wed, 16 Dec 2026 21:54:51 +0800
+Message-ID: <20261216135451.226307-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-4-6fa48550137d@kernel.org>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_053708_974981_223A863E 
-X-CRM114-Status: GOOD (  17.34  )
+X-CRM114-CacheID: sfid-20261216_055520_360618_60D0C895 
+X-CRM114-Status: GOOD (  24.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,41 +102,132 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: list.lkml.keyrings@me.benboeckel.net
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 13:04:04 +0100, Hannes Reinecke wrote:
-> The function is called 'key_validate()', not 'validate_key()'.
-> 
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> ---
->  Documentation/security/keys/core.rst | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -1306,7 +1306,7 @@ payload contents" for more information.
->  
->   *  To check the validity of a key, this function can be called::
->  
-> -	int validate_key(struct key *key);
-> +	int key_validate(struct key *key);
->  
->      This checks that the key in question hasn't expired or and hasn't been
->      revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
+A file-backed namespace takes its LBA data size from the i_blkbits of
+the file's inode. overlayfs does not set the block size of its super
+block, so its inodes have an i_blkbits of 0, and a namespace backed by
+a file on overlayfs reports an LBADS of 0. An LBADS of 0 means that the
+LBA format is not currently available (NVM Command Set Specification
+1.3, Figure 125), and the Linux host skips the namespace:
 
-It seems my prior review tag was dropped or missed:
+  nvme nvme0: invalid LBA data size 0, skipping namespace
 
-Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
+Before commit a6518f73e60e ("vfs: don't open real"), opening a file on
+overlayfs opened the underlying file, so the namespace got the
+i_blkbits of the underlying file system.
 
---Ben
+When i_blkbits is less than 9, take the block size from ->getattr.
+overlayfs reports the st_blksize of the underlying file system, which
+is the block size on most file systems, so a file on ext4 or tmpfs
+gets the same LBA data size with and without overlayfs. Clamp the
+result to at least 512 bytes, as it is already clamped to at most 4k.
+Files with an i_blkbits of 9 or more keep the LBA data size they have
+now.
+
+Fixes: a6518f73e60e ("vfs: don't open real")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+---
+Found while testing "nvmet-tcp: use an aligned buffer for the TLS
+record type" in a virtme-ng guest, whose /tmp is an overlayfs: the
+file namespace there never showed up on the host.
+
+FIGETBSZ hit the same zero block size in 2018. Commit 8f97d1e99149
+("vfs: fix FIGETBSZ ioctl on an overlayfs file") fixed it in the
+ioctl, not in overlayfs, which still sets no block size.
+
+Tested on arm64 in a virtme-ng guest, with nvme-loop and five file
+namespaces in one subsystem: a file on tmpfs, one on ext4 with 1k
+blocks, one on an overlayfs over tmpfs, one on an overlayfs over that
+ext4, and one on an overlayfs over tmpfs with buffered_io. For each,
+the LBADS that Identify Namespace reports, and 32 MiB written with
+O_DIRECT and read back.
+
+- Before: the three files on overlayfs report LBADS 0, and the host
+  hides their disks. The files on tmpfs and ext4 report 12 and 10 and
+  read back the same.
+- After: the files on overlayfs report 12 over tmpfs and 10 over ext4,
+  the same as the files below them, and all five read back the same.
+
+st_blksize and not STATX_DIOALIGN: the dio alignment can be smaller
+than the block size (512 for ext4 with 4k blocks on a 512e disk), and
+then a file would get a different LBA data size through overlayfs.
+st_blksize differs from the block size in rarer setups: XFS reports at
+least PAGE_SIZE, so a file on XFS with 1k blocks gets 4k through
+overlayfs and 1k without it.
+
+W=1 builds of drivers/nvme/target/io-cmd-file.o with gcc for arm64
+and with clang for x86_64 have no warnings.
+
+Claude Code (Claude Opus 5.5, an AI coding assistant) found this,
+wrote this patch and this changelog, and ran the tests above, after I
+asked it to find bugs to fix in the NVMe drivers. I reviewed them.
+
+ drivers/nvme/target/io-cmd-file.c | 33 +++++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
+index 695963dd932e..14942b4d5567 100644
+--- a/drivers/nvme/target/io-cmd-file.c
++++ b/drivers/nvme/target/io-cmd-file.c
+@@ -18,6 +18,32 @@ void nvmet_file_ns_revalidate(struct nvmet_ns *ns)
+ 	ns->size = i_size_read(ns->file->f_mapping->host);
+ }
+ 
++/*
++ * The LBA data size of the namespace: the block size of the file system the
++ * file is stored on, from 512 bytes up to 4k.
++ */
++static unsigned int nvmet_file_blksize_shift(struct file *file)
++{
++	unsigned int blkbits = file_inode(file)->i_blkbits;
++	struct kstat stat;
++
++	/*
++	 * overlayfs does not set i_blkbits, but its ->getattr reports the
++	 * st_blksize of the underlying file system, usually its block size.
++	 */
++	if (blkbits < SECTOR_SHIFT &&
++	    !vfs_getattr(&file->f_path, &stat, STATX_BASIC_STATS,
++			 AT_STATX_SYNC_AS_STAT) &&
++	    stat.blksize)
++		blkbits = ilog2(stat.blksize);
++
++	/*
++	 * i_blkbits can be greater than the universally accepted upper bound,
++	 * so make sure we export a sane namespace lba_shift.
++	 */
++	return clamp(blkbits, SECTOR_SHIFT, 12);
++}
++
+ void nvmet_file_ns_disable(struct nvmet_ns *ns)
+ {
+ 	if (ns->file) {
+@@ -49,12 +75,7 @@ int nvmet_file_ns_enable(struct nvmet_ns *ns)
+ 
+ 	nvmet_file_ns_revalidate(ns);
+ 
+-	/*
+-	 * i_blkbits can be greater than the universally accepted upper bound,
+-	 * so make sure we export a sane namespace lba_shift.
+-	 */
+-	ns->blksize_shift = min_t(u8,
+-			file_inode(ns->file)->i_blkbits, 12);
++	ns->blksize_shift = nvmet_file_blksize_shift(ns->file);
+ 
+ 	ns->bvec_pool = mempool_create(NVMET_MIN_MPOOL_OBJ, mempool_alloc_slab,
+ 			mempool_free_slab, nvmet_bvec_cache);
+
+base-commit: c39d0347ad6ecd2c4047b5112f322fcf134f17be
+-- 
+2.53.0
+
 
