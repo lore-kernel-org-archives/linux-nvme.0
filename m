@@ -2,68 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F689606A31D
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 12:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61488606A327
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 12:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BXDdzcLc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEo86d6z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Js/L8YyZ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vr0EkbY2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=w1XvL8LgXL0OaXoUZ83Ng6MQNJmwcKFbaJusTfsEXrY=; b=BXDdzcLcYV8wxX
-	dszXbLt7EnSgofQCjAtvdhJd6f5oxzHFI+c4V9bsLfC19572mn/rXPA3OG3iJtpZG1D6ILyD6mzlb
-	eE/ALhNKR/aXEgA66V2S/5MWz5NqnZ50gquygCPC8pT+thW4lMVIu+N8cbzEPwnw91RVEGvHkQX/9
-	e0h2pGp2/SpAieA6eUWMseOHy+PcNgSsK5t4Aud1V1pxPUw9NAnf1UW5KijdJhVk0/RF82E4bCfjO
-	8OkTodatwpF7D14kGSIgB0mBGprWGpjkrpV261iKrwDjpCBxzwMQSeSinjo5E/NDK7iu1QmCXtXdJ
-	QmXJb5VnXzIxiiei10aQ==;
+	List-Owner; bh=EXRex3BkVX0qe4b6bihTKd0NTmfkidYkGAjHnVwi9rU=; b=Js/L8YyZjDsV1n
+	5rcuw04MwKSbNcmoOzPeNENwUSsz2TGt5MGj3PUfu46VX7akHOWc8onbjnjkcm9J1xqBJ2cw4kc4J
+	tjJOnoCf6CdYYW15ovjBGzoxyg8FYGo5XMI4oIitCPK55xQYPFjLtukXXbvruBpgVfJ/RjsKGL9ja
+	joepUB6WgMbogRITLB7SpCxRMhzyLIcve96Dov4oqXPmaL2ILBerpPm37WZkbzvfsyEolOq3c5xR1
+	i8fpKrCU2RglcOKcbGRDmqsffh7TS+PT9nXFwOfTcgCje4CeluOYM5RKIVUUtZwxoOR2Nu9L8ybpl
+	lgwlt6pWpO0l2WXgsSdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdo9w-0000000DivX-3zNe;
-	Wed, 16 Dec 2026 12:31:04 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdoAv-0000000DjAY-0O88;
+	Wed, 16 Dec 2026 12:32:05 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdo9v-0000000Div8-3mvZ
+	id 1xdoAs-0000000Dj9t-0BJ7
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 12:31:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 10D3B62792;
-	Wed, 16 Dec 2026 12:31:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72D41F00936;
-	Wed, 16 Dec 2026 12:31:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797424262;
-	bh=w1XvL8LgXL0OaXoUZ83Ng6MQNJmwcKFbaJusTfsEXrY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kEo86d6z+W8eR9gfhuetSIT5lQCjFx+mj7hlcmnUXAQCimnM4BwoRro9k+N44IZTc
-	 AeOi/dQ5m6msDKggaDv4mEZ1Vsyk2ZTjravqZlDxPYwiVtEW8qfrGDg8rbvgAP7mPQ
-	 3eCV+kkntKentJ9q2t0m1GfZMl643vgHC/Ur6JgsoJ9CWzoReW9Ki20klvo9xL5k9e
-	 vn2VVrcj4sIv3BlXw4tuQRW2EqCQ2NIRWvCRA02p6MDCnxFVAst0BH5PTUNWjqXosf
-	 NtPapfAOPfCgQH13VFesOTcl9bY6LCKykNfpWhWJHBJsyhB0yjTW2xvGKSgfyUdenO
-	 h1aLJZXw/iu4Q==
-Message-ID: <sashiko-outbox-273015@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 11/11] nvme-auth: distinguish between generated and
- pre-provisioned keys
-To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
- Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
- Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
- Belanger" <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-11-6fa48550137d@kernel.org>
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-11-6fa48550137d@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Wed, 16 Dec 2026 12:32:04 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so16942125e9.0
+        for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 04:32:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797424320; x=1798029120; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EXRex3BkVX0qe4b6bihTKd0NTmfkidYkGAjHnVwi9rU=;
+        b=Vr0EkbY2fonm435vN02T1o3Guqa3k4svscXdVCGrLPvsQBTtJ6iO+9y/oZn/0fJLz5
+         UV1c0PW/R+1TCimMynVj9dcWSAOfMlDBB8GZAZSzd59/ZzE29MQI6cmtnb3dFItQgCyu
+         aU3ogdePz7uPQj9BPP30/4cVa//MWcugKAWJTc5yqP0oaZjtSZOUC2hp7FabNjQP5ulu
+         kYN3zgm5HJVenVxQfI9fZOkrUVyh2XSciZQM/hhMckyBDlPnqcb5+o69qieuPGQtQ2MM
+         k4M2UaCVHbNaX4pHY46CL1pnOGR5zeC+BIxJVqZxNHljplQhwD5UXLk+N7KN5VtaiDX2
+         zCYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797424320; x=1798029120;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EXRex3BkVX0qe4b6bihTKd0NTmfkidYkGAjHnVwi9rU=;
+        b=EBJQL8O26ZS5HDyi2UQrdRr4PhLeYw1Vdm8p8gJmYi0rYnAg/FKjkbQyn1YhOEtUrZ
+         z7EAfqcoXzcsvAMmTQQxel+YyIRhzgcWVrLuHL5wIkz6FrTiIN3ijgVfWufngJMj75QF
+         l5wuA6o6IgAYa8suAfEjpaJ7fpKQwRueGifcAfFUa7ookJSI0BuHOD0vtZxpbaNTuhzy
+         4A1Gq4ST412bqvqGncIEynwUN3KrBaq3A38qB80HERWjB/TWCvqpwgfhfVMGaMmCEUwb
+         7SQB9etUKYag/jaXT8SSsxcoRPHWKfZU7nuQrVdkFmmkVLQZ4kNk5sCzj5sB4mFgzNWh
+         Zekg==
+X-Gm-Message-State: AB4q+uEKRkNoftHBhOJ/lG9YbAj0YVfzwe7MysjwF4m9VwNPy8qWG8f7
+	KNh3dCf09dxxMcV+XxF44qmnSGSPRCRIE5ttnXEjb96XxU+6s4/dF4LF
+X-Gm-Gg: AZFdTZeoMVlHEAt+xAY5tMHTBclCyor5U4Nhl4LHE84yAHF3MOP6w/MhNZsT8W/qAuN
+	rguLkHOMT/MnIDHxyPYGYKF8PnLLMjExZLLLQq2aCWYvYGuOOnDVm/GXy5TlhUo3odmooMA3HZK
+	A1AlLkv2SnImdOsnaCVcSi52+7JUFF0d9gR4RYjbQGZ97usnUefa0Eghj0HbTFKAADSsKBwu3eD
+	SUzWRTsKQ7J4iF6rvyZIgJlaqbIB5GlhGAe7e4wdL7ynahKtlkCjFJgiWPVNRFhw0CQ+K8tA6Pm
+	UZ54EWJAIqFHCOCV8ZdQK3iIW78JiuDP7e8XUjHtCyTNj1yoRjrDeXlI8DZInL/Bg5melA2WrPJ
+	HnoOi6SS3BybKqV9j9swfnQgxXoCWOV5jw40u++TYcAED2wuGTViGWpWy+2qigPPwvMFkT6Qm1l
+	S5z0KrSf3DqACTHQTYhSUR/IvWvVsqBULOcep3hLTNwWUThLq+kOak6y3OfiOGm+O4cBYPMLFyG
+	T+6zYpj8SzIOqJc3mo0kIYwSXwE8UDS9/YOTQjwF6cqR3BphlqTNpvpj4XwbMUJI2/ZxkwESYaz
+	3gOnwEGVOPduEWktBzb3qZ/zB+tmWTPhviYIFA5rUGY9v3HEMENyNaO6IovgNnkonqZhfZMtVRD
+	cxi/AQPwPEp2dxn0OCIuDM/ySWrOTkiFRZiEvI80gYMBoqlmyDVLRpLbPMVTpV3CFyZoiTe/asE
+	OilyextWubpO3hegJqpFyDU2Y2
+X-Received: by 2002:a05:600c:3e19:b0:4bc:c059:a349 with SMTP id 5b1f17b1804b1-4bd936affb0mr39823975e9.7.1797424319855;
+        Wed, 16 Dec 2026 04:31:59 -0800 (PST)
+Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm204185855e9.15.2026.12.16.04.31.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:31:59 -0800 (PST)
+Message-ID: <ad27bf2f-d89e-4114-8c6a-b70094aee243@gmail.com>
+Date: Wed, 16 Dec 2026 12:31:48 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 12:31:01 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] nvme-pci: validate dmabuf size and sg_table bounds in
+ nvme_dma_buf_io_map()
+To: Bilal Hashim <AeeSec@126.com>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <179610715173.42980.4278125034253504647@126.com>
+Content-Language: en-US
+From: Pavel Begunkov <asml.silence@gmail.com>
+In-Reply-To: <179610715173.42980.4278125034253504647@126.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_043202_111428_363E7B7C 
+X-CRM114-Status: GOOD (  24.29  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,433 +105,105 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] nvme-fabrics: kxchap key options missing from NVMF_ALLOWED_OPTS
-- [High] nvme-auth: NULL ctrl->opts deref in nvme_auth_clear_key()
-- [High] nvme-fabrics: wrong keyring validation and uninit ret in
-  keytype_psk
-- [High] nvmet-auth: cross-queue UAF on ctrl keys in nvmet_setup_auth()
-- [Medium] nvme-auth: hex output vs base-0 parsing mismatch in kxchap
-  sysfs handlers
-- [Medium] nvme-auth: leak of dhchap_secret buffer on -EPERM in sysfs
-  store handlers
-- [Medium] nvmet-auth: key invalidation breaks active auth,
-  contradicting commit log
-- [Medium] nvmet: format %ld mismatch for 32-bit key_serial_t in
-  configfs show
-- [Medium] nvme-fabrics: unguarded nvme_dhchap_lookup_key() call in
-  nvmf_parse_options()
-- [Medium] nvme: dhchap_secret_show() emits undocumented bare hex key
-  serials
-- [Low] nvme-auth: nvme_auth_init_ctrl() discards ctrl_key validation
-  error
-- [Low] nvme: ABI docs and commit message omit pre-provisioned key
-  serial format
---
+On 12/1/26 06:39, Bilal Hashim wrote:
+> In nvme_dma_buf_io_map():
+> 
+> 1. ctx->dmabuf->size (size_t) is divided by NVME_CTRL_PAGE_SIZE and
+>     stored into a 32-bit unsigned nr_entries without checking for zero or
+>     overflow, and nvme_rq_setup_dmabuf_map() indexes the buffer via the
+>     32-bit bio->bi_iter.bi_offset. Reject empty dma-bufs or dma-bufs
+>     larger than UINT_MAX.
+> 2. When populating map->dma_list[] from the scatter-gather table, there
+>     is no bounds check against nr_entries. If the sg_table total DMA
+>     length exceeds nr_entries * NVME_CTRL_PAGE_SIZE, map->dma_list[i++]
+>     overflows the allocated buffer. Conversely, if the sg_table total DMA
+>     length is smaller than nr_entries * NVME_CTRL_PAGE_SIZE, trailing
+>     entries in map->dma_list[] remain uninitialized (kvmalloc_flex() does
+>     not zero-initialize) and could be programmed as arbitrary NVMe DMA
+>     addresses.
 
-commit bf1d5d402797fd49f3b7df31a0587b9178d1b19c
-Author: Hannes Reinecke <hare@kernel.org>
+A bit of a late reply. The 32bit overflow is a bug, which can't be
+triggered b/c block already rejects large dma-bufs, but it's bug
+nevertheless, great to fix. As for the rest, 0-sized dma-bufs are not
+a thing. And I can't see how the sg list can be larger or smaller
+than the declared size, unless I miss something? Otherwise these checks
+sound like warnings.
 
-nvme-auth: distinguish between generated and pre-provisioned keys
 
-This commit tracks whether DH-HMAC-CHAP keys were auto-generated or
-pre-provisioned so only generated keys are invalidated on replacement or
-teardown, and adds kxchap_host_key and kxchap_ctrl_key connect options
-and writable sysfs attributes for rotating pre-provisioned keys.
-
-> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stab=
-le/sysfs-nvme
-> index 764c181ba2c67..fa09d249400da 100644
-> --- a/Documentation/ABI/stable/sysfs-nvme
-> +++ b/Documentation/ABI/stable/sysfs-nvme
-> @@ -191,12 +191,16 @@ Contact:	Hannes Reinecke <hare@suse.de>
->  Description:
->  		kxchap_host_key: Shows the key serial of the key containing
->  		the DH-HMAC-CHAP secret for this controller.
-> -		Reading returns "none" if not set or an error code
-> -		if the key is invalidated.
-> +		Reading returns an empty string if not set or an error
-> +		if the key is invalid. Writing the key serial of
-> +		a pre-provisioned key triggers re-authentication with
-> +		the current key contents; this allows to rotate a
-> +		pre-provisioned key by updating the key contents.
-> +		Writing is not permitted for generated keys.
-> =20
->  		kxchap_ctrl_key: Shows the key serial of the key containing
->  		the DH-HMAC-CHAP controller secret for bidirectional authentication.
-> -		Same format as dhchap_key.
-> +		Same format as kxchap_host_key.
-
-[Severity: Low]
-Should the ABI documentation and commit message also cover the new key
-serial format across all affected attributes?
-
-This entry does not specify the key serial format for kxchap_host_key and
-kxchap_ctrl_key, and the adjacent dhchap_secret / dhchap_ctrl_secret entry
-in Documentation/ABI/stable/sysfs-nvme is not updated for returning a hex
-key serial on read or -EPERM on write for pre-provisioned keys.  Similarly,
-Documentation/ABI/stable/configfs-nvmet still states that dhchap_key and
-dhchap_ctrl_key accept a "DHHC-1:" string, without documenting numeric key
-serials on write or serial read-back, and the commit message omits these
-user-visible read-back changes.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-> index 4ade36dbfacc5..bc8ec4a5f6de8 100644
-> --- a/drivers/nvme/host/auth.c
-> +++ b/drivers/nvme/host/auth.c
-> @@ -1027,15 +1027,30 @@ static void nvme_ctrl_auth_work(struct work_struc=
-t *work)
->  static void nvme_auth_clear_key(struct nvme_ctrl *ctrl, bool is_ctrl)
->  {
->  	struct key *key;
-> +	key_serial_t key_id;
-> +	bool generated;
-> =20
->  	if (is_ctrl) {
-> +		key_id =3D key_serial(ctrl->opts->dhchap_ctrl_key);
->  		key =3D ctrl->ctrl_key;
->  		ctrl->ctrl_key =3D NULL;
-> +		generated =3D ctrl->ctrl_key_generated;
-> +		ctrl->ctrl_key_generated =3D false;
->  	} else {
-> +		key_id =3D key_serial(ctrl->opts->dhchap_key);
->  		key =3D ctrl->host_key;
->  		ctrl->host_key =3D NULL;
-> +		generated =3D ctrl->host_key_generated;
-> +		ctrl->host_key_generated =3D false;
->  	}
-
-[Severity: High]
-Can this dereference a NULL ctrl->opts on non-fabrics controllers?
-
-nvme_free_ctrl() unconditionally calls nvme_auth_free() ->
-nvme_auth_clear_host_key() and nvme_auth_clear_ctrl_key() for every
-controller.  On PCIe controllers ctrl->opts is NULL (as guarded in
-nvme_auth_init_ctrl()), so freeing a PCIe controller with
-CONFIG_NVME_HOST_AUTH enabled triggers an immediate NULL pointer
-dereference.
-
-[ ... ]
-
-> @@ -1085,6 +1102,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  				key_serial(ctrl->opts->dhchap_ctrl_key));
->  			return -EKEYREVOKED;
->  		}
-> +		ctrl_key_generated =3D ctrl->opts->dhchap_ctrl_key_generated;
->  	}
-
-[Severity: Low]
-Should the error path just above return ret instead of -EKEYREVOKED?
-
-Commit "nvme: parse dhchap keys during option parsing" discarded ret from
-nvme_dhchap_validate_key(ctrl_key), masking other validation errors such as
--EKEYEXPIRED or -EKEYREJECTED, unlike the host_key check right above it.
-
-> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-> index 5ea9079cf4361..f3007341f7a1f 100644
-> --- a/drivers/nvme/host/fabrics.c
-> +++ b/drivers/nvme/host/fabrics.c
-> @@ -716,6 +716,8 @@ static const match_table_t opt_tokens =3D {
->  #ifdef CONFIG_NVME_HOST_AUTH
->  	{ NVMF_OPT_DHCHAP_SECRET,	"dhchap_secret=3D%s"	},
->  	{ NVMF_OPT_DHCHAP_CTRL_SECRET,	"dhchap_ctrl_secret=3D%s"	},
-> +	{ NVMF_OPT_KXCHAP_HOST_KEY,	"kxchap_host_key=3D%d"	},
-> +	{ NVMF_OPT_KXCHAP_CTRL_KEY,	"kxchap_ctrl_key=3D%d"	},
->  #endif
-
-[Severity: High]
-Are NVMF_OPT_KXCHAP_HOST_KEY and NVMF_OPT_KXCHAP_CTRL_KEY missing from
-NVMF_ALLOWED_OPTS?
-
-nvmf_create_ctrl() validates opts->mask against NVMF_ALLOWED_OPTS |
-ops->allowed_opts | ops->required_opts, and neither NVMF_ALLOWED_OPTS nor
-any fabrics transport driver includes these two bits.  Every connect using
-kxchap_host_key=3D or kxchap_ctrl_key=3D is therefore rejected with -EINVAL.
-
-[ ... ]
-
-> @@ -1097,30 +1116,70 @@ static int nvmf_parse_options(struct nvmf_ctrl_op=
-tions *opts,
->  		goto out;
->  	}
-> =20
-> -	if (host_secret) {
-> +	if (kxchap_host_key_id > 0) {
-> +		if (host_secret) {
-> +			pr_warn("cannot specify both 'dhchap_secret' and 'kxchap_host_key'\n"=
-);
-> +			ret =3D -EINVAL;
-> +			goto out;
-> +		}
-> +		key =3D nvme_dhchap_lookup_key(kxchap_host_key_id);
-
-[Severity: Medium]
-Can these unguarded calls to nvme_dhchap_lookup_key() (here and for
-kxchap_ctrl_key_id below) cause a vmlinux link failure when
-CONFIG_NVME_FABRICS=3Dy, CONFIG_NVME_HOST_AUTH=3Dn, CONFIG_NVME_TARGET=3Dm,=
- and
-CONFIG_NVME_TARGET_AUTH=3Dy?
-
-Because the NVMF_OPT_KXCHAP_* switch cases pass the key IDs to external
-match_int(), the compiler cannot eliminate the nvme_dhchap_lookup_key()
-calls when CONFIG_NVME_HOST_AUTH=3Dn.  In that configuration
-CONFIG_NVME_KEYTYPE_DHCHAP is selected as m, so IS_ENABLED() in
-include/linux/nvme-keyring.h exposes the extern prototype to built-in
-fabrics.o while the symbol lives in nvme-keytype-dhchap.ko.  Guarding the
-switch cases and lookup blocks with #ifdef CONFIG_NVME_HOST_AUTH (matching
-opt_tokens and nvme_dhchap_psk_create()) avoids the link error.
-
-[Severity: High]
-Also in nvmf_parse_options(), does NVMF_OPT_KEYRING break custom TLS
-keyrings after commits "nvme-keyring: drop nvme_tls_psk_revoked()" and
-"nvme-common: Separate out keytype 'psk'"?
-
-NVMF_OPT_KEYRING calls nvmf_parse_key(), which validates the key via
-nvme_tls_psk_validate_key():
-
-drivers/nvme/common/keytype_psk.c:nvme_tls_psk_validate_key() {
-	int ret;
-
-	if (IS_ERR_OR_NULL(key))
-		return -ENOKEY;
-	down_read(&key->sem);
-	if (key_is_negative(key))
-		ret =3D -EKEYEXPIRED;
-	if (!ret)
-		ret =3D key_validate(key);
-	if (!ret && key->type !=3D &nvme_tls_psk_key_type)
-		ret =3D -EKEYREJECTED;
-	...
-}
-
-ret is uninitialized when !key_is_negative(key), so every normal positive
-key reads garbage from the stack and can either fail spuriously or skip
-key_validate() and type checking.  When ret happens to be 0,
-key->type !=3D &nvme_tls_psk_key_type rejects every genuine keyring with
--EKEYREJECTED while accepting a psk key as opts->keyring.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 15abc7fcecf9d..062c26fee5f76 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -833,11 +833,15 @@ static ssize_t dhchap_secret_show(struct device *de=
-v,
->  	down_read(&key->sem);
->  	ret =3D nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		count =3D key->type->read(key, buf, PAGE_SIZE);
-> -		if (count > 0) {
-> -			buf[count] =3D '\n';
-> -			count++;
-> -		}
-> +		if (ctrl->host_key_generated) {
-> +			count =3D key->type->read(key, buf, PAGE_SIZE);
-> +			if (count > 0) {
-> +				buf[count] =3D '\n';
-> +				count++;
+> Validate ctx->dmabuf->size before computing nr_entries, bounds-check
+> each write into map->dma_list[], and verify that the entire dma_list was
+> populated.
+> 
+> Found by manual code inspection.
+> 
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> ---
+>   drivers/nvme/host/pci-dmabuf.c | 16 ++++++++++++++--
+>   1 file changed, 14 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/nvme/host/pci-dmabuf.c b/drivers/nvme/host/pci-dmabuf.c
+> index 161e4ff..3bba66d 100644
+> --- a/drivers/nvme/host/pci-dmabuf.c
+> +++ b/drivers/nvme/host/pci-dmabuf.c
+> @@ -22,20 +22,23 @@ static const struct dma_buf_attach_ops nvme_dmabuf_importer_ops = {
+>   
+>   static struct dma_buf_io_map *nvme_dma_buf_io_map(struct dma_buf_io_ctx *ctx)
+>   {
+> -	unsigned nr_entries = ctx->dmabuf->size / NVME_CTRL_PAGE_SIZE;
+>   	struct nvme_dma_buf_io_ctx *nvme_ctx = ctx->dev_priv;
+>   	struct dma_buf_attachment *attach = nvme_ctx->attach;
+>   	unsigned long tmp, i = 0;
+>   	struct nvme_dmabuf_map *map;
+>   	struct scatterlist *sg;
+>   	struct sg_table *sgt;
+> +	unsigned int nr_entries;
+>   	int ret;
+>   
+>   	dma_resv_assert_held(ctx->dmabuf->resv);
+>   
+> -	if (ctx->dmabuf->size % NVME_CTRL_PAGE_SIZE)
+> +	if (!ctx->dmabuf->size || ctx->dmabuf->size > UINT_MAX ||
+> +	    ctx->dmabuf->size % NVME_CTRL_PAGE_SIZE)
+>   		return ERR_PTR(-EINVAL);
+>   
+> +	nr_entries = ctx->dmabuf->size / NVME_CTRL_PAGE_SIZE;
+> +
+>   	map = kvmalloc_flex(*map, dma_list, nr_entries);
+>   	if (!map)
+>   		return ERR_PTR(-ENOMEM);
+> @@ -58,12 +61,21 @@ static struct dma_buf_io_map *nvme_dma_buf_io_map(struct dma_buf_io_ctx *ctx)
+>   			goto err;
+>   		}
+>   		while (sg_len) {
+> +			if (i >= nr_entries) {
+> +				ret = -EINVAL;
+> +				goto err;
 > +			}
-> +		} else
-> +			count =3D sysfs_emit(buf, "%08x\n",
-> +					   key_serial(key));
->  	}
-
-[Severity: Medium]
-As reported by Martin Belanger on v7 [1], should dhchap_secret_show() (and
-dhchap_ctrl_secret_show()) emit a bare hex key serial for pre-provisioned
-keys?
-
-Userspace such as libnvme reads dhchap_secret and passes the value back to
-dhchap_secret=3D on reconnect, which calls nvme_dhchap_psk_preparse() and
-rejects anything without the "DHHC-1:" prefix with -EINVAL; bare %08x hex
-is also rejected or misparsed by base-0 kxchap_host_key=3D.  The host alrea=
-dy
-exposes dedicated kxchap_host_key and kxchap_ctrl_key attributes for key
-serials.
-
-[ ... ]
-
-> @@ -868,6 +873,15 @@ static ssize_t dhchap_secret_store(struct device *de=
-v,
->  	}
->  	mutex_lock(&ctrl->dhchap_auth_mutex);
->  	old_key =3D ctrl->host_key;
-> +	/* Pre-populated keys have to be changed via 'kxchap_key' */
-> +	if (!ctrl->host_key_generated) {
-> +		dev_warn(ctrl->device, "cannot change pre-populated host key %08x\n",
-> +			 key_serial(old_key));
-> +		key_invalidate(key);
-> +		key_put(key);
-> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +		return -EPERM;
+>   			map->dma_list[i++] = dma_addr;
+>   			dma_addr += NVME_CTRL_PAGE_SIZE;
+>   			sg_len -= NVME_CTRL_PAGE_SIZE;
+>   		}
+>   	}
+>   
+> +	if (i != nr_entries) {
+> +		ret = -EINVAL;
+> +		goto err;
 > +	}
-
-[Severity: Medium]
-Does this -EPERM return leak dhchap_secret without calling
-kfree_sensitive(dhchap_secret)?
-
-The same leak happens in dhchap_ctrl_secret_store() when
-!ctrl->ctrl_key_generated, leaving the unzeroed plaintext secret buffer in
-kernel heap memory on every rejected write.
-
-[ ... ]
-
-> @@ -994,7 +1023,55 @@ static ssize_t kxchap_host_key_show(struct device *=
-dev,
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	return ret < 0 ? ret : count;
->  }
-> -static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
 > +
-> +static ssize_t kxchap_host_key_store(struct device *dev,
-> +		struct device_attribute *attr, const char *buf, size_t count)
-> +{
-> +	struct nvme_ctrl *ctrl =3D dev_get_drvdata(dev);
-> +	struct key *old_key;
-> +	key_serial_t key_id;
-> +	int ret;
-> +
-> +	if (!ctrl->opts->dhchap_key || !count)
-> +		return -EINVAL;
-> +
-> +	ret =3D kstrtos32(buf, 0, &key_id);
-> +	if (ret)
-> +		return ret;
+>   	ret = dma_buf_io_init_map(ctx, &map->base, sgt);
+>   	if (ret)
+>   		goto err;
 
-[Severity: Medium]
-Does the format mismatch between kxchap_host_key_show() and
-kxchap_host_key_store() break read-and-write round-tripping for most key
-serials?
+-- 
+Pavel Begunkov
 
-kxchap_host_key_show() emits unprefixed zero-padded hex ("%08x\n"), while
-kstrtos32(buf, 0, &key_id) uses base 0, which treats a leading 0 as octal
-and rejects hex digits a-f with -EINVAL (or parses a different value and
-fails with -EBUSY).  The same mismatch occurs in kxchap_ctrl_key_show() and
-kxchap_ctrl_key_store().
-
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index 6339ac3731ced..64f65b951cc18 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-> @@ -40,10 +47,20 @@ static void nvmet_auth_update_key(struct nvmet_host *=
-host, bool set_ctrl,
->  	if (old_key) {
-> -		pr_debug("%s: invalidated %s key %08x\n", __func__,
-> -			 set_ctrl ? "ctrl" : "host", key_serial(old_key));
-> -		key_invalidate(old_key);
-> +		/*
-> +		 * Generated keys are private to this host and can be
-> +		 * invalidated; pre-provisioned keys must not be modified,
-> +		 * we just drop our reference.
-> +		 */
-> +		if (old_generated) {
-> +			pr_debug("%s: invalidate %s key %08x\n", __func__,
-> +				 set_ctrl ? "ctrl" : "host",
-> +				 key_serial(old_key));
-> +			key_invalidate(old_key);
-> +		}
->  		key_put(old_key);
->  	}
->  }
-
-[Severity: Medium]
-Does calling key_invalidate(old_key) here abort currently running
-authentications, contradicting the commit message?
-
-nvmet_setup_auth() only takes a reference via key_get() without caching the
-payload, and nvmet_auth_host_hash() (REPLY) and nvmet_auth_ctrl_hash()
-(SUCCESS1) later call nvme_auth_transform_key(), which calls
-key_validate(key) and returns -ENOKEY once KEY_FLAG_INVALIDATED is set.
-Replacing a generated key in configfs therefore fails any in-progress
-authentication and subsequent I/O queue authentications on active
-controllers.
-
-[ ... ]
-
-> @@ -194,6 +217,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct =
-nvmet_sq *sq, bool reset)
-> =20
->  	if (!host->dhchap_key) {
->  		pr_debug("No authentication provided\n");
-> +		key_put(ctrl->host_key);
-> +		ctrl->host_key =3D NULL;
-> +		key_put(ctrl->ctrl_key);
-> +		ctrl->ctrl_key =3D NULL;
->  		goto out_unlock;
->  	}
-
-[Severity: High]
-Can dropping ctrl->host_key and ctrl->ctrl_key here cause a cross-queue
-use-after-free while an I/O queue is authenticating?
-
-CPU0 (admin queue, sq0)           CPU1 (I/O queue, sqN)
-nvmet_execute_auth_send()         nvmet_execute_auth_send()
-  mutex_lock(&sq0->auth_lock)       mutex_lock(&sqN->auth_lock)
-  nvmet_setup_auth(...)             nvmet_auth_reply()
-    down_read(&nvmet_config_sem)      nvmet_auth_host_hash()
-    key_put(ctrl->host_key)             nvme_auth_transform_key(...)
-    ctrl->host_key =3D NULL                 down_read(&key->sem)
-    (key GC frees struct key)               <-- use-after-free
-
-sq0 and sqN only hold their own per-SQ auth_lock, and nvmet_auth_host_hash()
-passes bare ctrl->host_key without taking a reference or a shared
-controller lock.  Once an admin clears host->dhchap_key in configfs so ctrl
-holds the final reference, a remote peer sending AUTH_SEND NEGOTIATE on sq0
-concurrently with AUTH_SEND REPLY on sqN can trigger a use-after-free on
-key->sem; the same race applies to ctrl->ctrl_key in nvmet_auth_ctrl_hash()
-and to the key replacement path later in nvmet_setup_auth().
-
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
-s.c
-> index 01a7e3bc87881..4c9fecb8082d4 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct =
-config_item *item,
->  	down_read(&key->sem);
->  	ret =3D nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret =3D key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] =3D '\n';
-> -			ret++;
-> -		}
-> +		if (host->dhchap_key_generated) {
-> +			ret =3D key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] =3D '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret =3D scnprintf(page, PAGE_SIZE,
-> +					"%ld\n", key_serial(key));
->  	}
-
-[Severity: Medium]
-Should "%ld\n" be "%d\n" here and in nvmet_host_dhchap_ctrl_key_show()?
-
-key_serial_t is a 32-bit int32_t, so passing key_serial(key) to "%ld\n"
-triggers a -Wformat warning (breaking 64-bit builds with CONFIG_WERROR=3Dy)
-and undefined behavior at runtime.  Note also that emitting decimal on
-target configfs while emitting unprefixed hex on host sysfs is inconsistent
-across host and target.
-
-[1] https://lore.kernel.org/r/17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dhchap-key=
-ring-v4-v9-0-6fa48550137d@kernel.org?part=3D11
 
