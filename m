@@ -2,147 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34E3606A324
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46747606A697
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0H0tzvgb;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=K4i4RtW+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pb5jHSr0;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=K4i4RtW+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pb5jHSr0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LjZokaql;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMECDhj6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SUmCwot2pk7eGXu+RtMoLPzRV1GBFpnwIhjNNkv7Pmc=; b=0H0tzvgbFZgSyT
-	MlMK2NolKeXjKQ9ccwizWm2rtL0W5Ik3/Nd0yobMW7K9BR03JFxV4AhBRHQeSXj/j0kXWSb496Kp5
-	tqLHz8vh9lChnQLoNg/o0BF1OiQKyuR793FKdtjjynozD+yOMRY58J38SlX8HRWUKb/LLEe5FarKq
-	VLcCDgGwXq8j2ZTy1wW/RrzTt2a+1uv7mehns8bP1Bo0nSimEGngoubW2UpCNxMvfAFl8r31DbQbO
-	r6FPBCkTpAWd2YYG6L/fVC+l1/7sfpFAOeJDCy5ghHF3q4mNihMl0eSHomjOYImPf9fqVvvagew5H
-	eTsn2FoBcac4i9WlDOBA==;
+	List-Owner; bh=850j5pUJzMsDH4Wv41b6r7AQAPqMGPHs9rPBvlx3t3s=; b=LjZokaqlG7bluX
+	n31mlZFD7zwvWXphFkUs4xvZUbKQB6tUg+rhSBEazUFJOhV847+jAc4in9afVBMHG2p6O2agrAhhH
+	VTsNAdvaGr55YPetPyfrnrCYXAxi0K+QS9eFC35XSw8IUw8BrIQBUT7DlO5VfKpSKE7YLsCM5z+rT
+	ihMOQ9+KUdMCrowDs6fY6L/deqb/WYX3yisBIAaeTag42md8fbtkpGdprxX90M1HqV5Ro6eLfQT4p
+	doUUvFPrvetxKpL6Cgf+uu72FmkQtlKywT7I8G2KlI6MZUZ7NShp+TUv93yj7AcJi+iIDtRQt0WjF
+	chCwy6MoXHMSOGjggfUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdov1-0000000Dq3t-0598;
-	Wed, 16 Dec 2026 13:19:43 +0000
-Received: from smtp-out1.suse.de ([195.135.223.130])
+	id 1xdoyd-0000000DqtE-47LA;
+	Wed, 16 Dec 2026 13:23:27 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoux-0000000Dq3I-2xSg
+	id 1xdoyc-0000000Dqsu-2J9v
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 13:19:41 +0000
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	Wed, 16 Dec 2026 13:23:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EF5144243B;
+	Wed, 16 Dec 2026 13:23:25 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797427405;
+	b=bek1Rr1JhS8oEFM9QeqgNEjE0IAZPJVTSxCgUQ8yP8W8kYIXBgvaFsfYj2Jm1y6lK+Ev
+	 kM8dMlXf8vl6Dsd2OtD/zgvssB9CimoCdeudjmVopt4HnXchJOlrYrgFDFdEqZ+PUi7MT
+	 6JBMl6EXzbMd0xeU0PKG7PgI83vz4ywCS8g0nbp9lmTGFEDuls95HWe3uwaWX4m/LNSmv
+	 4QBT4LU1bt9RDeFVKUk1vv0SjqEE7wAbbO/P8fAe9d+a6Co4ittxlVIiKZQaxQPfBc3VQ
+	 R52ZCLZVEuxTR5w6l+bDAewueZ9X6vWq36Cl7n3ztZSJlH+z5o8OzDCCIQLRPj9PnwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797427405;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=850j5pUJzMsDH4Wv41b6r7AQAPqMGPHs9rPBvlx3t3s=;
+	b=i9XKmjdwfoeEYXIqt6f2ZeYrGXQwnrM7LRyCGS4sJ58Xm3PBcrN8bBqloe4uQenMIedI
+	 Wsc7PY0UpvWwjPkaDq6np9Pa+7tiu2BywCOUwGNkR6UmtyhzYmJHwsHXDFV7DsI6ADP7P
+	 fl0/wmxjJTC0P/xXBYjJNR27Ui9e4yq5G2Vr11C8LQd0wNhA+jm61ZWPTwOHhjUByIzAZ
+	 DrxUT0v1uZQgfsXX9mj4nos7hy8dTp0r6kbH6QQzGuKrUsDxNUbCABd+uA/Bmr5cZ34d6
+	 2yfmzM4n0ADgBlhIvo9umKPPJRZk4fKq8mQP+evvvwatnrGzvJtQHqypfwjzxVR449g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3D4EF21D13;
-	Wed, 16 Dec 2026 13:19:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797427177; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SUmCwot2pk7eGXu+RtMoLPzRV1GBFpnwIhjNNkv7Pmc=;
-	b=K4i4RtW+1yLD7h7rRTy4+p/OZffeB2G7uGgQce+1+q7+MgIY7KDsPyTDmt5hvbErKoDB4V
-	pXiKzW6wQu5CXaVwiHB2iBx76MKLd7eP0YmvP4yfBDukgHJy9b2wGRCryS/f0E+985EOly
-	ZBMPFDJkUBnimCujABefxcxEPFJ9vtA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797427177;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SUmCwot2pk7eGXu+RtMoLPzRV1GBFpnwIhjNNkv7Pmc=;
-	b=pb5jHSr0RX3IZQLYF1vKVGlf/i8xgmqAvCpiB8ANzHdDZbX8JajJe7hxM3q9hRL/E7z6Ea
-	L7SitX5pUVgRDPAw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=K4i4RtW+;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=pb5jHSr0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797427177; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SUmCwot2pk7eGXu+RtMoLPzRV1GBFpnwIhjNNkv7Pmc=;
-	b=K4i4RtW+1yLD7h7rRTy4+p/OZffeB2G7uGgQce+1+q7+MgIY7KDsPyTDmt5hvbErKoDB4V
-	pXiKzW6wQu5CXaVwiHB2iBx76MKLd7eP0YmvP4yfBDukgHJy9b2wGRCryS/f0E+985EOly
-	ZBMPFDJkUBnimCujABefxcxEPFJ9vtA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797427177;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SUmCwot2pk7eGXu+RtMoLPzRV1GBFpnwIhjNNkv7Pmc=;
-	b=pb5jHSr0RX3IZQLYF1vKVGlf/i8xgmqAvCpiB8ANzHdDZbX8JajJe7hxM3q9hRL/E7z6Ea
-	L7SitX5pUVgRDPAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9408313408;
-	Wed, 16 Dec 2026 13:19:36 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 2KG2IOiPImvRXAAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 13:19:36 +0000
-Message-ID: <b7415c2f-22bc-4db3-a923-14ba216f62e4@suse.de>
-Date: Wed, 16 Dec 2026 14:19:36 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D9F71F01562;
+	Wed, 16 Dec 2026 13:23:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797427405;
+	bh=850j5pUJzMsDH4Wv41b6r7AQAPqMGPHs9rPBvlx3t3s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eMECDhj6gGneDbS3WfLHZTxGK3qpa7jw9/UNh9pPu5XfC2Qtlvc3gpzFsArf+Z9Ps
+	 WS2fUzHHs2/dg1NXK1PSPRxWHcBTuWgttLJLk9kDUdl3xC0h7JF/SabNOhBzUIZ6UP
+	 DNA5uf5jb/W5kJLksqpBUBw90BoNtsDDiBtS/FxCf+JwVD5el8LOm5EqQzwVMAnFjn
+	 6gLwtTvAA8GcwfTF0SItgw7JpR5d/JZ6cB/xM55BVc63kknD8eWbBpoeFDs5nuQf/S
+	 AA4wdSdWbrKdDlLq6R+ZmHrRQY62L+7DjkBjgZlaWMJ8CPTIQHuh0PnfIMHV4r1Vqc
+	 oQjDOHHdE3fsg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A99FB546EA;
+	Wed, 16 Dec 2026 13:23:24 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 08:23:20 -0500
+Subject: [PATCH RFC net-next v2 1/4] tls: move the key install out of
+ do_tls_setsockopt_conf()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 06/11] nvme-common: Separate out keytype 'psk'
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-6-6fa48550137d@kernel.org>
- <sashiko-outbox-272997@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-272997@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 3D4EF21D13
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,infradead.org:email];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Level: 
-X-Spam-Score: -13.50
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_051939_903552_A2227FEA 
-X-CRM114-Status: GOOD (  25.93  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-keyupdate-handshake-rfc-v2-1-02e4ea588eca@gmail.com>
+References: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
+In-Reply-To: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
+To: Sabrina Dubroca <sd@queasysnail.net>, 
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, 
+ Donald Hunter <donald.hunter@gmail.com>, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Hannes Reinecke <hare@kernel.org>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
+ linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Martin Belanger <martin.belanger@dell.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427403; l=5154;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=uauB25zkLqZLj3sBZkItxyAKn5SCgEBnI/zrSXi0qjw=;
+ b=NGBwqIy8QHXr78SbF0tmjfNjqy5YybrDlEzwr/u69A92M9u9lIexUZzKPB3iRdQh9ti3DOHih
+ V19NlHrka/FBRCaGzJdnuRilMN6BgGfvj8RpLuTaZQe5qNqBQ/pR1FX
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,158 +121,185 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: martin.nvme.dev@gmail.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 1:17 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [High] nvme-common: Kconfig inversion breaks vmlinux link on
->    nvme_tls_psk_lookup()
-> - [High] nvme-common: uninitialized ret in nvme_tls_psk_validate_key()
-> - [High] nvme-fabrics: NVMF_OPT_KEYRING rejects keyrings via
->    nvme_tls_psk_validate_key()
-> - [Low] nvme-common: MAINTAINERS typo keytype-psk.c instead of
->    keytype_psk.c
-> - [Low] nvme-common: unnecessary select CRC32 in config NVME_KEYTYPE_PSK
-> --
-> 
-> commit 53121c3a7f3e9d434168969da0a26660fa0eb182
-> Author: Hannes Reinecke <hare@kernel.org>
-> 
-> nvme-common: Separate out keytype 'psk'
-> 
-> This commit moves the 'psk' key_type definition along with its lookup and
-> validation helpers out of drivers/nvme/common/keyring.c into a separate
-> nvme-keytype-psk module to avoid circular references with the keystore
-> rework.
-> 
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 93abbb315065d..5a329c4d10c42 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -20051,6 +20051,7 @@ NVM EXPRESS FABRICS AUTHENTICATION
->>   M:	Hannes Reinecke <hare@suse.de>
->>   L:	linux-nvme@lists.infradead.org
->>   S:	Supported
->> +F:	drivers/nvme/common/keytype-psk.c
->>   F:	drivers/nvme/host/auth.c
->>   F:	drivers/nvme/target/auth.c
->>   F:	drivers/nvme/target/fabrics-cmd-auth.c
-> 
-> [Severity: Low]
-> This path uses a hyphen (keytype-psk.c), whereas the new source file is
-> named drivers/nvme/common/keytype_psk.c.
-> 
-Fixed up the filename.
+From: Martin Belanger <martin.belanger@dell.com>
 
->> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
->> index f1639db65fd38..6c93ecd984ba4 100644
->> --- a/drivers/nvme/common/Kconfig
->> +++ b/drivers/nvme/common/Kconfig
->> @@ -4,6 +4,12 @@ config NVME_KEYRING
->>          tristate
->>          select KEYS
->>   
->> +config NVME_KEYTYPE_PSK
->> +       tristate
->> +       select KEYS
->> +       select CRC32
-> 
-> [Severity: Low]
-> Is select CRC32 needed here?  drivers/nvme/common/keytype_psk.c does not
-> use any CRC32 helpers.
-> 
-No, indeed not.
+The next patch lets the kernel install TLS 1.3 keys for KeyUpdate.
+Use one function for both, so that such a key takes the same path as
+a key set with the TLS_TX or TLS_RX socket option, including device
+offload.
 
->> +       select NVME_KEYRING
-> 
-> [Severity: High]
-> Can this Kconfig dependency cause a vmlinux link failure on
-> nvme_tls_psk_lookup()?
-> 
-> drivers/nvme/common/keyring.c calls nvme_tls_psk_lookup() inside
-> nvme_tls_psk_default() under #if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK), while
-> keytype_psk.c does not call into keyring.c.  Because NVME_KEYTYPE_PSK
-> selects NVME_KEYRING instead of the reverse, a configuration with built-in
-> CONFIG_BLK_DEV_NVME=y and CONFIG_NVME_HOST_AUTH=y (forcing
-> CONFIG_NVME_KEYRING=y) paired with modular CONFIG_NVME_TCP=m and
-> CONFIG_NVME_TCP_TLS=y (selecting CONFIG_NVME_KEYTYPE_PSK=m) fails to link
-> vmlinux with an undefined reference to nvme_tls_psk_lookup().
-> 
-> Switching IS_ENABLED() to IS_REACHABLE() in keyring.c would silently
-> compile out nvme_tls_psk_default() and nvme_tls_psk_refresh() for modular
-> TLS transports, so Kconfig or the function placement needs to prevent
-> CONFIG_NVME_KEYRING=y with CONFIG_NVME_KEYTYPE_PSK=m.
-> 
-Switched the Kconfig options to have NVME_KEYRING select NVME_KTYPE_PSK 
-if NVME_TCP_TLS is set.
+No functional change.
 
-> [ ... ]
-> 
->> diff --git a/drivers/nvme/common/keytype_psk.c b/drivers/nvme/common/keytype_psk.c
->> new file mode 100644
->> index 0000000000000..b6edad0667413
->> --- /dev/null
->> +++ b/drivers/nvme/common/keytype_psk.c
-> 
-> [ ... ]
-> 
->> +int nvme_tls_psk_validate_key(struct key *key)
->> +{
->> +	int ret;
->> +
->> +	if (IS_ERR_OR_NULL(key))
->> +		return -ENOKEY;
->> +	down_read(&key->sem);
->> +	if (key_is_negative(key))
->> +		ret = -EKEYEXPIRED;
->> +	if (!ret)
->> +		ret = key_validate(key);
-> 
-> [Severity: High]
-> Is ret uninitialized when key_is_negative(key) is false?
-> 
-> For any normal positive key, if (!ret) reads stack garbage and skips
-> key_validate() and the key->type check whenever it is non-zero.  This
-> breaks valid TLS handshakes on both host and target, and in
-> nvmf_parse_key() -> nvmf_parse_options() a negative stack value below
-> -MAX_ERRNO wrapped in ERR_PTR(ret) bypasses IS_ERR() and stores a wild
-> pointer in opts->tls_key.
-> 
-> The commit message also does not mention the new key_is_negative(key)
-> check, and checking key_is_negative() instead of !key_is_positive() still
-> allows uninstantiated keys through once ret is initialized to 0.
-> 
-Fixup initialisation.
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Signed-off-by: Martin Belanger <martin.belanger@dell.com>
+---
+ net/tls/tls.h      |   2 +
+ net/tls/tls_main.c | 112 +++++++++++++++++++++++++++++------------------------
+ 2 files changed, 64 insertions(+), 50 deletions(-)
 
->> +	if (!ret && key->type != &nvme_tls_psk_key_type)
->> +		ret = -EKEYREJECTED;
->> +	up_read(&key->sem);
->> +	return ret;
->> +}
-> 
-> [Severity: High]
-> Does this key->type check break the keyring= (NVMF_OPT_KEYRING) option?
-> 
-> In drivers/nvme/host/fabrics.c, nvmf_parse_options() still calls
-> nvmf_parse_key() for NVMF_OPT_KEYRING, which commit "nvme-keyring: drop
-> nvme_tls_psk_revoked()" changed to call nvme_tls_psk_validate_key():
-> 
-Already fixed with previous patches.
+diff --git a/net/tls/tls.h b/net/tls/tls.h
+index 60a37bdaaa25..52de61fd1312 100644
+--- a/net/tls/tls.h
++++ b/net/tls/tls.h
+@@ -147,6 +147,8 @@ void tls_strp_abort_strp(struct tls_strparser *strp, int err);
+ int init_prot_info(struct tls_prot_info *prot,
+ 		   const struct tls_crypto_info *crypto_info,
+ 		   const struct tls_cipher_desc *cipher_desc);
++int tls_install_crypto_info(struct sock *sk, int tx,
++			    struct tls_crypto_info *new_crypto_info);
+ int tls_set_sw_offload(struct sock *sk, int tx,
+ 		       struct tls_crypto_info *new_crypto_info);
+ void tls_update_rx_zc_capable(struct tls_context *tls_ctx);
+diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
+index d24e86e7f42d..7b117caf7602 100644
+--- a/net/tls/tls_main.c
++++ b/net/tls/tls_main.c
+@@ -618,6 +618,65 @@ static int validate_crypto_info(const struct tls_crypto_info *crypto_info,
+ 	return 0;
+ }
+ 
++/* Install a key for one direction: offload it to the device if possible,
++ * in software otherwise. @new_crypto_info replaces the current TLS 1.3
++ * key. NULL installs the first key, from ctx->crypto_send or
++ * ctx->crypto_recv. Called with the socket locked.
++ */
++int tls_install_crypto_info(struct sock *sk, int tx,
++			    struct tls_crypto_info *new_crypto_info)
++{
++	struct tls_context *ctx = tls_get_ctx(sk);
++	int conf, rc;
++
++	if (tx) {
++		rc = tls_set_device_offload(sk);
++		conf = TLS_HW;
++		if (!rc) {
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
++		} else {
++			rc = tls_set_sw_offload(sk, 1, new_crypto_info);
++			if (rc)
++				return rc;
++
++			if (new_crypto_info) {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
++			} else {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
++			}
++			conf = TLS_SW;
++		}
++		ctx->tx_conf = conf;
++	} else {
++		rc = tls_set_device_offload_rx(sk, ctx);
++		conf = TLS_HW;
++		if (!rc) {
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
++		} else {
++			rc = tls_set_sw_offload(sk, 0, new_crypto_info);
++			if (rc)
++				return rc;
++
++			if (new_crypto_info) {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
++			} else {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
++			}
++			conf = TLS_SW;
++		}
++		if (!new_crypto_info)
++			tls_sw_strparser_arm(sk, ctx);
++		ctx->rx_conf = conf;
++	}
++	update_sk_prot(sk, ctx);
++
++	return 0;
++}
++
+ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
+ 				  unsigned int optlen, int tx)
+ {
+@@ -629,7 +688,6 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
+ 	union tls_crypto_context tmp = {};
+ 	bool update = false;
+ 	int rc = 0;
+-	int conf;
+ 
+ 	/* TLS and sockmap are mutually exclusive. A socket already in a
+ 	 * sockmap (i.e. with a psock attached) cannot be upgraded to TLS.
+@@ -707,55 +765,9 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
+ 		goto err_crypto_info;
+ 	}
+ 
+-	if (tx) {
+-		rc = tls_set_device_offload(sk);
+-		conf = TLS_HW;
+-		if (!rc) {
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
+-		} else {
+-			rc = tls_set_sw_offload(sk, 1,
+-						update ? crypto_info : NULL);
+-			if (rc)
+-				goto err_crypto_info;
+-
+-			if (update) {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
+-			} else {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
+-			}
+-			conf = TLS_SW;
+-		}
+-	} else {
+-		rc = tls_set_device_offload_rx(sk, ctx);
+-		conf = TLS_HW;
+-		if (!rc) {
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
+-		} else {
+-			rc = tls_set_sw_offload(sk, 0,
+-						update ? crypto_info : NULL);
+-			if (rc)
+-				goto err_crypto_info;
+-
+-			if (update) {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
+-			} else {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
+-			}
+-			conf = TLS_SW;
+-		}
+-		if (!update)
+-			tls_sw_strparser_arm(sk, ctx);
+-	}
+-
+-	if (tx)
+-		ctx->tx_conf = conf;
+-	else
+-		ctx->rx_conf = conf;
+-	update_sk_prot(sk, ctx);
++	rc = tls_install_crypto_info(sk, tx, update ? crypto_info : NULL);
++	if (rc)
++		goto err_crypto_info;
+ 
+ 	if (update)
+ 		return 0;
 
-Cheers,
-
-Hannes
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.55.0
+
+
 
