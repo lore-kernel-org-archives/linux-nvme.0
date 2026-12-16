@@ -2,62 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA94606A31D
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 02:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4A1606A326
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 02:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UZ27Tafr;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Hslz9BqQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B7cYopi8;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rv0nxDSO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Tr9ZKREHaQ6o6DIRn0WZNweUCBcTcwhBJchORj+u9mk=; b=UZ27TafrYEHJ5o
-	qWPcELIkrS3c/7sAo9I/EcPcjJSawFG9EWzoWISoaGykHCkmDapJldP5Z3wRGe+c39r8+/KhRDVRv
-	q1Uji2NUMxKXHYRWrSQUKTX6FbZHyve7pws/V+8ZospZIH85LKal8k7GL0WQZSaijS7rvunNdxCDO
-	2e9i66vpny1srJ0u5JsBcLhHcQX1ymGJJ69mZVkrh3U4VnVgWBSHR7TeG5gG58p1SNGYiOwiV+AzH
-	eGfQcJdw7XEZdZ/5Dnqc7gLAxNCL2HQTkk6zZW2DnP41jkf/aXjs0P9ADyKBSzystp2XfBSFEg8Vr
-	mOzymnfBewrZL4GZSCwQ==;
+	List-Owner; bh=TGHjYpibi1TAu9ZX/QPWmdQwkg+9TiB/3DKq/4Jq3ow=; b=B7cYopi8lkfBjl
+	93TrRogj3Zy65dc6Ti3FLCk3caKyAnU/1ZwYE2V6XR0K28nxM2U0mKrB8ZFUAnGT+R7NAYPu80ejd
+	Rj7fPVLQKevNiy6fq9pqaqL2tuP8/l6j2hBvMXYaXY64Mh5ht8uIde0JX2sPM++RjktJde+qjZ9um
+	3O0VqVlnnp9y2pfKj1Gfwoq00OFI9bRBDsZOv6jakoaAoYSHJ5pRh5xnA/gvmHKyQQQWtIpOnXKk/
+	2vMuS592WuqEdj0AnMw4z+3h8fbt9ZXSzihXgoezJdJb8DDxDDSPvcZEf4d6t34K107Dqvq9zzb6T
+	gcKHB4aRkIwhflq34HJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdeWr-0000000C5LZ-3LLD;
-	Wed, 16 Dec 2026 02:14:05 +0000
-Received: from out30-100.freemail.mail.aliyun.com ([115.124.30.100])
+	id 1xdeXp-0000000C5Q8-1c1W;
+	Wed, 16 Dec 2026 02:15:05 +0000
+Received: from out30-130.freemail.mail.aliyun.com ([115.124.30.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdeWn-0000000C5LA-45Zo
+	id 1xdeXm-0000000C5PH-1Qfj
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 02:14:04 +0000
+	Wed, 16 Dec 2026 02:15:03 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797387238; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Tr9ZKREHaQ6o6DIRn0WZNweUCBcTcwhBJchORj+u9mk=;
-	b=Hslz9BqQhUA3mdJ+rLdYH69B1C1XUQuAXPjasq/D6s+UWHbLji0OGeCtti/mJ7iyxMIi4pE3kDiRktpV6CuyAcjX8F0nfw17lK3GBo8YuYadyI63FvjHvNycHo6kwI99R9kT9SwM0BnMN4mfhURbfYE651h46zzNKo1lQGM4Ggw=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R591e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHVhvzl_1797387235;
-Received: from 30.178.68.239(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHVhvzl_1797387235 cluster:ay36)
+	t=1797387300; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=TGHjYpibi1TAu9ZX/QPWmdQwkg+9TiB/3DKq/4Jq3ow=;
+	b=rv0nxDSOPekMTY2uvVkpj6uHRpu2317vCFTMXTmsBzgdEjudWYnT3+1kE1rx8I4gn9aahI8rjW1H87DF6VwA2qm5fLhH+aFwJBpBnybY8wes95ifGTerBwjo43544zcZKJQHnHQD9dtNpkkG0M/U8LZikwRp+Xwc6akF7oqE8ik=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHVwbcL_1797387298;
+Received: from 30.178.68.239(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHVwbcL_1797387298 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 10:13:56 +0800
-Message-ID: <d59b5e1b-3058-40ea-88e2-4e5968f58192@linux.alibaba.com>
-Date: Wed, 16 Dec 2026 10:13:55 +0800
+          Wed, 16 Dec 2026 10:14:59 +0800
+Message-ID: <9312cea7-7aef-4235-ae3b-61cef161aedc@linux.alibaba.com>
+Date: Wed, 16 Dec 2026 10:14:58 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] nvme: add a tracepoint for path failover
+Subject: Re: [PATCH v2 0/3] nvme: trace controller state changes and multipath
+ events
 To: Nilay Shroff <nilay@linux.ibm.com>, Keith Busch <kbusch@kernel.org>,
  Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
  Sagi Grimberg <sagi@grimberg.me>, Daniel Wagner <dwagner@suse.de>,
  Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
 References: <20261215022517.1518639-1-kanie@linux.alibaba.com>
- <20261215022517.1518639-3-kanie@linux.alibaba.com>
- <6375f34a-b221-4f53-b9f5-db3ee917906b@linux.ibm.com>
+ <d08f6e3e-150d-4d79-a32e-8d09c781d370@linux.ibm.com>
 From: Guixin Liu <kanie@linux.alibaba.com>
-In-Reply-To: <6375f34a-b221-4f53-b9f5-db3ee917906b@linux.ibm.com>
+In-Reply-To: <d08f6e3e-150d-4d79-a32e-8d09c781d370@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_181402_709953_00B71E90 
-X-CRM114-Status: GOOD (  20.55  )
+X-CRM114-CacheID: sfid-20261215_181502_568404_509CF0B9 
+X-CRM114-Status: GOOD (  16.01  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -69,125 +69,41 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-在 2026/12/15 15:39, Nilay Shroff 写道:
+在 2026/12/15 15:57, Nilay Shroff 写道:
 > On 12/15/26 7:55 AM, Guixin Liu wrote:
->> When a command fails, nvme_decide_disposition() picks what happens to
->> the request next: complete it with an error, retry it on the same
->> controller, or requeue it on another path.  The nvme_complete_rq event
->> records the status of the failed command, but not which of these was
->> chosen.  A failover therefore looks the same as a retry in the trace,
->> and the controller and path that gave up have to be looked up
->> elsewhere.
+>> The existing nvme tracepoints follow a command from submission to
+>> completion.  They do not record controller state changes, and neither
+>> the ANA state of a path nor a failover to another path is visible in
+>> the trace.  When I/O stalls or is requeued, a reset, a reconnect, a
+>> path going inaccessible or a failover has to be found in the kernel
+>> log and matched up with the completion events by hand.
 >>
->> Add a nvme_failover event to nvme_failover_req().  It is emitted before
->> the request status is cleared, so it records the status that triggered
->> the failover along with the failing path, the namespace id and the
->> command.
+>> Patch 1 adds a nvme_ctrl_state event, emitted by nvme_change_ctrl_state()
+>> for every successful transition.  Patch 2 adds a nvme_failover event,
+>> emitted by nvme_failover_req() with the status that triggered the
+>> failover, the failing path and the command.  Patch 3 adds an
+>> nvme_ana_state event, emitted whenever the ANA state of a namespace
+>> path changes.
 >>
->> A request can also fail over before its command was set up, for
->> example while its controller is being deleted.  The event is still
->> emitted for those and then carries whatever command fields the request
->> holds from an earlier submission.  The nvme_setup_cmd event shows
->> whether the command was set up.
->>
->> Example output:
->>
->>    nvme_failover: nvme0: disk=nvme0c0n1, qid=26, cmdid=4212, nsid=1,
->>      cmd=nvme_cmd_write, retries=0, flags=0x4, status=0x2303
->>
->> Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
->> ---
->>   drivers/nvme/host/multipath.c |  3 +++
->>   drivers/nvme/host/trace.h     | 43 +++++++++++++++++++++++++++++++++++
->>   2 files changed, 46 insertions(+)
->>
->> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
->> index ae8059366b57d..cab93fbb903d6 100644
->> --- a/drivers/nvme/host/multipath.c
->> +++ b/drivers/nvme/host/multipath.c
->> @@ -8,6 +8,7 @@
->>   #include <linux/vmalloc.h>
->>   #include <trace/events/block.h>
->>   #include "nvme.h"
->> +#include "trace.h"
->>     bool multipath = true;
->>   static bool multipath_always_on;
->> @@ -151,6 +152,8 @@ void nvme_failover_req(struct request *req)
->>       unsigned long flags;
->>       struct bio *bio;
->>   +    trace_nvme_failover(req);
->> +
->>       nvme_mpath_clear_current_path(ns);
->>       atomic_long_inc(&ns->failover);
->>   diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
->> index 51914956185a0..25ebcad36c8a1 100644
->> --- a/drivers/nvme/host/trace.h
->> +++ b/drivers/nvme/host/trace.h
->> @@ -177,6 +177,49 @@ TRACE_EVENT(nvme_ctrl_state,
->>           show_ctrl_state(__entry->new_state))
->>   );
->>   +#ifdef CONFIG_NVME_MULTIPATH
->> +TRACE_EVENT(nvme_failover,
->> +    TP_PROTO(struct request *req),
->> +    TP_ARGS(req),
->> +    TP_STRUCT__entry(
->> +        __array(char, disk, DISK_NAME_LEN)
->> +        __field(int, ctrl_id)
->> +        __field(int, qid)
->> +        __field(u32, nsid)
->> +        __field(u16, cid)
->> +        __field(u8, opcode)
->> +        __field(u8, flags)
->> +        __field(u8, retries)
->> +        __field(u16, status)
->> +    ),
->> +    TP_fast_assign(
->> +        struct nvme_ctrl *ctrl = nvme_req(req)->ctrl;
->> +
->> +        __entry->ctrl_id = ctrl->instance;
->> +        __entry->qid = nvme_req_qid(req);
->> +        __entry->nsid = le32_to_cpu(nvme_req(req)->cmd->common.nsid);
->> +        __entry->cid = nvme_req(req)->cmd->common.command_id;
->> +        __entry->opcode = nvme_req(req)->cmd->common.opcode;
->> +        __entry->flags = nvme_req(req)->flags;
->> +        __entry->retries = nvme_req(req)->retries;
->> +        __entry->status = nvme_req(req)->status;
->> +        __assign_disk_name(__entry->disk, req->q->disk);
->> +    ),
->> +    TP_printk("nvme%d: %sqid=%d, cmdid=%u, nsid=%u, cmd=%s, retries=%u, flags=0x%x, status=%#x",
->> +        __entry->ctrl_id, __print_disk_name(__entry->disk),
->> +        __entry->qid, __entry->cid, __entry->nsid,
->> +        show_opcode_name(__entry->qid, __entry->opcode, 0),
 >
-> trace_nvme_setup_cmd() passes "fctype" (last argument) to show_opcode_name().
-> But I think using 0 here for "fctype" in show_opcode_name() above is intentional
-> because this trace entry should never be reached for fabrics command. If that's
-> the case then can we document it either in commit or code?
-Sure, added it in code in next version, thanks.
->
->> +        __entry->retries, __entry->flags, __entry->status)
->> +);
->> +
->> +TRACE_DEFINE_ENUM(NVME_ANA_OPTIMIZED);
->> +TRACE_DEFINE_ENUM(NVME_ANA_NONOPTIMIZED);
->> +TRACE_DEFINE_ENUM(NVME_ANA_INACCESSIBLE);
->> +TRACE_DEFINE_ENUM(NVME_ANA_PERSISTENT_LOSS);
->> +TRACE_DEFINE_ENUM(NVME_ANA_CHANGE);
->> +
->
-> I think above enums should belong to the next patch 3/3 in the series.
-Yes, this is my fault, and Sashiko report this too.
+> I think adding trace events for state changes listed above look good.
+> However when you are at it, can we also have a trace event added for
+> the case when either there's no _usable_ path left and hence we requeue
+> the bio or we force fail bio when no paths are available in
+> nvme_ns_head_submit_bio()? Of course, no worries if you don't have the
+> bandwidth to take this on. However, if this sounds reasonable to everyone,
+> I can send a separate patch for this.
+OK, I will add a patch to do this.
 
 Best Regards,
 Guixin Liu
