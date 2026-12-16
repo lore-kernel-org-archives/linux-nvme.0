@@ -2,96 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA96606A320
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 15:19:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6D5606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 15:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gS9/wMFB;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NK08qhbn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jE0s1b9S;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LW70wosM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=kNwRzKu6HPMDAmaU/qv4zT+BETZdqZA380WCfZyypec=; b=gS9/wMFBsbZUrQFUEl/NK11TLY
-	k8crUhlTtEGnguROCOvkpqxchs42gsI8YAnu1EslznOee4ukz9puz0lL2KqMHsI5quIdnR2eac94A
-	GIf/vPMV7APj0oZoqlxoyjeJjOrZUWeXwaSKrDViPD71gvUrBjubUq2rrBxgorxn+eIQIs5L0yB+W
-	BvhXKCHlNZ6Da4f3Os01Fnf40Ubk2/lo/7tHPDL3hWQIiSvrBaazHB7Pq6DLkwPel3I8YrY2k35FS
-	8JCYFXTXMyqS/rd1fhbC4mi2s6E680JFUshCmfyuwzWnmBidFRgigNJljfDXZRopp4FImxlCnDQaX
-	KzZZCTww==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Gt9Ii0WlBoP9JjKsRJvmsVH9C7xxH28h14jZnVflsi0=; b=jE0s1b9SR9MT3x
+	ma3Ukch0p+Jz69aP1Czu/gMaq1nQfTbXin1G21MXlnulXtBl2jyM+cpS1Jy64AULtIyauK7gdVDIc
+	V7R6QKUBNUgUdTYEISKvDqoDwXIQt6TmD19p58KfZY66SZUCv16n8yPrWBzin25zXCnbMHzYuqCDt
+	ZPvOCwD/fhxUeoGVN5BH61k77Y/E0poPDxJO1Ip5Jm9johtVAq3IDXA+zbQRT583k1rJdZFdaCO/q
+	qAgZ6gWSw5VVuYYJ8UpboLA3i7O68LTkoT6GGlda4zne2xGVyOy6Gm6m2TYZ8vsbMNcpDgwTeVUhO
+	DdADZIe+PyKXlCMPCrSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqmt-0000000EAZU-2U6S;
-	Wed, 16 Dec 2026 15:19:27 +0000
-Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836])
+	id 1xdqzi-0000000EBfV-25MX;
+	Wed, 16 Dec 2026 15:32:42 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqmk-0000000EAVd-3Mr2
+	id 1xdqzc-0000000EBeQ-3fdi
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 15:19:23 +0000
-Received: by mail-qt1-x836.google.com with SMTP id d75a77b69052e-55ade1de0b4so20220991cf.3
-        for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 07:19:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797434357; x=1798039157; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kNwRzKu6HPMDAmaU/qv4zT+BETZdqZA380WCfZyypec=;
-        b=NK08qhbnHR/rHTB4MkT6IELXas8S91J4LhIMMVgwIMyngoYv9sIS+t5aT3GrUZGkRE
-         fH0nqsOTRt+YTJaEruhNYoD/Q3XOc5NC4G0glb3qTClfb7Dz3DNbA3poLKYm28BA54QB
-         UuVEVHy/NwscGireaKbeB3hy/PcnkIkbOrCvZXj2B0mFimP96JcZ2SVTY4WMf9BoVZv+
-         C7sSyk53YmsphCTD6b892PVOe+CPOweIv3x2tPXVbotzwD+8smdeLWqQUiiQ/pWQfmcz
-         lfbQeIdWkTGSaVIWT19CxIuoScShvRBAib1me54ZAH1YCtMHwPuLdbiN4tL/K9KScSHw
-         5aLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434357; x=1798039157;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kNwRzKu6HPMDAmaU/qv4zT+BETZdqZA380WCfZyypec=;
-        b=CWjdsmvnlNqtScImrxGsPxAygRzZvTxgcDCzm4kQls+MHqtT+6rZBcDFv+yfjfNrzG
-         Ip1lGLnkZVXC1NGXG8U2QnPHIinBOUC0SoDDXpgtDvOUFKxkf74pRZFin9/rJAaQgmhE
-         l4PkTK80/RNOAJhkerOZL+JDR+Ix7DM6PAlA3Tjrd0GPzJ7BNfJ6GOFdBhsP4BhMdTD2
-         pa6hsqHfD1h94TqSUmcWl625Ymg0oEMy3IxTW0t3g6pnQJ9ANt1fFaDZqG/sqpIiKPpP
-         ldhBtAXxCwqXGn81CNcMnXOOqqiD/Ikc353eG10VRZNOPdsnWa95qxDiq9yxAvAi+YNn
-         cyBw==
-X-Forwarded-Encrypted: i=1; AL+hErFMLrESEUQJ2nmc9PyNWJSpX2X+NE17b5iLgFVuxO0GtuEec+9lr/t0JsbxPLcW42ypq5xmgw8NG1zd@lists.infradead.org
-X-Gm-Message-State: AB4q+uEYKL6OJSGZkRNq8bNWdi01eRIKgMEgy9b50sL35GSJK/JVrO5E
-	mRdZlspWf0aoW6maDi38p13CGc5NmGclsDs7dCUKPc1WPI++2kQ1daLs2luF1bgzNtc=
-X-Gm-Gg: AZFdTZdp1DSSCP3wuWlb7bpa/MhnViB0uccMr1fAVtMuXg1vKA0qLXKNB1nUwWNINp/
-	FF9WshiGusex0HpXNBKxSNrSqifAhiew/u1dVPQgrsNZguccVukDYtG45LnWBJGsfhdb85o9lVI
-	UypbvLBDz32iZPru2yyfAmb6myD7RNQuHzIxKX6HEsq0VoghG5IsvIz2fqT+NcoIFx5GyiRJJ5S
-	o3DaNc0TrlbPxM7q5nalDDX5tuCrtGRqEuvQ40ayv0qIqAYfD0xoxVja3JvVdeaLqcGLtq0N96I
-	kRRnfPUa7dlGroDlFx0kacVHEBQ6zKVvcuJ4b5A2YBQDqSO+4wwaC+jDUcMLPCdHPex1seOf6F7
-	SozzL4I+rLiSI+9kfO3zIBsUc6C5uamWKE1AiYPSf3ozLi6Da9hk1OWjugQJWnSiHFNImu2wDOX
-	h9h+eD8Isb0Gn7vyij7m+7exL6sIPElR0QJa8TbEAdoC7Bq48DL0Zy2CFjW1TxHkxntoa3o7/2z
-	0M5PP2pOdtpSio7CEsNV4Cz+Xxy6smatlf8sNg8M7EtWxEGznIM7HuFQa7RlXFvXXXSgmwlqvt2
-	OSA64iES8LfT16ImyP6qVqBFUWtpUwNQi7qj5WkRM4xGv5D/+HUu4T2roZy73dD1Ny8kRrIrABg
-	2vYDgNzK8xKMFUbniDbjd/g==
-X-Received: by 2002:a05:622a:8d15:b0:560:3c3e:3453 with SMTP id d75a77b69052e-5603de3ea93mr44789581cf.72.1797434357420;
-        Wed, 16 Dec 2026 07:19:17 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:5c5f:7c42:4d6:82a7])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8a8dsm21626131cf.2.2026.12.16.07.19.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:19:17 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Damien Le Moal <dlemoal@kernel.org>,
-	Keith Busch <kbusch@kernel.org>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet: pci-epf: complete commands on the SQ's bound CQ
-Date: Wed, 16 Dec 2026 10:19:16 -0500
-Message-ID: <20261216151916.84147-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	Wed, 16 Dec 2026 15:32:41 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 07FE06292C;
+	Wed, 16 Dec 2026 15:32:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D95B1F00936;
+	Wed, 16 Dec 2026 15:32:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797435155;
+	bh=Gt9Ii0WlBoP9JjKsRJvmsVH9C7xxH28h14jZnVflsi0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LW70wosMvgzk6uH+qZ0lHoTFbOqk1VFmIPw8HuucA2d6XSPao75MzMR8gwjlab1zv
+	 3CDGpFdlZugcWGSuBxUW8NOiOUT2kQSP3mXbvW//WcGw3BHdE7DPxeLknMkgjyts9c
+	 iBUoT9/wIwQqHoTgj/JVDCfaAr4/zeXHrgIZJuo5CJ7KQ84wrsKIDXpaJwlEg6fvwM
+	 qOVBmhbHCEJbYkXIDx77yjUlXVDQ4aHdOo2pEDmQUhoSDVgWMdKZQGsLVqA8pxUudA
+	 s1kELbqMs0NR50FFXhO+b0A3sKLsPaz3GPFKnuIvWFcjxBwFyUSkIgT5RTnFEXOXXj
+	 REpxHyGQxia4A==
+Message-ID: <sashiko-outbox-273341@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] nvmet-tcp: calculate receive data digest per
+ H2CData PDU
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: linux-nvme@lists.infradead.org
+In-Reply-To: <20261216151912.84124-1-bugs@stellman-greene.com>
+References: <20261216151912.84124-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_071921_039185_ED081A9B 
-X-CRM114-Status: GOOD (  12.21  )
-X-Spam-Score: -1.9 (-)
+Date: Wed, 16 Dec 2026 15:32:35 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,50 +65,122 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Critical] nvmet-tcp: u32 underflow and NULL deref in
+  nvmet_tcp_calc_ddgst() over kTLS
+- [Medium] nvmet-tcp: O(N^2) scatterlist walk in nvmet_tcp_calc_ddgst()
+--
 
-The endpoint records which CQ an SQ is bound to but uses the SQ ID to
-select the CQ when allocating an IOD. If SQ 2 is bound to CQ 1, the IOD
-ends up on CQ 2 instead of CQ 1. Use the CQ bound to the SQ when
-allocating the IOD.
+commit 9e5d53d21715d594f94caa644a068ca7cae4372c
+Author: Andrew Stellman <astellman@stellman-greene.com>
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
+nvmet-tcp: calculate receive data digest per H2CData PDU
 
-Fixes: 94ee8708c91f ("nvmet: support completion queue sharing")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested only with pci-epf.c compiled into a userspace test on mainline
-368c8aaaef5e; no PCI endpoint hardware.
+This commit updates nvmet_tcp_calc_ddgst() to take an offset and length so
+the receive path computes the data digest over only the received PDU rather
+than the entire command buffer.
 
-A reproducer is available on request.
+> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+> index 4757122617c5d..fbadafcb2fb83 100644
+> --- a/drivers/nvme/target/tcp.c
+> +++ b/drivers/nvme/target/tcp.c
+> @@ -496,21 +496,27 @@ static int nvmet_tcp_map_data(struct nvmet_tcp_cmd =
+*cmd)
+>  	return NVME_SC_INTERNAL;
+>  }
+> =20
+> -static void nvmet_tcp_calc_ddgst(struct nvmet_tcp_cmd *cmd)
+> +static void nvmet_tcp_calc_ddgst(struct nvmet_tcp_cmd *cmd, size_t offse=
+t,
+> +				 size_t total_len)
+>  {
+> -	size_t total_len =3D cmd->req.transfer_len;
+>  	struct scatterlist *sg =3D cmd->req.sg;
+>  	u32 crc =3D ~0;
+> =20
+> +	while (offset >=3D sg->length) {
+> +		offset -=3D sg->length;
+> +		sg =3D sg_next(sg);
+> +	}
 
- drivers/nvme/target/pci-epf.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[Severity: Medium]
+Can this loop turn multi-PDU H2CData writes into an O(N^2) scatterlist walk
+on the receive path?
 
-diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-index 4199fead04ff..d9f502c00e95 100644
---- a/drivers/nvme/target/pci-epf.c
-+++ b/drivers/nvme/target/pci-epf.c
-@@ -664,7 +664,8 @@ nvmet_pci_epf_alloc_iod(struct nvmet_pci_epf_queue *sq)
- 	iod->req.port = ctrl->port;
- 	iod->ctrl = ctrl;
- 	iod->sq = sq;
--	iod->cq = &ctrl->cq[sq->qid];
-+	iod->cq = container_of(sq->nvme_sq.cq, struct nvmet_pci_epf_queue,
-+			       nvme_cq);
- 	INIT_LIST_HEAD(&iod->link);
- 	iod->dma_dir = DMA_NONE;
- 	INIT_WORK(&iod->work, nvmet_pci_epf_exec_iod_work);
+nvmet_tcp_calc_ddgst() runs in nvmet_tcp_io_work() for every H2CData PDU
+with an increasing offset.  Because nvmet_tcp_map_data() allocates
+cmd->req.sg via sgl_alloc() as an unchained PAGE_SIZE array,
+nvmet_tcp_build_pdu_iovec() already indexes it in O(1).
+
+Since nvmet_tcp_handle_h2c_data_pdu() accepts any non-zero cmd->pdu_len up
+to NVMET_TCP_MAXH2CDATA (4 MiB), a remote peer with data_digest enabled
+that splits a 4 MiB write into small PDUs can force millions of sg_next()
+iterations per command and stall nvmet_tcp_io_work().
+
+Indexing &cmd->req.sg[offset / PAGE_SIZE] directly (with a bounds check
+against cmd->req.sg_cnt) avoids the linear scan.
+
+[ ... ]
+
+> @@ -1302,7 +1308,8 @@ static void nvmet_tcp_prep_recv_ddgst(struct nvmet_=
+tcp_cmd *cmd)
+>  {
+>  	struct nvmet_tcp_queue *queue =3D cmd->queue;
+> =20
+> -	nvmet_tcp_calc_ddgst(cmd);
+> +	nvmet_tcp_calc_ddgst(cmd, cmd->rbytes_done - cmd->pdu_len,
+> +			     cmd->pdu_len);
+
+[Severity: Critical]
+Can cmd->rbytes_done - cmd->pdu_len underflow over kTLS and cause a NULL
+pointer dereference in nvmet_tcp_calc_ddgst()?
+
+When a non-data TLS record (such as a TLS 1.3 KeyUpdate or non-fatal alert)
+arrives during NVMET_TCP_RECV_DATA, sock_recvmsg() advances
+cmd->recv_msg.msg_iter and returns len > 0, then nvmet_tcp_tls_record_ok()
+returns -EAGAIN before cmd->rbytes_done is incremented:
+
+drivers/nvme/target/tcp.c:nvmet_tcp_try_recv_data() {
+	...
+		len =3D sock_recvmsg(cmd->queue->sock, &cmd->recv_msg,
+			cmd->recv_msg.msg_flags);
+		if (len <=3D 0)
+			return len;
+		if (queue->tls_pskid) {
+			ret =3D nvmet_tcp_tls_record_ok(cmd->queue,
+					&cmd->recv_msg, cmd->recv_cbuf);
+			if (ret < 0)
+				return ret;
+		}
+
+		cmd->pdu_recv +=3D len;
+		cmd->rbytes_done +=3D len;
+	...
+}
+
+Once msg_data_left(&cmd->recv_msg) reaches zero, cmd->rbytes_done has grown
+by less than cmd->pdu_len.  On an inline write or first H2CData PDU where
+cmd->rbytes_done < cmd->pdu_len, the u32 subtraction wraps to ~4 GiB.
+
+The new while (offset >=3D sg->length) loop in nvmet_tcp_calc_ddgst() then
+walks past the end of cmd->req.sg without checking for NULL and
+dereferences sg->length, letting a remote TLS peer with data_digest enabled
+crash the target kernel.
+
+On later PDUs where prior rbytes_done avoids underflow, the shifted offset
+still hashes the wrong slice of the buffer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216151912.8412=
+4-1-bugs@stellman-greene.com?part=3D1
 
