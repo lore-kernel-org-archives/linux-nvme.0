@@ -2,63 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92791606A321
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 03:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9862606A31F
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 04:11:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J9E8N0Z6;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JI5l1deJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J9pr0dRi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4QSvX/l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xQJM1cUy28mXEwr38/UEDgw73FEqsKJRVQEHrKGs3WQ=; b=J9E8N0Z6SMYpJf
-	GFs4dulyB3TrbcUQ/6Atz9V9cy5L2Y9PxIrZz/mG2B9wsYSyGs0tic3Z/lnF2m0vh4GDmDha7a2KP
-	jtCxpFgo9vwd97RY5KocbQ3wzgdRXtNTIlicDA3DSynSOT7No1DJmoaAQyV1O5NqrsWcl4bUqS9Eb
-	6Epyys3GJ267xiq/kW09SbNTr8luBTqEp1j7ngoFeMCknW+uQyKXl6YWBG460aunlnGJISJgLCfWX
-	6stBIw0s5OxkL6HBZGs3a29CJAZNfnNphKq5NEkpZfeM/yUvph5JavNvpvVqJlJml6+NfyhgHNgK3
-	elUpHG13EZJSz0brfYBw==;
+	List-Owner; bh=SlAyjKlJJ7Vsh32cpa2vR/TohNNXPHMgoyJeSNyUTgY=; b=J9pr0dRiBAuXGh
+	zxRaF/ij8c/EeZHJlKRk9PjYipG+tslb93ivYI34ZFwpCNF7PVKno1KhWFGc8frYAndHeBa4EP2hz
+	71+yazZvxqICnMw250UozkDko9wxqSTLB+v5y5zoiRetB0DF6C9YzSYh1FsuM5821n2sULjqpjM3l
+	Lri267548nHFAVmHm4ffiNvUwY3CcWJipvaXU+WZCdoD4yLsUlPhH7Re4aybjkpgEYK1WZdYRqikj
+	qfKyg2GKqqzGJshfCP1j1mGHMj+VkTGeVpTok3+txzTIQEIx7aJabCwHHiWyeL+BZslHxcFWy52Y1
+	N6FealxbuQlQdUeeXvCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgB3-0000000CKq1-0nd4;
-	Wed, 16 Dec 2026 03:59:41 +0000
-Received: from out30-99.freemail.mail.aliyun.com ([115.124.30.99])
+	id 1xdgMW-0000000CMMV-0xnl;
+	Wed, 16 Dec 2026 04:11:32 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgB1-0000000CKnP-0H9X
+	id 1xdgMU-0000000CMMP-0ey9
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 03:59:40 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797393575; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xQJM1cUy28mXEwr38/UEDgw73FEqsKJRVQEHrKGs3WQ=;
-	b=JI5l1deJYE0QlACQbvMXrFc7JW71FbliwOXILAoL1++Fdu03L8IwVKOuzzXqyjBDaXbAYUJQyCGat6zMBayRHvdhy1IoTDt5LKx4KTIO5/dmpS/J+W1lcvZx0dsLjTmFRtb47T2gwzKorGNhvuJ4doBh6Kh4AQwJLUM6flmbi8E=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHWZm7V_1797393573;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHWZm7V_1797393573 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 11:59:34 +0800
-From: Guixin Liu <kanie@linux.alibaba.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Daniel Wagner <dwagner@suse.de>,
-	Hannes Reinecke <hare@suse.de>
+	Wed, 16 Dec 2026 04:11:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A91174063C;
+	Wed, 16 Dec 2026 04:11:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FBC1F00936;
+	Wed, 16 Dec 2026 04:11:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797394289;
+	bh=SlAyjKlJJ7Vsh32cpa2vR/TohNNXPHMgoyJeSNyUTgY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R4QSvX/ldWgydt/XPMW14dhJYAHxLbPZEmCtzy1JliUJsiIsF1tBhWvRbPKI0elO4
+	 PATPrIvrCWQ7qI5xHrRN+Nby6qwHTA0YtOxKVaIpdueizIbDTBkvIIjBqJtZl6XlCy
+	 D5Tp/QDkOR5AWzjS6HHe4HDi44hMrupGJFNnIU+oy1m/WjQty4s/J9oo+rT3nglqir
+	 WNnuY7RWN+5o4+PhPkEnqR9l2vIiTts3GX65jmmJr4IjQ1fgmi/bywv19M1aTCtSYM
+	 IqicO0G91L9GsVoAouOc+3REhsGRIrL0owyX+LW3hJ2rqYdQ6QbGVOpRR4r86ce/fG
+	 XHOAn5qwbffEQ==
+Message-ID: <sashiko-outbox-272051@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/5] nvme: add a tracepoint for path failover
+To: "Guixin Liu" <kanie@linux.alibaba.com>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH v3 4/5] nvme: multipath: update the ANA state of a namespace path under ana_lock
-Date: Wed, 16 Dec 2026 11:59:24 +0800
-Message-ID: <20261216035925.3972285-5-kanie@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261216035925.3972285-1-kanie@linux.alibaba.com>
+In-Reply-To: <20261216035925.3972285-3-kanie@linux.alibaba.com>
 References: <20261216035925.3972285-1-kanie@linux.alibaba.com>
+ <20261216035925.3972285-3-kanie@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_195939_270327_6AFC8B1F 
-X-CRM114-Status: GOOD (  19.46  )
-X-Spam-Score: -17.6 (-----------------)
+Date: Wed, 16 Dec 2026 04:11:29 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,105 +65,63 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ANA state of a namespace path is written from two places: by the
-ANA log update, which runs with ctrl->ana_lock held, and by
-nvme_mpath_add_disk(), which looks the state up under the lock but
-applies it after releasing the lock.  When a namespace is added while
-an ANA log update is in flight, nvme_mpath_add_disk() can overwrite
-the newer state with the one from its earlier lookup, and the
-nvme_ana_state event then reports the state from before that update as
-the old state.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nvme: stale NVME_REQ_CMD_SETUP flag across retries skews
+  failover trace
+--
 
-Apply the state under ctrl->ana_lock in nvme_mpath_add_disk() too.
-Only the state itself is written there: nvme_mpath_set_live() can
-issue I/O to the namespace, so the path is activated for the new state
-after the lock is released.
+commit d2bba0f0d1a3b1e62e5cf831aa9f4c54a9b13324
+Author: Guixin Liu <kanie@linux.alibaba.com>
 
-Fixes: 0d0b660f214d ("nvme: add ANA support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
----
-Found by code inspection and reported by Sashiko AI review.  The race
-was not reproduced.
+nvme: add a tracepoint for path failover
 
-Tested in a QEMU guest against an nvmet-tcp target with one subsystem
-exported on two TCP ports and connected twice.  A namespace was added
-to the subsystem while one port switched between the optimized and
-change states and fio wrote to the multipath device.  The namespace
-appeared once its path on the other port was live, I/O to it passed,
-and every state change of its paths was recorded as a nvme_ana_state
-event.
----
- drivers/nvme/host/multipath.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+This patch adds an nvme_failover tracepoint emitted from
+nvme_failover_req() and tracks whether a command was initialized using a
+new NVME_REQ_CMD_SETUP flag set in nvme_setup_cmd().
 
-diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
-index 29b659177c251..a907036610b3c 100644
---- a/drivers/nvme/host/multipath.c
-+++ b/drivers/nvme/host/multipath.c
-@@ -905,7 +905,11 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl, void *data,
- 	return 0;
- }
- 
--static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
-+/*
-+ * Must be called with ctrl->ana_lock held: the old state read here has to be
-+ * the one this update replaces, even when another ANA log update is in flight.
-+ */
-+static void nvme_set_ns_ana_state(struct nvme_ana_group_desc *desc,
- 		struct nvme_ns *ns)
- {
- 	enum nvme_ana_state old_state = ns->ana_state;
-@@ -916,6 +920,10 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
- 	ns->ana_state = new_state;
- 	if (old_state && old_state != new_state)
- 		trace_nvme_ana_state(ns, grpid, old_state, new_state);
-+}
-+
-+static void nvme_finish_ns_ana_state(struct nvme_ns *ns)
-+{
- 	clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
- 	/*
- 	 * nvme_mpath_set_live() will trigger I/O to the multipath path device
-@@ -978,8 +986,10 @@ static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
- 		nsid = le32_to_cpu(desc->nsids[n]);
- 		if (ns->head->ns_id < nsid)
- 			continue;
--		if (ns->head->ns_id == nsid)
--			nvme_update_ns_ana_state(desc, ns);
-+		if (ns->head->ns_id == nsid) {
-+			nvme_set_ns_ana_state(desc, ns);
-+			nvme_finish_ns_ana_state(ns);
-+		}
- 		if (++n == nr_nsids)
- 			break;
- 		if (ns->head->ns_id > nsid)
-@@ -1490,10 +1500,12 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
- 		mutex_lock(&ns->ctrl->ana_lock);
- 		ns->ana_grpid = le32_to_cpu(anagrpid);
- 		nvme_parse_ana_log(ns->ctrl, &desc, nvme_lookup_ana_group_desc);
-+		if (desc.state)
-+			/* found the group desc: update */
-+			nvme_set_ns_ana_state(&desc, ns);
- 		mutex_unlock(&ns->ctrl->ana_lock);
- 		if (desc.state) {
--			/* found the group desc: update */
--			nvme_update_ns_ana_state(&desc, ns);
-+			nvme_finish_ns_ana_state(ns);
- 		} else {
- 			/* group desc not found: trigger a re-read */
- 			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
--- 
-2.43.7
+> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+> index b30b82981804a..a74024b40d759 100644
+> --- a/drivers/nvme/host/core.c
+> +++ b/drivers/nvme/host/core.c
+> @@ -1155,6 +1155,8 @@ blk_status_t nvme_setup_cmd(struct nvme_ns *ns, str=
+uct request *req)
+>  	}
+> =20
+>  	cmd->common.command_id =3D nvme_cid(req);
+> +	if (!ret)
+> +		nvme_req(req)->flags |=3D NVME_REQ_CMD_SETUP;
+>  	trace_nvme_setup_cmd(req, cmd);
+>  	return ret;
+>  }
 
+[Severity: Low]
+Can NVME_REQ_CMD_SETUP stay stale across retries and skew the failover
+trace?
+
+Once nvme_setup_cmd() sets RQF_DONTPREP and NVME_REQ_CMD_SETUP,
+nvme_retry_req() requeues the request without clearing either flag.  If
+nvme_fail_nonready_command() then fails it over before nvme_setup_cmd()
+runs again, trace_nvme_failover() logs the prior attempt's command_id.
+
+If a requeued REQ_OP_WRITE_ZEROES request hits
+NVME_QUIRK_DEALLOCATE_ZEROES and nvme_setup_discard() returns
+BLK_STS_RESOURCE after cmnd was zeroed, NVME_REQ_CMD_SETUP stays set and
+a later failover logs nvme_cmd_flush.
+
+Clearing NVME_REQ_CMD_SETUP in nvme_retry_req() and when ret is non-zero
+in nvme_setup_cmd() would avoid stale command state in the trace.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216035925.3972=
+285-1-kanie@linux.alibaba.com?part=3D2
 
