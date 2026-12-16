@@ -2,137 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 062EB606A327
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 16:58:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE42606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 16:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zThyxAIi;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=eduA+zD0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yL7UJIy0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G6gdFKiH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PC0Fv9cp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=iYdvDRdHaLiMDtWZMUfi9TmmC/z4JSOD4NnXSbTz16Q=; b=zThyxAIijGJwr9dW6lKypZcpd/
-	iWYjWEGXsWAFpURQcDuRWJtdBEJ5AkLH56nlWxQZ0/5sjYJyaoPoaJKkFJ5YEjc0hXWWpSU3a8dvX
-	KIxGgK42Krj/AMQXulH+zzqwl9r7mTXNBpZa+RuZVkZZHKPP+t3hUjAhufbgD9bsHZzC01WWUXPsN
-	BbsVFEzjClf6nkfPjDVjZwD+o0JBwmAclTpsb2MH5PkIw/DPMhcVK6S+4ErVzTPbK0XsFIIVye0f+
-	IOq/vkbhKKKpjY33mwX3uR03NfJRgQ+sg4Cx1LfU0NX/d5dPJv5YbW8l1v27nrUunrweyd2ouX8bf
-	mmCcexjw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=1cWG2fiFvgolj1yjp8vHQXBgbejNxYHtCtI5MWpub6k=; b=G6gdFKiHX7LOaJ
+	/b2WO3BJK3q/nw5/s8Eix4GrpnJKnyaDMKfXURaqoAe3blB473HgbTvAMJxukiaDpCnNKp8Q9S0/S
+	PtUdPIe66xr1bl0G33vNWarBcDtQyq75GKAWB+0ewnb47Jomk807tvbpSiH6eku4xLLb+9N+L6Snd
+	jW6CV2A5n1aZFwyKutqFBrXuhI3YsVoDo81sArPPSWb4vtlDwzA8ITLTlx2cXJRG3uJ16ed2G3dOI
+	phYVjftnpFT0VuD1NjtbNfQLWpljcZlH49SQzxerQXUXlB4tWp25BNCHLzViB90t/bzZLXlf/Rrep
+	BN3eTvCZXA/uwBox+Dkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsL8-0000000EVzS-417k;
-	Wed, 16 Dec 2026 16:58:54 +0000
-Received: from flow-a4-smtp.messagingengine.com ([103.168.172.139])
+	id 1xdsLi-0000000EWAa-0vuh;
+	Wed, 16 Dec 2026 16:59:30 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsL5-0000000EVyK-1eUx
+	id 1xdsLg-0000000EW9l-2oJb
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 16:58:53 +0000
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailflow.phl.internal (Postfix) with ESMTP id 6864013802AF
-	for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 11:58:47 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 11:58:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1797440327; x=
-	1797447527; bh=iYdvDRdHaLiMDtWZMUfi9TmmC/z4JSOD4NnXSbTz16Q=; b=e
-	duA+zD0GkzDk36DPzuzlia+0yXIhH5FG1wS8dSAR7GCPO3mKB0nowkEK5pHzHxa2
-	7h++wwqd+O/IcuM3OvyAtZHRMDKM1i03Ov6RoqvcDB+zHxf/7U6uXvJ01Q83szSd
-	96kIHZYeuIFdu1plk4Q4gzbgOg6t+xAtiWeNhLwUlZjlMQO0ML2pWOvfuJlnSJyY
-	iuWUTu5XKkWSopT7lRdoEVrSfPT1H9A5qtofwNA+9P7K/8onZtFuaha9jyOVXctl
-	Hx0G9HoG+3kjPFGodTQ0OzyEUvTUKeeEoax7yDKvEe/0b6ouKEPwT64LkY9/+gyJ
-	j155ZtD7ueRfbVZjAmeIw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797440327; x=1797447527; bh=iYdvDRdHaLiMDtWZMUfi9TmmC/z4JSOD4Nn
-	XSbTz16Q=; b=yL7UJIy0cn3SJEIpebuIHBwNEL5TNa7xWG5prCDInBd56Y01jb0
-	wHaIncmpB8QukjZGsyX1Xs66WU7DFRPg+zG2EZvo1Bxd4/sl9HsOQrcI96csS5T3
-	P2McJVLQ8KYaykvx0O5DJIzBsyuoX5OEghKYrV9kDU54GHvc7/kqVH9ZhvN2pE2k
-	60IT07ESoSEbl2cCPCeFbKkaSxBfYOTUMSGV1OAdm0RqeND+USxmB2QDShmjqmQq
-	L+WY/KwyIOXPW4bVYNkm39duak4ZOq5Gwf4YZdd/mzNTxAzpXXQBjykQLxzxC1W4
-	POV8k2thot9kAkqQhWXr/EtMS8am+JVca/w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797440327; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGxpbnV4LW52bWVAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm2:rsa-sha256:E1oZwyEA99F5tDKGY1Anhq0Z3Aaw8TqHLoeCUYju8W/IuzH
-	wqFgmR1mBvhO3PHlcuoG7rSBexK84pQpZcLoVQ9iuP7IcaHzhQkwfnnI7a0okUU0
-	IW/5X0BpLaP7aAu6CckEy9NrZFelV7KTfLzPzVvoVf6qjv+eVO97pON+Je/kcyUX
-	H4ZqkpXUqYTMB2eDJE1hivxtikKHdKWw+LR7lVIkStbklZGZfKK3hVFjv/cgvQfQ
-	JgGItMPRxaC0B5sUFCcAfjl2R4C9JhStvDEsD2skoptTWr4kYTfiwxRdA74EgMAb
-	VpL/2P+G5toYdLArs3cD+WkDbZk8OluTkneIjbw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1P2eA4+Ot1oamGwANlnrUoD8b3f1m293/T3eQ2m1z6U=:TMTjj5O18WuOj+X4CdmXE5h+HbkkKaw647EpvO5jFVA=;
-X-ME-Sender: <xms:RsMia0whsh3sDQqqXx6xmP-7tWS_d1vLsgXrAvNIN7sPLupCR8XOUA>
-    <xme:RsMia5UsgzA4H7ndqhTHnLZAeaAhnqkGYXVdZVzZ5IsPmkJZjl46SscjFu2uu0VvJ
-    5O3CDQrhLsgJuSnj7KSwkAoi3pM7r3xJzNHMGZoP_YkWZjjuSwjWmWQIg>
-X-ME-Received: <xmr:RsMia5SuyweR2fORvPJQf0O_zLnFecys5omkc3LtTNOI02VY6F2wvpPvbp0>
-X-ME-Proxy-Cause: dmFkZTGewZ3yq8A0auVyjEEFd6yoZun9lJh6jCCe2G5EZayoIVVvdw3hkW+I4tld6VUhhW
-    tHRQMOiDxK0L4iQU3eKw7cvED1epv+iXtHA3rtLDy0R5j05CMoTTXmk+x+kI5FSOF7hibq
-    XAi7YQY3P0fq+w7Ly4acwDeFSZCWuWhemHIj992y371KoE9yEyzVj0GdhuDXC0Sh2mnwYG
-    tDdf4u8Bseu76fnU/3O25GrGIoA8UjXJu80iyzyOsuYcw1v57f8r4LKZevQrvNQe4F+oOx
-    lzfEDsagp+TGdmbF79g+e8rQwC6k4mFnELr3MLYclC8KaY36JmTFzyf+qsHpZ4ZJjqVPcr
-    WFQj8mzCpReL8bR3GbNRYfnsV4QKGQPjakOniiSkchrEKWtnZd236c4Udxbr/T8gyAvXUs
-    fG5RDFv7rOjLCgjRcgkYn0hTP1FTgzhFaWCe8wpL3mKz6stATD/a51P3YapzhNJTEauHbm
-    76Hfge23QLEfJF++Lf7pr0oT6soBqBdogaDmC945t0KpWR/ZU4ZVknsCuoQiQ0umbcix7J
-    wV6qHvVJZj6qkvvURRZ8NeuREFbzwVJJhc/rlt9farSPxUpd/nAm44686IZKD4RY+EwRmD
-    1FOdjXm42PQ7RngCik9jZ8mdQEiPB/a9O3opMVgE2+RuoYJNcBTdJS+sZmyg
-X-ME-Proxy: <xmx:RsMiawOT3OuJi1MrWsTv-eBfHy0P_M9CX1HZ3_lVgKzK-WZG4fBRkA>
-    <xmx:RsMia-wFFNiHnDBbJaJ86EjNeyPTJMCTtCJs5JaBVK9M6zY91GPxLg>
-    <xmx:RsMiayomrYWcAyzoXOSzu8ojUpQALs4_vssRkUcGnBLH8lvJr9hiJg>
-    <xmx:RsMiayhUf0D3MDxPYqDbfDSf2TjB4eY-n8ZwJzAFXVNuG-1Ag68G1A>
-    <xmx:R8MiawMwpPB8RCLsML7poK_dQhXTsfac9-cFLndhbZ03pnKZoexG9D19>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 11:58:45 -0500 (EST)
-Date: Wed, 16 Dec 2026 17:58:43 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: martin.nvme.dev@gmail.com
-Cc: John Fastabend <john.fastabend@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>, Chuck Lever <cel@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	=?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
-	Hannes Reinecke <hare@kernel.org>,
-	Christoph =?utf-8?Q?B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
-	kernel-tls-handshake@lists.linux.dev,
-	linux-nvme@lists.infradead.org, drbd-dev@lists.linbit.com,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Martin Belanger <martin.belanger@dell.com>
-Subject: Re: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
- kernel TLS consumers
-Message-ID: <ayLDQy1TI9W8IYS3@krikkit>
-References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
+	Wed, 16 Dec 2026 16:59:28 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F3E0862E13;
+	Wed, 16 Dec 2026 16:59:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB8C21F01562;
+	Wed, 16 Dec 2026 16:59:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440367;
+	bh=1cWG2fiFvgolj1yjp8vHQXBgbejNxYHtCtI5MWpub6k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PC0Fv9cpqrrFb/MF512dnEt8Hh+KkIC4JGbBC3Q34KnKVFrFhLAYUB4O6oh3j4Zg3
+	 Xaowzqfy6CSyVySd5KDU2cMpH3W3qn+NA0nrEPAkbZuIh6oz7RDHuYP92GeVso3Amp
+	 yXSDww1YOna7Wx29Q/U8VqrGrBCq0g2teS1AEguwFjKbIqHvPlgpxqSml5lGAmWIJC
+	 BsrcoRIwV2/vqeylfAsJz1h1eIzLWeVFohZS7Khu9lifdttmYRTjMgvpcBGVEG45FG
+	 e21ubzFrHieNYnQJDO9hbRM/a5jQMhUcYBUGwOvJPVZhl2OYNfW3jBSn8j10ws8X9l
+	 AScpQxdoQKk1w==
+Message-ID: <sashiko-outbox-273555@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 11/11] nvme-auth: distinguish between generated and
+ pre-provisioned keys
+To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
+ Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
+ Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
+ Belanger" <martin.nvme.dev@gmail.com>
+In-Reply-To: <20261216-dhchap-keyring-v4-v10-11-2aa8028e00fa@kernel.org>
+References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
+ <20261216-dhchap-keyring-v4-v10-11-2aa8028e00fa@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_085852_116177_E59F3132 
-X-CRM114-Status: GOOD (  26.54  )
-X-Spam-Score: -2.1 (--)
+Date: Wed, 16 Dec 2026 16:59:26 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,106 +73,383 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-(I'll ignore RFCv2 for since I finally had time today to dig into this
-and I was writing this here, sorry. Anyway, I don't think at this time
-it makes sense to address sashiko's findings.)
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Critical] nvmet-auth: unbalanced key_get/key_put in
+  nvmet_auth_sq_free() causes UAF
+- [Critical] nvmet-auth: NULL sq->ctrl deref and key refcount underflow
+  in auth sq helpers
+- [High] nvme-auth: NULL dereference in user_read() on revoked
+  DH-HMAC-CHAP keys
+- [High] nvmet-auth: unsynchronized ctrl key release in
+  nvmet_setup_auth() causes UAF
+- [High] nvmet-auth: cross-queue UAF on ctrl keys in nvmet_setup_auth()
+- [Medium] nvme-auth: bare hex serial in dhchap_secret_show() breaks
+  base-0 parsing
+- [Medium] nvme-keyring: missing inline on !CONFIG_NVME_KEYRING
+  nvme_keyring_validate()
+- [Low] nvme-auth: ABI docs and commit log omit key serial
+  sysfs/configfs changes
+- [Low] nvme-auth: premature key creation before generated check in
+  sysfs store
+--
 
-2026-12-10, 14:11:27 -0500, Martin Belanger via B4 Relay wrote:
-> kTLS does not handle TLS 1.3 KeyUpdate.
+commit 49a142db6f25398433d25e957569294d722bd40a
+Author: Hannes Reinecke <hare@kernel.org>
 
-kind of a nit but it bothers me: kTLS handles just the right amount of
-KeyUpdate for its current model. It doesn't do in-kernel rekey
-triggered by the KeyUpdate.
+nvme-auth: distinguish between generated and pre-provisioned keys
 
-> - net/handshake keeps the secrets, parses and builds KeyUpdate
->   messages, and derives the next keys with HKDF-Expand-Label.
-> - kTLS provides record-layer hooks (struct tls_handshake_ops).
->   net/handshake registers them on the consumer's socket with
->   tls_set_handshake_ops(). kTLS then hands received handshake records
->   to the handler, sends the handler's KeyUpdate before the next data
->   record, and installs the next key. Without a registered handler,
+This commit adds flags to distinguish auto-generated from pre-provisioned
+DH-HMAC-CHAP keys on both the NVMe host and target, adds kxchap_host_key
+and kxchap_ctrl_key fabrics connect options, and allows triggering host
+re-authentication through sysfs for pre-provisioned keys.
 
-This new approach is still entirely ktls-driven. The only bits that
-got moved to net/handshake are the UAPI, HKDF, and some (pretty
-trivial) parsing/assembling of the 5-byte record.
+> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stab=
+le/sysfs-nvme
+> index 2602a4e32f9b9..e84822b70a0d7 100644
+> --- a/Documentation/ABI/stable/sysfs-nvme
+> +++ b/Documentation/ABI/stable/sysfs-nvme
+> @@ -191,13 +191,17 @@ Contact:	Hannes Reinecke <hare@suse.de>
+>  Description:
+>  		kxchap_host_key: Shows the key serial (in hexadecimal format)
+>  		of the key containing the DH-HMAC-CHAP secret for this controller.
+> -		Reading returns an empty string if not set or an error code
+> -		if the key is invalid.
+> +		Reading returns an empty string if not set or an error
+> +		if the key is invalid. Writing the key serial of
+> +		a pre-provisioned key triggers re-authentication with
+> +		the current key contents; this allows to rotate a
+> +		pre-provisioned key by updating the key contents.
+> +		Writing is not permitted for generated keys.
 
->   kTLS works as today: the new code costs one test per new TX record
->   and one per received handshake record.
-> 
-> Why some code stays in net/tls
-> ==============================
-> 
-> The KeyUpdate must go out between two records, before the next data
-> record, and the key must change right after it. That needs tx_lock,
-> the socket lock and static kTLS functions (tls_sw_sendmsg_locked(),
-> tls_encrypt_async_wait()). net/handshake is built in,
+[Severity: Low]
+Should Documentation/ABI/stable/sysfs-nvme (for dhchap_secret and
+dhchap_ctrl_secret) and Documentation/ABI/stable/configfs-nvmet (for
+dhchap_key and dhchap_ctrl_key) also be updated?
 
-But... why?
+Both stable ABI documents still describe those attributes as only reading
+and writing "DHHC-1:" strings, whereas this patch makes pre-provisioned
+keys return key serials on read, reject writes with -EPERM on host sysfs,
+and accept numeric key serials on target configfs.  The commit message also
+omits these read-back and write changes as well as the new
+kxchap_host_key=3D and kxchap_ctrl_key=3D fabrics connect options.
 
-> and TLS can be a module.
+[ ... ]
 
-Even if net/handshake really can't be a module, there are known ways
-to handle this kind of situation.
+> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> index d1f57f715be0a..1653afb07036e 100644
+> --- a/drivers/nvme/host/sysfs.c
+> +++ b/drivers/nvme/host/sysfs.c
+> @@ -833,11 +833,15 @@ static ssize_t dhchap_secret_show(struct device *de=
+v,
+>  	down_read(&key->sem);
+>  	ret =3D nvme_dhchap_validate_key(key);
+>  	if (!ret) {
+> -		count =3D key->type->read(key, buf, PAGE_SIZE);
+> -		if (count > 0) {
+> -			buf[count] =3D '\n';
+> -			count++;
+> -		}
+> +		if (ctrl->host_key_generated) {
+> +			count =3D key->type->read(key, buf, PAGE_SIZE);
+> +			if (count > 0) {
+> +				buf[count] =3D '\n';
+> +				count++;
+> +			}
+> +		} else
+> +			count =3D sysfs_emit(buf, "%08x\n",
+> +					   key_serial(key));
+>  	}
+>  	up_read(&key->sem);
+>  	mutex_unlock(&ctrl->dhchap_auth_mutex);
 
-I guess that's the only reason you need to keep that much stuff in
-net/tls? The ping-pong between net/handshake and net/tls in this
-version is kind of worse than the previous proposal... it's almost as
-invasive for net/tls, and it's more convoluted with the indirect calls
-and interaction between 2 components.
+[Severity: Medium]
+Should dhchap_secret_show() and dhchap_ctrl_secret_show() format the key
+serial as "0x%08x\n" instead of bare "%08x\n"?
 
-I'd really like to see something where ktls only calls the rx_record
-op from tls_check_pending_rekey() (which would either abort, ignore,
-or fully handle the RX rekey), and the tx_record op from
-sendmsg_locked if the threshold has been reached (and that would also
-fully handle the rekey, send a KeyUpdate and install the new key
-together).
+kxchap_host_key_show() and kxchap_ctrl_key_show() emit "0x%08x\n" (while
+target configfs emits "%d\n"), and every key serial write parser uses base
+0 (kstrtos32(..., 0, ...) or match_int()).  Bare "%08x" cannot round-trip
+into those parsers: serials with hex digits a-f fail with -EINVAL, and
+leading-zero or all-digit serials are silently misparsed as octal or
+decimal.
 
+> @@ -861,6 +865,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
+>  	if (!dhchap_secret)
+>  		return -ENOMEM;
+>  	memcpy(dhchap_secret, buf, len);
+> +	/* Only generated keys can be set via sysfs */
+>  	key =3D nvme_dhchap_psk_create(dhchap_secret, len);
+>  	if (IS_ERR(key)) {
+>  		kfree_sensitive(dhchap_secret);
+> @@ -868,6 +873,16 @@ static ssize_t dhchap_secret_store(struct device *de=
+v,
+>  	}
+>  	mutex_lock(&ctrl->dhchap_auth_mutex);
+>  	old_key =3D ctrl->host_key;
+> +	/* Pre-populated keys have to be changed via 'kxchap_key' */
+> +	if (!ctrl->host_key_generated) {
+> +		dev_warn(ctrl->device, "cannot change pre-populated host key %08x\n",
+> +			 key_serial(old_key));
+> +		key_invalidate(key);
+> +		key_put(key);
+> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +		kfree_sensitive(dhchap_secret);
+> +		return -EPERM;
+> +	}
 
-> Device offload
-> ==============
-> 
-> Patch 1 moves the key install out of do_tls_setsockopt_conf(). A key
-> from an in-kernel KeyUpdate then takes the same path as a key update
-> set with TLS_TX or TLS_RX. When TLS 1.3 device offload with rekey [3]
-> lands, it covers both.
+[Severity: Low]
+Can dhchap_secret_store() and dhchap_ctrl_secret_store() check
+ctrl->host_key_generated / ctrl->ctrl_key_generated before calling
+nvme_dhchap_psk_create()?
 
-Since you hook into tls_sw_sendmsg via _locked, tls_device_sendmsg
-will also need to get that type of modification.
+Right now, writing a non-DHHC string (such as a key serial) to a
+pre-provisioned controller returns -EINVAL from nvme_dhchap_psk_create()
+instead of -EPERM, and writing a valid DHHC-1: secret transiently creates,
+links, and invalidates a key in nvme_keyring just to return -EPERM.
 
-[...]
-> So kTLS keeps the code that sends the record and installs the
-> key, and asks the handler only what to send and which key to use. kTLS
-> checks the record limit inline, without a call per record.
+[ ... ]
 
-Uh? There's one tls_tx_maybe_update_key() per iteration of
-tls_sw_sendmsg_locked()'s loop.
+> +static ssize_t kxchap_host_key_store(struct device *dev,
+> +		struct device_attribute *attr, const char *buf, size_t count)
+> +{
+> +	struct nvme_ctrl *ctrl =3D dev_get_drvdata(dev);
+> +	struct key *old_key;
+> +	key_serial_t key_id;
+> +	int ret;
+> +
+> +	if (!ctrl->opts->dhchap_key || !count)
+> +		return -EINVAL;
+> +
+> +	ret =3D kstrtos32(buf, 0, &key_id);
+> +	if (ret)
+> +		return ret;
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	old_key =3D ctrl->host_key;
+> +	if (!old_key) {
+> +		ret =3D -ENOKEY;
+> +		goto out_unlock;
+> +	}
+> +	down_read(&old_key->sem);
+> +	if (old_key && ctrl->host_key_generated) {
+> +		/* Cannot update / refresh generated key */
+> +		dev_warn(ctrl->device, "cannot change generated host key %08x\n",
+> +			 key_serial(old_key));
+> +		ret =3D -EPERM;
+> +	} else if (key_serial(old_key) !=3D key_id) {
+> +		dev_warn(ctrl->device, "cannot change pre-populated key %08x\n",
+> +			 key_id);
+> +		ret =3D -EBUSY;
+> +	} else {
+> +		ret =3D nvme_dhchap_validate_key(old_key);
+> +		if (ret)
+> +			dev_warn(ctrl->device, "host key %08x invalid\n",
+> +				 key_serial(old_key));
+> +	}
+> +	up_read(&old_key->sem);
+> +out_unlock:
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	if (!ret) {
+> +		/* Start re-authentication */
+> +		dev_info(ctrl->device, "re-authenticating controller\n");
+> +		queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+> +		flush_work(&ctrl->dhchap_auth_work);
+> +	}
+> +	return ret ? ret : count;
+> +}
 
-[...]
-> 2. Only the first message of a received handshake record is checked.
->    A KeyUpdate that follows another handshake message in the same
->    record is not detected. The next record from the peer then fails
->    to decrypt, kTLS sets a socket error (EBADMSG), and the consumer
->    ends the connection. NVMe/TCP then reconnects with a new
->    handshake, as it does today for any KeyUpdate. With this series,
->    kTLS sends a KeyUpdate in a record of its own. The only other
->    message a peer normally sends after the handshake is a
->    NewSessionTicket, right after the handshake, long before a
->    KeyUpdate is due. Mainline kTLS has the same limit in
->    tls_check_pending_rekey(). Walking the message headers to the last
->    message would remove it. I left this out of the RFC.
+[Severity: High]
+Can revoking a pre-provisioned key cause a NULL pointer dereference in
+user_read() during authentication or re-authentication?
 
-Yeah, I think that's ok. This seems like the kind of "bugfix" we're
-being flooded with, and that has basically 0 real-life impact but "omg
-LLM found this problem fix ASAP".
+Because pre-provisioned keys can be revoked from userspace (keyctl revoke),
+user_revoke() clears key->payload.rcu_data0 to NULL while leaving
+key->state as KEY_IS_POSITIVE.  kxchap_host_key_store() and
+kxchap_ctrl_key_store() drop old_key->sem before queueing dhchap_auth_work,
+and nvme_auth_transform_key() only checks key_is_negative(key) before
+calling user_read():
 
--- 
-Sabrina
+drivers/nvme/common/auth.c:nvme_auth_transform_key() {
+    ...
+	down_read(&key->sem);
+	if (key_is_negative(key)) {
+		pr_warn("%s: key %08x invalid\n",
+			__func__, key_serial(key));
+		up_read(&key->sem);
+		return -ENOKEY;
+	}
+	key_len =3D user_read(key, NULL, 0);
+    ...
+}
+
+user_read() unconditionally dereferences upayload->datalen and panics the
+kernel.  nvme_dhchap_psk_hash() similarly dereferences upayload without
+checking for NULL, and skipping nvme_dhchap_validate_key() also allows
+expired or dead keys to continue authenticating.
+
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index 6339ac3731ced..e359e41a93563 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
+
+[ ... ]
+
+> @@ -194,6 +217,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct =
+nvmet_sq *sq, bool reset)
+> =20
+>  	if (!host->dhchap_key) {
+>  		pr_debug("No authentication provided\n");
+> +		key_put(ctrl->host_key);
+> +		ctrl->host_key =3D NULL;
+> +		key_put(ctrl->ctrl_key);
+> +		ctrl->ctrl_key =3D NULL;
+>  		goto out_unlock;
+>  	}
+
+[Severity: High]
+Can this key-clearing path race with concurrent I/O queue authentication or
+nvmet_auth_sq_free() and trigger a use-after-free on ctrl->host_key or
+ctrl->ctrl_key?
+
+nvmet_execute_auth_send() on qid 0 calls nvmet_setup_auth() holding only
+sq0->auth_lock and shared nvmet_config_sem, while an I/O queue (qid > 0)
+holds only its own sqN->auth_lock (or no auth lock during
+nvmet_sq_destroy()).  Once configfs clears host->dhchap_key, ctrl->host_key
+holds the final reference:
+
+CPU0 (admin sq0)                  CPU1 (I/O sqN)
+nvmet_execute_auth_send()
+  mutex_lock(&sq0->auth_lock)
+  nvmet_setup_auth()
+    down_read(&nvmet_config_sem)
+                                  nvmet_execute_auth_send()
+                                    mutex_lock(&sqN->auth_lock)
+                                    nvmet_auth_reply()
+                                      nvmet_auth_host_hash(ctrl->host_key)
+    key_put(ctrl->host_key)
+      [refcount -> 0, key freed]
+    ctrl->host_key =3D NULL
+                                        nvme_auth_transform_key(key)
+                                          down_read(&key->sem)  <-- UAF
+
+The same lack of controller-level serialization also lets
+nvmet_auth_sq_free() on sqN read a stale or replaced sq->ctrl->host_key
+pointer, and lets ctrl->host_key become NULL between the check in
+nvmet_auth_reply() and its dereference.
+
+[Severity: High]
+Does the same cross-queue use-after-free happen when a host key is rotated
+in configfs and qid 0 runs nvmet_setup_auth() concurrently with an I/O
+queue?
+
+Because struct nvmet_sq does not store its own pinned key references,
+nvmet_auth_host_hash() and nvmet_auth_ctrl_hash() on qid >=3D 1 pass bare
+ctrl->host_key and ctrl->ctrl_key into nvme_auth_transform_key() with no
+lock shared with qid 0.  Pinning per-SQ key snapshots under a
+controller-level lock would protect both clearing and replacement.
+
+> @@ -252,6 +279,8 @@ void nvmet_auth_sq_free(struct nvmet_sq *sq)
+>  	kfree(sq->dhchap_skey);
+>  	sq->dhchap_skey =3D NULL;
+>  	sq->dhchap_skey_len =3D 0;
+> +	key_put(sq->ctrl->host_key);
+> +	key_put(sq->ctrl->ctrl_key);
+>  }
+
+[Severity: Critical]
+Do these unconditional key_put() calls in nvmet_auth_sq_free() underflow
+the key refcount and cause a use-after-free?
+
+nvmet_auth_sq_init() only runs once when a queue is initialized (before
+nvmet_setup_auth() even populates ctrl->host_key and ctrl->ctrl_key),
+whereas nvmet_auth_sq_free() is called on every NEGOTIATE, on SUCCESS1 or
+FAILURE1 in nvmet_execute_auth_receive(), on SUCCESS2 or FAILURE2 in
+nvmet_execute_auth_send(), and again in nvmet_auth_sq_destroy().
+
+A single normal bidirectional handshake followed by teardown executes four
+unmatched key_put() calls, and a remote peer can send repeated NEGOTIATE
+commands to drop the refcount arbitrarily, freeing keys still referenced by
+the controller, nvmet_host, and keyring.
+
+[ ... ]
+
+> diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target=
+/fabrics-cmd-auth.c
+> index 34c2e14d0bd92..d865787b096fd 100644
+> --- a/drivers/nvme/target/fabrics-cmd-auth.c
+> +++ b/drivers/nvme/target/fabrics-cmd-auth.c
+> @@ -41,6 +41,8 @@ void nvmet_auth_sq_init(struct nvmet_sq *sq)
+>  	sq->auth_expiry_active =3D false;
+>  	sq->authenticated =3D false;
+>  	sq->dhchap_step =3D NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
+> +	key_get(sq->ctrl->host_key);
+> +	key_get(sq->ctrl->ctrl_key);
+>  }
+
+[Severity: Critical]
+Does nvmet_auth_sq_init() dereference a NULL sq->ctrl on every queue
+creation?
+
+nvmet_sq_init() calls nvmet_auth_sq_init(sq) before Fabrics Connect
+attaches sq->ctrl, and even nvmet_sq_create() assigns sq->ctrl only after
+nvmet_sq_init() returns.  Likewise, nvmet_sq_destroy() calls
+nvmet_auth_sq_destroy() -> nvmet_auth_sq_free() on queues torn down before
+Connect while sq->ctrl is still NULL, causing a NULL pointer dereference
+whenever a remote peer connects with CONFIG_NVME_TARGET_AUTH enabled.
+
+[ ... ]
+
+> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
+> index 7d27a462db4a8..927b39e93f1aa 100644
+> --- a/include/linux/nvme-keyring.h
+> +++ b/include/linux/nvme-keyring.h
+> @@ -28,6 +28,7 @@ static inline int nvme_tls_psk_validate_key(struct key =
+*key)
+>  #if IS_ENABLED(CONFIG_NVME_KEYTYPE_DHCHAP)
+>  u8 nvme_dhchap_psk_hash(struct key *key);
+>  int nvme_dhchap_validate_key(struct key *key);
+> +struct key *nvme_dhchap_lookup_key(key_serial_t key_id);
+>  #else
+>  static inline u8 nvme_dhchap_psk_hash(struct key *key)
+>  {
+> @@ -37,6 +38,10 @@ static inline int nvme_dhchap_validate_key(struct key =
+*key)
+>  {
+>  	return -EKEYREJECTED;
+>  }
+> +static inline struct key *nvme_dhchap_lookup_key(key_serial_t key_id)
+> +{
+> +	return ERR_PTR(-ENOKEY);
+> +}
+>  #endif
+
+[Severity: Medium]
+Is the !CONFIG_NVME_KEYRING stub for nvme_keyring_validate() below in this
+header missing the inline qualifier?
+
+include/linux/nvme-keyring.h:nvme_keyring_validate() {
+static int nvme_keyring_validate(struct key *keyring)
+{
+	return -EKEYREJECTED;
+}
+}
+
+Introduced in commit "nvme-keyring: drop nvme_tls_psk_revoked()", this
+triggers -Wunused-function (and fails CONFIG_WERROR=3Dy builds) in every
+translation unit that includes linux/nvme-keyring.h without calling
+nvme_keyring_validate(), such as drivers/nvme/host/sysfs.c, when
+CONFIG_NVME_KEYRING=3Dn.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dhchap-key=
+ring-v4-v10-0-2aa8028e00fa@kernel.org?part=3D11
 
