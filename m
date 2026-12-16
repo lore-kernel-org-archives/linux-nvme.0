@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4236E606A321
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 05:05:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27CC606A32E
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 05:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zWEK/Vn0;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HY6SItJu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xn4pio1j;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ps6ArmVm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oLdSXs6xamGy3rSH/Lfa5q20Itkxi9sNlB8mAZT1Jds=; b=zWEK/Vn0FMCATO7mBQqJhmZZ1W
-	GMEAQJuNLSA/oUTKIarkx9fmMIfHzzXhEDyJS36RlInbzFmohNS5kDuN1gh++/FQb4kja23HTODHZ
-	aXTs6gUMVODOOPjX0Ot9UCApmAj0Zjhx5r7IVUEuRMbJNGsMplLmfcpjYzHSg2DIY+brBQSa0OYdM
-	P2eYEFX/dc2I7Z4pPzL+xz6trkcu9VG1ZG7fCxwNiJMm5GZ0HK4NW0vnBeyAKtfu+yt3HRGVHzzNO
-	GXBqhFnarmjdRGV1uieGw12CZGindOsN2pIDC3FIq/ve8fRimoxifU/z5D4cEtHRwOzaucZKM7J6Q
-	owN4XgjA==;
+	bh=8plpXukS7WzryBS2SGfGKsTI8UYWKxvCPSHyD7rIxAM=; b=Xn4pio1j8fA2A4PqMuawb+C2hP
+	neKq1Itan6lIrfWMrXpdPF/eJAZLPr2UtSRYddB/JhiRw0ROC15fnCbJiUHF67sb0REZPe3SnxTjh
+	mTxm85Q8eyONR9CoU0C8H8RMr0d7lXWlBS0EP/b4yFguDcaWxKTb63cEh90hhPLUJXCnZOuxUNegj
+	CrD82q4k98iUBrHCVMpI/SQnuaEyzwWUosABzTHwnxCzSb+vKEk1/IwZLpMyHEoAaf2BGZ7+mwWPB
+	bm60z5ihSLfPozKIvIwfxNyf27L+kGHTfalaneJdBmLUo3LHU1iuOWpGEzqr7spLe2QfLpLO0+MWn
+	C13b1HqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhCH-0000000CR7r-3b7Q;
-	Wed, 16 Dec 2026 05:05:01 +0000
-Received: from mail-dl1-x1245.google.com ([2607:f8b0:4864:20::1245])
+	id 1xdhCL-0000000CRAZ-2qMM;
+	Wed, 16 Dec 2026 05:05:05 +0000
+Received: from mail-dy1-x1348.google.com ([2607:f8b0:4864:20::1348])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhCE-0000000CR6R-1PXa
+	id 1xdhCI-0000000CR90-2j5P
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 05:04:59 +0000
-Received: by mail-dl1-x1245.google.com with SMTP id a92af1059eb24-1b5fdc87860so1762505c88.0
-        for <linux-nvme@lists.infradead.org>; Tue, 15 Dec 2026 21:04:57 -0800 (PST)
+	Wed, 16 Dec 2026 05:05:04 +0000
+Received: by mail-dy1-x1348.google.com with SMTP id 5a478bee46e88-382af5cfc58so3720370eec.0
+        for <linux-nvme@lists.infradead.org>; Tue, 15 Dec 2026 21:05:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797397497; x=1798002297; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797397502; x=1798002302; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oLdSXs6xamGy3rSH/Lfa5q20Itkxi9sNlB8mAZT1Jds=;
-        b=HY6SItJuC/9Lh6errErxWnx0u6BXW0rloNUYNFpUtMMZXq7d5zYf7bygEurnQO4Y9v
-         KY9nOm4VbvMbTiHRXpxORWecmFdF9UiUrqkfOlzfdVOqcHIAfx068apDmXQHlGeWfeEM
-         UgPQCwnf7CJFMbjcb814wsSfGHXRg0sD9FcU8ztsQKFksvvoYQRhtkPR0eQGuhb59Sdc
-         SOyQDlQwphuM+daYQofla4kP/Oq8vX5mVom3NoTf44/bKdv1FDwphoibt7Sq/6fH8Dyf
-         yMhNOlSNzp6+8srBETxe3tqUU7ldSR/tAYSm2rsD9+ozbDcx2STxytxc7+HsqKgn7R8L
-         CPug==
+        bh=8plpXukS7WzryBS2SGfGKsTI8UYWKxvCPSHyD7rIxAM=;
+        b=ps6ArmVmMe6SjUN8VKzwNk3EKLLj0xsX4bRwsY/NygM4nALt0DGxH3suCg4nyC4hPE
+         +c/fkqQ+lEkDeQVEQWG88nQSdZsrModXyLyVvLaAMT3Ml7sP2IJoLeOY7Ti+kxQV5LtU
+         B3LgZxU8AuBiggqTtrIzyWafEFrbfvT2FnVFsd+1hDHNJhrNjEHnQNoPUL1/VoAn9hlj
+         gwRloeoDOps1mB16PnUaCSQR5Sgr9wYjmM11ziBecbYbK1+EjjqjT5JhRJhlQIJMtoRt
+         CBtU+w3n8zYRIBCJ+oybrh7N79Pk9KKEi+FohF/5TdZguXtpxrwQfM7n/8KAaPHgWUz0
+         mTUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797397497; x=1798002297;
+        d=1e100.net; s=20260707; t=1797397502; x=1798002302;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oLdSXs6xamGy3rSH/Lfa5q20Itkxi9sNlB8mAZT1Jds=;
-        b=l8wYeAVsBRTNQmJfpEo78LqEwZ4Q49zLw45Bd+UxjbN0OtHdQeuHqmCu3WE1G03Kno
-         sWBftbHRoHVQsxC8QuULMaWsgHf7RKuaIczeevb89rGgRSUQ66tqHvltDajKVAqBq8pA
-         3y4U8jtINULFFLZubtt9z/F6FrmCGG2T3mNeOUUUExEY9ycBUNzVihha0TkVfUf/DNZQ
-         fye7Qr7XbtS9j8g1n3rZnjbQ2AablcOavw19Xc9m+OhEM4bBu4zT3qVWg2ogU4ZaTQgt
-         902hMTz+chaACDx92F25Dk7xiavv9/tnfWJxtGu+WFI88NPmauVdXiw6fupb016FCfhl
-         76cA==
-X-Forwarded-Encrypted: i=1; AL+hErHApH8v+iTwlM1/b4pQJwGsjJa+3ICt6CZe+Rtn/vfvgOSAmnyjoS4GWIAtw7xJeh8UWYulFBjjNfKz@lists.infradead.org
-X-Gm-Message-State: AB4q+uEWfqY+Mi5E7aaBp4wINHdw6KqNhrbFWAGqwmvmVYQgPLnXPceH
-	ZcT0RN+hRgAKUs8bt+BcfHorVDaG1M+06zRHtc5VMeMrOnWJj2YzatTS9OXcGec5FOuKRzqBAQW
-	Leo7VrnrWPQ==
-X-Received: from dlbvg16.prod.google.com ([2002:a05:7022:7f10:b0:1b7:7b0c:d9ed])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:e48:10b0:1b2:32e1:3bb4
- with SMTP id a92af1059eb24-1b85a28f5admr1663647c88.18.1797397496479; Tue, 15
- Dec 2026 21:04:56 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:04:46 -0800
+        bh=8plpXukS7WzryBS2SGfGKsTI8UYWKxvCPSHyD7rIxAM=;
+        b=k2YLo/GiF1GYi1AP9xXq2GdhJcSSFFyPeqYWj/DMuicMFVMULnEt4OQYdCmP6ENQV1
+         KrP47QuXYQ4uAGsVB86XAEWROF7bWLi4QgjcY3bb5e51+7DUpxkB2DZn5wAA/Mldjs49
+         7pIBnpJ7xKzML/F/RAtywi0SVGGn0qbvqD0g4uBs/IwmDIsv4064hsyKIcdGS06SI5W9
+         aB+EUtSRy+qLcJb2aPiwPtvQuP7GdlhAvM/omLOj48vHw1d3EtPOcbTnabQ7ajdDmgbp
+         DPoMOSguv8CyzF4vdsBOtlJmg+s7VnHiwBtb1amOPFhEczjiQWlDtrp22HdS7pmS4TyO
+         K+fw==
+X-Forwarded-Encrypted: i=1; AL+hErGUjRS5m3OC2sSdrikaCV1Dg5UOrHMIwpxGnfj4JWypmvZPjHRVHXBqBpPydQrTyHknnKbFchRs2jnA@lists.infradead.org
+X-Gm-Message-State: AB4q+uFEMoq+31CXUFPbap6SSBoZBgCZnaues7Cru8j4Ad+gqZsXkKpw
+	k4ygLSgXCFvd+fzjJidHDXg+eQve1D9IdBurluhUJXIlhYPkYL9IJGYZUOA7+/RdK4QzgEVBQdT
+	XK8uj0v2x4g==
+X-Received: from dycnr14-n1.prod.google.com ([2002:a05:7300:e9ce:10b0:385:8165:80dc])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6d05:b0:387:5be7:7a7
+ with SMTP id 5a478bee46e88-38a5460c249mr2033132eec.12.1797397501197; Tue, 15
+ Dec 2026 21:05:01 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:04:48 -0800
 In-Reply-To: <20261216050448.4104876-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261216050448.4104876-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216050448.4104876-2-irogers@google.com>
-Subject: [PATCH v6 1/3] perf build: Add libnvme feature detection
+Message-ID: <20261216050448.4104876-4-irogers@google.com>
+Subject: [PATCH v6 3/3] perf tests: Add NVMe PMU event parsing test
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -84,8 +84,8 @@ Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzh
 	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_210458_400639_6A13A479 
-X-CRM114-Status: GOOD (  22.40  )
+X-CRM114-CacheID: sfid-20261215_210502_732808_E41211D2 
+X-CRM114-Status: GOOD (  23.96  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,239 +105,839 @@ X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce a feature check for libnvme using pkg-config so that the
-tool-provided NVMe PMU can be conditionally compiled when libnvme (1.4+
-with FDP, ZNS, multipath path, Endurance Group identify, and NVMe status
-helpers) is available.
-
-Add libnvme to FEATURE_DISPLAY and FEATURE_DUMP_EXTRA (omitting it from
-FEATURE_TESTS_BASIC and FEATURE_TESTS_EXTRA so test-all.bin fast-path
-builds and NO_LIBNVME=1 feature dumps do not falsely force
-feature-libnvme=1), and invoke $(call feature_check,libnvme) under
-ifndef NO_LIBNVME in tools/perf/Makefile.config. Pass --static to
-pkg-config when LDFLAGS contains -static and query $(PKG_CONFIG) in
-tools/build/feature/Makefile so both static perf builds and standalone
-feature builds link cleanly.
-
-Wire HAVE_LIBNVME_SUPPORT / NO_LIBNVME into builtin-check.c,
-Documentation/perf-check.txt, Makefile.perf, tests/make, and
-scripts/install-build-deps.sh.
+Introduce a unit test suite for the NVMe tool PMU event parser. The test
+registers a mock test NVMe PMU ('nvme_a_test_nvme_pmu' with alias
+'nvme1234', plus numeric controller 'nvme_1235' with alias 'nvme1235')
+and verifies:
+- Event parsing without a PMU prefix and with both PMU name and alias,
+  plus numeric controller suffix stripping for pmu_name_len_no_suffix().
+- Event config encoding, unit, and scale across SMART, Endurance, FDP,
+  Error, and ZNS log events (including Kelvin temperature scaling and
+  512000B SMART/Endurance data unit scaling).
+- Support for 'event=<name>', raw 'config=0x...', 'name=', and
+  'endgid=<N>' qualifiers (attr.config1).
+- Clean rejection of unknown event names, invalid raw configs, duplicate
+  event terms, 'cpu=' terms, invalid or misplaced 'endgid=' terms, and
+  unsupported string terms where term->config is NULL.
+- Proper errno propagation, threads->err_thread preservation, and
+  evsel enable/disable handling (including group disable error
+  propagation across NVMe members) without ioctl failures on character
+  device descriptors, plus TEST_SKIP reporting when built without
+  libnvme.
+- reads_only_on_cpu_idx0 CPU and thread map propagation (under '-C' and
+  multi-thread maps), NULL core.fd read safety, evsel__fallback()
+  skipping, and broken group leader handling.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/build/Makefile.feature             |  1 +
- tools/build/feature/Makefile             |  4 +++
- tools/build/feature/test-libnvme.c       | 37 ++++++++++++++++++++++++
- tools/perf/Documentation/perf-check.txt  |  1 +
- tools/perf/Makefile.config               | 16 +++++++++-
- tools/perf/Makefile.perf                 |  2 ++
- tools/perf/builtin-check.c               |  1 +
- tools/perf/scripts/install-build-deps.sh |  6 ++++
- tools/perf/tests/make                    |  4 ++-
- 9 files changed, 70 insertions(+), 2 deletions(-)
- create mode 100644 tools/build/feature/test-libnvme.c
+ tools/perf/tests/Build          |   1 +
+ tools/perf/tests/builtin-test.c |   1 +
+ tools/perf/tests/nvme_pmu.c     | 729 ++++++++++++++++++++++++++++++++
+ tools/perf/tests/tests.h        |   1 +
+ tools/perf/util/pmus.c          |   5 +
+ tools/perf/util/pmus.h          |   1 +
+ 6 files changed, 738 insertions(+)
+ create mode 100644 tools/perf/tests/nvme_pmu.c
 
-diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
-index c010049d9720..3227f8c1d9b5 100644
---- a/tools/build/Makefile.feature
-+++ b/tools/build/Makefile.feature
-@@ -144,6 +144,7 @@ FEATURE_DISPLAY ?=              \
-          libdw                  \
-          glibc                  \
-          libelf                 \
-+         libnvme                \
-          libnuma                \
-          numa_num_possible_cpus \
-          python-module          \
-diff --git a/tools/build/feature/Makefile b/tools/build/feature/Makefile
-index 359da8b98bc5..e64f61539655 100644
---- a/tools/build/feature/Makefile
-+++ b/tools/build/feature/Makefile
-@@ -25,6 +25,7 @@ FILES=                                          \
-          test-cxa-demangle.bin                  \
-          test-libcap.bin			\
-          test-libelf.bin                        \
-+         test-libnvme.bin                       \
-          test-libelf-getphdrnum.bin             \
-          test-libelf-gelf_getnote.bin           \
-          test-libelf-getshdrstrndx.bin          \
-@@ -148,6 +149,9 @@ $(OUTPUT)test-libcap.bin:
- $(OUTPUT)test-libelf.bin:
- 	$(BUILD) -lelf
- 
-+$(OUTPUT)test-libnvme.bin:
-+	$(BUILD) $(shell $(PKG_CONFIG) --libs --cflags libnvme 2>/dev/null)
-+
- $(OUTPUT)test-eventfd.bin:
- 	$(BUILD)
- 
-diff --git a/tools/build/feature/test-libnvme.c b/tools/build/feature/test-libnvme.c
+diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
+index ce36ee23a5e9..e1f36c54078d 100644
+--- a/tools/perf/tests/Build
++++ b/tools/perf/tests/Build
+@@ -73,6 +73,7 @@ perf-test-y += symbols.o
+ perf-test-y += symbol-lazy.o
+ perf-test-y += util.o
+ perf-test-y += hwmon_pmu.o
++perf-test-y += nvme_pmu.o
+ perf-test-y += tool_pmu.o
+ perf-test-y += subcmd-help.o
+ perf-test-y += kallsyms-split.o
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index 26e608167d9f..1b110c09e872 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -124,6 +124,7 @@ static struct test_suite *generic_tests[] = {
+ 	&suite__pmu,
+ 	&suite__pmu_events,
+ 	&suite__hwmon_pmu,
++	&suite__nvme_pmu,
+ 	&suite__tool_pmu,
+ 	&suite__dso_data,
+ 	&suite__perf_evsel__roundtrip_name_test,
+diff --git a/tools/perf/tests/nvme_pmu.c b/tools/perf/tests/nvme_pmu.c
 new file mode 100644
-index 000000000000..dff60c186468
+index 000000000000..5472aee2ffa6
 --- /dev/null
-+++ b/tools/build/feature/test-libnvme.c
-@@ -0,0 +1,37 @@
++++ b/tools/perf/tests/nvme_pmu.c
+@@ -0,0 +1,729 @@
 +// SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
-+#include <stdbool.h>
-+#include <stddef.h>
++#include "nvme_pmu.h"
++
++#include <errno.h>
++#include <fcntl.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <string.h>
++#include <unistd.h>
++#include <internal/threadmap.h>
++#include <internal/xyarray.h>
++#include <linux/compiler.h>
++#include <linux/kernel.h>
++#include <linux/list.h>
++#include <linux/string.h>
++#include <perf/evsel.h>
++#include <perf/threadmap.h>
++
++#include "counts.h"
++#include "cpumap.h"
++#include "debug.h"
++#include "evlist.h"
++#include "evsel.h"
++#include "parse-events.h"
++#include "pmus.h"
++#include "target.h"
++#include "tests.h"
++#include "thread_map.h"
++
++#ifdef HAVE_LIBNVME_SUPPORT
 +#include <libnvme.h>
++#include <perf/cpumap.h>
 +
-+int main(void)
++#define NVME_SMART(size, field) \
++	NVME_CONFIG(NVME_LOG_SMART, size, offsetof(struct nvme_smart_log, field))
++#define NVME_ENDURANCE(size, field) \
++	NVME_CONFIG(NVME_LOG_ENDURANCE, size, offsetof(struct nvme_endurance_group_log, field))
++#define NVME_FDP(size, field) \
++	NVME_CONFIG(NVME_LOG_FDP, size, offsetof(struct nvme_fdp_stats_log, field))
++#define NVME_ERROR(size, field) \
++	NVME_CONFIG(NVME_LOG_ERROR, size, offsetof(struct nvme_error_log_page, field))
++#define NVME_ZNS(size, field) \
++	NVME_CONFIG(NVME_LOG_ZNS, size, offsetof(struct nvme_zns_changed_zone_log, field))
++
++enum test_encoding_mode {
++	TEST_ENCODING_NAME,
++	TEST_ENCODING_ALIAS_PMU,
++	TEST_ENCODING_EVENT_TERM,
++	TEST_ENCODING_RAW_CONFIG,
++	TEST_ENCODING_WITH_NAME_QUALIFIER,
++	TEST_ENCODING_WITH_ENDGID,
++};
++
++static const struct test_event {
++	const char *name;
++	const char *unit;
++	double scale;
++	uint64_t config;
++} test_events[] = {
++	{
++		"smart_temperature",
++		"K",
++		1.0,
++		NVME_SMART(2, temperature),
++	},
++	{
++		"smart_data_units_read",
++		"B",
++		512000.0,
++		NVME_SMART(16, data_units_read),
++	},
++	{
++		"endurance_percent_used",
++		"",
++		1.0,
++		NVME_ENDURANCE(1, percent_used),
++	},
++	{
++		"endurance_data_units_read",
++		"B",
++		512000.0,
++		NVME_ENDURANCE(16, data_units_read),
++	},
++	{
++		"fdp_hbmw",
++		"B",
++		1.0,
++		NVME_FDP(16, hbmw),
++	},
++	{
++		"error_count",
++		"",
++		1.0,
++		NVME_ERROR(8, error_count),
++	},
++	{
++		"zns_nrzid",
++		"",
++		1.0,
++		NVME_ZNS(2, nrzid),
++	},
++};
++
++static int do_test(size_t i, bool with_pmu, enum test_encoding_mode mode)
 +{
-+	struct nvme_fdp_stats_log fdp_log;
-+	struct nvme_zns_changed_zone_log zns_log;
-+	struct nvme_id_endurance_group_list eg_list;
-+	struct nvme_id_ns id_ns;
-+	nvme_root_t r = nvme_scan(NULL);
++	struct evlist *evlist = evlist__new();
++	struct evsel *evsel;
++	struct parse_events_error err;
++	int ret;
++	char str[128];
++	bool found = false;
 +
-+	if (r) {
-+		nvme_host_t h = nvme_first_host(r);
-+		nvme_subsystem_t s = h ? nvme_first_subsystem(h) : NULL;
-+		nvme_ctrl_t c = s ? nvme_subsystem_first_ctrl(s) : NULL;
-+		nvme_ns_t n = c ? nvme_ctrl_first_ns(c) : NULL;
-+		nvme_path_t p = c ? nvme_ctrl_first_path(c) : NULL;
-+		int ret;
-+
-+		if (!n && p)
-+			n = nvme_path_get_ns(p);
-+
-+		if (n && nvme_ns_get_csi(n) == NVME_CSI_ZNS) {
-+			nvme_get_log_zns_changed_zones(-1, nvme_ns_get_nsid(n), true, &zns_log);
-+			nvme_get_log_fdp_stats(-1, 1, 0, sizeof(fdp_log), &fdp_log);
-+		}
-+		ret = nvme_identify_endurance_group_list(-1, 0, &eg_list);
-+		if (ret > 0 && nvme_status_get_type(ret) == NVME_STATUS_TYPE_NVME &&
-+		    nvme_status_code_type(nvme_status_get_value(ret)) == NVME_SCT_GENERIC &&
-+		    nvme_status_code(nvme_status_get_value(ret)) == NVME_SC_FDP_DISABLED)
-+			nvme_identify_ns(-1, 1, &id_ns);
-+		nvme_free_tree(r);
++	if (!evlist) {
++		pr_err("evlist allocation failed\n");
++		return TEST_FAIL;
 +	}
-+	return 0;
-+}
-diff --git a/tools/perf/Documentation/perf-check.txt b/tools/perf/Documentation/perf-check.txt
-index 1406a41c5d09..98949c5ca1ec 100644
---- a/tools/perf/Documentation/perf-check.txt
-+++ b/tools/perf/Documentation/perf-check.txt
-@@ -57,6 +57,7 @@ feature::
-                 libelf                  /  HAVE_LIBELF_SUPPORT
-                 libLLVM                 /  HAVE_LIBLLVM_SUPPORT
-                 libnuma                 /  HAVE_LIBNUMA_SUPPORT
-+                libnvme                 /  HAVE_LIBNVME_SUPPORT
-                 libopencsd              /  HAVE_CSTRACE_SUPPORT
-                 libpfm4                 /  HAVE_LIBPFM
-                 libslang                /  HAVE_SLANG_SUPPORT
-diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-index 576afb8ebfb6..3a319ac15ecb 100644
---- a/tools/perf/Makefile.config
-+++ b/tools/perf/Makefile.config
-@@ -1130,6 +1130,20 @@ ifndef NO_CAPSTONE
-   endif
- endif
- 
-+ifndef NO_LIBNVME
-+  $(call feature_check,libnvme)
-+  ifeq ($(feature-libnvme), 1)
-+    LIBNVME_PKG_CONFIG_FLAGS := $(if $(findstring -static,${LDFLAGS}),--static)
-+    CFLAGS += -DHAVE_LIBNVME_SUPPORT $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --cflags libnvme 2>/dev/null)
-+    LDFLAGS += $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --libs-only-L libnvme 2>/dev/null)
-+    EXTLIBS += $(shell $(PKG_CONFIG) $(LIBNVME_PKG_CONFIG_FLAGS) --libs-only-l libnvme 2>/dev/null)
-+    $(call detected,CONFIG_LIBNVME)
-+  else
-+    $(warning No libnvme found, disables NVMe PMU support, please install libnvme-dev/libnvme-devel)
-+    NO_LIBNVME := 1
-+  endif
-+endif
 +
- ifdef EXTRA_TESTS
-     $(call detected,CONFIG_EXTRA_TESTS)
-     CFLAGS += -DHAVE_EXTRA_TESTS
-@@ -1378,7 +1392,7 @@ $(foreach feat,$(FEATURE_TESTS),$(shell echo "$(call feature_assign,$(feat))" >>
- # Features checked outside FEATURE_TESTS aren't part of the test-all fast
- # path, so they have to be checked explicitly and recorded here too,
- # otherwise a FEATURES_DUMP= build silently disables them.
--FEATURE_DUMP_EXTRA := llvm-perf rust jvmti jvmti-cmlr
-+FEATURE_DUMP_EXTRA := llvm-perf rust jvmti jvmti-cmlr libnvme
- ifeq ($(FEATURES_DUMP),)
- $(foreach feat,$(FEATURE_DUMP_EXTRA),$(shell echo "$(call feature_assign,$(feat))" >> $(FEATURE_DUMP_FILENAME)))
- endif
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 8e69c3570644..3597cbad5204 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -84,6 +84,8 @@ include ../scripts/utilities.mak
- # Define NO_CAPSTONE if you do not want libcapstone support
- # for disasm engine.
- #
-+# Define NO_LIBNVME if you do not want libnvme support for the NVMe PMU.
-+#
- # Define NO_LZMA if you do not want to support compressed (xz) kernel modules
- #
- # Define NO_LIBBPF if you do not want BPF support
-diff --git a/tools/perf/builtin-check.c b/tools/perf/builtin-check.c
-index 1e43e097e7a7..5d78ca0d5cee 100644
---- a/tools/perf/builtin-check.c
-+++ b/tools/perf/builtin-check.c
-@@ -50,6 +50,7 @@ struct feature_status supported_features[] = {
- 	FEATURE_STATUS("libelf", HAVE_LIBELF_SUPPORT),
- 	FEATURE_STATUS("libLLVM", HAVE_LIBLLVM_SUPPORT),
- 	FEATURE_STATUS("libnuma", HAVE_LIBNUMA_SUPPORT),
-+	FEATURE_STATUS("libnvme", HAVE_LIBNVME_SUPPORT),
- 	FEATURE_STATUS("libopencsd", HAVE_CSTRACE_SUPPORT),
- 	FEATURE_STATUS("python-module", HAVE_PYTHON_MODULE_SUPPORT),
- 	FEATURE_STATUS("libpfm4", HAVE_LIBPFM),
-diff --git a/tools/perf/scripts/install-build-deps.sh b/tools/perf/scripts/install-build-deps.sh
-index 3e53c7bf0f85..10005701db03 100755
---- a/tools/perf/scripts/install-build-deps.sh
-+++ b/tools/perf/scripts/install-build-deps.sh
-@@ -155,6 +155,9 @@ fedora_pkg_for() {
- 	libcapstone)
- 		echo "capstone-devel"
- 		;;
-+	libnvme)
-+		echo "libnvme-devel"
-+		;;
- 	python-module)
- 		echo "python3-devel"
- 		;;
-@@ -314,6 +317,9 @@ debian_pkg_for() {
- 	libcapstone)
- 		echo "libcapstone-dev"
- 		;;
-+	libnvme)
-+		echo "libnvme-dev"
-+		;;
- 	python-module)
- 		echo "python3-dev"
- 		;;
-diff --git a/tools/perf/tests/make b/tools/perf/tests/make
-index 18878132c095..c1f2db58c2a4 100644
---- a/tools/perf/tests/make
-+++ b/tools/perf/tests/make
-@@ -102,6 +102,7 @@ make_libunwind      := LIBUNWIND=1
- make_no_backtrace   := NO_BACKTRACE=1
- make_no_libcapstone := NO_CAPSTONE=1
- make_libcapstone_dlopen := LIBCAPSTONE_DLOPEN=1
-+make_no_libnvme     := NO_LIBNVME=1
- make_no_libnuma     := NO_LIBNUMA=1
- make_no_libbionic   := NO_LIBBIONIC=1
- make_no_libbpf	    := NO_LIBBPF=1
-@@ -138,7 +139,7 @@ make_minimal        += NO_DEMANGLE=1 NO_LIBELF=1 NO_BACKTRACE=1
- make_minimal        += NO_LIBNUMA=1 NO_LIBBIONIC=1 NO_LIBDW=1
- make_minimal        += NO_LIBBPF=1
- make_minimal        += NO_SDT=1 NO_JVMTI=1 NO_LIBZSTD=1
--make_minimal        += NO_CAPSTONE=1
-+make_minimal        += NO_CAPSTONE=1 NO_LIBNVME=1
++	if (!with_pmu) {
++		strlcpy(str, test_events[i].name, sizeof(str));
++	} else {
++		switch (mode) {
++		case TEST_ENCODING_NAME:
++			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/%s/",
++				 test_events[i].name);
++			break;
++		case TEST_ENCODING_ALIAS_PMU:
++			snprintf(str, sizeof(str), "nvme1234/%s/", test_events[i].name);
++			break;
++		case TEST_ENCODING_EVENT_TERM:
++			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/event=%s/",
++				 test_events[i].name);
++			break;
++		case TEST_ENCODING_RAW_CONFIG:
++			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/config=0x%" PRIx64 "/",
++				 test_events[i].config);
++			break;
++		case TEST_ENCODING_WITH_NAME_QUALIFIER:
++			snprintf(str, sizeof(str),
++				 "nvme_a_test_nvme_pmu/%s,name=custom_nvme_event/",
++				 test_events[i].name);
++			break;
++		case TEST_ENCODING_WITH_ENDGID:
++			snprintf(str, sizeof(str),
++				 "nvme_a_test_nvme_pmu/%s,endgid=2/",
++				 test_events[i].name);
++			break;
++		default:
++			ret = TEST_FAIL;
++			goto out_put;
++		}
++	}
++
++	pr_debug("Testing '%s'\n", str);
++	parse_events_error__init(&err);
++	ret = parse_events(evlist, str, &err);
++	if (ret) {
++		pr_debug("FAILED %s:%d failed to parse event '%s', err %d\n",
++			 __FILE__, __LINE__, str, ret);
++		parse_events_error__print(&err, str);
++		ret = TEST_FAIL;
++		goto out;
++	}
++
++	ret = TEST_OK;
++	if (with_pmu ? (evlist__nr_entries(evlist) != 1)
++		     : (evlist__nr_entries(evlist) < 1)) {
++		pr_debug("FAILED %s:%d Unexpected number of events for '%s' of %d\n",
++			 __FILE__, __LINE__, str, evlist__nr_entries(evlist));
++		ret = TEST_FAIL;
++		goto out;
++	}
++
++	evlist__for_each_entry(evlist, evsel) {
++		if (!evsel->pmu || !evsel->pmu->name ||
++		    strcmp(evsel->pmu->name, "nvme_a_test_nvme_pmu"))
++			continue;
++
++		if (evsel->core.attr.config != test_events[i].config) {
++			pr_debug("FAILED %s:%d Unexpected config for '%s', %"
++				 PRIu64 " != %" PRIu64 "\n",
++				 __FILE__, __LINE__, str,
++				 (uint64_t)evsel->core.attr.config,
++				 test_events[i].config);
++			ret = TEST_FAIL;
++			goto out;
++		}
++		if (!evsel->unit || strcmp(evsel->unit, test_events[i].unit) != 0 ||
++		    evsel->scale != test_events[i].scale) {
++			pr_debug("FAILED %s:%d Unexpected unit/scale for '%s', '%s'/%g != '%s'/%g\n",
++				 __FILE__, __LINE__, str,
++				 evsel->unit ?: "(null)", evsel->scale,
++				 test_events[i].unit, test_events[i].scale);
++			ret = TEST_FAIL;
++			goto out;
++		}
++		if (mode == TEST_ENCODING_WITH_ENDGID) {
++			if (evsel->core.attr.config1 != 2) {
++				pr_debug("FAILED %s:%d Unexpected config1 %" PRIu64 " for '%s'\n",
++					 __FILE__, __LINE__,
++					 (uint64_t)evsel->core.attr.config1, str);
++				ret = TEST_FAIL;
++				goto out;
++			}
++		} else if (evsel->core.attr.config1 != 0) {
++			pr_debug("FAILED %s:%d Expected zero config1, got %" PRIu64 " for '%s'\n",
++				 __FILE__, __LINE__,
++				 (uint64_t)evsel->core.attr.config1, str);
++			ret = TEST_FAIL;
++			goto out;
++		}
++		if (mode == TEST_ENCODING_WITH_NAME_QUALIFIER &&
++		    strcmp(evsel__name(evsel), "custom_nvme_event") != 0) {
++			pr_debug("FAILED %s:%d Unexpected custom name '%s'\n",
++				 __FILE__, __LINE__, evsel__name(evsel));
++			ret = TEST_FAIL;
++			goto out;
++		}
++		found = true;
++	}
++
++	if (!found) {
++		pr_debug("FAILED %s:%d Didn't find nvme event '%s' in parsed evsels\n",
++			 __FILE__, __LINE__, str);
++		ret = TEST_FAIL;
++	}
++
++out:
++	parse_events_error__exit(&err);
++out_put:
++	evlist__put(evlist);
++	return ret;
++}
++
++static int test__nvme_pmu(bool with_pmu)
++{
++	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
++	int ret = TEST_OK;
++
++	if (!pmu)
++		return TEST_FAIL;
++
++	for (size_t i = 0; i < ARRAY_SIZE(test_events); i++) {
++		ret = do_test(i, with_pmu, TEST_ENCODING_NAME);
++		if (ret != TEST_OK)
++			break;
++
++		if (with_pmu) {
++			ret = do_test(i, with_pmu, TEST_ENCODING_ALIAS_PMU);
++			if (ret != TEST_OK)
++				break;
++
++			ret = do_test(i, with_pmu, TEST_ENCODING_EVENT_TERM);
++			if (ret != TEST_OK)
++				break;
++
++			ret = do_test(i, with_pmu, TEST_ENCODING_RAW_CONFIG);
++			if (ret != TEST_OK)
++				break;
++
++			ret = do_test(i, with_pmu, TEST_ENCODING_WITH_NAME_QUALIFIER);
++			if (ret != TEST_OK)
++				break;
++
++			if (((test_events[i].config >> 24) & 0xFF) == NVME_LOG_ENDURANCE ||
++			    ((test_events[i].config >> 24) & 0xFF) == NVME_LOG_FDP) {
++				ret = do_test(i, with_pmu, TEST_ENCODING_WITH_ENDGID);
++				if (ret != TEST_OK)
++					break;
++			}
++		}
++	}
++
++	if (ret == TEST_OK && with_pmu) {
++		struct perf_pmu *num_pmu = perf_pmus__add_test_nvme_pmu("nvme1235", "nvme1235");
++
++		if (!num_pmu) {
++			ret = TEST_FAIL;
++		} else {
++			if (strcmp(num_pmu->name, "nvme_1235") != 0 ||
++			    !num_pmu->alias_name ||
++			    strcmp(num_pmu->alias_name, "nvme1235") != 0 ||
++			    pmu_name_len_no_suffix(num_pmu->name) != 4) {
++				pr_debug("FAILED %s:%d Unexpected numeric NVMe PMU name '%s' alias '%s'\n",
++					 __FILE__, __LINE__,
++					 num_pmu->name ?: "(null)",
++					 num_pmu->alias_name ?: "(null)");
++				ret = TEST_FAIL;
++			}
++			list_del(&num_pmu->list);
++			perf_pmu__delete(num_pmu);
++		}
++	}
++
++	list_del(&pmu->list);
++	perf_pmu__delete(pmu);
++	return ret;
++}
++
++static int test__nvme_pmu_invalid_terms(struct test_suite *test __maybe_unused,
++					int subtest __maybe_unused)
++{
++	static const char * const invalid_events[] = {
++		"nvme_a_test_nvme_pmu/nonexistent_event/",
++		"nvme_a_test_nvme_pmu/call-graph=fp/",
++		"nvme_a_test_nvme_pmu/config=0xffffffff/",
++		"nvme_a_test_nvme_pmu/name=only_name/",
++		"nvme_a_test_nvme_pmu/smart_temperature,error_count/",
++		"nvme_a_test_nvme_pmu/smart_temperature=2/",
++		"nvme_a_test_nvme_pmu/smart_temperature,cpu=0-3/",
++		"nvme_a_test_nvme_pmu/endurance_percent_used,endgid=0/",
++		"nvme_a_test_nvme_pmu/endurance_percent_used,endgid=65536/",
++		"nvme_a_test_nvme_pmu/endurance_percent_used,endgid=1,endgid=2/",
++		"nvme_a_test_nvme_pmu/endurance_percent_used,endgid/",
++		"nvme_a_test_nvme_pmu/smart_temperature,endgid=1/",
++	};
++	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
++	int ret = TEST_OK;
++
++	if (!pmu)
++		return TEST_FAIL;
++
++	for (size_t i = 0; i < ARRAY_SIZE(invalid_events); i++) {
++		struct evlist *evlist = evlist__new();
++		struct parse_events_error err;
++		int parse_ret;
++
++		if (!evlist) {
++			ret = TEST_FAIL;
++			break;
++		}
++		parse_events_error__init(&err);
++		parse_ret = parse_events(evlist, invalid_events[i], &err);
++		if (parse_ret == 0 || list_empty(&err.list)) {
++			pr_debug("FAILED %s:%d Unexpected parse result %d for invalid event '%s'\n",
++				 __FILE__, __LINE__, parse_ret, invalid_events[i]);
++			parse_events_error__exit(&err);
++			evlist__put(evlist);
++			ret = TEST_FAIL;
++			break;
++		}
++		parse_events_error__exit(&err);
++		evlist__put(evlist);
++	}
++
++	list_del(&pmu->list);
++	perf_pmu__delete(pmu);
++	return ret;
++}
++
++static int test__nvme_pmu_open_and_enable(struct test_suite *test __maybe_unused,
++					  int subtest __maybe_unused)
++{
++	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
++	struct evlist *evlist = NULL;
++	struct perf_thread_map *threads = NULL;
++	struct evsel *evsel;
++	struct parse_events_error err;
++	int ret = TEST_FAIL, open_ret, devnull_fd;
++
++	if (!pmu)
++		return TEST_FAIL;
++
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	open_ret = parse_events(evlist, "nvme_a_test_nvme_pmu/smart_temperature/", &err);
++	parse_events_error__exit(&err);
++	if (open_ret)
++		goto out;
++
++	evsel = evlist__first(evlist);
++	threads = thread_map__new_by_tid(getpid());
++	if (!evsel || !threads)
++		goto out;
++
++	/* Sampling must be rejected with errno == EINVAL and err_thread untouched. */
++	threads->err_thread = -1;
++	evsel->core.attr.sample_period = 100;
++	errno = 0;
++	open_ret = evsel__open_per_thread(evsel, threads);
++	if (open_ret != -EINVAL || errno != EINVAL || threads->err_thread != -1) {
++		pr_debug("FAILED %s:%d Unexpected sampling open result %d errno %d err_thread %d\n",
++			 __FILE__, __LINE__, open_ret, errno, threads->err_thread);
++		goto out;
++	}
++	evsel->core.attr.sample_period = 0;
++
++	/* Missing /dev/nvme1234 must set errno == ENOENT and leave err_thread == -1. */
++	errno = 0;
++	open_ret = evsel__open_per_thread(evsel, threads);
++	if (open_ret != -ENOENT || errno != ENOENT || threads->err_thread != -1) {
++		pr_debug("FAILED %s:%d Unexpected missing-dev open result %d errno %d err_thread %d\n",
++			 __FILE__, __LINE__, open_ret, errno, threads->err_thread);
++		goto out;
++	}
++
++	/*
++	 * Character device fds reject PERF_EVENT_IOC_ENABLE/DISABLE with -ENOTTY;
++	 * verify NVMe enable/disable bypasses perf_event ioctls, leaves
++	 * never-enabled reads uncounted (ena == 0, run == 0), and propagates
++	 * NVMe log read errors from disable to read.
++	 */
++	devnull_fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
++	if (devnull_fd < 0)
++		goto out;
++	*(int *)xyarray__entry(evsel->core.fd, 0, 0) = devnull_fd;
++	evsel->disabled = true;
++
++	if (evsel__alloc_counts(evsel) < 0)
++		goto out;
++	if (evsel__nvme_pmu_read(evsel, 0, 0) != 0 ||
++	    perf_counts(evsel->counts, 0, 0)->ena != 0 ||
++	    perf_counts(evsel->counts, 0, 0)->run != 0) {
++		pr_debug("FAILED %s:%d never-enabled NVMe read reported counted\n",
++			 __FILE__, __LINE__);
++		goto out;
++	}
++	if (evsel__disable(evsel) != 0 || !evsel->disabled ||
++	    evsel__disable_cpu(evsel, 0) != 0) {
++		pr_debug("FAILED %s:%d inactive evsel__disable failed\n", __FILE__, __LINE__);
++		goto out;
++	}
++	if (evsel__enable(evsel) != 0 || evsel->disabled ||
++	    evsel__enable_cpu(evsel, 0) != 0) {
++		pr_debug("FAILED %s:%d evsel__enable failed\n", __FILE__, __LINE__);
++		goto out;
++	}
++	if (evsel__disable(evsel) != -ENOTTY ||
++	    evsel__nvme_pmu_read(evsel, 0, 0) != -ENOTTY) {
++		pr_debug("FAILED %s:%d active disable read error was not propagated\n",
++			 __FILE__, __LINE__);
++		goto out;
++	}
++
++	/*
++	 * Verify a disable error on an NVMe group leader still disables
++	 * remaining NVMe members instead of aborting early.
++	 */
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__put(evlist);
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	open_ret = parse_events(evlist,
++		"{nvme_a_test_nvme_pmu/smart_temperature/,nvme_a_test_nvme_pmu/smart_temperature/}",
++		&err);
++	parse_events_error__exit(&err);
++	if (open_ret || evlist__nr_entries(evlist) != 2)
++		goto out;
++
++	{
++		struct evsel *leader = evlist__first(evlist);
++		struct evsel *member = evlist__last(evlist);
++		int fd1, fd2;
++
++		/* Allocate state/fd via failed open on missing device, then inject /dev/null. */
++		evsel__open_per_thread(leader, threads);
++		leader->supported = true;
++		evsel__open_per_thread(member, threads);
++		member->supported = true;
++		fd1 = open("/dev/null", O_RDONLY | O_CLOEXEC);
++		fd2 = open("/dev/null", O_RDONLY | O_CLOEXEC);
++		if (fd1 < 0 || fd2 < 0 || !leader->core.fd || !member->core.fd) {
++			if (fd1 >= 0)
++				close(fd1);
++			if (fd2 >= 0)
++				close(fd2);
++			goto out;
++		}
++		*(int *)xyarray__entry(leader->core.fd, 0, 0) = fd1;
++		*(int *)xyarray__entry(member->core.fd, 0, 0) = fd2;
++		leader->disabled = true;
++		member->disabled = true;
++		if (evsel__alloc_counts(leader) < 0 || evsel__alloc_counts(member) < 0)
++			goto out;
++		if (evsel__enable(leader) != 0 || leader->disabled || member->disabled) {
++			pr_debug("FAILED %s:%d Group enable failed for gauge NVMe events\n",
++				 __FILE__, __LINE__);
++			goto out;
++		}
++		/*
++		 * Both leader and member fail NVMe ioctl on /dev/null during
++		 * disable; leader's error must not skip disabling member.
++		 */
++		if (evsel__disable(leader) != -ENOTTY ||
++		    !leader->disabled || !member->disabled ||
++		    evsel__nvme_pmu_read(leader, 0, 0) != -ENOTTY ||
++		    evsel__nvme_pmu_read(member, 0, 0) != -ENOTTY) {
++			pr_debug("FAILED %s:%d Group disable did not disable remaining NVMe member\n",
++				 __FILE__, __LINE__);
++			goto out;
++		}
++	}
++
++	/*
++	 * Verify mixed groups of NVMe and software events split cleanly rather
++	 * than leaving the software event as a non-leader PERF_FORMAT_GROUP member.
++	 */
++	evlist__for_each_entry(evlist, evsel)
++		evsel__close(evsel);
++	evlist__put(evlist);
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	open_ret = parse_events(evlist, "{nvme_a_test_nvme_pmu/smart_temperature/,faults}", &err);
++	parse_events_error__exit(&err);
++	if (open_ret || evlist__nr_entries(evlist) != 2) {
++		pr_debug("FAILED %s:%d Unexpected mixed group parse result %d nr %d\n",
++			 __FILE__, __LINE__, open_ret, evlist__nr_entries(evlist));
++		goto out;
++	}
++	evlist__for_each_entry(evlist, evsel) {
++		if (!evsel__is_group_leader(evsel) || evsel->core.nr_members != 1) {
++			pr_debug("FAILED %s:%d Mixed group event '%s' was not split\n",
++				 __FILE__, __LINE__, evsel__name(evsel));
++			goto out;
++		}
++	}
++
++	ret = TEST_OK;
++out:
++	if (evlist) {
++		evlist__for_each_entry(evlist, evsel)
++			evsel__close(evsel);
++		evlist__put(evlist);
++	}
++	perf_thread_map__put(threads);
++	list_del(&pmu->list);
++	perf_pmu__delete(pmu);
++	return ret;
++}
++
++static int test__nvme_pmu_scoping_and_fallback(struct test_suite *test __maybe_unused,
++					       int subtest __maybe_unused)
++{
++	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
++	struct evlist *evlist = NULL;
++	struct perf_thread_map *threads = NULL;
++	struct perf_cpu_map *online = NULL;
++	struct evsel *evsel, *leader, *member;
++	struct parse_events_error err;
++	char cpu_str[32];
++	struct target target = {};
++	char msg[128], orig_name[128];
++	pid_t pids[2] = { getpid(), getpid() };
++	int target_cpu, ret = TEST_FAIL, parse_ret, open_ret;
++
++	if (!pmu)
++		return TEST_FAIL;
++
++	online = cpu_map__online();
++	if (!online || perf_cpu_map__nr(online) == 0)
++		goto out;
++
++	target_cpu = perf_cpu_map__cpu(online, perf_cpu_map__nr(online) - 1).cpu;
++	snprintf(cpu_str, sizeof(cpu_str), "%d", target_cpu);
++	target.cpu_list = cpu_str;
++
++	/*
++	 * Verify reads_only_on_cpu_idx0 keeps NVMe events on the requested
++	 * CPU under -C (avoiding dropped events in -A/--per-core) while
++	 * preserving the full thread map (avoiding OOB in --per-thread).
++	 */
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	parse_ret = parse_events(evlist, "nvme_a_test_nvme_pmu/smart_temperature/", &err);
++	parse_events_error__exit(&err);
++	if (parse_ret || evlist__nr_entries(evlist) != 1)
++		goto out;
++
++	if (evlist__create_maps(evlist, &target) < 0)
++		goto out;
++
++	if (evlist__nr_entries(evlist) != 1) {
++		pr_debug("FAILED %s:%d NVMe event was dropped under -C %s\n",
++			 __FILE__, __LINE__, cpu_str);
++		goto out;
++	}
++	evsel = evlist__first(evlist);
++	if (!evsel->core.reads_only_on_cpu_idx0 || evsel->core.system_wide ||
++	    evsel->core.is_pmu_uncore ||
++	    perf_cpu_map__nr(evsel->core.cpus) != 1 ||
++	    perf_cpu_map__cpu(evsel->core.cpus, 0).cpu != target_cpu) {
++		pr_debug("FAILED %s:%d Unexpected NVMe CPU/scoping maps\n", __FILE__, __LINE__);
++		goto out;
++	}
++
++	/* Multi-thread user map must be preserved on evsel->core.threads for --per-thread. */
++	threads = perf_thread_map__new_array(2, pids);
++	if (!threads)
++		goto out;
++	perf_evlist__set_maps(evlist__core(evlist),
++			      evlist__core(evlist)->user_requested_cpus, threads);
++	if (perf_thread_map__nr(evsel->core.threads) != 2) {
++		pr_debug("FAILED %s:%d Expected 2 threads, got %d\n",
++			 __FILE__, __LINE__, perf_thread_map__nr(evsel->core.threads));
++		goto out;
++	}
++
++	/* Unopened / :R-like NULL core.fd read must fail cleanly without crashing. */
++	if (evsel__alloc_counts(evsel) < 0)
++		goto out;
++	if (evsel__nvme_pmu_read(evsel, 0, 0) != -EINVAL) {
++		pr_debug("FAILED %s:%d Expected -EINVAL on NULL core.fd read\n",
++			 __FILE__, __LINE__);
++		goto out;
++	}
++
++	/* evsel__fallback() must not mutate NVMe event names. */
++	strlcpy(orig_name, evsel__name(evsel), sizeof(orig_name));
++	if (evsel__fallback(evsel, &target, EOPNOTSUPP, msg, sizeof(msg)) ||
++	    evsel__fallback(evsel, &target, EACCES, msg, sizeof(msg)) ||
++	    strcmp(evsel__name(evsel), orig_name) != 0) {
++		pr_debug("FAILED %s:%d evsel__fallback mutated NVMe event '%s'\n",
++			 __FILE__, __LINE__, evsel__name(evsel));
++		goto out;
++	}
++
++	/* Broken NVMe group leader must cause NVMe member open to fail with -EINVAL. */
++	evlist__put(evlist);
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++
++	parse_events_error__init(&err);
++	parse_ret = parse_events(evlist,
++		"{nvme_a_test_nvme_pmu/smart_temperature/,nvme_a_test_nvme_pmu/smart_power_cycles/}",
++		&err);
++	parse_events_error__exit(&err);
++	if (parse_ret || evlist__nr_entries(evlist) != 2)
++		goto out;
++
++	leader = evlist__first(evlist);
++	member = evlist__last(evlist);
++	leader->supported = false;
++	errno = 0;
++	open_ret = evsel__open_per_thread(member, threads);
++	if (open_ret != -EINVAL || errno != EINVAL) {
++		pr_debug("FAILED %s:%d Expected -EINVAL for broken NVMe group leader, got %d (%d)\n",
++			 __FILE__, __LINE__, open_ret, errno);
++		goto out;
++	}
++
++	ret = TEST_OK;
++out:
++	if (evlist) {
++		evlist__for_each_entry(evlist, evsel)
++			evsel__close(evsel);
++		evlist__put(evlist);
++	}
++	perf_cpu_map__put(online);
++	perf_thread_map__put(threads);
++	list_del(&pmu->list);
++	perf_pmu__delete(pmu);
++	return ret;
++}
++
++static int test__nvme_pmu_without_pmu(struct test_suite *test __maybe_unused,
++				      int subtest __maybe_unused)
++{
++	return test__nvme_pmu(/*with_pmu=*/false);
++}
++
++static int test__nvme_pmu_with_pmu(struct test_suite *test __maybe_unused,
++				   int subtest __maybe_unused)
++{
++	return test__nvme_pmu(/*with_pmu=*/true);
++}
++
++#else
++
++static int test__nvme_pmu_without_pmu(struct test_suite *test __maybe_unused,
++				      int subtest __maybe_unused)
++{
++	return TEST_SKIP;
++}
++
++static int test__nvme_pmu_with_pmu(struct test_suite *test __maybe_unused,
++				   int subtest __maybe_unused)
++{
++	return TEST_SKIP;
++}
++
++static int test__nvme_pmu_invalid_terms(struct test_suite *test __maybe_unused,
++					int subtest __maybe_unused)
++{
++	return TEST_SKIP;
++}
++
++static int test__nvme_pmu_open_and_enable(struct test_suite *test __maybe_unused,
++					  int subtest __maybe_unused)
++{
++	return TEST_SKIP;
++}
++
++static int test__nvme_pmu_scoping_and_fallback(struct test_suite *test __maybe_unused,
++					       int subtest __maybe_unused)
++{
++	return TEST_SKIP;
++}
++
++#endif
++
++static struct test_case tests__nvme_pmu[] = {
++	TEST_CASE_REASON("Parsing without PMU name", nvme_pmu_without_pmu, "not compiled in"),
++	TEST_CASE_REASON("Parsing with PMU name", nvme_pmu_with_pmu, "not compiled in"),
++	TEST_CASE_REASON("Rejecting invalid event terms", nvme_pmu_invalid_terms,
++			 "not compiled in"),
++	TEST_CASE_REASON("Open error handling and enable/disable", nvme_pmu_open_and_enable,
++			 "not compiled in"),
++	TEST_CASE_REASON("Scoping, fallback, and group leaders",
++			 nvme_pmu_scoping_and_fallback, "not compiled in"),
++	{	.name = NULL, }
++};
++
++struct test_suite suite__nvme_pmu = {
++	.desc = "NVMe PMU",
++	.test_cases = tests__nvme_pmu,
++};
+diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
+index 1cef7de18183..de22d62ab571 100644
+--- a/tools/perf/tests/tests.h
++++ b/tools/perf/tests/tests.h
+@@ -135,6 +135,7 @@ DECLARE_SUITE(syscall_openat_tp_fields);
+ DECLARE_SUITE(pmu);
+ DECLARE_SUITE(pmu_events);
+ DECLARE_SUITE(hwmon_pmu);
++DECLARE_SUITE(nvme_pmu);
+ DECLARE_SUITE(tool_pmu);
+ DECLARE_SUITE(attr);
+ DECLARE_SUITE(dso_data);
+diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
+index bcd4ada7805e..c54ed73614b7 100644
+--- a/tools/perf/util/pmus.c
++++ b/tools/perf/util/pmus.c
+@@ -953,6 +953,11 @@ struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
+ 	return hwmon_pmu__new(&other_pmus, hwmon_dir, sysfs_name, name);
+ }
  
- override FEATURE_OUTPUT := $(shell mktemp -d)
- ifeq ($(FEATURE_OUTPUT),)
-@@ -237,6 +238,7 @@ run += make_libunwind
- run += make_no_backtrace
- run += make_no_libcapstone
- run += make_libcapstone_dlopen
-+run += make_no_libnvme
- run += make_no_libnuma
- run += make_no_libbionic
- run += make_no_libbpf
++struct perf_pmu *perf_pmus__add_test_nvme_pmu(const char *sysfs_name, const char *name)
++{
++	return nvme_pmu__new(&other_pmus, sysfs_name, name);
++}
++
+ struct perf_pmu *perf_pmus__fake_pmu(void)
+ {
+ 	static struct perf_pmu fake = {
+diff --git a/tools/perf/util/pmus.h b/tools/perf/util/pmus.h
+index 0d55edb3f2fc..2045d4cf44d1 100644
+--- a/tools/perf/util/pmus.h
++++ b/tools/perf/util/pmus.h
+@@ -37,6 +37,7 @@ struct perf_pmu *perf_pmus__add_test_pmu(int test_sysfs_dirfd, const char *name)
+ struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
+ 					       const char *sysfs_name,
+ 					       const char *name);
++struct perf_pmu *perf_pmus__add_test_nvme_pmu(const char *sysfs_name, const char *name);
+ struct perf_pmu *perf_pmus__fake_pmu(void);
+ struct perf_pmu *perf_pmus__find_core_pmu(void);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
