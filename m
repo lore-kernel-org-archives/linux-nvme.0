@@ -2,100 +2,147 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61488606A327
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 12:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B9F606A339
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 12:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Js/L8YyZ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vr0EkbY2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D5OVfiDH;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=H3kcrZ85;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=b+/Oswc+;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=H3kcrZ85;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=b+/Oswc+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EXRex3BkVX0qe4b6bihTKd0NTmfkidYkGAjHnVwi9rU=; b=Js/L8YyZjDsV1n
-	5rcuw04MwKSbNcmoOzPeNENwUSsz2TGt5MGj3PUfu46VX7akHOWc8onbjnjkcm9J1xqBJ2cw4kc4J
-	tjJOnoCf6CdYYW15ovjBGzoxyg8FYGo5XMI4oIitCPK55xQYPFjLtukXXbvruBpgVfJ/RjsKGL9ja
-	joepUB6WgMbogRITLB7SpCxRMhzyLIcve96Dov4oqXPmaL2ILBerpPm37WZkbzvfsyEolOq3c5xR1
-	i8fpKrCU2RglcOKcbGRDmqsffh7TS+PT9nXFwOfTcgCje4CeluOYM5RKIVUUtZwxoOR2Nu9L8ybpl
-	lgwlt6pWpO0l2WXgsSdA==;
+	List-Owner; bh=OLsEpsH3z82b0xhBCPFLMhQlAAZQKLutiqGkhaNXtTc=; b=D5OVfiDHbqRF+C
+	rx/ATQLM2dNTz+GXhhMzVKiDyPSWXH5GE1PWFX36zRr/GVR68kcBx7xwHOIHlRsBY0Wya17VTQdGg
+	0OIEY3mPGmYR2ZLlaKsWRzSNIGmrTA6vU/JxkcGklYxru6zBDVOMc5294WVJk65WJv4OCOmZGOOFw
+	boG4vRqHCSdY/Qo+JJkcK7s32cn+Gk7XG0zol12VCs2JukwzPc5sgZ2UFRbIR2z7JkSuTj0BQ/m7Q
+	gHtNhWe+HDCINTTNoICCRpiAtwcmZzN69+mVsJUMyLFlNYKro3jAQZ0gyLTFlaKFw46Uz2ehirIdc
+	6YBExo2NSYlfndirQIHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoAv-0000000DjAY-0O88;
-	Wed, 16 Dec 2026 12:32:05 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xdoTp-0000000DmXm-1MdT;
+	Wed, 16 Dec 2026 12:51:37 +0000
+Received: from smtp-out1.suse.de ([195.135.223.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoAs-0000000Dj9t-0BJ7
+	id 1xdoTm-0000000DmXA-1pLn
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 12:32:04 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so16942125e9.0
-        for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 04:32:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797424320; x=1798029120; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EXRex3BkVX0qe4b6bihTKd0NTmfkidYkGAjHnVwi9rU=;
-        b=Vr0EkbY2fonm435vN02T1o3Guqa3k4svscXdVCGrLPvsQBTtJ6iO+9y/oZn/0fJLz5
-         UV1c0PW/R+1TCimMynVj9dcWSAOfMlDBB8GZAZSzd59/ZzE29MQI6cmtnb3dFItQgCyu
-         aU3ogdePz7uPQj9BPP30/4cVa//MWcugKAWJTc5yqP0oaZjtSZOUC2hp7FabNjQP5ulu
-         kYN3zgm5HJVenVxQfI9fZOkrUVyh2XSciZQM/hhMckyBDlPnqcb5+o69qieuPGQtQ2MM
-         k4M2UaCVHbNaX4pHY46CL1pnOGR5zeC+BIxJVqZxNHljplQhwD5UXLk+N7KN5VtaiDX2
-         zCYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424320; x=1798029120;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EXRex3BkVX0qe4b6bihTKd0NTmfkidYkGAjHnVwi9rU=;
-        b=EBJQL8O26ZS5HDyi2UQrdRr4PhLeYw1Vdm8p8gJmYi0rYnAg/FKjkbQyn1YhOEtUrZ
-         z7EAfqcoXzcsvAMmTQQxel+YyIRhzgcWVrLuHL5wIkz6FrTiIN3ijgVfWufngJMj75QF
-         l5wuA6o6IgAYa8suAfEjpaJ7fpKQwRueGifcAfFUa7ookJSI0BuHOD0vtZxpbaNTuhzy
-         4A1Gq4ST412bqvqGncIEynwUN3KrBaq3A38qB80HERWjB/TWCvqpwgfhfVMGaMmCEUwb
-         7SQB9etUKYag/jaXT8SSsxcoRPHWKfZU7nuQrVdkFmmkVLQZ4kNk5sCzj5sB4mFgzNWh
-         Zekg==
-X-Gm-Message-State: AB4q+uEKRkNoftHBhOJ/lG9YbAj0YVfzwe7MysjwF4m9VwNPy8qWG8f7
-	KNh3dCf09dxxMcV+XxF44qmnSGSPRCRIE5ttnXEjb96XxU+6s4/dF4LF
-X-Gm-Gg: AZFdTZeoMVlHEAt+xAY5tMHTBclCyor5U4Nhl4LHE84yAHF3MOP6w/MhNZsT8W/qAuN
-	rguLkHOMT/MnIDHxyPYGYKF8PnLLMjExZLLLQq2aCWYvYGuOOnDVm/GXy5TlhUo3odmooMA3HZK
-	A1AlLkv2SnImdOsnaCVcSi52+7JUFF0d9gR4RYjbQGZ97usnUefa0Eghj0HbTFKAADSsKBwu3eD
-	SUzWRTsKQ7J4iF6rvyZIgJlaqbIB5GlhGAe7e4wdL7ynahKtlkCjFJgiWPVNRFhw0CQ+K8tA6Pm
-	UZ54EWJAIqFHCOCV8ZdQK3iIW78JiuDP7e8XUjHtCyTNj1yoRjrDeXlI8DZInL/Bg5melA2WrPJ
-	HnoOi6SS3BybKqV9j9swfnQgxXoCWOV5jw40u++TYcAED2wuGTViGWpWy+2qigPPwvMFkT6Qm1l
-	S5z0KrSf3DqACTHQTYhSUR/IvWvVsqBULOcep3hLTNwWUThLq+kOak6y3OfiOGm+O4cBYPMLFyG
-	T+6zYpj8SzIOqJc3mo0kIYwSXwE8UDS9/YOTQjwF6cqR3BphlqTNpvpj4XwbMUJI2/ZxkwESYaz
-	3gOnwEGVOPduEWktBzb3qZ/zB+tmWTPhviYIFA5rUGY9v3HEMENyNaO6IovgNnkonqZhfZMtVRD
-	cxi/AQPwPEp2dxn0OCIuDM/ySWrOTkiFRZiEvI80gYMBoqlmyDVLRpLbPMVTpV3CFyZoiTe/asE
-	OilyextWubpO3hegJqpFyDU2Y2
-X-Received: by 2002:a05:600c:3e19:b0:4bc:c059:a349 with SMTP id 5b1f17b1804b1-4bd936affb0mr39823975e9.7.1797424319855;
-        Wed, 16 Dec 2026 04:31:59 -0800 (PST)
-Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm204185855e9.15.2026.12.16.04.31.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 04:31:59 -0800 (PST)
-Message-ID: <ad27bf2f-d89e-4114-8c6a-b70094aee243@gmail.com>
-Date: Wed, 16 Dec 2026 12:31:48 +0000
+	Wed, 16 Dec 2026 12:51:35 +0000
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 3E4B3228C5;
+	Wed, 16 Dec 2026 12:51:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797425491; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OLsEpsH3z82b0xhBCPFLMhQlAAZQKLutiqGkhaNXtTc=;
+	b=H3kcrZ85AE1fx4nQWWRdeHk4amOg49D35ajBrhNRxeNl3QoaDbqq3i+BDEu1IGYsbsmMNx
+	/kHEUX4cg1KVnDH4YC+vnVwdQR8z+Clr3FRhy3ktLKLp2aoLlb9DmbZInuFaBbYVOnH9x2
+	tx+ZFgA2lL1IKmDvoZDAQGcj1wsxMYw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797425491;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OLsEpsH3z82b0xhBCPFLMhQlAAZQKLutiqGkhaNXtTc=;
+	b=b+/Oswc+xpiBsLXZ2hqsbBb2ZeRKJNX1tBzblNHGmfK+lFIK5BngPswCnksDuni42gdBgU
+	Z5zzwjb3Kwn8SIDg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=H3kcrZ85;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="b+/Oswc+"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797425491; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OLsEpsH3z82b0xhBCPFLMhQlAAZQKLutiqGkhaNXtTc=;
+	b=H3kcrZ85AE1fx4nQWWRdeHk4amOg49D35ajBrhNRxeNl3QoaDbqq3i+BDEu1IGYsbsmMNx
+	/kHEUX4cg1KVnDH4YC+vnVwdQR8z+Clr3FRhy3ktLKLp2aoLlb9DmbZInuFaBbYVOnH9x2
+	tx+ZFgA2lL1IKmDvoZDAQGcj1wsxMYw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797425491;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OLsEpsH3z82b0xhBCPFLMhQlAAZQKLutiqGkhaNXtTc=;
+	b=b+/Oswc+xpiBsLXZ2hqsbBb2ZeRKJNX1tBzblNHGmfK+lFIK5BngPswCnksDuni42gdBgU
+	Z5zzwjb3Kwn8SIDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CA0C613408;
+	Wed, 16 Dec 2026 12:51:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id HqRZL1GJImthQAAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 12:51:29 +0000
+Message-ID: <42db57c9-8845-42fe-ae8e-605ac5e7ab08@suse.de>
+Date: Wed, 16 Dec 2026 13:51:29 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] nvme-pci: validate dmabuf size and sg_table bounds in
- nvme_dma_buf_io_map()
-To: Bilal Hashim <AeeSec@126.com>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <179610715173.42980.4278125034253504647@126.com>
+Subject: Re: [PATCH v9 03/11] nvme-keyring: drop nvme_tls_psk_revoked()
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+ <20261216-dhchap-keyring-v4-v9-3-6fa48550137d@kernel.org>
+ <sashiko-outbox-272994@kernel.org>
 Content-Language: en-US
-From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <179610715173.42980.4278125034253504647@126.com>
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-272994@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 3E4B3228C5
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:email,suse.de:dkim];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -13.50
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_043202_111428_363E7B7C 
-X-CRM114-Status: GOOD (  24.29  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_045134_743736_7EA843AE 
+X-CRM114-Status: GOOD (  27.75  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,104 +153,168 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 06:39, Bilal Hashim wrote:
-> In nvme_dma_buf_io_map():
+On 12/16/26 1:16 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] nvme-fabrics: nvmf_parse_key() rejects valid keyrings on
+>    NVMF_OPT_KEYRING
+> - [Medium] nvme-tcp: nvme_tcp_tls_done() breaks reconnect stop on
+>    expired TLS PSKs
+> - [Low] nvme-keyring: commit message omits material behavioral changes
+>    in diff
+> --
 > 
-> 1. ctx->dmabuf->size (size_t) is divided by NVME_CTRL_PAGE_SIZE and
->     stored into a 32-bit unsigned nr_entries without checking for zero or
->     overflow, and nvme_rq_setup_dmabuf_map() indexes the buffer via the
->     32-bit bio->bi_iter.bi_offset. Reject empty dma-bufs or dma-bufs
->     larger than UINT_MAX.
-> 2. When populating map->dma_list[] from the scatter-gather table, there
->     is no bounds check against nr_entries. If the sg_table total DMA
->     length exceeds nr_entries * NVME_CTRL_PAGE_SIZE, map->dma_list[i++]
->     overflows the allocated buffer. Conversely, if the sg_table total DMA
->     length is smaller than nr_entries * NVME_CTRL_PAGE_SIZE, trailing
->     entries in map->dma_list[] remain uninitialized (kvmalloc_flex() does
->     not zero-initialize) and could be programmed as arbitrary NVMe DMA
->     addresses.
-
-A bit of a late reply. The 32bit overflow is a bug, which can't be
-triggered b/c block already rejects large dma-bufs, but it's bug
-nevertheless, great to fix. As for the rest, 0-sized dma-bufs are not
-a thing. And I can't see how the sg list can be larger or smaller
-than the declared size, unless I miss something? Otherwise these checks
-sound like warnings.
-
-
-> Validate ctx->dmabuf->size before computing nr_entries, bounds-check
-> each write into map->dma_list[], and verify that the entire dma_list was
-> populated.
+> commit b32a4b66f51c9e8fa4adf1c50dbad1851a01276a
+> Author: Hannes Reinecke <hare@kernel.org>
 > 
-> Found by manual code inspection.
+>> nvme-keyring: drop nvme_tls_psk_revoked()
+>>
+>> Replace nvme_tls_psk_revoked() with the built-in function key_validate()
+>> and implement nvme_tls_psk_validate_key() to separate lookup from
+>> validation of TLS PSK keys. With that the original nvme_tls_key_lookup()
+>> function can be dropped, and callers use key_lookup() followed by
+>> nvme_tls_psk_validate_key().
+>>
+>> Signed-off-by: Hannes Reinecke <hare@kernel.org>
 > 
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
-> ---
->   drivers/nvme/host/pci-dmabuf.c | 16 ++++++++++++++--
->   1 file changed, 14 insertions(+), 2 deletions(-)
+> [Severity: Low]
+> Should the commit message also describe the behavioral changes in this
+> patch?  In addition to separating lookup from validation, the diff stops
+> reconnect retries on -EKEYREVOKED in nvmf_should_reconnect(), restricts
+> key->type to &nvme_tls_psk_key_type in nvme_tls_psk_validate_key(), and
+> propagates the exact validation error into queue->tls_err in
+> nvme_tcp_tls_done() instead of mapping failures to -ENOKEY.
 > 
-> diff --git a/drivers/nvme/host/pci-dmabuf.c b/drivers/nvme/host/pci-dmabuf.c
-> index 161e4ff..3bba66d 100644
-> --- a/drivers/nvme/host/pci-dmabuf.c
-> +++ b/drivers/nvme/host/pci-dmabuf.c
-> @@ -22,20 +22,23 @@ static const struct dma_buf_attach_ops nvme_dmabuf_importer_ops = {
->   
->   static struct dma_buf_io_map *nvme_dma_buf_io_map(struct dma_buf_io_ctx *ctx)
->   {
-> -	unsigned nr_entries = ctx->dmabuf->size / NVME_CTRL_PAGE_SIZE;
->   	struct nvme_dma_buf_io_ctx *nvme_ctx = ctx->dev_priv;
->   	struct dma_buf_attachment *attach = nvme_ctx->attach;
->   	unsigned long tmp, i = 0;
->   	struct nvme_dmabuf_map *map;
->   	struct scatterlist *sg;
->   	struct sg_table *sgt;
-> +	unsigned int nr_entries;
->   	int ret;
->   
->   	dma_resv_assert_held(ctx->dmabuf->resv);
->   
-> -	if (ctx->dmabuf->size % NVME_CTRL_PAGE_SIZE)
-> +	if (!ctx->dmabuf->size || ctx->dmabuf->size > UINT_MAX ||
-> +	    ctx->dmabuf->size % NVME_CTRL_PAGE_SIZE)
->   		return ERR_PTR(-EINVAL);
->   
-> +	nr_entries = ctx->dmabuf->size / NVME_CTRL_PAGE_SIZE;
-> +
->   	map = kvmalloc_flex(*map, dma_list, nr_entries);
->   	if (!map)
->   		return ERR_PTR(-ENOMEM);
-> @@ -58,12 +61,21 @@ static struct dma_buf_io_map *nvme_dma_buf_io_map(struct dma_buf_io_ctx *ctx)
->   			goto err;
->   		}
->   		while (sg_len) {
-> +			if (i >= nr_entries) {
-> +				ret = -EINVAL;
-> +				goto err;
-> +			}
->   			map->dma_list[i++] = dma_addr;
->   			dma_addr += NVME_CTRL_PAGE_SIZE;
->   			sg_len -= NVME_CTRL_PAGE_SIZE;
->   		}
->   	}
->   
-> +	if (i != nr_entries) {
-> +		ret = -EINVAL;
-> +		goto err;
-> +	}
-> +
->   	ret = dma_buf_io_init_map(ctx, &map->base, sgt);
->   	if (ret)
->   		goto err;
+Detailing out every error code will be too much noise for the patch
+description, but I'll add a note for ->tls_err.
 
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+>> index 5ed91557f0706..54b934b9eb3b4 100644
+>> --- a/drivers/nvme/host/fabrics.c
+>> +++ b/drivers/nvme/host/fabrics.c
+> 
+> [ ... ]
+> 
+>> @@ -660,17 +662,25 @@ static struct nvmf_transport_ops *nvmf_lookup_transport(
+>>   static struct key *nvmf_parse_key(int key_id)
+>>   {
+>>   	struct key *key;
+>> +	int ret;
+>>   
+>>   	if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
+>>   		pr_err("TLS is not supported\n");
+>>   		return ERR_PTR(-EINVAL);
+>>   	}
+>>   
+>> -	key = nvme_tls_key_lookup(key_id);
+>> -	if (IS_ERR(key))
+>> +	key = key_lookup(key_id);
+>> +	if (IS_ERR(key)) {
+>>   		pr_err("key id %08x not found\n", key_id);
+>> -	else
+>> -		pr_debug("Using key id %08x\n", key_id);
+>> +		return ERR_CAST(key);
+>> +	}
+>> +	ret = nvme_tls_psk_validate_key(key);
+>> +	if (ret < 0) {
+>> +		pr_err("key id %08x invalid\n", key_id);
+>> +		key_put(key);
+>> +		return ERR_PTR(ret);
+>> +	}
+>> +	pr_debug("Using key id %08x\n", key_serial(key));
+>>   	return key;
+>>   }
+> 
+> [Severity: High]
+> Does this reject valid keyrings passed via the keyring=<id> option?
+> 
+> nvmf_parse_options() calls nvmf_parse_key() for both NVMF_OPT_KEYRING
+> and NVMF_OPT_TLS_KEY.  Keyrings have key->type == &key_type_keyring, so
+> nvme_tls_psk_validate_key() now rejects them with -EKEYREJECTED and
+> breaks /dev/nvme-fabrics connects that specify keyring=<id>.
+> 
+> Conversely, passing a TLS PSK serial to keyring=<id> now passes
+> validation and stores a non-keyring key in opts->keyring.  Validating
+> keyring options against key_type_keyring and using
+> nvme_tls_psk_validate_key() only for NVMF_OPT_TLS_KEY would avoid both
+> problems.
+> 
+Yeah, you are correct. Added two new functions 'nvme_keyring_validate()'
+and 'nvmf_parse_keyring' to separate these two cases.
+
+>> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+>> index 62a594b8ab9bf..55710558b4ea7 100644
+>> --- a/drivers/nvme/host/tcp.c
+>> +++ b/drivers/nvme/host/tcp.c
+>> @@ -2028,6 +2028,7 @@ static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid)
+>>   	struct nvme_tcp_ctrl *ctrl = queue->ctrl;
+>>   	int qid = nvme_tcp_queue_id(queue);
+>>   	struct key *tls_key;
+>> +	int ret;
+>>   
+>>   	dev_dbg(ctrl->ctrl.device, "queue %d: TLS handshake done, key %x, status %d\n",
+>>   		qid, pskid, status);
+>> @@ -2037,18 +2038,26 @@ static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid)
+>>   		goto out_complete;
+>>   	}
+>>   
+>> -	tls_key = nvme_tls_key_lookup(pskid);
+>> +	tls_key = key_lookup(pskid);
+>>   	if (IS_ERR(tls_key)) {
+>> -		dev_warn(ctrl->ctrl.device, "queue %d: Invalid key %x\n",
+>> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x not found\n",
+>>   			 qid, pskid);
+>>   		queue->tls_err = -ENOKEY;
+>> -	} else {
+>> -		queue->tls_enabled = true;
+>> -		if (qid == 0)
+>> -			ctrl->ctrl.tls_pskid = key_serial(tls_key);
+>> +		goto out_complete;
+>> +	}
+>> +	ret = nvme_tls_psk_validate_key(tls_key);
+>> +	if (ret) {
+>>   		key_put(tls_key);
+>> -		queue->tls_err = 0;
+>> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x invalid\n",
+>> +			 qid, pskid);
+>> +		queue->tls_err = ret;
+>> +		goto out_complete;
+>>   	}
+> 
+> [Severity: Medium]
+> Can propagating -EKEYEXPIRED here cause reconnect loops on an expired
+> TLS PSK?
+> 
+> nvme_tls_psk_validate_key() calls key_validate(), which returns
+> -EKEYEXPIRED once a key reaches its expiry time.  Because
+> nvmf_should_reconnect() only stops retries for -EKEYREJECTED,
+> -EKEYREVOKED, and -ENOKEY, an expired PSK will keep triggering
+> reconnect attempts up to max_reconnects (or indefinitely when
+> ctrl_loss_tmo is -1).
+> 
+> Since nvme_tcp_consume_tls_record() also returns -EKEYEXPIRED on
+> TLS_HANDSHAKE_KEYUPDATE where a reconnect is expected, mapping expired
+> PSK validation failures to -ENOKEY in nvme_tcp_tls_done() would stop
+> pointless retries without breaking KeyUpdate recovery.
+> 
+Fair point. Mapping -EKEYEXPIRED onto -ENOKEY.
+
+Cheers,
+
+Hannes
 -- 
-Pavel Begunkov
-
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
