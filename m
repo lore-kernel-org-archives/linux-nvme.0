@@ -2,97 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DE2606A31D
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4922D606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:56:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tbv8gGGf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDgPY3/z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u6SX/ML7;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=T+TYQ4Xi;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zgC7/AuK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YB2HuyFC;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xXBsKuoZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=; b=Tbv8gGGfoN6IXMKPpdE/rVUwdZ
-	3YbVZE6wQGCnqTsl8XiSRRhA8A+u4GAgRRRWB/+gkTihSYSx/xM22v++uOklgDs6fSEhc1b0tPOqB
-	y+0cvcpHYtIYgr4Z/YhZTGz+y3gcZ03GH97fA9ht+Ac8T2b8DVMzc/Jo66vibUAhWenXfaw6h4P5A
-	8TpBkyqt697tYvz36K7QPNwLv6QCnnF8g3HpeVC0/KQrpmztBu5KlLL32vn1XDuGKJiZd0fWZSKpm
-	067cqEZRHbbHynjzQaI4FsBAivNC2ac+PK0PER/3yo3Zxqi3SqZtfKQWBdzsyZowu/3qbznpwX4gH
-	g3TeqASw==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2SdPyXaZ+Z25SpeJc/AeLV18/FPCeJxaZlM4O+bdZy8=; b=u6SX/ML7l6rjbh
+	0IMPq41zvXbass/rfwRB7lPogBHrFRFWi5RJu25isDvcO1kufnJbx+tWyKjsU8anLwm+Zqmgb7kLN
+	fiZaQD1RE44JKI1/kRHv7zXPzx7PAtoWOxCtpp56sEz0Y1ktk1BkpeDFQgiubFekiNNhDB2FUoW+y
+	K1NrEEB7n11umFxgvXAWG7V/HJs6qZeSat3Ckm63MTTLrIOW0JKnX8N1F/JMTG+kuLRZ9PY8fPgJN
+	+CP+D3QngPSIaO6hg4pidlEueKI6nixEiRhQtTgRICqOEfHt6mwSI1rDH6Xsx0n6hyB2F6+wgj8ET
+	S2NtHee86HN1nPpQDfmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpTX-0000000DvzW-0zH0;
-	Wed, 16 Dec 2026 13:55:23 +0000
-Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
+	id 1xdpUU-0000000DwHj-30hi;
+	Wed, 16 Dec 2026 13:56:22 +0000
+Received: from smtp-out2.suse.de ([195.135.223.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpTU-0000000Dvyp-1Jd2
+	id 1xdpUO-0000000DwGd-45Xi
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 13:55:21 +0000
-Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b53c453402so139874a91.3
-        for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 05:55:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429319; x=1798034119; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=;
-        b=YDgPY3/ztSsbyJtM6aFxMpxOTgKl69fpOWV3B4ZlaNQOV7XXFsa3BUxBvTOrLmBn7f
-         HKRtAUP2sMuOB2e8o8zbbQyENuW7Bg2TYGHpc08xsLrwj/lVAY4sJfxjeqMxEyAs8aB/
-         uh63iwWC2HHXOSI/s/772jbDM/N+OpifrZTkuXoMYvWzj17aTXeCl/s4RvtTwTbXa350
-         VYfWtHZM4U8vuvAXMCIfy1I9Yu5VuuUbQGPna597MaOZqTEGZWgYEYmMn6x1Psx+czn3
-         Lq+KSFRQEj0qAKaz0Ssfk1U//YZzHbxn6unsUuWxqbRht7JpPZ6IF+HmAdGpreXz2xcF
-         2eww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429319; x=1798034119;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=;
-        b=WkkJBbWAUUQ4ULMcmD7hfWcF1UOv8gsb5dpnN/o9rz7X1jA2u3A3iC84zFYp3ywziU
-         MdkxvE0J+lDSkKznao6Ri/rfSPMygxfiItzHn3+ucYZO+LSaTyya6Sn6U6B5p/Qv0M73
-         zA25VJvjhN2ZZ/l1AyBdU6dX2Z++UmH3oaYseqgpRIat5rXER5DV0I5eplkYq80nDtiA
-         hAeRVbpSdSjbX+VZ7YDoS00R6Tzzo3G4ImiMCwRob9pNH/t6W1ovwJi9mT0ON3wA6/Ey
-         u+Sk24Sng5K9B6Hqs17SgsMKehgW5DsaFI3u8mr+2KFaPElRUh4nQ9dlch8oq29/NXWA
-         Cxcw==
-X-Forwarded-Encrypted: i=1; AL+hErGv0QH0xeAelgEjNwSk9DRbNgiS5MEGbP7sugkgmdpQYUHCJSxLm+ac4+IMS6wxkEOuXc4Uk1O/c6xI@lists.infradead.org
-X-Gm-Message-State: AB4q+uFlJWOno04ZAU90xTriDyP/LWgUeSeSt46la7QIxKD5emmiqqW1
-	iibcxgivx9mnzS5ZcRs/ZW8sQ2O3UKUit1wM9dvmL9abmBEdc51NhlvS
-X-Gm-Gg: AZFdTZeqJPMGOM8NVbSgZTBoEYVp0p6RVGhi+hixj0EVQOxc4KaIIhHqw2jCtateNOT
-	SOXTN9J4An9AOUxICiKs1XfqYlIOvdDaKjaJHrJHTeusYcR634VFCpztEjnJCnDWa63Y+rroBmi
-	2Crcgo87M32D3nWhHftLstsCtl2ChxqgH8S/xTEDxDSOuqrt2/R/8eSJ0gjJOzW8HNAW34FUCIW
-	NVVvMY31Ai23dP7i6wxI9Suz4IKA/4oUMLwN1uvCd5aazw5DHT33oh8EXHN0gPicEPspL+viLTn
-	TaxLfjPn7PbOOOv11b9l9cQtN9IpRBfohh/0tEKAKaBq0pdjbKx7Mjve9XCj20G4d2CinD7mMkg
-	/3sJ2pIrAWOIQ05Q6ctKS2IDcybTGI1WRc70DHJaGK9G9rttUuYG6MSluijYHpzrdbQcPLrDYWP
-	5w5W1llLGPtYbqbSbQJQh8IkLuu3kLSi+cv/w1VQ7YPDT0cerFlYHV9TENa5tzo3WI60q08zd/1
-	eSjifhzr/Jvxq7mRa/RfaEr91Fajqs18wRS1S1Bs8atKu5Xdor7LhWUIQLwmoo5fRX1AnEA+5wz
-	hJOhQIq+OVzbCZXOnPxJyajwOs7oyS9u2/8nybDehZ34flLK21emgc5hpJJX7dfvmhQKmFNKmc5
-	uk99kZA==
-X-Received: by 2002:a17:90b:398c:b0:3a7:a463:54bb with SMTP id 98e67ed59e1d1-3b9461dd9a6mr4629135a91.5.1797429319190;
-        Wed, 16 Dec 2026 05:55:19 -0800 (PST)
-Received: from lima-ssd.hitronhub.home ([104.28.223.57])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef797055f3sm5281404b3a.16.2026.12.16.05.55.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:55:18 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	linux-nvme@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] nvmet: fix the LBA data size of file namespaces on overlayfs
-Date: Wed, 16 Dec 2026 21:54:51 +0800
-Message-ID: <20261216135451.226307-1-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Wed, 16 Dec 2026 13:56:18 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id F11941FE58;
+	Wed, 16 Dec 2026 13:56:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797429375; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2SdPyXaZ+Z25SpeJc/AeLV18/FPCeJxaZlM4O+bdZy8=;
+	b=T+TYQ4Xi0jXc2b39Rl2XykeR4UsBtd5lestuzkruo99hM2LdK370hkp0xumQfY46tkmr4X
+	zipxp0Pyl3InhkB8uXxI3fAfVhiy4OAov3pSElUn4EqB0oZ4GN+vUW8x96HvmZX2Xwj+XN
+	DQhX+84NCdsKRD1hf4OaR7akY8sABOg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797429375;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2SdPyXaZ+Z25SpeJc/AeLV18/FPCeJxaZlM4O+bdZy8=;
+	b=zgC7/AuKI6wV/s6b7pqx3tbBKEvXqXJrdkhDVDw917jrtcnsxCeEQbnH5W5itl0Ijwn3Sa
+	oDYoIWRqEjHWXBBg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797429374; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2SdPyXaZ+Z25SpeJc/AeLV18/FPCeJxaZlM4O+bdZy8=;
+	b=YB2HuyFCijUeGTZhXdxMTBJE6jwhYwBg3XHh4dr45osA62KfE4w1pPU3BNiF4KW+TuL7Zi
+	U53uo/fZqHD5n7W4MbISrMtSxbZpExqikfPyBpke5AuQe3axVKZ4eO8m4pcBn8bgTNhjoU
+	1QIC7Ilw4By9ZUZrhbl4VczV8jkvTrs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797429374;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2SdPyXaZ+Z25SpeJc/AeLV18/FPCeJxaZlM4O+bdZy8=;
+	b=xXBsKuoZ2+9qNJHTmGGLQunZxDE39dk6lr1mZPlH9kMo3CEfh1NuBIUuDuAQwy1WX+MjSX
+	aGQwNkayU8E62YCA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B1C6513505;
+	Wed, 16 Dec 2026 13:56:14 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id kt9pJ36YImtGBAAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 13:56:14 +0000
+Message-ID: <dcb67d17-0352-4b91-bdb3-1db9a1551990@suse.de>
+Date: Wed, 16 Dec 2026 14:56:14 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 07/11] nvme-keyring: add 'dhchap' key type
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+ <20261216-dhchap-keyring-v4-v9-7-6fa48550137d@kernel.org>
+ <sashiko-outbox-272999@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-272999@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.998];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	URIBL_BLOCKED(0.00)[suse.de:email,infradead.org:email,imap1.dmz-prg2.suse.org:helo];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email,infradead.org:email]
+X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_055520_360618_60D0C895 
-X-CRM114-Status: GOOD (  24.62  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_055617_171312_D1AD037D 
+X-CRM114-Status: GOOD (  30.70  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,131 +145,161 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A file-backed namespace takes its LBA data size from the i_blkbits of
-the file's inode. overlayfs does not set the block size of its super
-block, so its inodes have an i_blkbits of 0, and a namespace backed by
-a file on overlayfs reports an LBADS of 0. An LBADS of 0 means that the
-LBA format is not currently available (NVM Command Set Specification
-1.3, Figure 125), and the Linux host skips the namespace:
+On 12/16/26 1:18 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] nvme-keyring: nvme_dhchap_psk_update() corrupts key quota and
+>    key->datalen
+> - [High] nvme-keyring: select bypasses depends on NET causing NULL deref
+> - [Medium] nvme-keyring: missing rcu_barrier() in
+>    nvme_keytype_dhchap_exit()
+> - [Low] nvme-keyring: MAINTAINERS lists keytype-dhchap.c instead of
+>    keytype_dhchap.c
+> --
+> 
+> commit 30c55f11775a114393ad2c90cb1c0928ef4a8cbe
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvme-keyring: add 'dhchap' key type
+> 
+> This commit adds a standalone 'dhchap' key type module for storing and
+> formatting NVMe DH-HMAC-CHAP secret keys using a user-type compatible
+> payload.
+> 
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 5a329c4d10c42..987250c5f07cb 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -20051,6 +20051,7 @@ NVM EXPRESS FABRICS AUTHENTICATION
+>>   M:	Hannes Reinecke <hare@suse.de>
+>>   L:	linux-nvme@lists.infradead.org
+>>   S:	Supported
+>> +F:	drivers/nvme/common/keytype-dhchap.c
+> 
+> [Severity: Low]
+> The new file is drivers/nvme/common/keytype_dhchap.c (with an underscore), so
+> this hyphenated entry will not match it in scripts/get_maintainer.pl.
+> 
+Fixed up the filename.
 
-  nvme nvme0: invalid LBA data size 0, skipping namespace
+>> diff --git a/drivers/nvme/common/keytype_dhchap.c b/drivers/nvme/common/keytype_dhchap.c
+>> new file mode 100644
+>> index 0000000000000..05ba8451df33f
+>> --- /dev/null
+>> +++ b/drivers/nvme/common/keytype_dhchap.c
+> 
+> [ ... ]
+> 
+>> +static int nvme_dhchap_psk_update(struct key *key, struct key_preparsed_payload *prep)
+>> +{
+>> +	struct user_key_payload *upayload = NULL;
+>> +	int ret;
+>> +
+>> +	/* check the quota and attach the new data */
+>> +	ret = key_payload_reserve(key, prep->quotalen);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	/*
+>> +	 * The key data is the actual key material plus
+>> +	 * 4 bytes of CRC plus 1 byte version and 1 byte hmac.
+>> +	 * And we need to subtract these extra bytes in order
+>> +	 * for user_read() to just return the key material.
+>> +	 */
+>> +	key->datalen = prep->quotalen - 6;
+> 
+> [Severity: High]
+> Does overwriting key->datalen here leak 6 bytes of key quota on every
+> subsequent update?
+> 
+> key_payload_reserve() computes delta = (int)datalen - key->datalen and adds
+> delta to both key->user->qnbytes and the 16-bit unsigned short key->quotalen.
+> Shrinking key->datalen by 6 without releasing those bytes makes every later
+> KEYCTL_UPDATE of the same key charge another 6 bytes, eventually failing with
+> -EDQUOT or wrapping key->quotalen modulo 65536 so key_put() permanently leaks
+> 65536 bytes from key->user->qnbytes.
+> 
+> In addition, user_read() uses upayload->datalen rather than key->datalen (and
+> this key type uses nvme_dhchap_psk_read()), whereas user_describe() prints
+> key->datalen, making the reported length change between creation and update.
+> Removing this assignment keeps key->datalen in sync with
+> key_payload_reserve() and generic_key_instantiate().
+> 
+Fixed (I hope...).
 
-Before commit a6518f73e60e ("vfs: don't open real"), opening a file on
-overlayfs opened the underlying file, so the namespace got the
-i_blkbits of the underlying file system.
+> [ ... ]
+> 
+>> +static struct key_type nvme_dhchap_psk_key_type = {
+>> +	.name           = "dhchap",
+>> +	.flags          = KEY_TYPE_NET_DOMAIN,
+> 
+> [Severity: High]
+> Can setting KEY_TYPE_NET_DOMAIN unconditionally cause a NULL pointer
+> dereference when CONFIG_NET is disabled?
+> 
+> NVME_KEYTYPE_DHCHAP is promptless, so its depends on NET in Kconfig is
+> bypassed when NVME_AUTH selects it in commit "nvme-auth: switch to use
+> 'struct key'" (for example with drivers/nvme/common/.kunitconfig where
+> CONFIG_NET=n), emitting an unmet dependency warning while still building this
+> module.  With CONFIG_NET=n, init_nsproxy.net_ns is NULL, so
+> key_set_index_key() dereferences current->nsproxy->net_ns->key_domain on the
+> first dhchap key creation or lookup.
+> 
+> Gating KEY_TYPE_NET_DOMAIN on IS_ENABLED(CONFIG_NET) (or omitting it if netns
+> scoping is unnecessary) and dropping depends on NET from NVME_KEYTYPE_DHCHAP
+> avoids both the Kconfig warning and the oops.
+> 
+Dropped the KEY_TYPE_NET_DOMAIN flag.
 
-When i_blkbits is less than 9, take the block size from ->getattr.
-overlayfs reports the st_blksize of the underlying file system, which
-is the block size on most file systems, so a file on ext4 or tmpfs
-gets the same LBA data size with and without overlayfs. Clamp the
-result to at least 512 bytes, as it is already clamped to at most 4k.
-Files with an i_blkbits of 9 or more keep the LBA data size they have
-now.
+> [ ... ]
+> 
+>> +static void __exit nvme_keytype_dhchap_exit(void)
+>> +{
+>> +	unregister_key_type(&nvme_dhchap_psk_key_type);
+>> +}
+> 
+> [Severity: Medium]
+> Can unloading nvme-keytype-dhchap race with a pending
+> nvme_dhchap_psk_free_payload_rcu() callback and execute freed module text?
+> 
+> nvme_dhchap_psk_update() schedules nvme_dhchap_psk_free_payload_rcu() via
+> call_rcu() without pinning the module.  Neither unregister_key_type() nor
+> free_module() calls rcu_barrier() (they only call synchronize_rcu()), so the
+> module text can be unmapped before the callback runs:
+> 
+> CPU0                              CPU1
+> key_update()
+>    nvme_dhchap_psk_update()
+>      call_rcu(...,
+>        nvme_dhchap_psk_free_payload_rcu)
+>                                    delete_module()
+>                                      nvme_keytype_dhchap_exit()
+>                                        unregister_key_type(...)
+>                                      free_module()
+>                                        free_mod_mem(mod)
+> <softirq / rcu>
+>    nvme_dhchap_psk_free_payload_rcu()  <-- use-after-free
+> 
+> Calling rcu_barrier() after unregister_key_type() in
+> nvme_keytype_dhchap_exit() drains any in-flight callbacks before unload
+> completes.
+> 
+Fixed.
 
-Fixes: a6518f73e60e ("vfs: don't open real")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
----
-Found while testing "nvmet-tcp: use an aligned buffer for the TLS
-record type" in a virtme-ng guest, whose /tmp is an overlayfs: the
-file namespace there never showed up on the host.
+Cheers,
 
-FIGETBSZ hit the same zero block size in 2018. Commit 8f97d1e99149
-("vfs: fix FIGETBSZ ioctl on an overlayfs file") fixed it in the
-ioctl, not in overlayfs, which still sets no block size.
-
-Tested on arm64 in a virtme-ng guest, with nvme-loop and five file
-namespaces in one subsystem: a file on tmpfs, one on ext4 with 1k
-blocks, one on an overlayfs over tmpfs, one on an overlayfs over that
-ext4, and one on an overlayfs over tmpfs with buffered_io. For each,
-the LBADS that Identify Namespace reports, and 32 MiB written with
-O_DIRECT and read back.
-
-- Before: the three files on overlayfs report LBADS 0, and the host
-  hides their disks. The files on tmpfs and ext4 report 12 and 10 and
-  read back the same.
-- After: the files on overlayfs report 12 over tmpfs and 10 over ext4,
-  the same as the files below them, and all five read back the same.
-
-st_blksize and not STATX_DIOALIGN: the dio alignment can be smaller
-than the block size (512 for ext4 with 4k blocks on a 512e disk), and
-then a file would get a different LBA data size through overlayfs.
-st_blksize differs from the block size in rarer setups: XFS reports at
-least PAGE_SIZE, so a file on XFS with 1k blocks gets 4k through
-overlayfs and 1k without it.
-
-W=1 builds of drivers/nvme/target/io-cmd-file.o with gcc for arm64
-and with clang for x86_64 have no warnings.
-
-Claude Code (Claude Opus 5.5, an AI coding assistant) found this,
-wrote this patch and this changelog, and ran the tests above, after I
-asked it to find bugs to fix in the NVMe drivers. I reviewed them.
-
- drivers/nvme/target/io-cmd-file.c | 33 +++++++++++++++++++++++++------
- 1 file changed, 27 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
-index 695963dd932e..14942b4d5567 100644
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -18,6 +18,32 @@ void nvmet_file_ns_revalidate(struct nvmet_ns *ns)
- 	ns->size = i_size_read(ns->file->f_mapping->host);
- }
- 
-+/*
-+ * The LBA data size of the namespace: the block size of the file system the
-+ * file is stored on, from 512 bytes up to 4k.
-+ */
-+static unsigned int nvmet_file_blksize_shift(struct file *file)
-+{
-+	unsigned int blkbits = file_inode(file)->i_blkbits;
-+	struct kstat stat;
-+
-+	/*
-+	 * overlayfs does not set i_blkbits, but its ->getattr reports the
-+	 * st_blksize of the underlying file system, usually its block size.
-+	 */
-+	if (blkbits < SECTOR_SHIFT &&
-+	    !vfs_getattr(&file->f_path, &stat, STATX_BASIC_STATS,
-+			 AT_STATX_SYNC_AS_STAT) &&
-+	    stat.blksize)
-+		blkbits = ilog2(stat.blksize);
-+
-+	/*
-+	 * i_blkbits can be greater than the universally accepted upper bound,
-+	 * so make sure we export a sane namespace lba_shift.
-+	 */
-+	return clamp(blkbits, SECTOR_SHIFT, 12);
-+}
-+
- void nvmet_file_ns_disable(struct nvmet_ns *ns)
- {
- 	if (ns->file) {
-@@ -49,12 +75,7 @@ int nvmet_file_ns_enable(struct nvmet_ns *ns)
- 
- 	nvmet_file_ns_revalidate(ns);
- 
--	/*
--	 * i_blkbits can be greater than the universally accepted upper bound,
--	 * so make sure we export a sane namespace lba_shift.
--	 */
--	ns->blksize_shift = min_t(u8,
--			file_inode(ns->file)->i_blkbits, 12);
-+	ns->blksize_shift = nvmet_file_blksize_shift(ns->file);
- 
- 	ns->bvec_pool = mempool_create(NVMET_MIN_MPOOL_OBJ, mempool_alloc_slab,
- 			mempool_free_slab, nvmet_bvec_cache);
-
-base-commit: c39d0347ad6ecd2c4047b5112f322fcf134f17be
+Hannes
 -- 
-2.53.0
-
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
