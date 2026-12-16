@@ -2,85 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46747606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658E7606A32F
 	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LjZokaql;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMECDhj6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lRzKoKUg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRX2jGyw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
 	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
 	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=850j5pUJzMsDH4Wv41b6r7AQAPqMGPHs9rPBvlx3t3s=; b=LjZokaqlG7bluX
-	n31mlZFD7zwvWXphFkUs4xvZUbKQB6tUg+rhSBEazUFJOhV847+jAc4in9afVBMHG2p6O2agrAhhH
-	VTsNAdvaGr55YPetPyfrnrCYXAxi0K+QS9eFC35XSw8IUw8BrIQBUT7DlO5VfKpSKE7YLsCM5z+rT
-	ihMOQ9+KUdMCrowDs6fY6L/deqb/WYX3yisBIAaeTag42md8fbtkpGdprxX90M1HqV5Ro6eLfQT4p
-	doUUvFPrvetxKpL6Cgf+uu72FmkQtlKywT7I8G2KlI6MZUZ7NShp+TUv93yj7AcJi+iIDtRQt0WjF
-	chCwy6MoXHMSOGjggfUA==;
+	List-Owner; bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=; b=lRzKoKUg8/IJaU
+	Irl5e5AayYEbXhq4DWtforS1KEIq+pTU4Br3lkEnuGcyZUBmjqdIXv5LHGYPLd221A3yLPwPhvtrX
+	Ac38rnXb9E91QT3N+Ut4mstf4NlwRcHSXHxcAUqYlEqwNEw7FvxhX3yl42Cg/T+ThKfqPRkX72NbA
+	V7dTnIlj9p7FINqXB36DzL0f83mZHXNNHYQ6piX99OmL6UDHnfvQqmYPQaE8ejwH3SmLgWA/nTq6o
+	98rfBW6iMtA4Tp8ZTum4y+JCbLtbCGMwfH6vfQGerZ3YqNDiaTulXFc1vx9gBlZ9gx8wvhDsfCFs0
+	kSSz/6EL2504O5ZHdz7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoyd-0000000DqtE-47LA;
-	Wed, 16 Dec 2026 13:23:27 +0000
+	id 1xdoye-0000000DqtU-0PNq;
+	Wed, 16 Dec 2026 13:23:28 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoyc-0000000Dqsu-2J9v
+	id 1xdoyc-0000000Dqsx-428P
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 13:23:26 +0000
+	Wed, 16 Dec 2026 13:23:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EF5144243B;
-	Wed, 16 Dec 2026 13:23:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B3B1B4071C;
+	Wed, 16 Dec 2026 13:23:26 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797427405;
-	b=bek1Rr1JhS8oEFM9QeqgNEjE0IAZPJVTSxCgUQ8yP8W8kYIXBgvaFsfYj2Jm1y6lK+Ev
-	 kM8dMlXf8vl6Dsd2OtD/zgvssB9CimoCdeudjmVopt4HnXchJOlrYrgFDFdEqZ+PUi7MT
-	 6JBMl6EXzbMd0xeU0PKG7PgI83vz4ywCS8g0nbp9lmTGFEDuls95HWe3uwaWX4m/LNSmv
-	 4QBT4LU1bt9RDeFVKUk1vv0SjqEE7wAbbO/P8fAe9d+a6Co4ittxlVIiKZQaxQPfBc3VQ
-	 R52ZCLZVEuxTR5w6l+bDAewueZ9X6vWq36Cl7n3ztZSJlH+z5o8OzDCCIQLRPj9PnwQ==
+	t=1797427406;
+	b=aBsS582CKG8T7kL3hUZE88JxSdIk9xk1wLlKlZmrVBdk7wNY1TefkyDAy3u1/YFwIeEi
+	 LtOMiYH6Gju6XpfiFTqfPmPh0NDvXD6AsANsLjfaJQBlbPytAPP/yySZVXR/xm5mgDjvg
+	 +1l/unbtAWZ7LXukDVkHyGGbbMz+PO6Lgd4Lr8dgyRXKdF2iqCBWn9msSVAKSkw7oMwqz
+	 xVS22oDf9ECLqe1fAItFSdCpvffh7Bd6SWEzXgc2+c8MCeesXaIbjay9VKvej/huB2WgX
+	 /SAq5lolJarKSkngbqxBjjkEA5SJaG2a2GZgKbwRdFnGCSOge7pwYweZEzikc0dL/BQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797427405;
+	c=relaxed/relaxed; t=1797427406;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=850j5pUJzMsDH4Wv41b6r7AQAPqMGPHs9rPBvlx3t3s=;
-	b=i9XKmjdwfoeEYXIqt6f2ZeYrGXQwnrM7LRyCGS4sJ58Xm3PBcrN8bBqloe4uQenMIedI
-	 Wsc7PY0UpvWwjPkaDq6np9Pa+7tiu2BywCOUwGNkR6UmtyhzYmJHwsHXDFV7DsI6ADP7P
-	 fl0/wmxjJTC0P/xXBYjJNR27Ui9e4yq5G2Vr11C8LQd0wNhA+jm61ZWPTwOHhjUByIzAZ
-	 DrxUT0v1uZQgfsXX9mj4nos7hy8dTp0r6kbH6QQzGuKrUsDxNUbCABd+uA/Bmr5cZ34d6
-	 2yfmzM4n0ADgBlhIvo9umKPPJRZk4fKq8mQP+evvvwatnrGzvJtQHqypfwjzxVR449g==
+	bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=;
+	b=wH7shv0899zF7FSn5KmO/sjVSW2kHQlmLqPEKA0sCWgAmVxf5BfoLchOevkBVdlQxSkn
+	 a24P84x8DPON0aAgcRuoDQ2nDdv88VTbullqBvWgPSyV+yp5XDVgmU5+4SBla9Esiom4g
+	 OFi0OzWU6F8FV3HL/onz1HnUMbso5LqouRDNWf8MXVNTyTVQ3OQRU/AxIM7Hqg9Ty1XU3
+	 UhJta6rilz6oxxwUzJUCI2o92JVLcBk9DCEmm754bhOZdDuVCvgP3Z2Wn7L57CAR0gGj4
+	 OHFEvAjeB6TOtV3YZ9YKUo1NKXPzYVbqd3GRhAYdngNkDiI79ZTKiJOFo6r4Eh9vPyw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2D9F71F01562;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9CAA61F01566;
 	Wed, 16 Dec 2026 13:23:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427405;
-	bh=850j5pUJzMsDH4Wv41b6r7AQAPqMGPHs9rPBvlx3t3s=;
+	s=k20260515; t=1797427406;
+	bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eMECDhj6gGneDbS3WfLHZTxGK3qpa7jw9/UNh9pPu5XfC2Qtlvc3gpzFsArf+Z9Ps
-	 WS2fUzHHs2/dg1NXK1PSPRxWHcBTuWgttLJLk9kDUdl3xC0h7JF/SabNOhBzUIZ6UP
-	 DNA5uf5jb/W5kJLksqpBUBw90BoNtsDDiBtS/FxCf+JwVD5el8LOm5EqQzwVMAnFjn
-	 6gLwtTvAA8GcwfTF0SItgw7JpR5d/JZ6cB/xM55BVc63kknD8eWbBpoeFDs5nuQf/S
-	 AA4wdSdWbrKdDlLq6R+ZmHrRQY62L+7DjkBjgZlaWMJ8CPTIQHuh0PnfIMHV4r1Vqc
-	 oQjDOHHdE3fsg==
+	b=oRX2jGywGr3I1oIhLWrfkTq0TrcmjDDjkBD/wDUHA556ytsWa2VwIyYc5S7uenQCg
+	 qdZPRNqHCiAPqBoaoEYCSt4SnB3TL6ssjIltoefwoXl3/YzBc6QJ71XJ3FATnyZWha
+	 jlcTCcM80oOQGlqD938OpaeDCiEJQThdzqA2gxmI9NmddjxIVta1Jq5flVPkcVI6oq
+	 SDODaIyqfL5GcpCYRgzxSHqi9pHSsDXFkFw5geA80aKjF9kschOzkOO0UNhaFNYLpR
+	 oWCj+ppm7F8Y/paLDvPK1DpdJpz1ZI26HcQASNGuII5EdMVJY/85IA87UPTcAuJfMe
+	 fGC0MMixKp1zA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A99FB546EA;
-	Wed, 16 Dec 2026 13:23:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2740E546F6;
+	Wed, 16 Dec 2026 13:23:25 +0000 (UTC)
 From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 08:23:20 -0500
-Subject: [PATCH RFC net-next v2 1/4] tls: move the key install out of
- do_tls_setsockopt_conf()
+Date: Wed, 16 Dec 2026 08:23:22 -0500
+Subject: [PATCH RFC net-next v2 3/4] handshake: pass the traffic secrets in
+ the DONE command
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-keyupdate-handshake-rfc-v2-1-02e4ea588eca@gmail.com>
+Message-Id: <20261216-keyupdate-handshake-rfc-v2-3-02e4ea588eca@gmail.com>
 References: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
 In-Reply-To: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
 To: Sabrina Dubroca <sd@queasysnail.net>, 
@@ -102,11 +102,11 @@ Cc: Willem de Bruijn <willemb@google.com>,
  linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Martin Belanger <martin.belanger@dell.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427403; l=5154;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427403; l=5115;
  i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
- bh=uauB25zkLqZLj3sBZkItxyAKn5SCgEBnI/zrSXi0qjw=;
- b=NGBwqIy8QHXr78SbF0tmjfNjqy5YybrDlEzwr/u69A92M9u9lIexUZzKPB3iRdQh9ti3DOHih
- V19NlHrka/FBRCaGzJdnuRilMN6BgGfvj8RpLuTaZQe5qNqBQ/pR1FX
+ bh=1fsMTf4rGVVNT8VWQ86XaqjJ/5f03uYOxXCSZW/dIT8=;
+ b=CmAijvfMJ9bpePhPsMyeeKCX1nkJWKibOFDcna9JuQv4BXeLXfDBE9QUGW4HQo/7C1qoXN1CJ
+ CDXJAgN+P1gD2PWZTDlQKSsPIl1xB1kWeW3B5KK3lKR8cwyLN2xb6HE
 X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
  pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
 X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
@@ -133,170 +133,158 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Martin Belanger <martin.belanger@dell.com>
 
-The next patch lets the kernel install TLS 1.3 keys for KeyUpdate.
-Use one function for both, so that such a key takes the same path as
-a key set with the TLS_TX or TLS_RX socket option, including device
-offload.
+Add the tx-secret and rx-secret attributes, so that the handshake agent
+can pass the TLS 1.3 application traffic secrets to the kernel. An agent
+that does not send them gets the current behavior. An agent detects
+support from the policy of the DONE command.
 
-No functional change.
+Clear both attributes in the netlink message before the DONE command
+returns.
 
+The new attributes start at 5. Attribute 4 is reserved for the session
+tag of the "TLS session tags" series.
+
+Link: https://lore.kernel.org/r/20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Signed-off-by: Martin Belanger <martin.belanger@dell.com>
 ---
- net/tls/tls.h      |   2 +
- net/tls/tls_main.c | 112 +++++++++++++++++++++++++++++------------------------
- 2 files changed, 64 insertions(+), 50 deletions(-)
+ Documentation/netlink/specs/handshake.yaml | 13 +++++++++++++
+ include/uapi/linux/handshake.h             |  2 ++
+ net/handshake/genl.c                       |  6 ++++--
+ net/handshake/netlink.c                    | 25 +++++++++++++++++++------
+ 4 files changed, 38 insertions(+), 8 deletions(-)
 
-diff --git a/net/tls/tls.h b/net/tls/tls.h
-index 60a37bdaaa25..52de61fd1312 100644
---- a/net/tls/tls.h
-+++ b/net/tls/tls.h
-@@ -147,6 +147,8 @@ void tls_strp_abort_strp(struct tls_strparser *strp, int err);
- int init_prot_info(struct tls_prot_info *prot,
- 		   const struct tls_crypto_info *crypto_info,
- 		   const struct tls_cipher_desc *cipher_desc);
-+int tls_install_crypto_info(struct sock *sk, int tx,
-+			    struct tls_crypto_info *new_crypto_info);
- int tls_set_sw_offload(struct sock *sk, int tx,
- 		       struct tls_crypto_info *new_crypto_info);
- void tls_update_rx_zc_capable(struct tls_context *tls_ctx);
-diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index d24e86e7f42d..7b117caf7602 100644
---- a/net/tls/tls_main.c
-+++ b/net/tls/tls_main.c
-@@ -618,6 +618,65 @@ static int validate_crypto_info(const struct tls_crypto_info *crypto_info,
- 	return 0;
+diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/netlink/specs/handshake.yaml
+index 0498ada2dd97..35953d0af7c7 100644
+--- a/Documentation/netlink/specs/handshake.yaml
++++ b/Documentation/netlink/specs/handshake.yaml
+@@ -96,6 +96,17 @@ attribute-sets:
+         name: remote-auth
+         type: s32
+         multi-attr: true
++      -
++        name: tx-secret
++        type: binary
++        value: 5
++        checks:
++          max-len: 48
++      -
++        name: rx-secret
++        type: binary
++        checks:
++          max-len: 48
+ 
+ operations:
+   list:
+@@ -133,6 +144,8 @@ operations:
+             - status
+             - sockfd
+             - remote-auth
++            - tx-secret
++            - rx-secret
+ 
+ mcast-groups:
+   list:
+diff --git a/include/uapi/linux/handshake.h b/include/uapi/linux/handshake.h
+index f907aa082520..896a5c92ce89 100644
+--- a/include/uapi/linux/handshake.h
++++ b/include/uapi/linux/handshake.h
+@@ -59,6 +59,8 @@ enum {
+ 	HANDSHAKE_A_DONE_STATUS = 1,
+ 	HANDSHAKE_A_DONE_SOCKFD,
+ 	HANDSHAKE_A_DONE_REMOTE_AUTH,
++	HANDSHAKE_A_DONE_TX_SECRET = 5,
++	HANDSHAKE_A_DONE_RX_SECRET,
+ 
+ 	__HANDSHAKE_A_DONE_MAX,
+ 	HANDSHAKE_A_DONE_MAX = (__HANDSHAKE_A_DONE_MAX - 1)
+diff --git a/net/handshake/genl.c b/net/handshake/genl.c
+index 26e3efec64ca..245cf0875de8 100644
+--- a/net/handshake/genl.c
++++ b/net/handshake/genl.c
+@@ -18,10 +18,12 @@ static const struct nla_policy handshake_accept_nl_policy[HANDSHAKE_A_ACCEPT_HAN
+ };
+ 
+ /* HANDSHAKE_CMD_DONE - do */
+-static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_REMOTE_AUTH + 1] = {
++static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_RX_SECRET + 1] = {
+ 	[HANDSHAKE_A_DONE_STATUS] = NLA_POLICY_MAX(NLA_U32, MAX_ERRNO),
+ 	[HANDSHAKE_A_DONE_SOCKFD] = { .type = NLA_S32, },
+ 	[HANDSHAKE_A_DONE_REMOTE_AUTH] = { .type = NLA_S32, },
++	[HANDSHAKE_A_DONE_TX_SECRET] = NLA_POLICY_MAX_LEN(48),
++	[HANDSHAKE_A_DONE_RX_SECRET] = NLA_POLICY_MAX_LEN(48),
+ };
+ 
+ /* Ops table for handshake */
+@@ -37,7 +39,7 @@ static const struct genl_split_ops handshake_nl_ops[] = {
+ 		.cmd		= HANDSHAKE_CMD_DONE,
+ 		.doit		= handshake_nl_done_doit,
+ 		.policy		= handshake_done_nl_policy,
+-		.maxattr	= HANDSHAKE_A_DONE_REMOTE_AUTH,
++		.maxattr	= HANDSHAKE_A_DONE_RX_SECRET,
+ 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
+ 	},
+ };
+diff --git a/net/handshake/netlink.c b/net/handshake/netlink.c
+index 73b8314d9010..fc4ce822cbf7 100644
+--- a/net/handshake/netlink.c
++++ b/net/handshake/netlink.c
+@@ -130,6 +130,12 @@ int handshake_nl_accept_doit(struct sk_buff *skb, struct genl_info *info)
+ 	return err;
  }
  
-+/* Install a key for one direction: offload it to the device if possible,
-+ * in software otherwise. @new_crypto_info replaces the current TLS 1.3
-+ * key. NULL installs the first key, from ctx->crypto_send or
-+ * ctx->crypto_recv. Called with the socket locked.
-+ */
-+int tls_install_crypto_info(struct sock *sk, int tx,
-+			    struct tls_crypto_info *new_crypto_info)
++static void handshake_wipe_attr(struct nlattr *attr)
 +{
-+	struct tls_context *ctx = tls_get_ctx(sk);
-+	int conf, rc;
-+
-+	if (tx) {
-+		rc = tls_set_device_offload(sk);
-+		conf = TLS_HW;
-+		if (!rc) {
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
-+		} else {
-+			rc = tls_set_sw_offload(sk, 1, new_crypto_info);
-+			if (rc)
-+				return rc;
-+
-+			if (new_crypto_info) {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
-+			} else {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
-+			}
-+			conf = TLS_SW;
-+		}
-+		ctx->tx_conf = conf;
-+	} else {
-+		rc = tls_set_device_offload_rx(sk, ctx);
-+		conf = TLS_HW;
-+		if (!rc) {
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
-+		} else {
-+			rc = tls_set_sw_offload(sk, 0, new_crypto_info);
-+			if (rc)
-+				return rc;
-+
-+			if (new_crypto_info) {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
-+			} else {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
-+			}
-+			conf = TLS_SW;
-+		}
-+		if (!new_crypto_info)
-+			tls_sw_strparser_arm(sk, ctx);
-+		ctx->rx_conf = conf;
-+	}
-+	update_sk_prot(sk, ctx);
-+
-+	return 0;
++	if (attr)
++		memzero_explicit(nla_data(attr), nla_len(attr));
 +}
 +
- static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 				  unsigned int optlen, int tx)
+ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
  {
-@@ -629,7 +688,6 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 	union tls_crypto_context tmp = {};
- 	bool update = false;
- 	int rc = 0;
--	int conf;
+ 	struct net *net = sock_net(skb->sk);
+@@ -137,20 +143,21 @@ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
+ 	struct socket *sock;
+ 	int fd, status, err;
  
- 	/* TLS and sockmap are mutually exclusive. A socket already in a
- 	 * sockmap (i.e. with a psock attached) cannot be upgraded to TLS.
-@@ -707,55 +765,9 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 		goto err_crypto_info;
+-	if (GENL_REQ_ATTR_CHECK(info, HANDSHAKE_A_DONE_SOCKFD))
+-		return -EINVAL;
++	if (GENL_REQ_ATTR_CHECK(info, HANDSHAKE_A_DONE_SOCKFD)) {
++		err = -EINVAL;
++		goto out;
++	}
+ 	fd = nla_get_s32(info->attrs[HANDSHAKE_A_DONE_SOCKFD]);
+ 
+ 	sock = sockfd_lookup(fd, &err);
+ 	if (!sock)
+-		return err;
++		goto out;
+ 
+ 	req = handshake_req_hash_lookup(sock->sk);
+ 	if (!req) {
+ 		err = -EBUSY;
+ 		trace_handshake_cmd_done_err(net, req, sock->sk, err);
+-		sockfd_put(sock);
+-		return err;
++		goto out_put;
  	}
  
--	if (tx) {
--		rc = tls_set_device_offload(sk);
--		conf = TLS_HW;
--		if (!rc) {
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
--		} else {
--			rc = tls_set_sw_offload(sk, 1,
--						update ? crypto_info : NULL);
--			if (rc)
--				goto err_crypto_info;
--
--			if (update) {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
--			} else {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
--			}
--			conf = TLS_SW;
--		}
--	} else {
--		rc = tls_set_device_offload_rx(sk, ctx);
--		conf = TLS_HW;
--		if (!rc) {
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
--		} else {
--			rc = tls_set_sw_offload(sk, 0,
--						update ? crypto_info : NULL);
--			if (rc)
--				goto err_crypto_info;
--
--			if (update) {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
--			} else {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
--			}
--			conf = TLS_SW;
--		}
--		if (!update)
--			tls_sw_strparser_arm(sk, ctx);
--	}
--
--	if (tx)
--		ctx->tx_conf = conf;
--	else
--		ctx->rx_conf = conf;
--	update_sk_prot(sk, ctx);
-+	rc = tls_install_crypto_info(sk, tx, update ? crypto_info : NULL);
-+	if (rc)
-+		goto err_crypto_info;
+ 	trace_handshake_cmd_done(net, req, sock->sk, fd);
+@@ -160,8 +167,14 @@ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
+ 		status = -(int)nla_get_u32(info->attrs[HANDSHAKE_A_DONE_STATUS]);
  
- 	if (update)
- 		return 0;
+ 	handshake_complete(req, status, info);
++	err = 0;
++
++out_put:
+ 	sockfd_put(sock);
+-	return 0;
++out:
++	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_TX_SECRET]);
++	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_RX_SECRET]);
++	return err;
+ }
+ 
+ static unsigned int handshake_net_id;
 
 -- 
 2.55.0
