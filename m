@@ -2,155 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68442606A31D
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 04:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4879F606A332
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 05:05:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LMiC/QmP;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=d7NX53kp;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=nLV8zQNp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XlsIR7Ta;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vb/0PSME
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=njMYiTVecb3f4i7dCIKt+daWyhFKkaQR9y1NYKjHjJs=; b=LMiC/QmPduud+x1ZuCchAIDhwg
-	W9ixZZDjEl2j0EzGqhOGh7lVKh1TE5BG3falIxQYaWwWIYToH7ejPODHbelktPUXUa1bMdGB2HJB6
-	A8koVmQHxrBuv3VAg2pKZj/Tj+WhSo/SQgtOVjgmwh4qF7oigBPI96zXurTRvKvelCLDqHE2ALiZ0
-	7XPqpBQf5kCMe10kltLfz7HAbiGk6qvcUpKRb1sf52SNKaDl/EJmcd5F1m3bs679m7ZiMhQGTJZx1
-	JtUAppNZiiGeqQ0NG3IpeY5v8iZ6krrjPeHx766O74BpvDWCB6kmV1/gsZloA5+kn/457m4cM8VBW
-	ClGcKRBg==;
+	bh=9FajNehve0Jfu6l9xuEquBo1PmslhJ/tUjMr9rUKxAM=; b=XlsIR7Takpr0RZG3Ig0SrT83e2
+	7A8Vw+Xii5Rwngsqx2zjkZ9PsYAs934z2LSnJUOW/njzcAG+JMhcO1J2DrVnM2P34xhG4sswG7/Cw
+	GQ2Kqbt/JAU86QndwmYbxqdI+GqJ8F0rhx/hhGF6Eq9NgtIgc8099Mi4DsS3jjBQirvySV7Rx23Sx
+	9VoyUeIQNku4zt0e7heuR6jUNoeyPnjkmNzd+YYocFv/mzEF/2a4qqnlID2va/vw6m5MWo4ivK6Aa
+	+kev+padNQC0uok0WhSJKq7HSGZNnoBISerDoj6tht185Sq135s9aRpwEVHwJ4B8htsWhQSK89z1r
+	jKesIcjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdh3g-0000000CQdI-0hFs;
-	Wed, 16 Dec 2026 04:56:08 +0000
-Received: from esa2.hgst.iphmx.com ([68.232.143.124])
+	id 1xdhCF-0000000CR6s-0gXq;
+	Wed, 16 Dec 2026 05:04:59 +0000
+Received: from mail-dl1-x1248.google.com ([2607:f8b0:4864:20::1248])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdh3c-0000000CQcp-33iX
+	id 1xdhCC-0000000CR63-2zdi
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 04:56:06 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797396964; x=1828932964;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=IkT6UYFkimLq7ou4sh+hvKLtuFde1EKQTUhTO+9twH8=;
-  b=d7NX53kpTFzqDnhQh0Of6DjaHDToJ/hoIw8HG9cqS468hJJz9sTPpzOG
-   PqQn+0PWVKR0abibAeWoZO4WQwleqBtyMXH3VVBShLBP8ntEJkmeLqzzU
-   LGhxJljsdYTX1XqYbW0261/2tCwaaIe1QVrpndNxd16yzhknb9Ppu9zP0
-   KT8YH2YdacB7SFkB7gIsG98Uta4btjOjIMamQn6t/9NbhbNfVCOtLQRn4
-   OkEJqLQ1MLVEcF+cRd6Uh74HAXs5Ll9ePTueNvbMyjvNyD4ilHFvftabD
-   LTBsr4Rm74wd6a7LkRL19Ray3fla4pmWqlWCKmL1s1w4fzeYWFxdlTb44
-   g==;
-X-CSE-ConnectionGUID: IYcSwoiKT363azM0jBdrVg==
-X-CSE-MsgGUID: YibQB/BTSFujowxJhtM/sw==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794844800"; 
-   d="scan'208";a="164455111"
-Received: from mail-southcentralusazon11011052.outbound.protection.outlook.com (HELO SN4PR0501CU005.outbound.protection.outlook.com) ([40.93.194.52])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 12:56:03 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c1/VPZDCdaYLiHBVxvbn31giIz7vl2XHVX2r1XwUxcIbHn2GgIO1YcH3nznwy9/lSaY0ZLSpxjz3ypvw/v/KDKSbTfh/zDSb8gyO8zMOEykEOWeL3yf3rwks2A+QRQedgdcbRR54Eigw5/IeHwPLeuQ4O8LjLKENoHwFGKfKOx+cDwnw2VLeBU0eNRmYcR01eH7kAsv/Vv9x7x69v2jIi8ywDGYSoyN0iQjtvoR+4Vi55ZkftFNVGelqL4xJc1s4DGJrDikQUv9CwFS8ZCbKuWdz7ZTsW/pp2diQAK4uZHJEB57qHg6ZYdCUAvPwa7/Q3JKFqptu1WxsR8LAu05VKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=njMYiTVecb3f4i7dCIKt+daWyhFKkaQR9y1NYKjHjJs=;
- b=MZYPWHe5d+EpP7hbghdly5DKYiHXxyr+v8MtWTzpe9cGdau1DcRLHbJNnbHIrugCY6e69qzZpyKb7TMR7hM9XnJXXY6JQSmI7VG/+uBejlZRkjyEDt8DzGHeMO50eKDkMWhA+H299J9/po5U6huzMSARN/cmSGYBstEsSeQwJ7SveSTaitUrlxEme3KczZYvwtCJDieeJy81D2u1CfBI3K3V1bD67BA+ZlzBWH9Hmh7GtE53tMkU+xUEmJ5A+XEMHB9L9AGzngDARYgXGyX7EdtLCnvxIrzmh/h5eHZQOJqIRptysIjA+IiKklZYfLgyEpK/sFBvlnukfVmBERLWkQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	Wed, 16 Dec 2026 05:04:58 +0000
+Received: by mail-dl1-x1248.google.com with SMTP id a92af1059eb24-1b5fdc87860so1762460c88.0
+        for <linux-nvme@lists.infradead.org>; Tue, 15 Dec 2026 21:04:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=njMYiTVecb3f4i7dCIKt+daWyhFKkaQR9y1NYKjHjJs=;
- b=nLV8zQNp088z4SE3LeCDRd42Qsqz0RPqPAr1IIPth8U7tjsHcQuDU2bxuhp3m+nCFaVUSLVmpKIQ1TlgU4ShOGpWypITzjn1bAFmMRlyvVtYSVIAzefStTxGeyhtFngilSOw0SONZIPJatD5tuA2VCbql4bpj/v95ZXtmB+4R7w=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by PHXPR04MB10071.namprd04.prod.outlook.com
- (2603:10b6:510:3cb::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
- 2026 04:56:01 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%5]) with mapi id 15.21.0709.009; Wed, 16 Dec 2026
- 04:56:00 +0000
-Date: Wed, 16 Dec 2026 13:55:55 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v4 3/3] nvmet-rdma: handle commands of established queue
- outside the CM handler
-Message-ID: <ayISQB_nkmoNkgNa@shinmob>
-References: <20261216022639.1927754-1-shinichiro.kawasaki@wdc.com>
- <20261216022639.1927754-4-shinichiro.kawasaki@wdc.com>
- <sashiko-outbox-271896@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-271896@kernel.org>
-X-ClientProxiedBy: TYCP286CA0365.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:79::12) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+        d=google.com; s=20260707; t=1797397495; x=1798002295; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9FajNehve0Jfu6l9xuEquBo1PmslhJ/tUjMr9rUKxAM=;
+        b=Vb/0PSME6Z0nocr5F7eMhYIc/2M52M+p1B4vPu/kE39YpLmtTtJADLVuGbGl4uNkEF
+         JwKkavurv7X3qgIeHaEflAlWqN2ylVNsQ2Clk6xLuUUCSY4nCm6AeIM31KDtvV5sifei
+         z/r5eXNrdx4D3mx4+qE9Lwo9CYLF7zsnKtghFsPDYJzMjee08ihpcwURsLFClAOvShRk
+         rTE3MRIfYazcl1Lco4KwXOayBSRUC+RlzQo1QLeET1LHJVSoD0M7IQd2o68lwIhtb2OE
+         SOtPIqdMOUYAGPd5nc2BKRcZOFawml2Sf/g3mO0H+6x3h6X/yJe0PcxhnQTnuOnNQhoN
+         d+Bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797397495; x=1798002295;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9FajNehve0Jfu6l9xuEquBo1PmslhJ/tUjMr9rUKxAM=;
+        b=zhkoHNweoRX86c9qsdOFmWsjeIF2b8supgaIvAtn9E4v0ppbvSiwfnhkvQc2qphwfP
+         C8Z/ThBKaoruC6tQCPsEwMm2gSy8t1iHZ7wif91EOy7MNQKTma0VvobEbDVN1exRjXyS
+         A18I0QMhXXu1rtMZzUgti6QF9V1xVOAuoU9wBrkqEXa27w7BNawmlNTuZRG1Fqc5EHt6
+         oABQfCjyaAUPAVrQahaXyxhkQd8F5cCRPVxfLWfWnykH5w4yvfhnO+q8GhqSpr9/Cq1V
+         V5CAe6KC+N1vFtu6GjJE0OmcrJTL8/IUlBUC1GEjp7TuFRzDRiE+tPQBQC1OGeakT9Un
+         aa7w==
+X-Forwarded-Encrypted: i=1; AL+hErFqP9p/9mCF5eOGaekQeAJPwWJoOUhERMzDrRCcTwcY3BeWAdA9Zbs5I1rfi7W94fNmZfXi5E27KL2l@lists.infradead.org
+X-Gm-Message-State: AB4q+uEJbJTIrWbi3p4PlZedi9vQ8fYGHImCq93p4ZoG8EVxx2JE8aZG
+	4mFAzxCWf1NSJ1nDwBfYuuMQfJsmIGD0W7PdnbEWVkYC7ar+/9hh+4D5YukoqUQUmwce3Hx3Awn
+	xc7OKYLZhfA==
+X-Received: from dlep20-n1.prod.google.com ([2002:a05:701b:4594:10b0:1b9:ae16:2bd5])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:ccc4:20b0:1b7:7a81:7a22
+ with SMTP id a92af1059eb24-1b852b0c871mr1606815c88.2.1797397494673; Tue, 15
+ Dec 2026 21:04:54 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:04:45 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|PHXPR04MB10071:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9801392c-de02-4829-7891-08df5b30e11d
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|19092799006|22082099003|18002099003|10067099003|261022075727099003|261021121427099003|261026140227099003|261021135927099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261009223027099003|6133799003|4143699003|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: tiBCyMPx9vhC6Vf/oCZu1ZTyTpL4w/iqQwquyTBbrmhY4lcI6udquHsjM9+Q+YH1p6PCtJ0XV7xnmJoLzjzDiD3JRcTFph0F50y1unyfXl5a59T2VjqcxqXoNkxfcquaNeVRoozu60Elo6TMPhC66WFY75ipQdOJHseg3zgsfu9xgpE7e2+y9V+ZN8p6sMATQq+ADW9phYizTWrKQt5wn3FVRDlvkHv1qWwERrZdf+qNYg/ru6uV20JET87Aj3Bl1OIyuojis/8Xt6z4NK6ukU0KI90kijJj3vpA/iFHcz1jumlj4oVoovtZdVCg+1lFIm3gpUpRdPORfquuyRhR7mHRvfmI6yBdXgdJqdXPrDNEwNDUG3OnqogtERmWakBFR6GmruoytjRmmBPPbdZ4lDh2Kc74EMMvIFyhr7kToqVv23yzcUGlFJ3yMD34X+nkt9Bv44naXL92Svy4VD26HVBdCYf6vWBlr/3Wm4+zC7G1PLO2mXoFBYRA1mdyaE4XBOFLD71BU68+hLhiubwKBXbPG8ijhZFvQ6QtSN+D2XtSdfk2MS8RmYWzJdQ3L2IIydsVhUFHIGxfdujf6lk1NiD2c4iDMDXClWtBG0hAtFAtfIsxAym+YNc4ue39Z+v2
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(19092799006)(22082099003)(18002099003)(10067099003)(261022075727099003)(261021121427099003)(261026140227099003)(261021135927099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?xqHtt/Xq228gb/4M/YhoPG5sR8mBbeq0/3bvOqBmmJxZfY3PsGnPakrYFptK?=
- =?us-ascii?Q?lK+qwDaDRfKehhd/+J6XmopF3nCk5IFSmAzUwz/PcWXLhHogC9c0LFJqZy/B?=
- =?us-ascii?Q?YI0/QzwXUFiTBACRTPzWls3ye34QZmNeVSGYf3qMNPRewwdrlErBQuP6UM/3?=
- =?us-ascii?Q?zUM8wSsK+muE9QLvVvSxrG9l1EXTNtVXOxfleWYqLa8T6K0Ua/qTBUvyPuHD?=
- =?us-ascii?Q?vBUhfHHpVLXSFiuJ2kB6rXkzIrU7Zpu20rdA2+IXQQ9WM5o7FMf8LLIwZmfP?=
- =?us-ascii?Q?7OB3grr9OSP8bFp0yGaQl1OvkrrAMxk38X1WXoAw6mFY8oasS4Y/egEKINSg?=
- =?us-ascii?Q?wR7/PkBA8xhnMkLaVi/oWENKLTXRJLCib72s6xUTd4UnhEA2GOz97jyglPGw?=
- =?us-ascii?Q?X9nyZ1gdG5P671ncjuw9EXRSydONl5VcaVfoeEby8UYraEGsqmOHXwDddBKR?=
- =?us-ascii?Q?RlSZYjc2CN2jYepBGATEvHagUfqbtjxWDinsJIMD772ybgiVDiUsSkx9C4S3?=
- =?us-ascii?Q?YJXdRZyHPEMJV3rcef7eGLCfPcwr03lA14aI8kJGbou8oVizV2filG4yKdgc?=
- =?us-ascii?Q?EQc9ruE5u40gYHvVaJlOQC3WTXm7yllSgDuLBR8fjc7fCXDJUmCfick8npmb?=
- =?us-ascii?Q?sJBdzNWKlijPoJ5F6tN2DENFNiOMV/ZW3btKEc7YpZPrLETl1W0o9ab9xcoC?=
- =?us-ascii?Q?PNz/QkyvJZX3V12afMSubpTLiQoOFW9y0h0/3ldPcJ7GgtX6mkmtKlnHzyfa?=
- =?us-ascii?Q?WUmK9MBZUsUMUst72G9NSYUPYRhFY6X1JVz8dfBAKnbZX0iUWI5WmgD+cSFS?=
- =?us-ascii?Q?e5l81K31Icy6xuxyWvB5vOcgJ3l9KZzExETHU/ugNMLq23KxCMOiGAtya8SA?=
- =?us-ascii?Q?JA2ou0J4aXD6NyMiiO4ibGVofosTMc8CkSeajtGWDZ1h2nEPdwD3jw80qUob?=
- =?us-ascii?Q?j04m5Id7utsjsjV15VX86KTiggxUil9JhJMnyB3wXlWXn1BDv/yM5DZ41Dc4?=
- =?us-ascii?Q?CdeEAvScy7WYThJFxAa2+/EviaK5VDvoy7PByV84bQxp6i4wT7pDeIglPo9J?=
- =?us-ascii?Q?OSjW+qchjo3taisWNnwbEDLe5NeAQorugJ1+We/PmG7Y3q5S9e+Xkycf4p4v?=
- =?us-ascii?Q?ChvgC0kEtmE3l2dtZkdEimOotgHLo0SkbjXds5tqLK+BAUcaetP6R75mQqWX?=
- =?us-ascii?Q?JgN++zHnAF5g+AfCyA+GS5WDqgOX4jDanWzJvIzABpSiDcMaUED2XVnWMT78?=
- =?us-ascii?Q?PEu+7tB8eMLcFwrnF9EptPzQd3FA3kCt3bX+8n3ln4QUQbOwnApQVoRru8R6?=
- =?us-ascii?Q?A9yW1H70fhHU0l1H+mFTnREqLIRVUB4wv3IgLW+4cdJOqYe/yZG+T38fi2rD?=
- =?us-ascii?Q?gzSJZlqugjXFPuCgSA9kh/ubMy2GSgAgCCiSHA4q/XlmTu7xSUcMaHuAHA3E?=
- =?us-ascii?Q?hYWu5Otriq4YPkJlcyxthnwAyPO/tZZO53v07g3yMeW2TOu3n7Kg0ebf5CSE?=
- =?us-ascii?Q?mDMGIzWY0NkKEWVCQGm5AV8ANGEvS1CW3sOBbK1PqvRa6mXVBdrqnE31qxFH?=
- =?us-ascii?Q?BVwZrnJcaJbhCcWTuIkAyPQvexlYLGZ8NdHjHC8NSwXqDlmIkaKA9/uS1Hg0?=
- =?us-ascii?Q?0673+OFwUEAqTR0yG7s7/KiMrtq4ko9dT/XO8AUCnBm8bGVITQxe+2tVneT3?=
- =?us-ascii?Q?Ar4pMsFs8d64TX7pm6S4yQkifdOG5zLp4n1UngOsyIdUZHultfwAzgWXXUx3?=
- =?us-ascii?Q?e8pxPz7pEuZo6sPfqXSH80b7/9hSrKo=3D?=
-X-Exchange-RoutingPolicyChecked: jKMxZRxeOFcJdi4au98c+pmZVr+Sfu3gncasEWxk13LPPeHxe5MedDIzQuHjeS0oM1lqcRVs2zlsu0dc3X6H8ZUqPSF7VB/F/b8ztspHw9VmrWyGaPNGwv7sq/ZUcsFpHqXY6vSN/6yOS4jGXtrI4vpt14YyFb9A1WRv5W0NxiEIR8XO40AmAHiebDJt1TT0VhDc3P5WwcbVPrNc2std7lE+PpW4P4VNHq5ruACBVQ6NcSntVMPvAXS4eWFanjLWtnAshFk0QJxDaHMM2yPQaEEyvw5zkT8VDm7tXUoBQI/+Rvz+HBxeXdGY5iRbDL6M3bMdAfYdYjySN5Rq6ISn1g==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: hKbqe9gKKdfgDQP4BMRdf4vj7KFqez0/1LFF5Bjw+Lp38c3sYFJs0830U3ALgYdgkc1nKNhTfu505PzeYvsC+e7BIHtMdmEwbVhB1Z4dneTqG5Ru7JCdZrPoJJ2btzFvL69CAZ3nXfl6hpToy2fHOhZBjm3e+88177eX0tkYBICgmq86eMN08eHXLJXhUuimtLdDi3SFPMgCjgQ/0wjIHsAHJR1RKktQO5SBouqdL2Iun24KXRTgF9nC0ckZTpmyoVWAoa905nQbcwaEAL3zDODysfNreqUkYQobSa5LoQuFk0SepyPUSRXC7JaRMpH+i2zormrvNeiYNh02asLpSuAU2Z5rcuc7LZ5xbHxQkUxPTvI4ePglKctPcLQfJr0+JnqGeIBObzImXo9pcimdQhdm4sGTuNvrIu6OZOb3SQz/U4lUh1L67xOEsYvM9JmRi+DFR3JHbwdMf2jtRcQO67HrFRu/o8oLtqZ0TAvJmaIs2IPMMtjktytXeIY4MoKEFQKX9cUNCKoXUEFawVLK50uuG/rlTXZ4hUMTcELoq3tDCcB+3r0JD/7d+4EXDhIEGYPberqurCTBJXHQzg9eN+zu+Uqwl02Wf6s4C5CAv0HZ5+noeIN/XmbZBm8lRQ9W
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9801392c-de02-4829-7891-08df5b30e11d
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 04:56:00.5300
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JGDXau0MN4grZh4bFDZPGTMv6hDdJsqQo9CY9mM9ngjMomiArurGAx6ayMTEIb2WZTd9cB6DpJmW6xtEPgbRi2u9g79qc+oJdL3XuSGCNQc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PHXPR04MB10071
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216050448.4104876-1-irogers@google.com>
+Subject: [PATCH v6 0/3] perf pmu: Add tool-provided NVMe PMU
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzhuo Jing <yuzhuo@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Tomas Glozar <tglozar@redhat.com>, Michael Jeanson <mjeanson@efficios.com>, 
+	Dmitrii Dolgov <9erthalion6@gmail.com>, Alexandre Chartre <alexandre.chartre@oracle.com>, 
+	Leo Yan <leo.yan@arm.com>, German Gomez <german.gomez@arm.com>, 
+	Anubhav Shelat <ashelat@redhat.com>, linux-perf-users@vger.kernel.org, 
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_205604_824604_86A56F43 
-X-CRM114-Status: GOOD (  29.15  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261215_210456_881595_CC98B8A7 
+X-CRM114-Status: GOOD (  19.19  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -161,102 +94,260 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Dec 16, 2026 / 02:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] nvmet-rdma: unconditional nvmet_wq deferral in
->   nvmet_rdma_queue_established()
-> --
-> 
-> commit f66ccd1aa01b9e0ab4e206628d6a1d58fb29c6fc
-> Author: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-> 
-> nvmet-rdma: handle commands of established queue outside the CM handler
-> 
-> This commit adds a new NVMET_RDMA_Q_ESTABLISHED queue state and defers the
-> transition to NVMET_RDMA_Q_LIVE and execution of queued commands on
-> rsp_wait_list to nvmet_wq, avoiding a lock inversion between rdma_cm's
-> handler_mutex and nvmet locks.
-> 
-> Link: https://lore.kernel.org/linux-rdma/av-vJXx2CZppcnAW@shinmob/
-> 
-> > diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-> > index dd2aa6d40a4b8..e51d39a49f095 100644
-> > --- a/drivers/nvme/target/rdma.c
-> > +++ b/drivers/nvme/target/rdma.c
-> 
-> [ ... ]
-> 
-> > @@ -1715,10 +1726,31 @@ static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
-> >  	spin_unlock_irqrestore(&queue->state_lock, flags);
-> >  }
-> >  
-> > +static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
-> > +{
-> > +	unsigned long flags;
-> > +
-> > +	spin_lock_irqsave(&queue->state_lock, flags);
-> > +	if (queue->state != NVMET_RDMA_Q_CONNECTING) {
-> > +		pr_warn("trying to establish a connected queue\n");
-> > +		goto out_unlock;
-> > +	}
-> > +
-> > +	/*
-> > +	 * Defer the command execution and the transition to the LIVE state to
-> > +	 * nvmet_wq. This avoids acquiring nvmet locks here.
-> > +	 */
-> > +	queue->state = NVMET_RDMA_Q_ESTABLISHED;
-> > +	queue_work(nvmet_wq, &queue->establish_work);
-> > +
-> > +out_unlock:
-> > +	spin_unlock_irqrestore(&queue->state_lock, flags);
-> > +}
-> 
-> [Severity: Low]
-> Does nvmet_rdma_queue_established() need to defer to nvmet_wq when
-> queue->rsp_wait_list is empty?
-> 
-> When no commands are waiting, transitioning directly to NVMET_RDMA_Q_LIVE
-> under queue->state_lock executes no commands and takes no nvmet locks, so
-> the lock inversion is still avoided.
-> 
-> Unconditionally queueing establish_work adds a kworker wakeup to every
-> queue setup and pushes early capsules off the lockless fast path in
-> nvmet_rdma_recv_done().  Because nvmet_wq is shared with blocking work
-> like nvmet_file_flush_work(), queue bring-up can also stall under load.
+This series adds a tool-provided PMU for NVMe controllers using libnvme,
+following the same pattern as the existing tool, hwmon, and drm PMUs.
+Each discovered controller is exposed as an 'nvme_<idx>' PMU (with
+alias '<ctrl>', e.g. 'nvme_0' and 'nvme0') providing events from
+standard NVMe log pages: SMART / Health Information, Endurance Group
+Information, Flexible Data Placement (FDP) Statistics, Error
+Information, and Zoned Namespaces (ZNS) Changed Zones.
 
-I think the change below will make the suggested improvement [*]. I confirmed
-that this change does not re-introduce the deadlock or the lockdep WARN that
-this patch addresses.
+Motivation / Use Cases
+======================
+While standalone tools such as nvme-cli can dump individual log pages on
+demand, exposing NVMe controller log metrics as a perf tool PMU allows
+storage metrics (host/media bytes written, write amplification and FDP
+efficiency, read/write command counts, controller busy time, error
+counters, and device temperature) to be sampled on a unified timeline
+alongside CPU hardware counters, kernel/block events, uncore counters,
+and hwmon/drm sensors in 'perf stat' (including interval mode '-I', CSV
+'-x', JSON '-j', and perf metric formulas), without custom wrapper
+scripts. As with hwmon_pmu and drm_pmu, NVMe controller discovery is
+gated behind PERF_TOOL_PMU_TYPE_NVME_MASK so targeted event lookups skip
+NVMe scanning, and Admin Get Log Page probing is deferred until NVMe
+events are actually enumerated or opened.
 
-Said that, I'm not sure if the change should be folded-in. It adds another
-branch, and its performance gain does not look big enough: it is only for queue
-connections. Unless experts recommend it, I would like to keep this patch in the
-current form.
+Example Output
+==============
+Listing available NVMe events (unsupported log pages on the controller
+are marked deprecated and hidden from default 'perf list'):
 
+ $ perf list nvme
 
-[*] change on top to reflect the Sashiko comment
+ List of pre-defined events (to be used in -e or -M):
 
-diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-index 1f2fb25f299a..1f61a0cfe7b0 100644
---- a/drivers/nvme/target/rdma.c
-+++ b/drivers/nvme/target/rdma.c
-@@ -1735,6 +1735,10 @@ static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
-         * Defer the command execution and the transition to the LIVE state to
-         * nvmet_wq. This avoids acquiring nvmet locks here.
-         */
-+       if (list_empty(&queue->rsp_wait_list)) {
-+               queue->state = NVMET_RDMA_Q_LIVE;
-+               goto out_unlock;
-+       }
-        queue->state = NVMET_RDMA_Q_ESTABLISHED;
-        queue_work(nvmet_wq, &queue->establish_work);
+ nvme:
+   smart_crit_comp_time
+        [Critical composite temperature time. Unit: nvme_0]
+   smart_ctrl_busy_time
+        [Controller busy time. Unit: nvme_0]
+   smart_data_units_read
+        [Data units read (in 1000s of 512-byte units). Unit: nvme_0]
+   smart_data_units_written
+        [Data units written (in 1000s of 512-byte units). Unit: nvme_0]
+   smart_host_read_commands
+        [Host read commands. Unit: nvme_0]
+   smart_host_write_commands
+        [Host write commands. Unit: nvme_0]
+   smart_media_errors
+        [Media errors. Unit: nvme_0]
+   smart_num_err_log_entries
+        [Number of error log entries. Unit: nvme_0]
+   smart_power_cycles
+        [Power cycles. Unit: nvme_0]
+   smart_power_on_hours
+        [Power on hours. Unit: nvme_0]
+   smart_temperature
+        [Temperature. Unit: nvme_0]
+   smart_unsafe_shutdowns
+        [Unsafe shutdowns. Unit: nvme_0]
+   smart_warning_temp_time
+        [Warning temperature time. Unit: nvme_0]
+
+ $ perf list --details nvme_0/smart_temperature/
+
+ List of pre-defined events (to be used in -e or -M):
+
+ nvme:
+   smart_temperature
+        [Temperature. Unit: nvme_0]
+     nvme/config=0x20001/
+
+Interval 'perf stat' output (captured with mocked libnvme SMART log
+responses on /dev/nvme0):
+
+ $ perf stat -a -I 500 -e smart_temperature,smart_data_units_read,\
+   smart_data_units_written,smart_host_read_commands,\
+   smart_host_write_commands -- sleep 1
+ #           time             counts unit events
+      0.500432960                311 K    smart_temperature
+      0.500432960         36,864,000 B    smart_data_units_read
+      0.500432960         12,288,000 B    smart_data_units_written
+      0.500432960                900      smart_host_read_commands
+      0.500432960                270      smart_host_write_commands
+      1.001068028                311 K    smart_temperature
+      1.001068028         36,864,000 B    smart_data_units_read
+      1.001068028         12,288,000 B    smart_data_units_written
+      1.001068028                900      smart_host_read_commands
+      1.001068028                270      smart_host_write_commands
+
+Changes in v6:
+- Address Sashiko feedback on v5 across Patches 1 and 2 (Patch 3 had no
+  issues):
+  - Build / feature detection: drop duplicate libnvme from
+    FEATURE_TESTS_EXTRA (keep in FEATURE_DISPLAY and FEATURE_DUMP_EXTRA,
+    fixing NO_LIBNVME=1 make feature-dump and avoiding duplicate
+    FEATURE-DUMP entries), include <stdbool.h> in test-libnvme.c, and
+    probe the multipath path, Endurance Group identify, and NVMe status
+    helpers.
+  - Name controller PMUs 'nvme_<idx>' (e.g. 'nvme_0' with alias 'nvme0')
+    so pmu_name_len_no_suffix() and perf_pmus__scan_skip_duplicates()
+    deduplicate multi-controller listings on default 'perf list', and
+    populate ps->pmu_glob for '--unit', '--cputype', and 'tracepoint' in
+    JSON mode in builtin-list.c so 'perf list -j' skips non-matching
+    NVMe controllers without issuing Admin ioctls.
+  - Switch NVMe events from is_uncore + system_wide + CPU-0 pinning to
+    perf_pmu__reads_only_on_cpu_idx0() (matching tool_pmu) with a single
+    controller FD/state on (0, 0), rejecting 'cpu=' terms. This prevents
+    dropped events under '-C' with '-A'/'--per-core', eliminates
+    out-of-bounds thread-map reads in 'perf stat --per-thread', and
+    avoids FD/ioctl/count multiplication.
+  - Track a single pending post-disable snapshot in evsel->nvme.state so
+    disabled '--control' intervals in 'perf stat -I' report
+    '<not counted>' instead of re-adding stale gauge values or bumping
+    ena/run.
+  - Discover ZNS namespaces across both nvme_ctrl_for_each_ns() and
+    nvme_ctrl_for_each_path()/nvme_path_get_ns() for CONFIG_NVME_MULTIPATH,
+    and clear log_supported[NVME_LOG_ZNS] before open() when zns_nsid is
+    0 so unprivileged 'perf list' does not advertise zns_nrzid on
+    non-ZNS drives.
+  - Auto-discover the controller's default Endurance Group ID via
+    nvme_identify_endurance_group_list() / nvme_identify_ns() instead of
+    hardcoding ENDGID 1, and add an optional 'endgid=<N>' event term
+    (in attr.config1) for Endurance Group and FDP events.
+  - Classify NVMe completion status codes via nvme_status_code_type() /
+    nvme_status_code() so transient errors (e.g. NVME_SC_INTERNAL,
+    NVME_SC_ANA_TRANSITION) map to -EIO/-EAGAIN and do not permanently
+    mark supported log pages deprecated.
+  - Tag log_cache entries with phase (open/enable/disable/read) and
+    endgid so sibling events share a single atomic Admin ioctl per phase
+    even in non-interval 'perf stat'.
+  - Continue enabling/disabling remaining group members in
+    evsel__{enable,disable}[_cpu]() when an NVMe member or leader ioctl
+    fails so active state and evsel->disabled stay in sync.
+  - Expand unit tests in Patch 3 for numeric PMU naming, 'endgid=' term
+    validation, 'cpu=' rejection, reads_only_on_cpu_idx0 '-C' and
+    multi-thread map preservation, and group disable error handling.
+
+Changes in v5:
+https://lore.kernel.org/linux-perf-users/20261214234435.2843203-1-irogers@google.com/
+- Address Sashiko feedback on v4 across all three patches:
+  - Build / feature detection: move libnvme out of FEATURE_TESTS_BASIC,
+    use --static-aware $(PKG_CONFIG) in tools/build/feature/Makefile and
+    tools/perf/Makefile.config, probe libnvme 1.4+ FDP/ZNS APIs in
+    test-libnvme.c, and wire libnvme/NO_LIBNVME into builtin-check.c,
+    Documentation/perf-check.txt, Makefile.perf, tests/make, and
+    scripts/install-build-deps.sh.
+  - Fix Endurance Group data_units_read, data_units_written, and
+    media_units_written scale back to 512000B (1000s of 512-byte units)
+    matching NVMe log page 09h and nvmet_execute_get_log_page_endgrp().
+  - Check evsel__is_retire_lat() before evsel__is_nvme() in
+    evsel__read_counter() and NULL-guard evsel->core.fd in
+    evsel__nvme_pmu_read() to avoid crashing on :R modifiers.
+  - Implement enable/disable snapshotting and monotonic accumulated
+    state in evsel->nvme.state, handle EMFILE with
+    rlimit__increase_nofile(), auto-discover ZNS namespace IDs, remove
+    #include <libnvme.h> from nvme_pmu.h, skip non-matching NVMe PMUs in
+    perf list before probing, leave events visible on -EACCES/-EPERM,
+    propagate broken NVMe group leader failures, skip evsel__fallback(),
+    and cache log-page snapshots across sibling events.
+
+Changes in v4:
+https://lore.kernel.org/linux-perf-users/20261214215445.1896086-1-irogers@google.com/
+- Rebase cleanly onto perf-tools-next (resolving context drift in
+  tools/perf/tests/Build).
+- Address Sashiko feedback on v3:
+  - Handle evsel__is_nvme() in evsel__enable*()/evsel__disable*() so
+    PERF_EVENT_IOC_ENABLE/DISABLE ioctls are not issued on /dev/nvmeX
+    fds, and avoid treating NVMe fds as perf_event_open group leaders or
+    setting PERF_FORMAT_GROUP on non-NVMe members in mixed groups.
+  - Preserve errno across all error paths in evsel__nvme_pmu_open() and
+    avoid setting threads->err_thread on controller-wide errors.
+  - Provide TEST_CASE_REASON("not compiled in") / TEST_SKIP stub test
+    cases when built without libnvme, and add unit test coverage for
+    open error handling, enable/disable, and mixed groups.
+
+Changes in v3:
+https://lore.kernel.org/linux-perf-users/20261113191234.2509964-1-irogers@google.com/
+- Remove accidental internal tracking tags from commit messages
+  (Christoph Hellwig).
+- Document use cases and include actual 'perf list' and 'perf stat'
+  example output in the cover letter and Patch 2 commit message, and
+  document NVMe events in Documentation/perf-list.txt (Christoph
+  Hellwig, Namhyung Kim).
+- Rely on $(FEATURE_CHECK_LDFLAGS-libnvme) from pkg-config when building
+  test-libnvme.bin instead of hardcoding -lnvme, and add test-libnvme.bin
+  to FILES in tools/build/feature/Makefile.
+- Report smart_temperature in native Kelvins ('1K') to avoid unsigned
+  uint64_t underflow on sub-zero Celsius or 0 K readings; metrics can
+  convert Kelvin to Celsius.
+- Support advertised 'config=0x...' raw encodings, 'event=<name>', and
+  standard event qualifiers ('name=', 'metric-id='), and guard NULL
+  term->config when formatting parse errors.
+- Check allocation failures (-ENOMEM), propagate initial log read errors
+  (-EPERM / -EOPNOTSUPP) in evsel__nvme_pmu_open(), use an aligned union
+  of NVMe log structures in nvme_pmu__read_val(), wire up
+  perf_pmus__find_by_type() for NVMe PMU types, and propagate
+  nvme_pmu__check_alias() errors in perf_pmu__check_alias().
+
+Changes in v2:
+https://lore.kernel.org/linux-perf-users/20260609165726.786694-1-irogers@google.com/
+- Include test-libnvme.c in test-all.c and add libnvme to
+  FEATURE_PKG_CONFIG.
+- Use get_unaligned_le*() helpers when reading NVMe log fields.
+- Move baseline state from tool-owned evsel->priv into struct evsel's
+  tool union and free it in evsel__exit().
+
+v1:
+https://lore.kernel.org/linux-perf-users/20260609070348.541964-1-irogers@google.com/
+
+Ian Rogers (3):
+  perf build: Add libnvme feature detection
+  perf pmu: Implement tool-provided NVMe PMU
+  perf tests: Add NVMe PMU event parsing test
+
+ tools/build/Makefile.feature             |    1 +
+ tools/build/feature/Makefile             |    4 +
+ tools/build/feature/test-libnvme.c       |   37 +
+ tools/perf/Documentation/perf-check.txt  |    1 +
+ tools/perf/Documentation/perf-list.txt   |   13 +-
+ tools/perf/Makefile.config               |   16 +-
+ tools/perf/Makefile.perf                 |    2 +
+ tools/perf/builtin-check.c               |    1 +
+ tools/perf/builtin-list.c                |   66 +-
+ tools/perf/builtin-stat.c                |   14 +-
+ tools/perf/scripts/install-build-deps.sh |    6 +
+ tools/perf/tests/Build                   |    1 +
+ tools/perf/tests/builtin-test.c          |    1 +
+ tools/perf/tests/make                    |    4 +-
+ tools/perf/tests/nvme_pmu.c              |  729 +++++++++++++
+ tools/perf/tests/tests.h                 |    1 +
+ tools/perf/util/Build                    |    1 +
+ tools/perf/util/evsel.c                  |   73 +-
+ tools/perf/util/evsel.h                  |    5 +
+ tools/perf/util/nvme_pmu.c               | 1243 ++++++++++++++++++++++
+ tools/perf/util/nvme_pmu.h               |  163 +++
+ tools/perf/util/parse-events.c           |   10 +-
+ tools/perf/util/pmu.c                    |   20 +
+ tools/perf/util/pmu.h                    |    8 +-
+ tools/perf/util/pmus.c                   |   31 +-
+ tools/perf/util/pmus.h                   |    1 +
+ tools/perf/util/print-events.h           |    2 +
+ 27 files changed, 2402 insertions(+), 52 deletions(-)
+ create mode 100644 tools/build/feature/test-libnvme.c
+ create mode 100644 tools/perf/tests/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.h
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
 
