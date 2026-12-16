@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93687606A31F
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 03:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA856606A31F
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 03:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RSI1QlM7;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EFV/N6Md
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uWbfTCox;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JO3maIei
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4wWzw7sO/gBCFMVQt/TMpWaNkkcJG9VAsdAxopIkPws=; b=RSI1QlM7EiG9D2
-	4BCJGo8ZztPdJYSSwaec0SJcSZyu+jOmBEd1bnAFznJFVn3thlNQ3n5NiN42htn2RgsMZdbc4xv/c
-	M3CpGQ5xv2mu/916tmLUL9mcFH/6CaoleBUUx1ngv9c1MDDnRy3RQGFCi4hlUUGLBs9ux86gdruX3
-	2PAiwN/emcbIUwDAATM31hSVZn2bcaT730edYYh17rJtGBZ4005R96G7g+kpE9tsFAfyc95oZzGf4
-	yo82epkjwiwybDBuIHFETOre0fqOjvopC20+dxGNqdgybnHM17pIG8PM6keHg8RCIbCdyK7T4YpZy
-	QuHAI/CpJp+zw/qN3o8A==;
+	List-Owner; bh=608wTnnqwsvplH4By77fFu6k3ShcgZMp2VitLvc0s6M=; b=uWbfTCoxGN1hmz
+	ZY/qfeeaMu2YfryOh8xXhoUe+QHcqAuZ8Ir9CK3rmE9Pzrcw8V9uGC5c0yST7Hmbx1KRJsfOIck9o
+	0TjrcDX9Ra9Gr5q0uIFbkJSoQiWCgfNd4jn5w1VIIjIekgkFHndfwpUQeWkNPgHxas2L9aSZssYXc
+	4uzMVumfCbmzj3BZKkN8Cp1/ZT6tW5kd6MvlOyLiUnlW2BRqUzknsPbcH8pcJInB6PfM+ff9J8p8F
+	99UU/xFsV+d//Kp6Fszz6C1z/P2skHu6TgaGb0QZlaAiTl6w6oCsb+qOJxlQZYcneA93LADeH8Rau
+	SAE60WF5+dxVdw+deH+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgB2-0000000CKpj-45YQ;
-	Wed, 16 Dec 2026 03:59:40 +0000
-Received: from out30-100.freemail.mail.aliyun.com ([115.124.30.100])
+	id 1xdgB6-0000000CKrn-1Zj4;
+	Wed, 16 Dec 2026 03:59:44 +0000
+Received: from out30-112.freemail.mail.aliyun.com ([115.124.30.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgB0-0000000CKnM-1n8m
+	id 1xdgB1-0000000CKnQ-3ROL
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 03:59:39 +0000
+	Wed, 16 Dec 2026 03:59:41 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797393572; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=4wWzw7sO/gBCFMVQt/TMpWaNkkcJG9VAsdAxopIkPws=;
-	b=EFV/N6Mdq0+X6EKyA060lRYaKLWAw50tQLfMyIn6it6PL1I7o/F8S8gQ7DhT9fkHIT0w08OLAjVwgHIWhs57RhDTU7Q8etIgs3Ln92u/ueTurxW4/1k8QWAsTv5GL5B1lw9jDn8ybNm40Q0MlCLij3AHdyZ7G1T4SgU37ECreO0=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHWPdj-_1797393571;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHWPdj-_1797393571 cluster:ay36)
+	t=1797393576; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=608wTnnqwsvplH4By77fFu6k3ShcgZMp2VitLvc0s6M=;
+	b=JO3maIeiuyeXr49h2rxzxjv3dDcwR1T35Hojg3AmjRog6e2KuYb06xPo3eobupxbsVYobbh14AFHL3JjhKqRCanEpEb5RtPyRpyeq/HiVQ7Gkh3/3Q8sJKdkeTh1RauhloZsb8JLihDBUWvO6SdfO73M78U/Xclj1JwyfzU1408=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHWXWU8_1797393574;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHWXWU8_1797393574 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 11:59:31 +0800
+          Wed, 16 Dec 2026 11:59:35 +0800
 From: Guixin Liu <kanie@linux.alibaba.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -46,9 +46,9 @@ To: Keith Busch <kbusch@kernel.org>,
 	Daniel Wagner <dwagner@suse.de>,
 	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH v3 1/5] nvme: add a tracepoint for controller state changes
-Date: Wed, 16 Dec 2026 11:59:21 +0800
-Message-ID: <20261216035925.3972285-2-kanie@linux.alibaba.com>
+Subject: [PATCH v3 5/5] nvme: add a tracepoint for I/O without a usable path
+Date: Wed, 16 Dec 2026 11:59:25 +0800
+Message-ID: <20261216035925.3972285-6-kanie@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261216035925.3972285-1-kanie@linux.alibaba.com>
 References: <20261216035925.3972285-1-kanie@linux.alibaba.com>
@@ -56,8 +56,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_195938_663375_15878DB9 
-X-CRM114-Status: GOOD (  11.29  )
+X-CRM114-CacheID: sfid-20261215_195940_040818_B216BEE7 
+X-CRM114-Status: GOOD (  13.45  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,93 +78,99 @@ X-Spam-Status: No, score=-28.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Controller state changes leave no record in the trace buffer: a reset
-or a reconnect only shows up in the kernel log, which is hard to
-correlate with the I/O events when debugging stalled or requeued I/O.
+When none of the paths of a namespace can take I/O,
+nvme_ns_head_submit_bio() either requeues the bio until a path is usable
+again or, if no path is available at all, fails it.  Both cases are
+reported with a ratelimited warning, so a burst of requeued or failed
+I/O leaves only a few lines in the kernel log, and the trace does not
+show that the I/O was held back at all.
 
-Emit a nvme_ctrl_state event from nvme_change_ctrl_state() for every
-successful transition.  The event is recorded while ctrl->lock is held,
-together with the state change itself, so that events of concurrent
-transitions are not reordered.  Transitions that are rejected because
-the controller is not in the expected state are not recorded.
-
-The states are exported with TRACE_DEFINE_ENUM() so that user space
-tools such as trace-cmd can decode them.
+Emit a nvme_no_path event for each such bio with the action taken on
+it, the sector and the number of sectors.
 
 Example output:
 
-  nvme_ctrl_state: nvme0: NVME_CTRL_LIVE -> NVME_CTRL_RESETTING
-  nvme_ctrl_state: nvme0: NVME_CTRL_RESETTING -> NVME_CTRL_CONNECTING
-  nvme_ctrl_state: nvme0: NVME_CTRL_CONNECTING -> NVME_CTRL_LIVE
+  nvme_no_path: disk=nvme0n1, requeue, sector=1234, nr_sectors=128
 
 Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 ---
- drivers/nvme/host/core.c  |  1 +
- drivers/nvme/host/trace.h | 39 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 40 insertions(+)
+ drivers/nvme/host/multipath.c |  2 ++
+ drivers/nvme/host/nvme.h      |  5 +++++
+ drivers/nvme/host/trace.h     | 25 +++++++++++++++++++++++++
+ 3 files changed, 32 insertions(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 436e87ba41d6c..6b717758c3e7d 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -653,6 +653,7 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index a907036610b3c..6cb504660cb3f 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -598,6 +598,7 @@ static void nvme_ns_head_submit_bio(struct bio *bio)
+ 		submit_bio_noacct(bio);
+ 	} else if (nvme_available_path(head)) {
+ 		dev_warn_ratelimited(dev, "no usable path - requeuing I/O\n");
++		trace_nvme_no_path(bio, NVME_NO_PATH_REQUEUE);
  
- 	if (changed) {
- 		WRITE_ONCE(ctrl->state, new_state);
-+		trace_nvme_ctrl_state(ctrl, old_state, new_state);
- 		wake_up_all(&ctrl->state_wq);
- 	}
+ 		spin_lock_irq(&head->requeue_lock);
+ 		bio_list_add(&head->requeue_list, bio);
+@@ -605,6 +606,7 @@ static void nvme_ns_head_submit_bio(struct bio *bio)
+ 		atomic_long_inc(&head->io_requeue_no_usable_path_count);
+ 	} else {
+ 		dev_warn_ratelimited(dev, "no available path - failing I/O\n");
++		trace_nvme_no_path(bio, NVME_NO_PATH_FAIL);
  
+ 		bio_io_error(bio);
+ 		atomic_long_inc(&head->io_fail_no_available_path_count);
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 37d7e0487db46..7dd2261832f69 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -279,6 +279,11 @@ enum {
+ 	NVME_REQ_CMD_SETUP		= (1 << 4),
+ };
+ 
++enum nvme_no_path_action {
++	NVME_NO_PATH_REQUEUE,
++	NVME_NO_PATH_FAIL,
++};
++
+ static inline struct nvme_request *nvme_req(struct request *req)
+ {
+ 	return blk_mq_rq_to_pdu(req);
 diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
-index 4fb5922ffdac5..51914956185a0 100644
+index 2c9ccf792b77c..ab31fd57f4db2 100644
 --- a/drivers/nvme/host/trace.h
 +++ b/drivers/nvme/host/trace.h
-@@ -138,6 +138,45 @@ TRACE_EVENT(nvme_async_event,
+@@ -265,6 +265,31 @@ TRACE_EVENT(nvme_ana_state,
+ 		show_ana_state(__entry->new_state))
+ );
  
- #undef aer_name
- 
-+TRACE_DEFINE_ENUM(NVME_CTRL_NEW);
-+TRACE_DEFINE_ENUM(NVME_CTRL_LIVE);
-+TRACE_DEFINE_ENUM(NVME_CTRL_RESETTING);
-+TRACE_DEFINE_ENUM(NVME_CTRL_CONNECTING);
-+TRACE_DEFINE_ENUM(NVME_CTRL_DELETING);
-+TRACE_DEFINE_ENUM(NVME_CTRL_DELETING_NOIO);
-+TRACE_DEFINE_ENUM(NVME_CTRL_DEAD);
++TRACE_DEFINE_ENUM(NVME_NO_PATH_REQUEUE);
++TRACE_DEFINE_ENUM(NVME_NO_PATH_FAIL);
 +
-+#define ctrl_state_name(state) { state, #state }
-+#define show_ctrl_state(state)						\
-+	__print_symbolic(state,						\
-+			 ctrl_state_name(NVME_CTRL_NEW),		\
-+			 ctrl_state_name(NVME_CTRL_LIVE),		\
-+			 ctrl_state_name(NVME_CTRL_RESETTING),		\
-+			 ctrl_state_name(NVME_CTRL_CONNECTING),	\
-+			 ctrl_state_name(NVME_CTRL_DELETING),		\
-+			 ctrl_state_name(NVME_CTRL_DELETING_NOIO),	\
-+			 ctrl_state_name(NVME_CTRL_DEAD))
-+
-+TRACE_EVENT(nvme_ctrl_state,
-+	TP_PROTO(struct nvme_ctrl *ctrl, enum nvme_ctrl_state old_state,
-+		 enum nvme_ctrl_state new_state),
-+	TP_ARGS(ctrl, old_state, new_state),
++TRACE_EVENT(nvme_no_path,
++	TP_PROTO(struct bio *bio, enum nvme_no_path_action action),
++	TP_ARGS(bio, action),
 +	TP_STRUCT__entry(
-+		__field(int, ctrl_id)
-+		__field(enum nvme_ctrl_state, old_state)
-+		__field(enum nvme_ctrl_state, new_state)
++		__array(char, disk, DISK_NAME_LEN)
++		__field(sector_t, sector)
++		__field(enum nvme_no_path_action, action)
++		__field(unsigned int, nr_sectors)
 +	),
 +	TP_fast_assign(
-+		__entry->ctrl_id = ctrl->instance;
-+		__entry->old_state = old_state;
-+		__entry->new_state = new_state;
++		__entry->sector = bio->bi_iter.bi_sector;
++		__entry->action = action;
++		__entry->nr_sectors = bio_sectors(bio);
++		__assign_disk_name(__entry->disk, bio->bi_bdev->bd_disk);
 +	),
-+	TP_printk("nvme%d: %s -> %s",
-+		__entry->ctrl_id,
-+		show_ctrl_state(__entry->old_state),
-+		show_ctrl_state(__entry->new_state))
++	TP_printk("%s%s, sector=%llu, nr_sectors=%u",
++		__print_disk_name(__entry->disk),
++		__print_symbolic(__entry->action,
++			{ NVME_NO_PATH_REQUEUE, "requeue" },
++			{ NVME_NO_PATH_FAIL, "fail" }),
++		(unsigned long long)__entry->sector, __entry->nr_sectors)
 +);
-+
+ #endif /* CONFIG_NVME_MULTIPATH */
+ 
  TRACE_EVENT(nvme_sq,
- 	TP_PROTO(struct request *req, __le16 sq_head, int sq_tail),
- 	TP_ARGS(req, sq_head, sq_tail),
 -- 
 2.43.7
 
