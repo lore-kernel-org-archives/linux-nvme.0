@@ -2,55 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C11606A339
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 16:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F001606A336
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 16:35:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j58nXTMP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecLEkixa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mj1jOVIj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQLOxXy7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LYH/RuGe2aPlDUYuIjnhsmnOEU9dOO/cT5aSku50wtw=; b=j58nXTMPIKh0MR
-	GEzkmH5h2aswGbjKxniFto4XrUCCt9jTTqOcHUroKQlmiNcPEXjnUsoDAZN835yFY0DyM+3dLUmlU
-	S3UPms0Z31l32Dutyd7oz785+Jop7P6W+71AIYRYtBZkupwPnmrddifnCRiCrvnxqqjglclTmFhsF
-	Y6zPpiGIG2yfsv/GldSqlkXEHoF6uegYnY6Jlcy50rcvVRSJ7Lq3d0YktIwlcCygqF+CSM4kfrEF8
-	C9KTb5hoDGlG7CgEejVdY/9eBqxqy85fX65Pq1wim3r1IDJTkwpfBVXqUeZ8aLQT1A3v7oA6aoMTJ
-	eb0xgJ4bZPmUtJuL64fA==;
+	List-Owner; bh=qcg+71zfnkb2++L72HMyUfC/EreuCwwkJVzHpZ441+g=; b=Mj1jOVIjufMjn5
+	dse7l3vzK+1n4lu53IQscWRVBdtx2hogl9n548YbjqjxPeBPx69ly01lpYiOtF1mJSdnIv7JPYsUW
+	YyM4dwDVM6pQws5wJ+rVtjhjKqXTJnn4kTVaaIizk0nCQXfN7aRnucNf+s1qKTAnUJQ1ohFj5jJvj
+	JYBr2JmAPbwnubjJdqJlZ5K/PIPhGhtwVmbokf5CqL1c5n6HHuT5IizDg/SB74x86ZP5LnIV8ttrs
+	4P8DGuTyMqMs05yGBG+CBDY5CjHF9Nu33enTpmmTGgt55JdIbW3CURJm0H1nlp0fdz/BtAitBmmA+
+	W5LNp92uPDGLYpkDbbIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdryO-0000000EQ8N-3Z1C;
-	Wed, 16 Dec 2026 16:35:24 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdryT-0000000EQDy-0gvQ;
+	Wed, 16 Dec 2026 16:35:29 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdryN-0000000EQ6l-2g9y
+	id 1xdryR-0000000EQC6-3qAW
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 16:35:23 +0000
+	Wed, 16 Dec 2026 16:35:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 643C84043C;
+	by sea.source.kernel.org (Postfix) with ESMTP id A62A1415C5;
+	Wed, 16 Dec 2026 16:35:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D081F01562;
 	Wed, 16 Dec 2026 16:35:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753461F01562;
-	Wed, 16 Dec 2026 16:35:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438923;
-	bh=LYH/RuGe2aPlDUYuIjnhsmnOEU9dOO/cT5aSku50wtw=;
+	s=k20260515; t=1797438927;
+	bh=qcg+71zfnkb2++L72HMyUfC/EreuCwwkJVzHpZ441+g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ecLEkixab3HJ/5TQViJxd17Xal+I2lN/QFUS4C5PkTqwCUs8ZYblauf65ZBSGQnfG
-	 nq/CiuLxMZah23GgWvmUN+30AVmsGnIjbGw9VgtUoT6cBV9dSEq8JFnXfhvsT0VUCn
-	 BPQdODcw5j3LXisfe0AK63VAlmS8et9rwN4TuM8f822cAg8J5HLCPy0UGk7Xu5vjlW
-	 kSi4XNE/LOpztjVabYOe1lqcaG0dpJdVza8552XyCthizimaem6or5ZeYpV+ekyFnH
-	 MPep5kaJ5TD1m21V6Y1RFRDIYo5BwQh3P87j107O6VHD82J3M+jmQIS5VbUczlAsCI
-	 PQf555fsDaX+A==
+	b=XQLOxXy7wQPpofjlN8J6ZFZrGfFHBNW72htHJYj25e3oV80dlDyJry6Bf98zf82j8
+	 jVsM7el8FB4vQbW5nX69xNB9On9ZVbn15kEaUcvPjn3RCL8THiNr+ffEPRi8O7gynb
+	 2clTUOlrE9m8gmk8et3XqNgnllrjXbTHRKagokOMJdHpFU8Tmac1zTzNzQSN+rnZgd
+	 iL9h/CLKo4dyzfKER3063eiqRlYrLDHvYghq6ZR5kvi3H11zyiViTbXWcVVftK69Pd
+	 5/o7jhrW0T+0/+ofiZYdCrtjhnpFwgiD+os5FRh2m9v4Tv+dy7rJBdwN7aIJkebZrn
+	 ZPOiLuIS9Wsjg==
 From: Hannes Reinecke <hare@kernel.org>
-Date: Wed, 16 Dec 2026 17:34:59 +0100
-Subject: [PATCH v10 04/11] Documentation/security/keys: fixup function name
+Date: Wed, 16 Dec 2026 17:35:00 +0100
+Subject: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
+ when changing keys
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-dhchap-keyring-v4-v10-4-2aa8028e00fa@kernel.org>
+Message-Id: <20261216-dhchap-keyring-v4-v10-5-2aa8028e00fa@kernel.org>
 References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
 In-Reply-To: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
 To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
@@ -65,11 +66,11 @@ Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797438901; l=880;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797438901; l=1303;
  i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=yIHvpiweIAuxxVqephqS1I279bBXE9X6X4rNhWIZIWw=;
- b=d7pNguu256l6ZgmsnVJwwqpx/6O4xb0fU1tfPR6FYwNXTfMG+pAWb8lWVCZ5CUqXPtduKi68Z
- 6ZsZ6Gz1hHRBNlmjeM6D9s9pphtRzdaFMNqbff7Ulwsas6khIZswNz2
+ bh=E+43cMAVsgZBl8BwOu5/VXadqDqfp+4+NW8uk0mvpR8=;
+ b=zhtfHMosLX1zavNr00jmnWPtcWluRvYtleVjdfPveFrNlKHcnVFTD5efMUN4nElnOvDwMmnJc
+ +Fwhdzcobs5ARHXEtSC8BElS2Kh+BkdQGSARGnMuDre7a4MKxIPJeeJ
 X-Developer-Key: i=hare@kernel.org; a=ed25519;
  pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -90,26 +91,38 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The function is called 'key_validate()', not 'validate_key()'.
+When changing DH-HMAC-CHAP keys in sysfs we need to wait for authentication
+to complete on all queues. Otherwise the user might change the keys while
+authentication is in progress, causing the authentication to fail and
+I/O to be interrupted.
 
+Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
 Signed-off-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 ---
- Documentation/security/keys/core.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/host/sysfs.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
---- a/Documentation/security/keys/core.rst
-+++ b/Documentation/security/keys/core.rst
-@@ -1306,7 +1306,7 @@ payload contents" for more information.
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 35f871e3e0c0ae49b390f0fb64c538796207a98f..45aeb858bb23af19f12653680d422391eab08a95 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -865,6 +865,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
++	flush_work(&ctrl->dhchap_auth_work);
  
-  *  To check the validity of a key, this function can be called::
+ 	return count;
+ }
+@@ -922,6 +923,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
++	flush_work(&ctrl->dhchap_auth_work);
  
--	int validate_key(struct key *key);
-+	int key_validate(struct key *key);
- 
-     This checks that the key in question hasn't expired or and hasn't been
-     revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
+ 	return count;
+ }
 
 -- 
 2.51.0
