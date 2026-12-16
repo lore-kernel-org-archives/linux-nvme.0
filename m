@@ -2,113 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9544606A320
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 08:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD47C606A322
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 12:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UkPZNEbl;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4HLX0YJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GCgzLBpH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsaUiaqZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+hoWg7yiqGM3CfTmz+Jo74Q6VdII3MIoAetZxNo5gf0=; b=UkPZNEblkRTCsm
-	XyQNo67RE78n7ta7c72aGt+B9/hFP3QNxBx56XfBTTBQeILlHP0/g7oh5HJVvWLIpzjLYZdZydCeZ
-	sOnnGF+ZKPLqb91AkCs/OTlk7fVoGOjksaFs97fAHPtekPdYumkiGeYmMBM32DtywnPvczfocGUQl
-	WZ729Z/4GLMBMKKJ21Bc3y1eabspwSWbZIeuNznpBF+zGEvVMjzkwdQ4OfUw2KiE+pl7cw1E5hR6M
-	m9NGL1YflvIJFWMODdpmUFA5DR5FZPXzV4q1/KJuYLZwUqd9wGCW4PDhVrORVYx9ZgKbAImAmuW+q
-	cVBGvWx2AAOfLhGACIrA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=D9hcBb1vLIC8xFVgtZZ7jm5zA5ARK9AUtC361m+eSAw=; b=GCgzLBpHLlAejK4cdaygRpftOO
+	+F06MQR6I05pgzp+ph9EdGv5cKp1rG1DFEshOx9QN3/bGHGY7bfbCQk7ackFU6q59exF4ODY0H8E8
+	tMBFWvas+jPyLS/Gtp/NIXVihCd3pzyEg/JvnmyGFU2B1SUpilueK81oUu2J5hwr9bxbiENn2Vysg
+	94Hn3RqRyPvfuG2g+StQGkrL1CJBo3KUmBKbZX27nZFhdVg+CZknsjXQi129yi6bth/ZgnKyZJqLU
+	0Y0HsUP8CvUe6VlAE9HFax+8suNnykaWcNCiYFhNEsU01vjoIJEwNZMj2F6Jso7VcUU0tFAXmK4dQ
+	GbGhFCgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkp2-0000000D1yB-3ARI;
-	Wed, 16 Dec 2026 08:57:16 +0000
-Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
+	id 1xdnk3-0000000DdfH-00OW;
+	Wed, 16 Dec 2026 12:04:19 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkp0-0000000D1xo-1S1f
+	id 1xdnk1-0000000Ddey-2KoK
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 08:57:15 +0000
-Received: by mail-ej1-x635.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso314971066b.3
-        for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 00:57:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797411432; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YrfLb60HE8pL4tINMSiIw9FKHCgEuKwU1+0KRW+rEsrBOu4pbI1cq3Cy/V2R+4EdjP
-         eBC+gclo4fbvMMOPmDHjsU3Beo38Kt8qfrB9NMIMxlTIpqTbTStwQIl2W0Kzc818w7tu
-         B4ppzB02SKXMzVMs81wgv2nbc6rDnOsXEFqlGFsR1cEXlk95/fSNfU5WyqvTZespgBGg
-         XGAtKxaUxvbsWgaYOVNLQuy3Kfl80l7it3AWtfWiTKY/nnenHqZ0+N9q1vrUio3ih3Xv
-         7+cNHbnCcmgJAi9wLwQhq6s95/++PIP1mZ4vaTRrn/wIdvhur4Y8yz32bFArhc3z0C2D
-         wG/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+hoWg7yiqGM3CfTmz+Jo74Q6VdII3MIoAetZxNo5gf0=;
-        fh=K2QDCOmiRVVcm7yhqgJK5Ls63athBv3lj+HtR8GjhTM=;
-        b=eRhAnm+5PXb60tci6OEQACmJaW2zdnumWUzQiMLB6OjrQTy6GMKF7FqCxpk8ysqRe2
-         17Mtd5HIA8XIkdOY3brysRgOeF2efQCZ/8kb8ZLBf87W9bmbNj38tFc1py6weiAwnOz1
-         EJ1QK50nuPjsELsOuTj1KMaAe+bAo0zQmtWuDnwUrLY6JfMA3aW7sfiB+ZAY71T+ziRr
-         W+TQb8dFLpjs72wfosG9vjU905x/lYD7gjmlYhgyAynO4YpVZzwp/XF8+sqf/YnKbWrG
-         i4I50nG/LLJ5ErEWN32z7JsVkwu4tCfo/hlhtuE9wqRyuRG8KZHd9+0uHGrx6nOyuHHm
-         kLmg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797411432; x=1798016232; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+hoWg7yiqGM3CfTmz+Jo74Q6VdII3MIoAetZxNo5gf0=;
-        b=Y4HLX0YJ27HF7F4fw4T67+7prkQRju3wShAWozhPA8WuyV3mIWvLRDOoPzr7cOBDqS
-         /7HNbaYqsb+iZ+MNsbGgnfX8DKCIB3JqwyAIB+6gUUfJDR47mVvZtOMYJPWVJm1eoiLj
-         O7nHzJI84L8vD0MR2TZIJnh0rnUT2hJbU88bHIBuIMHLmb8AdXSjd7diFQSsfDLJhOS3
-         o/SvBfubbY0Iqx2GrBcmRb0iou5yvMakWtUEcxnZIHn5A1PB1TkEyhsNWJJ+22dpcDPy
-         YbN0QkO/8mQGHyUbqDf+CmCuuSQcE9JL5HQAhkIXMjHZtUkx3rqO8H0xgv5BKIAC4Ztb
-         WeQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411432; x=1798016232;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+hoWg7yiqGM3CfTmz+Jo74Q6VdII3MIoAetZxNo5gf0=;
-        b=z+T4I1Gzzldw304Ep35M1h2a82CJbHIS+sQi2IgR2qqP/5cJNvYOXYuxKsS/J1gWEn
-         3i4y78/nwZtqsO1f0+m+p5uZAkJwGozpkuBEjrcGakPOlx83ZNxR2Scn7gfA0z5u1D4P
-         qqT8uV8VYnZjSYFqCq3vUkpmPvfKZpEgJtsXDEPCU/Dy4d8NXP8Savnbo7i8k98U2LcM
-         OKpKjTg1VkMj8Ik3hVhKT11pMGVtq4Cdc4zoMz1dT+c0Vqp1u2DW5BcA0ONUzO9Afw6x
-         Aeee5EdbIVwwYtLAgVZ1sh01US22RhMjlckFujCqI97mU+W5l/3shOOkiNVfrEHkA0wJ
-         ELIA==
-X-Forwarded-Encrypted: i=1; AL+hErGpUcno/RwhEjyVbJkRuI3/k63llxZCzbAKum8X/VoUWxgOJmigD0IKxbflm6TF93TLPH3FICwnJ3fC@lists.infradead.org
-X-Gm-Message-State: AB4q+uG2PGAoeVs79lMWfShPLVwvBqKdPhm5jQiHNJ7rFlTUH5nwxfVR
-	pDtN1V3ug8n1xmerJ7s7QxtzBeT2tTIctzPVga3l/I/VpQiTpgXDiamAjOwkSKwWtEx0j7EUTG3
-	8iXVcp9Z3ktNCDWBusUCzo/ZYVB2iD/o=
-X-Gm-Gg: AZFdTZe98HDhVx+oczMG1RTqr5AJ4a4Rocj3n6+dBW433zYO0NHe3yLjorJbiRoQFvy
-	YxaA5mysZ6TPVFTa/uFGBNOWJZ4LjIf1t3y46dzmX+Dh+vRff5mbA1KZev67uk9He0MsoSP+cDj
-	NsJR5m6ikDr0sJHUQJfNC97jh4FN4f+QmpAnTRg8U6ZIiqaH/r4Gkc4CtWZh8pyUvYlxOHEdPQJ
-	nb4OUMJz1jRMcnnl5gRb+JVD68oQuxhAiQvSUEsQm2wW1lwGEX8LtEq0z1bdY6DS5AAWtV/d1L/
-	ipFYI7SKRElbDnZmrhrEnEsdLjMLyESlaWpgWNJTxmKzL/ngPMoqywwsuKe3+eHdmwARqBC8Tq8
-	b0GK/c/eiUuRU0vhh0Yzk9twVN0kjyBnuXiGJ7/a43s/A4hdGpl0Cr4YY48U=
-X-Received: by 2002:a17:906:7952:b0:c55:71c3:b7a5 with SMTP id
- a640c23a62f3a-c567517cb8fmr115250266b.32.1797411431533; Wed, 16 Dec 2026
- 00:57:11 -0800 (PST)
+	Wed, 16 Dec 2026 12:04:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EAC5062776;
+	Wed, 16 Dec 2026 12:04:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66FE1F01562;
+	Wed, 16 Dec 2026 12:04:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797422656;
+	bh=D9hcBb1vLIC8xFVgtZZ7jm5zA5ARK9AUtC361m+eSAw=;
+	h=From:Subject:Date:To:Cc;
+	b=LsaUiaqZkjJVt4uY6tYOtD0bAJqDCx+Z2s0AjmXEwpTAAUCb6VKlsjP2DJc5i3OJr
+	 RISVa34/I2tU1LbB4ui+YAJR0e8SFREnEVcV8qVhSqTlwsyEEmDZve7wfudoxAcu/A
+	 wZ30BkXt773ixk7KQ0/sVRYOHENijEV9UvRtXw5hq8/vk+PpicUk43HQHYO6Me36A+
+	 QKsU7W09baPcu/NXYBzxfWTtdG9AONVinMkSt2k1Zm5NEIuD/vhtYHrn6LyN7NqDpK
+	 h3m/IWOsfn1m60BJoHwHGpw6HnaCHG4smpBtiRO3mfGl+ag0mxAZ1D1/9XZEM8oJ7D
+	 04UrJlpPNHwzg==
+From: Hannes Reinecke <hare@kernel.org>
+Subject: [PATCH v9 00/11] nvme-auth: switch to use the kernel keyring
+Date: Wed, 16 Dec 2026 13:04:00 +0100
+Message-Id: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215-nvme-hbs-passthru-v1-1-31c798fbf08e@micron.com>
-In-Reply-To: <20261215-nvme-hbs-passthru-v1-1-31c798fbf08e@micron.com>
-From: K <coshi036@gmail.com>
-Date: Wed, 16 Dec 2026 03:57:00 -0500
-X-Gm-Features: Aa3M54pYtUGcWJY102HTrv08YSMLHfrMlkHneL9Bni5MsdgaPmjEWJW7hUgeZzc
-Message-ID: <CACd_6n3UYYbXSuYk6u_xU5StK7JcbY5LWgTYTFrYjkxVeZJ2CA@mail.gmail.com>
-Subject: Re: [PATCH] nvme: allow Host Behavior Support Set Features
- passthrough again
-To: bbusacker@micron.com
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
-	Sagi Grimberg <sagi@grimberg.me>, Weidong Zhu <weizhu@fiu.edu>, Sungwoo Kim <iam@sung-woo.kim>, 
-	Dave Tian <daveti@purdue.edu>, linux-nvme@lists.infradead.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_005714_423751_C3278713 
-X-CRM114-Status: GOOD (  31.07  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADB+ImsC/4XOTWrDMBAF4KsEraMgTfQz6qr3KFnI0sgWCXaQi
+ 0kIvnvlbJpg0y7fg/nePNhIJdPIPnYPVmjKYx76Gtx+x0Ln+5Z4jjUzEGCkBMFjV/srP9O95L7
+ lk+LCJdH4ICMGzerdtVDKt6f5daq5y+P3UO7PiUkt7V/aAnKdMNjoHBiizzOVni6HobRs4Sb9S
+ hy3CF0JlESpUUFYUCvC/EuY5QuB4JWzUvtmRdhXwmwRthJE6ogpkddgVwT+EiBwi8BKWGy0diB
+ sVO/EPM8/HBxnjL8BAAA=
+X-Change-ID: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797422652; l=4977;
+ i=hare@kernel.org; s=20260619; h=from:subject:message-id;
+ bh=sA35a864l2lVftvm9EFQ5Zm631qEBbyfk4JrqX+bq+s=;
+ b=S0ApU+veMr8P9VOtVoVPIeAoKCFv9HISb07/lk+miW86mzYEBQADunqWY5GDvjRBxKBcej6J0
+ 1zJTjr3MmbCCKmVTkXG4KspLTqO87hQ81qU6aAA0RSDFMLLXCxWiCWu
+X-Developer-Key: i=hare@kernel.org; a=ed25519;
+ pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,146 +88,121 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-25.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 04:19:34PM -0700, Brandon Busacker wrote:
-> The Set HBS column is from a direct "nvme set-feature". nvme-cli 2.13
-> "telemetry-log -d 4" exits 0 on all four kernels, because it ignores a
-> failed ETDAS set.
+Hey all,
 
-Thanks for your work, I checked nvme-cli v2.13 and could not find any
-ETDAS code in
-telemetry-log (get_telemetry_log() in nvme.c), so I was wondering
-where "it ignores a failed ETDAS set" comes from?
+the current NVMe authentication code is using a hand-crafted key
+structure; idea was to have the initial implementation with a minimal
+set of dependencies.
+(And me not having a good grasp on how to use the kernel keyring :-)
+That had the drawback that keys always had to be specified on the
+nvme-cli commandline, so the use of pre-populated keys (eg from an
+external key store) is not possible.
 
-Thanks,
-Chao
+So this patchset switches the authentication code over to use
+'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
+(namely argument to 'nvme connect') remain the same, but the key data
+is converted into keys which are stored as a new key type 'dhchap' with
+a random UUID as description in the .nvme keyring.
+Pre-populated keys on the host side can be specified by using the new
+settings 'kxchap_host_key' and 'kxchap_ctrl_key', which accepts a key
+serial as argument. Once pre-populated keys are used the keys themselves
+cannot be exchanged; if a key rotation is requested the keys themselves
+need to be updated via 'keyctl update', and the key serial needs to
+be written into the 'kxchap_host_key' or 'kxchap_ctrl_key' sysfs attribute
+to start re-authentication.
+For the target side the configuration interface stays the same, only the
+'dhchap_key' and 'dhchap_ctrl_key' configfs attributes now accept a
+key serial, too. Once a new key is written into the configfs attribute
+the old key gets invalidated so that any currently running authentication
+is not interrupted.
 
-On Tue, Dec 15, 2026 at 6:19=E2=80=AFPM Brandon Busacker via B4 Relay
-<devnull+bbusacker.micron.com@kernel.org> wrote:
->
-> From: Brandon Busacker <bbusacker@micron.com>
->
-> Commit 1161be71d1ec ("nvme: reject passthrough of driver-managed Set
-> Features") rejects admin passthrough of Set Features for Host Behavior
-> Support (FID 16h) unconditionally, before the CAP_SYS_ADMIN check, so
-> even root now gets -EACCES.
->
-> That breaks existing userspace. The Extended Telemetry Data Area 4
-> Supported (ETDAS) field lives in the Host Behavior Support data
-> structure, and a host must set it before a controller will report
-> Telemetry Data Area 4. libnvme's libnvme_set_etdas() and
-> libnvme_clear_etdas() do a Get Features, flip only the ETDAS byte and
-> issue Set Features, and nvme-cli uses them to bracket Data Area 4
-> retrieval in "nvme telemetry-log --data-area=3D4" and in the ocp,
-> samsung and sandisk plugins. Since that commit the Set Features
-> fails with -EACCES even as root: nvme-cli 3.x then aborts Data Area 4
-> retrieval with "Failed to set ETDAS bit", and nvme-cli 2.x ignores the
-> error and reads the log without ETDAS set.
->
-> The driver does not track ETDAS, and nothing in the driver depends on
-> it. The fields the driver does set in this feature, ACRE and LBAFEE,
-> are written again by nvme_configure_host_options() on every controller
-> init and reset, and libnvme preserves them via read-modify-write. A
-> privileged user who clears them deliberately is in no different a
-> position than with the other state-changing admin commands that
-> CAP_SYS_ADMIN already permits.
->
-> Drop NVME_FEAT_HOST_BEHAVIOR from the reject list so that it goes back
-> to the CAP_SYS_ADMIN check, and note why in the comment. The other
-> features that commit rejects (KATO on non-fabrics, Host Memory
-> Buffer, Number of Queues, APST) are unchanged.
->
-> Tested in QEMU 8.2.2 (emulated nvme controller, which implements Host
-> Behavior Support and sets CTRATT.ELBAS) by running, as root, the same
-> Get/modify/Set sequence libnvme uses:
->
->                                   base           patched
->   Set HBS etdas=3D1                 -EACCES        ok, Get: etdas=3D1 lba=
-fee=3D1
->   Set HBS etdas=3D0                 -EACCES        ok, Get: etdas=3D0 lba=
-fee=3D1
->   Set APST (still rejected)       -EACCES        -EACCES
->   etdas=3D1, then NVME_IOCTL_RESET  n/a            Get: etdas=3D0 lbafee=
-=3D1
->
-> Also tested on hardware: a Micron 7500 PRO (MTFDKCC3T8TGP, LPA bit 6
-> set) passed through to an Amazon Linux 2023 guest. As root, with
-> "nvme set-feature -f 0x16" and "nvme telemetry-log -d 4" (nvme-cli
-> 2.13):
->
->   AL2023 kernel 6.1.190 (no backport)     Set HBS ok, DA4 pulled
->   AL2023 kernel6.12 6.12.114              Set HBS -EACCES
->   amazon-6.12.y 6.12.116 built as-is      Set HBS -EACCES
->   same tree + this patch                  Set HBS ok, Get: etdas=3D1,
->                                           restore ok, DA4 pulled
->
-> The Set HBS column is from a direct "nvme set-feature". nvme-cli 2.13
-> "telemetry-log -d 4" exits 0 on all four kernels, because it ignores a
-> failed ETDAS set.
->
-> This patch, its changelog and the tests were drafted with an AI
-> coding assistant (Claude Opus 5.5) and reviewed by the submitter.
->
-> Fixes: 1161be71d1ec ("nvme: reject passthrough of driver-managed Set Feat=
-ures")
-> Cc: stable@vger.kernel.org
-> Cc: Chao Shi <coshi036@gmail.com>
-> Signed-off-by: Brandon Busacker <bbusacker@micron.com>
-> ---
-> Found while helping a customer pull Telemetry Data Area 4 on an Amazon
-> Linux 2023 kernel6.12 host: nvme-cli 3.x fails with "Failed to set
-> ETDAS bit" on kernels carrying 1161be71d1ec (stable 6.6.157+,
-> 6.12.110+, 6.18.52+, 7.2.6+, mainline 7.3+). Test details are in the
-> changelog. The hunk applies unchanged to linux-next 20261215 and to
-> amazon-6.12.y.
-> ---
->  drivers/nvme/host/ioctl.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/nvme/host/ioctl.c b/drivers/nvme/host/ioctl.c
-> index a87c9ca9d..022e7947e 100644
-> --- a/drivers/nvme/host/ioctl.c
-> +++ b/drivers/nvme/host/ioctl.c
-> @@ -41,13 +41,17 @@ static bool nvme_admin_cmd_allowed(struct nvme_ctrl *=
-ctrl,
->                  * userspace leaves it unable to react correctly. Keep Al=
-ive is
->                  * only armed for fabrics - on other transports it has no
->                  * reserved tag and harms idle power states.
-> +                *
-> +                * Host Behavior Support is intentionally not rejected: u=
-serspace
-> +                * toggles its ETDAS field around Telemetry Data Area 4 r=
-etrieval,
-> +                * which the driver does not manage. The fields the drive=
-r does
-> +                * set (ACRE, LBAFEE) are written again on every controll=
-er init.
->                  */
->                 switch (le32_to_cpu(c->features.fid) & 0xff) {
->                 case NVME_FEAT_KATO:
->                         if (ctrl->ops->flags & NVME_F_FABRICS)
->                                 break;
->                         fallthrough;
-> -               case NVME_FEAT_HOST_BEHAVIOR:
->                 case NVME_FEAT_HOST_MEM_BUF:
->                 case NVME_FEAT_NUM_QUEUES:
->                 case NVME_FEAT_AUTO_PST:
->
-> ---
-> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-> change-id: 20261215-nvme-hbs-passthru-5591415218de
->
-> Best regards,
-> --
-> Brandon Busacker <bbusacker@micron.com>
->
->
+The entire patchset can be found at
+git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
+branch dhchap-keyring.v9
+
+As usual, comments and reviews are welcome.
+
+Signed-off-by: Hannes Reinecke <hare@kernel.org>
+---
+Changes in v9:
+- Rework to drop the key description argument.
+- Use 'lookup_user_key' as suggested by Eric Biggers
+- Use 'struct key' to pass key references
+- Reshuffle patches
+- Link to v8: https://lore.kernel.org/r/20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org
+
+Changes in v8:
+- Included fixes from sashiko
+- Separated out 'psk' and 'dhchap' keytype in separate files
+- Link to v7: https://lore.kernel.org/r/20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org
+
+Changes in v7:
+- Fixup next round of issues from sashiko
+- Modify to use key_serial_t instead of 'struct key' to pass key references
+- Include suggestions from Martin Belanger
+- Link to v6: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v6-0-5082a49715ab@kernel.org
+
+Changes in v6:
+- Fixup next round of issues from sashiko
+- Fixup kbuild robot issues
+- Link to v5: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v5-0-81eefb4c0724@kernel.org
+
+Changes in v5:
+- Fixup issues found by sashiko
+- Link to v4: https://lore.kernel.org/r/20261120-dhchap-keyring-v4-v4-0-5f8c7d9926ee@kernel.org
+
+---
+Hannes Reinecke (11):
+      nvme-auth: modify nvme_auth_transform_key() to return status
+      nvme-keyring: use user_describe()
+      nvme-keyring: drop nvme_tls_psk_revoked()
+      Documentation/security/keys: fixup function name
+      nvme-auth: wait for authentication to finish when changing keys
+      nvme-common: Separate out keytype 'psk'
+      nvme-keyring: add 'dhchap' key type
+      nvme-auth: switch to use 'struct key'
+      nvme: parse dhchap keys during option parsing
+      nvmet-auth: parse dhchap key from configfs attribute
+      nvme-auth: distinguish between generated and pre-provisioned keys
+
+ Documentation/ABI/stable/sysfs-nvme  |  22 +++
+ Documentation/security/keys/core.rst |   2 +-
+ MAINTAINERS                          |   2 +
+ drivers/nvme/common/Kconfig          |  14 ++
+ drivers/nvme/common/Makefile         |   4 +
+ drivers/nvme/common/auth.c           | 197 +++++++------------
+ drivers/nvme/common/keyring.c        | 186 +++++++-----------
+ drivers/nvme/common/keytype_dhchap.c | 363 +++++++++++++++++++++++++++++++++++
+ drivers/nvme/common/keytype_psk.c    | 122 ++++++++++++
+ drivers/nvme/host/Kconfig            |   3 +-
+ drivers/nvme/host/auth.c             | 164 +++++++++++-----
+ drivers/nvme/host/fabrics.c          | 166 +++++++++++++---
+ drivers/nvme/host/fabrics.h          |  14 +-
+ drivers/nvme/host/nvme.h             |   6 +-
+ drivers/nvme/host/sysfs.c            | 341 ++++++++++++++++++++++++++------
+ drivers/nvme/host/tcp.c              |  23 ++-
+ drivers/nvme/target/Kconfig          |   3 +-
+ drivers/nvme/target/auth.c           | 208 ++++++++++++--------
+ drivers/nvme/target/configfs.c       |  86 +++++++--
+ drivers/nvme/target/nvmet.h          |  15 +-
+ drivers/nvme/target/tcp.c            |  13 +-
+ include/linux/nvme-auth.h            |  15 +-
+ include/linux/nvme-keyring.h         |  44 ++++-
+ 23 files changed, 1487 insertions(+), 526 deletions(-)
+---
+base-commit: 68099cf27253a8c89d703a282d3d811446d9453b
+change-id: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+
+Best regards,
+-- 
+Hannes Reinecke <hare@kernel.org>
+
 
