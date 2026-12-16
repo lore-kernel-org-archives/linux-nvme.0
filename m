@@ -2,96 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00B7606A327
-	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 15:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267AF606A31D
+	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 15:38:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TMbGyqn1;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=UbrT5sK1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CKAOmadF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oet5sjFW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K0PmjQ1ez+YurNSAATMqnnIOZ3EINvOtx8et//CqoSM=; b=TMbGyqn1hMVCUw
-	ChA0FTkqCOwa0+jydw2OwW06VvNAunno5CwjS7ucUHJqAWHQz0zkLnGzPkHfRyMUlEo7k77SAbHvE
-	Ztmibf3OyTfJ5dAPH9uOixhtvcT8Nutx4v0JIZYwbX0Wls54wju82ZeDz1oEDW7Xa0qpVZiYvm/88
-	+gGlQRJDDOoKGHozs3AD7pVjCoVXn4tZFYOHSyCmEhkl7xNF7MESD9XYsDpARERYdSWddW6+9CGKW
-	3sYCmJ28kDFrSo8zej/NMQXOYL7zMH0LDtDf7qypzGGUap9bSQg0vMEd37xrmJTidHwjviDDtxbiq
-	Bv0LUi8GB0EjjKcc41Ug==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=; b=CKAOmadFookZ4GEvdNLKW2bKNV
+	RajYSdO39dJv+t1p0Z+Z8zLPAfdO5Zh+ssDUZn9ViBOCgLU4qyFGVUVwQJ3u8bo5y5CNTIWrkk2H5
+	AqrWBS0auJUytfLh7rgmzhDiSuizRjbVYXkhhRhGq3jiNYipBf082o/DlSOGR8PR1yOy7J9Y8O0DH
+	meRE9I5NwpnaBh2ObMSY9LmHL9IuEO+fVBPIZByZXkJqGQ/XTtNWrB+uxet+1fQaazVntF64jQuvv
+	DpvbsSgu04F5Gusyozyt+LQW+my+OwyDlYPxRC0G0dPkGu0EX3h5MeddvtkydS7xx18SOGLZP7gId
+	aOqzjMLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdr3n-0000000ECSa-2fkm;
-	Wed, 16 Dec 2026 15:36:55 +0000
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42])
+	id 1xdr5H-0000000ECnd-3AJt;
+	Wed, 16 Dec 2026 15:38:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdr3j-0000000ECQF-3KZ7
+	id 1xdr5E-0000000ECn1-3hbC
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 15:36:53 +0000
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBcina4141225
-	for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 07:36:51 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=K0PmjQ1ez+YurNSAATMqnnIOZ3EINvOtx8et/
-	/CqoSM=; b=UbrT5sK107j07gERV2HVEdUhizEOzKWSXvdVQMAcbNzE1s7eqJVWe
-	whk+twnjikwn/8QD0hZ6/V3k7WaLa+9bVo+SLmRzZmAwmow2SO9wvqKTW85tigUB
-	8xYSHHPF9d7YxCJ+IOzqlDHMqwf8fsLl4EIzvI+YuwSSS3xxfOBe0vWmS3cI8Lv5
-	0MrRflfFkgQDoH2UoQ1sL89PHfKExamVQyPVWLJGHrZ0PPU9xgMSb0t+OKuTZ3qF
-	rtOYSIRvSYU8IetobHZYR3+rEruN/xCyebZV4sD8toW0rM1/j6vOr5uKaI3ZfMce
-	3hRLJVxPqRJwAsCBg4iKBYGCGUMGVfezw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkh83btr5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-nvme@lists.infradead.org>; Wed, 16 Dec 2026 07:36:51 -0800 (PST)
-Received: from twshared39890.34.frc3.facebook.com (2620:10d:c085:108::150d) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Wed, 16 Dec 2026 15:36:50 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 3F71230C8A45F;
-	Wed, 16 Dec 2026 07:36:40 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <linux-nvme@lists.infradead.org>, Ruozhu Li <david.li@jaguarmicro.com>
-CC: <hch@lst.de>, <sagi@grimberg.me>, <kch@nvidia.com>
-In-Reply-To: <20261216032639.45932-1-david.li@jaguarmicro.com>
-References: <20261216032639.45932-1-david.li@jaguarmicro.com>
-Subject: Re: [PATCH] nvmet-rdma: avoid reading the command buffer after
- reposting it
-Message-ID: <179743540025.1990787.662975926488661066.b4-ty@meta.com>
-Date: Wed, 16 Dec 2026 07:36:40 -0800
+	Wed, 16 Dec 2026 15:38:25 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 42FDB40B04;
+	Wed, 16 Dec 2026 15:38:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 847AA1F00936;
+	Wed, 16 Dec 2026 15:38:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797435504;
+	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oet5sjFWfK6DWq9TUySXENo01mFW1JQq9fonFa8dEhULQN6K16rA09gpk2GcFSze+
+	 3BG57jXbYZixIIKsBd1yIsMpXjtmbxzNpVbr6dSnHTrFrncCERi5gEo/TSGnd+eFvO
+	 7btbwiEnsMbdWeW6MCnItldT/0s+XpKZbcwEON5kMAktqFhPnuVmwaLIZdYivdk6B6
+	 +LGfJXx68oTvp7d/+FFenz97PWkhhB+6CyPYmvc94DVxTpk3UVC8m3VfOeuPLfjx6A
+	 dUAvgcBw+/gC29zEA2Q/ArcKfLs4XQwezEmvN93yw7k9fq+82rUTnak/YmNJKStxd3
+	 4dPfO580nywUQ==
+Date: Wed, 16 Dec 2026 17:38:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v9 07/11] nvme-keyring: add 'dhchap' key type
+Message-ID: <ayKwaxW4ZSkPc6tE@kernel.org>
+References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+ <20261216-dhchap-keyring-v4-v9-7-6fa48550137d@kernel.org>
+ <ayKvMc_2DtaacWAn@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Authority-Analysis: v=2.4 cv=fe04WEQF c=1 sm=1 tr=0 ts=6b22b013 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22
- a=VwQbUJbxAAAA:8 a=rV-L2qqFv_tdzabNmA0A:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
-X-Proofpoint-ORIG-GUID: NWgoysEFmKeHTfoNCkEWc9Xhfn0GGP3Z
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfXxsNl8T08nuNW
- 8XJwhSCDJnDIbaxkuimACkWvLuNYnrmT6sFEEZuMxluTAllZgjT1F+mp0TrgX0zpi2obNc1LYVj
- LOFCzaJ4uVE6BJb2njRhtOkOGzxIiKSMjtVBtWGoura1ilzBiLtcRW+xLQlZkqfa5DHmThvGazs
- 2ftd8LCJyUZNm4toUxq793UbgrxujQxEkDtcDGeEYt9x+l2z02uNMjdLsbkYdMZJkL7hx2A3/dO
- ONNj6ggkunV0zTzsQ5Vtze25SX1TtqGwoQBJDt+kCxbOhDqEPW8EAq/tCeZ+5zsO/aUVVv6lYdh
- BXExFG42Hiu+5VR5GnNcLeZIz+JvYmJAExRacRY+8SRk1zvXKa4ZYEVXKqitYZzOOwfdhO/AMys
- GvYQoEoSGRtlXL6ioRKw1KJN/APD1zTcXJZXEtkimpQW5T3T0/M/1WYip9Gaz8pHqAh4ytLgO9L
- yLFajtIUPPnoRK6U1fw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfXztv8tWwB2yNN
- KXMSraZciSwtY0IyAK4DbxEItGyw5nQYB0ei5xPzb5TssbHb9CG9IadWVA+ojO/ndOnNtSPsLsR
- K23WsWs5nlDT9qd3Vq/rDSiZVSh8yPM=
-X-Proofpoint-GUID: NWgoysEFmKeHTfoNCkEWc9Xhfn0GGP3Z
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_073651_842995_69B5AA1F 
-X-CRM114-Status: GOOD (  10.20  )
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayKvMc_2DtaacWAn@kernel.org>
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,32 +79,44 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 11:26:39 +0800, Ruozhu Li wrote:
-> nvmet_rdma_queue_response() reposts the receive buffer before the
-> RDMA RW context is destroyed. At that point the device owns the
-> buffer and may overwrite it with a new command.
+On Wed, Dec 16, 2026 at 05:33:10PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 16, 2026 at 01:04:07PM +0100, Hannes Reinecke wrote:
+> > Add a 'dhchap' keytype to store DH-HMAC-CHAP secret keys.
+> > Keys are stored with a 'user-type' compatible payload, such
+> > that one can use 'user_read()' to access the raw contents
+> > and the 'read()' callback to get the base64-encoded key
+> > data in the DH-HMAC-CHAP secret representation.
+> > 
+> > With the upcoming keystore rework each key will hold a
+> > reference on the associated keytype, so we cannot have the
+> > keyring and the keytype definitions in the same file.
+> > So implement keytype 'dhchap' in a separate module to avoid
+> > circular dependencies.
+> > 
+> > Signed-off-by: Hannes Reinecke <hare@kernel.org>
 > 
-> However, nvmet_rdma_rw_ctx_destroy() still calls nvmet_data_dir()
-> to determine the DMA direction from req->cmd. If the new command
-> has the opposite direction, the DMA mapping and unmapping directions
-> will differ, which can trigger the following warning with
-> CONFIG_DMA_API_DEBUG=y:
+> Great, you go this i.e., it should be along the lines key type
+> dead removal compatible way to add key type :-) It is something
+> I did for v4.5 timeline but decided to postpone v4.6 because
+> dropping assoc_array was enough for one release cycle.
 > 
-> [...]
+> I don't give yet r-by, as did not check the code yet in detail
+> but the basic package is what we want.
 
-Thanks, applied to nvme-7.5.
+I take my review comment also as a review comment for my patch set
+because it is good to document what we expect when defining a new key
+type:
 
-[1/1] nvmet-rdma: avoid reading the command buffer after reposting it
-      commit: ea6873f4f0140a629038b9a8c6bc4f9b8aa3a22d
---
-Keith Busch <kbusch@kernel.org>
+1. Own LKM for each key type so that it can be bound from keys.
+2. If a subsystem maintains a key cache of its own, it ought to
+   drain that before phasing out.
 
-
+Br, Jarkko
 
