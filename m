@@ -2,87 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DAE5606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8247B606A6AB
 	for <linux-nvme@archiver.kernel.org>; Wed, 16 Dec 2026 13:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JHcv+aXw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzZkTsmt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uMfEKvln;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDw3cSct
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
-	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=quP4zOMymTwyGfq03iuP3YZwsrMniIM2IAX+n0ku63Q=; b=JHcv+aXwvGLnZn
-	2PwR3qM1eQtIM9rzjmLgCGUfImoqqdAz/Q5+HZHFXWKYyARUUYf9FWswxqzTdwUmD9Ein7RzT46Bu
-	6g+LfKXocVYnCKnxS0zS/7ndlqz+DS2kx/+juHU+1C+VCXd5ETyl3Kef9K+3+aBVY50jOuewCrx53
-	WsIMwavcvAkuxCMzSrBvk5H40CZv6SYHYuaFDus2r2AFxDQFlVQ1lcWIhI68jPRgrdXsncokGjMed
-	llgHvo3OxhYwz8MTHbgkprHrs9TEEKy5AYK+4Ig177HYd/ny5sbQbzCr55ffAdiKZsLHqsIrUymtk
-	0NPe3YmoMgqeMvLA3dGA==;
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Krm8IbCzguCNhc2q/okJxDWkC8ppYBPzd3SZDSUR9Ek=; b=uMfEKvlnlny7GmXMVLlYbe/AbP
+	+PODaMhnMwPX08+TJskUr/NWpoG8A8OcFodYMOaVVI9HKxeMGEhscGqZCaGe56znKda5lBd1nt97B
+	+eT0M77k3RDbmmVtUzM4gfzpdfHDk1kkANVTiQNdQShLt9p5rQNRn48vD3YrJkZwLsK4xALYa1Jkl
+	3yft4/k3ahdM/dbndocdIbkOOPZRbk+qf4W2PGcAvdkOxIDGzsrB5F855pnEVSYNJ/jGmn42vZJcb
+	5ljGG4QE/3BlWsJzqmKAlVAQm9nQa2pcq6KoqPrGfnMPBR9+ICQpM1M174QgeoncGetHw/agrJfMp
+	XLTm/yPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoyh-0000000DqxP-3d0F;
-	Wed, 16 Dec 2026 13:23:31 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdoyi-0000000DqyY-0qyE;
+	Wed, 16 Dec 2026 13:23:32 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoyd-0000000Dqt8-36vo
+	id 1xdoyf-0000000Dqu4-0Q92
 	for linux-nvme@lists.infradead.org;
-	Wed, 16 Dec 2026 13:23:27 +0000
+	Wed, 16 Dec 2026 13:23:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 707CF429FB;
+	by tor.source.kernel.org (Postfix) with ESMTP id 5837561921;
 	Wed, 16 Dec 2026 13:23:27 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797427407;
-	b=TZRxLJEfbdLOTlPnvRp4P5A4q5IsFLV5uK6iHkj/6qVGDUpXz8nxKSyavxMjLzlNH5U7
-	 VHVC5bN7ushuwFLfj09i8UaRL5YqcnnZNVp7R0qib+sVYHl1F3+x6mMvv+UpfgxGlIQfT
-	 yZ8gPhrNCZNmK3hDB12UvsotVHIrT8c8PRGMEeKSva1y40NZwCpKq/I/QSJnkT2GhgU2A
-	 ENcQvKt7mXaOE8AmfhTeWemMLdLz/mQSEF6tfVASzSPHk8U+pIYft6KDb1jJXGwlsObnX
-	 eMWaJIE9mw32139ZfMv6Mw6wCUyk63EqIeN3GnrDLLs1yMH1h2XP0eIJpprJc5AbXbw==
+	b=AuQhzer2fLUOV710rrGjpbhxjOtiL8y7zeGqQwrZoxGxe/9/a/FF+dgNyIQlN+FD6z9K
+	 ohy8S8B9HGZF9nyyjtBRyK3y67/yfgPDnmpUR5GLnXskHGjD5qmXSm/0gHttt/gHiND2d
+	 Fx0Q8QwSkNJDSnNEN6LjqNNDcSxVtCNH0bEwR70nC+vpEQMBhniz/GuGYQLgpEYiU1G3s
+	 BvnDLnPMuo8wNb/R12D5wEybBnmnZcxWML0qM84ZwhHMacggzJg0ps0voqNXqlFpsis0x
+	 1Zi2oCgwfywtDgnv9bGfLN0oxYI5tfekEa/yDOVkAUbUMUS9/LcrfoDVvgqwwraEThg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797427407;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=quP4zOMymTwyGfq03iuP3YZwsrMniIM2IAX+n0ku63Q=;
-	b=mRTd21Uw9wCeaMep4/vQTzAGQmWw5eGdclVOyKOwk+Q+qMauC3rM8VfJLDeaj8G/jP0q
-	 kgAqBcpooeD9MZX1w+ZySI7cMCk+oxy5XJGBAh1k/d1zNvKdGmEn003QHi6L0Dr20AGzW
-	 nbL3AcLHanbNDSD1morsDbPjeslHTVC0cvDR27MFHdIiDmATGFV3OYQbQfKLUBfmOZsmu
-	 y6FHun/YDdKGFppxq6GE5ZiY+k8tuOvcwbqfSvUs7/XdOy6Nm9sYj3RTSOdxZYzZ9XSOA
-	 kQSQKZ7z8H+gvbqsT8EzdxTOwF2ouFuV3ZRbgfsenBnpAwQKJr8PGRg19qJfBlr125Q==
+	bh=Krm8IbCzguCNhc2q/okJxDWkC8ppYBPzd3SZDSUR9Ek=;
+	b=vW4SC89eo6yA0Th+vubkr/1MjcUxBLjY6Vm5zCVendXXNXwgIAzgWad/3LJBcDzP2I0i
+	 x2tUHduP6uTfYJwJ+hprbl+RY/6HNrmhjvNB//LGeXWWqpOH/+pxQ7AYJAkG+KVWs/IaO
+	 YBlWrqA65UBQyymcly3l+yav/bU7ZyI0Bx8OZKnFEEgUbssfWp1ppYv2kHaSoFGv/cvDi
+	 NhBHBkHwgAABBkQkfz1nvFEdpybirAZ8sgSktIf85FbXv2nq+u3CjGv2hpzJvQT1ekqaP
+	 5X6QifpYlQ+rC9MeRNvRPRHvATuvnSaXVdjoT1jZT7x2BThKK8+N5OWcpUp7fVF6v4Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6A61B1F01565;
-	Wed, 16 Dec 2026 13:23:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EC1D51F00936;
+	Wed, 16 Dec 2026 13:23:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797427407;
-	bh=quP4zOMymTwyGfq03iuP3YZwsrMniIM2IAX+n0ku63Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kzZkTsmterqEqfVZGuAfAkd/BxRv9Z+pWljrxCMY4TG4n1JkPi/fAQDygkqG8uh1N
-	 j6FnGXWmoZ+7V+Ylj1mqvfw1E/he1crvZ0rbZRGJvYOtYjp/oQC3tgm8i2v6MSo9Hg
-	 tFE//dG3hPD7rrLVSZWzaPqCYKqEBzp6WxN8SkYKqKD5UU3eDZHVrTNUPsmfuu5W9C
-	 If9OcHpt+MCXAyNpt5dsmuBCMztsnK47povi2H6S0E+/TysdoggAEnRUlFAxOTusDN
-	 L2CHpr2VtobCcY8kNu1mbPm1BU5G85lXaf+2FfqYGK3oqWbVY5SR6AOByp4a1D9vG3
-	 b28AYKaT/esHw==
+	bh=Krm8IbCzguCNhc2q/okJxDWkC8ppYBPzd3SZDSUR9Ek=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=QDw3cSctTNGUeVGYSKEJuuyqgWNQ4D5JTHIxgwOB63qDD8of0CKQHVoZk+CJ9IDUy
+	 h/491XzqkwQOIA9fsTB17mTr81YOlbSKeP2PSEbBenDrCL6AaqKTVLc073YxF54ZrH
+	 1oeTGXA2b9L1GTQPZCWXGuT6KjYR7ArpPAEcoZirlY9cnaNeQ2IQgCqz2UMvi82E5H
+	 2pRceHgsWSFXLd5LYYVOKkrlIV5+Ieijj4THhg/GtM76qZ/M5o1TLc42PXjNoB/JhJ
+	 6emuYtE9ybvnZTc7ca7GSLe9tjNu5qaBuy8K6lTPMDaswX4rt6y+kBs/kbmn/ZoyOr
+	 6LtHL6c68idhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E7F38546F2;
+	by lkml.kernel.org (Postfix) with ESMTP id 441E6546EE;
 	Wed, 16 Dec 2026 13:23:24 +0000 (UTC)
 From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 08:23:21 -0500
-Subject: [PATCH RFC net-next v2 2/4] tls: let an in-kernel handler process
- post-handshake messages
+Subject: [PATCH RFC net-next v2 0/4] tls, handshake: TLS 1.3 KeyUpdate for
+ kernel TLS consumers
+Date: Wed, 16 Dec 2026 08:23:19 -0500
+Message-Id: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-keyupdate-handshake-rfc-v2-2-02e4ea588eca@gmail.com>
-References: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
-In-Reply-To: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4VOSw6CMBC9Cpm1NXQCGFyZmHgAt4ZFaadQkU/aQ
+ iCEu1vwAC7f/63gyBpycI1WsDQZZ/ouADxFIGvRVcSMChgwxowjj1lDyzgo4YkFWblaNMSslkx
+ hUqYaUeVpCiE9WNJmPppf8Hzcd64jzzqaPRQ/gxvLN0m/9+9ybZzv7XJ8mfgR/Ds7cRazBGWOF
+ 52WmMlb1QrzOcu+hWLbti/uSXIW4QAAAA==
+X-Change-ID: 20261210-keyupdate-handshake-rfc-d24b5f22d955
 To: Sabrina Dubroca <sd@queasysnail.net>, 
  John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
  Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
@@ -102,11 +106,11 @@ Cc: Willem de Bruijn <willemb@google.com>,
  linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Martin Belanger <martin.belanger@dell.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427403; l=18839;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427403; l=9720;
  i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
- bh=PcHGc3YloaGVyEvIuyKHRmXJQY+6kgJc0oHLpAikNpU=;
- b=yW4F85x8Ig4+WWSMRzrF6NauhUALW9ia89wvsEUe1wlbdToElStSAHwX+e/Q5GjIDJCMyDOkx
- YipggmigqA9AM3O2uPxemNzJPSdpFcvEsRt+CFsjnLIn6ZOFrc2Unzd
+ bh=vVgo+220lSQSICSpJZmVeUZj5jC8GNp9zyDr8dKL2l0=;
+ b=Zxf4Lbd9FvClRMsYSdSgS//VZqLGZMSxqp2qmwgaYHuov6b7ebVKIQFB7vBWAtuutb34D4dI0
+ ob4FoaNWa1gDMXclNrDK2TUUFKSQdH8nVTKrIJIBBJIFmT3rC96uBm9
 X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
  pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
 X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
@@ -131,578 +135,202 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin Belanger <martin.belanger@dell.com>
+kTLS does not handle TLS 1.3 KeyUpdate. It never sends one, and when it
+receives one it blocks the socket until user space installs the next
+key. Kernel consumers whose handshake runs through net/handshake
+(NVMe/TCP, NFS, and the DRBD 9 rework [1]) have no user space to do
+that, so a KeyUpdate from the peer stops their connection. RFC 9846
+section 5.5 also requires a key update before 2^24.5 records with
+AES-GCM. A busy NVMe/TCP queue can reach that in minutes.
 
-After a handshake through net/handshake, a kernel consumer owns the
-socket. A KeyUpdate from the peer then stops the connection: no user
-space reads the record or installs the next key.
+An earlier series [2] added socket options to kTLS for the traffic
+secrets and did the KeyUpdate in net/tls. Following Sabrina's review
+[5], this RFC moves the KeyUpdate logic to net/handshake and serves
+kernel consumers only:
 
-Add struct tls_handshake_ops. A handler attached with
-tls_set_handshake_ops() gets each received handshake record, provides
-the KeyUpdate to send, and derives the next keys. kTLS sends the
-record and installs the keys at the correct place in the record stream,
-under its own locks. A record the handler consumes does not reach the
-reader. It counts toward the limit for empty records, so that a peer
-cannot keep the reader in the kernel. The handler can set a record limit
-for the TX key; kTLS asks for a record to send before the first record
-over the limit.
+- tlshd passes the TLS 1.3 application traffic secrets in the DONE
+  command. There are no new socket options. User space TLS libraries
+  get nothing new.
+- net/handshake keeps the secrets, parses and builds KeyUpdate
+  messages, and derives the next keys with HKDF-Expand-Label.
+- kTLS provides record-layer hooks (struct tls_handshake_ops).
+  net/handshake registers them on the consumer's socket with
+  tls_set_handshake_ops(). kTLS then hands received handshake records
+  to the handler, sends the handler's KeyUpdate before the next data
+  record, and installs the next key. Without a registered handler,
+  kTLS works as today: the new code costs two tests per new TX record
+  and one per received handshake record.
 
-Only TLS 1.3 sockets with software crypto in both directions accept a
-handler. It stays attached until the socket is closed. Meanwhile TLS_TX
-and TLS_RX fail with -EBUSY: a key set from user space would not match
-the secrets of the handler, and sending a KeyUpdate can release the
-socket lock. Sockets without a handler are not affected.
+Why some code stays in net/tls
+==============================
 
-RFC 9846 section 5.1 does not allow zero-length handshake records. End
-the connection on such a record when a handler is attached.
+The KeyUpdate must go out between two records, before the next data
+record, and the key must change right after it. That needs tx_lock,
+the socket lock and static kTLS functions (tls_sw_sendmsg_locked(),
+tls_encrypt_async_wait()). net/handshake is built in, and TLS can be a
+module. So kTLS keeps the code that sends the record and installs the
+key, and asks the handler only what to send and which key to use. kTLS
+checks the record limit inline, without a call per record.
+
+Device offload
+==============
+
+Patch 1 moves the key install out of do_tls_setsockopt_conf(). A key
+from an in-kernel KeyUpdate then takes the same path as a key update
+set with TLS_TX or TLS_RX. When TLS 1.3 device offload with rekey [3]
+lands, it covers both. For now the handler attaches only to sockets
+that use software crypto in both directions, not device offload
+(encryption on the NIC).
+
+Patches
+=======
+
+1. tls: move the key install out of do_tls_setsockopt_conf()
+   No functional change.
+2. tls: let an in-kernel handler process post-handshake messages
+3. handshake: pass the traffic secrets in the DONE command
+   Attributes 5 and 6. Attribute 4 is reserved for the tag attribute of
+   the TLS session tags series [4], so the two series can merge in
+   either order.
+4. handshake: perform TLS 1.3 KeyUpdate
+
+The matching tlshd change (about 40 lines) reads the secrets from
+GnuTLS and adds them to the DONE command. I will post it to
+kernel-tls-handshake once the interface is settled. tlshd detects
+support from the policy of the DONE command. An older tlshd sends no
+secrets, and the socket works as today.
+
+Tool use
+========
+
+I developed this series with the help of an LLM coding assistant. It
+drafted code, tests and changelogs, and helped with analysis of the
+kTLS and net/handshake sources and of the RFCs. I reviewed, edited and
+tested all of it, and I am responsible for the content.
+
+Testing
+=======
+
+NVMe/TCP host and target in one VM (virtme-ng), with tlshd, on a kernel
+with KASAN and lockdep, with the record limit lowered to 3000:
+
+- AES-128-GCM and AES-256-GCM, with and without update_requested: 38 to
+  40 KeyUpdates per run. Each one sent was received, data written and
+  read back with O_DIRECT matches, and the controller did not reconnect.
+- ktls-utils 1.5.0 (no secrets): connects, no KeyUpdate, data matches.
+
+Correction to the v1 cover letter: the v1 runs used a limit of 200
+records. The peer then sent more than 8 KeyUpdates in one second, and
+the rate limit of patch 4 ended the connection twice per run. NVMe/TCP
+reconnected and repeated the I/O, so the data still matched. That is why
+v1 reported 38 KeyUpdates sent and 36 received.
+
+With a test module (not part of this series) that attaches the handler
+to user space sockets, on the same kernel:
+
+- AES-128-GCM, AES-256-GCM, AES-128-CCM and ChaCha20-Poly1305
+- SM4 and wrong secret lengths are refused
+- malformed KeyUpdates, KeyUpdate floods, zero-length handshake records
+- nonblocking and blocking senders with full socket buffers
+- TLS_TX and TLS_RX from another thread while senders sleep
+- a KeyUpdate that is due on a reset connection
+
+tools/testing/selftests/net/tls passes. Each patch builds without
+warnings with W=1 for net/tls and net/handshake, with TLS=y and TLS=m.
+
+Device offload is not tested: mainline offloads only TLS 1.2. With
+[3], the shared key install path of patch 1 is untested, as I have no
+TLS offload hardware.
+
+Open points
+===========
+
+1. No KUnit tests yet for net/handshake/keyupdate.c (message parsing,
+   HKDF test vectors). They will come with the first non-RFC version.
+2. Only the first message of a received handshake record is checked.
+   A KeyUpdate that follows another handshake message in the same
+   record is not detected. The next record from the peer then fails
+   to decrypt, kTLS sets a socket error (EBADMSG), and the consumer
+   ends the connection. NVMe/TCP then reconnects with a new
+   handshake, as it does today for any KeyUpdate. With this series,
+   kTLS sends a KeyUpdate in a record of its own. The only other
+   message a peer normally sends after the handshake is a
+   NewSessionTicket, right after the handshake, long before a
+   KeyUpdate is due. Mainline kTLS has the same limit in
+   tls_check_pending_rekey(). Walking the message headers to the last
+   message would remove it. I left this out of the RFC.
+3. keyupdate_records and keyupdate_request are module parameters of
+   net/handshake. keyupdate_request is for tests only and needs
+   CONFIG_DEBUG_KERNEL.
+
+[1] https://lore.kernel.org/r/20261211175147.688458-1-christoph.boehmwalder@linbit.com
+[2] https://lore.kernel.org/r/20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com
+[3] https://lore.kernel.org/r/20260917224355.2288021-1-rjethwani@purestorage.com
+[4] https://lore.kernel.org/r/20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org
+[5] https://lore.kernel.org/r/aw6-EhjhIh5TuHIt@krikkit
 
 Signed-off-by: Martin Belanger <martin.belanger@dell.com>
 ---
- include/net/tls.h  |  94 +++++++++++++++++++
- net/tls/tls_main.c |  11 ++-
- net/tls/tls_sw.c   | 268 +++++++++++++++++++++++++++++++++++++++++++++++++++--
- 3 files changed, 361 insertions(+), 12 deletions(-)
+Changes in v2:
+- Patch 1: drop the 'update' argument, NULL means the first key; set
+  tx_conf and rx_conf inside the branches (David Laight)
+- Patch 2: TLS_TX and TLS_RX return -EBUSY while a handler is attached.
+  This fixes the NULL pointer dereference when the handler is removed
+  while a KeyUpdate is sent (Sashiko). In my reply to v1 I said that v2
+  would take tx_lock instead. That can deadlock user space: a thread
+  that installs the RX key would wait for a sender that sleeps with
+  tx_lock held, because the peer does not read either.
+- Patch 2: count consumed records toward the empty record limit; move
+  the TX state to struct tls_sw_context_tx; end the connection on a
+  tx_record() error, when TCP did not accept the KeyUpdate, and on a
+  zero-length handshake record; release the handler under the socket
+  lock (Sashiko)
+- Patch 2: keep an update_requested that arrives while a KeyUpdate is
+  sent
+- Patch 2: not changed: a failed tls_rx_handshake() leaves the record
+  queued, like a failed decrypt does today
+- Patch 2: dropped Hannes's Reviewed-by because of these changes
+- Patch 3: clear the secrets in the netlink message; explain attribute 4
+  (Sashiko)
+- Patch 4: check the secret length against the cipher (Hannes, Sashiko);
+  initialize next[] (Hannes)
+- Patch 4: refuse SM4; record limit of 2^23 - 1 for AES-128-CCM; 64-bit
+  jiffies for the rate limit; document the module parameters;
+  keyupdate_request needs CONFIG_DEBUG_KERNEL; set 'asked' only after
+  the KeyUpdate was sent (Sashiko)
+- Patch 4: keyupdate_records can only lower the limit of the cipher
+- Cover letter: correct the v1 test results
+- Link to v1: https://patch.msgid.link/20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com
 
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 0b001b8ab1c3..2225fc4e2c80 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -101,6 +101,8 @@ struct tls_sw_context_tx {
- 	struct list_head tx_list;
- 	atomic_t encrypt_pending;
- 	u8 async_capable:1;
-+	bool hs_pending;  /* send a handshake record before the next data */
-+	u64 hs_rec_limit; /* records per key, 0: no limit */
- 
- #define BIT_TX_SCHEDULED	0
- #define BIT_TX_CLOSING		1
-@@ -225,6 +227,38 @@ struct tls_prot_info {
- 	u16 tail_size;
- };
- 
-+/* Return flags of tls_handshake_ops.rx_record() */
-+#define TLS_HS_CONSUMED		BIT(0)	/* do not pass the record up */
-+#define TLS_HS_RX_REKEY		BIT(1)	/* install the next RX key now */
-+#define TLS_HS_TX_PENDING	BIT(2)	/* send a record before the next data */
-+
-+/* Longest handshake record a handler sees or sends */
-+#define TLS_HS_RECORD_MAX	16
-+
-+/**
-+ * struct tls_handshake_ops - in-kernel handler of post-handshake messages
-+ * @rx_record: a received handshake record. @data holds the first @len
-+ *	bytes of the @full_len byte record. Return TLS_HS_* flags, or a
-+ *	negative errno to end the connection.
-+ * @tx_record: write the KeyUpdate message to send into @buf. @limit is
-+ *	true when the TX key reached its record limit. Return its length,
-+ *	0 if there is nothing to send, or a negative errno. kTLS sends it
-+ *	with the current key, then installs the next TX key.
-+ * @next_key: derive the next key and IV of one direction. kTLS installs
-+ *	them with sequence number 0.
-+ * @release: free @priv, when the socket is closed.
-+ *
-+ * All calls are made with the socket locked and must not sleep.
-+ */
-+struct tls_handshake_ops {
-+	int (*rx_record)(void *priv, const u8 *data, unsigned int len,
-+			 unsigned int full_len);
-+	int (*tx_record)(void *priv, u8 *buf, unsigned int size, bool limit);
-+	int (*next_key)(void *priv, bool tx, u8 *key, unsigned int key_len,
-+			u8 *iv, unsigned int iv_len);
-+	void (*release)(void *priv);
-+};
-+
- struct tls_context {
- 	/* read-only cache line */
- 	struct tls_prot_info prot_info;
-@@ -267,6 +301,10 @@ struct tls_context {
- 	union tls_crypto_context crypto_send;
- 	union tls_crypto_context crypto_recv;
- 
-+	/* In-kernel handshake handler, protected by the socket lock */
-+	const struct tls_handshake_ops *hs_ops;
-+	void *hs_priv;
-+
- 	struct list_head list;
- 	refcount_t refcount;
- 	struct rcu_head rcu;
-@@ -425,6 +463,62 @@ static inline bool tls_sw_has_ctx_rx(const struct sock *sk)
- 	return !!tls_sw_ctx_rx(ctx);
- }
- 
-+/* The TLS context of a kTLS socket that uses TLS 1.3 in software in
-+ * both directions, or NULL. Called with the socket locked.
-+ */
-+static inline struct tls_context *tls_sw_ctx_tls13(struct sock *sk)
-+{
-+	const struct inet_connection_sock *icsk;
-+	struct tls_context *ctx;
-+
-+	if (!sk_is_inet(sk) || !inet_test_bit(IS_ICSK, sk))
-+		return NULL;
-+	icsk = inet_csk(sk);
-+	if (!icsk->icsk_ulp_ops || strcmp(icsk->icsk_ulp_ops->name, "tls"))
-+		return NULL;
-+	ctx = tls_get_ctx(sk);
-+	if (!ctx || ctx->tx_conf != TLS_SW || ctx->rx_conf != TLS_SW ||
-+	    ctx->prot_info.version != TLS_1_3_VERSION)
-+		return NULL;
-+
-+	return ctx;
-+}
-+
-+/**
-+ * tls_set_handshake_ops - attach an in-kernel handshake handler
-+ * @sk: kTLS socket, locked, with both keys installed
-+ * @ops: the handler
-+ * @priv: passed to @ops; released with @ops->release
-+ * @tx_rec_limit: records per TX key before tx_record() is called with
-+ *	@limit set, or 0 for no limit
-+ *
-+ * The handler stays attached until the socket is closed. Meanwhile
-+ * TLS_TX and TLS_RX fail with -EBUSY.
-+ *
-+ * Return: 0 on success, -EOPNOTSUPP for a socket that is not TLS 1.3
-+ * in software, -EBUSY if a handler is already attached.
-+ */
-+static inline int tls_set_handshake_ops(struct sock *sk,
-+					const struct tls_handshake_ops *ops,
-+					void *priv, u64 tx_rec_limit)
-+{
-+	struct tls_context *ctx = tls_sw_ctx_tls13(sk);
-+	struct tls_sw_context_tx *tx_ctx;
-+
-+	if (!ctx)
-+		return -EOPNOTSUPP;
-+	if (ctx->hs_ops)
-+		return -EBUSY;
-+
-+	tx_ctx = tls_sw_ctx_tx(ctx);
-+	tx_ctx->hs_rec_limit = tx_rec_limit;
-+	tx_ctx->hs_pending = false;
-+	ctx->hs_priv = priv;
-+	ctx->hs_ops = ops;
-+
-+	return 0;
-+}
-+
- static inline struct tls_offload_context_rx *
- tls_offload_ctx_rx(const struct tls_context *tls_ctx)
- {
-diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index 7b117caf7602..8938ccf57384 100644
---- a/net/tls/tls_main.c
-+++ b/net/tls/tls_main.c
-@@ -356,6 +356,12 @@ static void tls_sk_proto_cleanup(struct sock *sk,
- 		tls_device_offload_cleanup_rx(sk);
- 		TLS_DEC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
- 	}
-+
-+	if (ctx->hs_ops) {
-+		ctx->hs_ops->release(ctx->hs_priv);
-+		ctx->hs_ops = NULL;
-+		ctx->hs_priv = NULL;
-+	}
- }
- 
- static void tls_sk_proto_close(struct sock *sk, long timeout)
-@@ -715,9 +721,10 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 
- 	if (TLS_CRYPTO_INFO_READY(crypto_info)) {
- 		/* Currently we only support setting crypto info more
--		 * than one time for TLS 1.3
-+		 * than one time for TLS 1.3. An in-kernel handshake
-+		 * handler owns the keys of its socket.
- 		 */
--		if (crypto_info->version != TLS_1_3_VERSION) {
-+		if (crypto_info->version != TLS_1_3_VERSION || ctx->hs_ops) {
- 			TLS_INC_STATS(sock_net(sk), tx ? LINUX_MIB_TLSTXREKEYERROR
- 						       : LINUX_MIB_TLSRXREKEYERROR);
- 			return -EBUSY;
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index bb384409b631..54e7f70575e3 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -40,6 +40,7 @@
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/splice.h>
-+#include <linux/unaligned.h>
- #include <crypto/aead.h>
- 
- #include <net/strparser.h>
-@@ -785,6 +786,8 @@ static int tls_sw_sendmsg_splice(struct sock *sk, struct msghdr *msg,
- 	return 0;
- }
- 
-+static int tls_tx_maybe_update_key(struct sock *sk, int flags);
-+
- static int tls_sw_sendmsg_locked(struct sock *sk, struct msghdr *msg,
- 				 size_t size)
- {
-@@ -827,6 +830,21 @@ static int tls_sw_sendmsg_locked(struct sock *sk, struct msghdr *msg,
- 			goto send_end;
- 		}
- 
-+		/* Send a due KeyUpdate before the next data record. Check
-+		 * at every record boundary, because one call can write many
-+		 * records. A boundary is no open record, or an open record
-+		 * without data: a send that fails before it copies data
-+		 * leaves such a record. The KeyUpdate itself is sent
-+		 * through this function as a handshake record: do not check
-+		 * for it.
-+		 */
-+		if ((!ctx->open_rec || !ctx->open_rec->msg_plaintext.sg.size) &&
-+		    record_type == TLS_RECORD_TYPE_DATA) {
-+			ret = tls_tx_maybe_update_key(sk, msg->msg_flags);
-+			if (ret)
-+				goto send_end;
-+		}
-+
- 		if (ctx->open_rec)
- 			rec = ctx->open_rec;
- 		else
-@@ -1027,6 +1045,150 @@ static int tls_sw_sendmsg_locked(struct sock *sk, struct msghdr *msg,
- 	return copied > 0 ? copied : ret;
- }
- 
-+/* Install the next key of one direction, from the handshake handler.
-+ * The record sequence number restarts at zero.
-+ */
-+static int tls_hs_rekey(struct sock *sk, bool tx)
-+{
-+	struct tls_context *ctx = tls_get_ctx(sk);
-+	const struct tls_cipher_desc *cipher_desc;
-+	u8 iv[TLS_MAX_SALT_SIZE + TLS_MAX_IV_SIZE];
-+	union tls_crypto_context tmp;
-+	struct tls_crypto_info *info = (void *)&tmp;
-+	int rc;
-+
-+	cipher_desc = get_cipher_desc(ctx->prot_info.cipher_type);
-+	if (!cipher_desc || cipher_desc->salt + cipher_desc->iv > sizeof(iv))
-+		return -EINVAL;
-+
-+	/* version and cipher_type; the rest of tmp stays zero */
-+	memset(&tmp, 0, sizeof(tmp));
-+	*info = tx ? ctx->crypto_send.info : ctx->crypto_recv.info;
-+
-+	rc = ctx->hs_ops->next_key(ctx->hs_priv, tx,
-+				   crypto_info_key(info, cipher_desc),
-+				   cipher_desc->key, iv,
-+				   cipher_desc->salt + cipher_desc->iv);
-+	if (rc)
-+		goto out;
-+
-+	memcpy(crypto_info_salt(info, cipher_desc), iv, cipher_desc->salt);
-+	memcpy(crypto_info_iv(info, cipher_desc), iv + cipher_desc->salt,
-+	       cipher_desc->iv);
-+
-+	rc = tls_install_crypto_info(sk, tx, info);
-+
-+out:
-+	memzero_explicit(iv, sizeof(iv));
-+	memzero_explicit(&tmp, sizeof(tmp));
-+
-+	return rc;
-+}
-+
-+/* Send the handler's KeyUpdate with the current key, then install the
-+ * next TX key. Called with tx_lock held and the socket locked.
-+ */
-+static int tls_tx_key_update(struct sock *sk, bool limit, int flags)
-+{
-+	struct tls_context *tls_ctx = tls_get_ctx(sk);
-+	struct tls_sw_context_tx *ctx = tls_sw_ctx_tx(tls_ctx);
-+	u8 record_type = TLS_RECORD_TYPE_HANDSHAKE;
-+	u8 body[TLS_HS_RECORD_MAX];
-+	union {
-+		struct cmsghdr cmsg;
-+		u8 buf[CMSG_SPACE(sizeof(record_type))];
-+	} ctrl = {};
-+	struct msghdr msg = {};
-+	struct cmsghdr *cmsg;
-+	struct kvec iov;
-+	bool pending;
-+	int len, ret;
-+
-+	len = tls_ctx->hs_ops->tx_record(tls_ctx->hs_priv, body, sizeof(body),
-+					 limit);
-+	if (!len) {
-+		ctx->hs_pending = false;
-+		return 0;
-+	}
-+	if (len < 0 || len > sizeof(body)) {
-+		ret = len < 0 ? len : -EINVAL;
-+		goto abort;
-+	}
-+
-+	msg.msg_control = &ctrl;
-+	msg.msg_controllen = sizeof(ctrl);
-+	msg.msg_flags = flags & (MSG_DONTWAIT | MSG_NOSIGNAL);
-+
-+	cmsg = CMSG_FIRSTHDR(&msg);
-+	cmsg->cmsg_level = SOL_TLS;
-+	cmsg->cmsg_type = TLS_SET_RECORD_TYPE;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(record_type));
-+	memcpy(CMSG_DATA(cmsg), &record_type, sizeof(record_type));
-+
-+	iov.iov_base = body;
-+	iov.iov_len = len;
-+	iov_iter_kvec(&msg.msg_iter, ITER_SOURCE, &iov, 1, len);
-+
-+	/* The send can sleep and release the socket lock. Clear the flag
-+	 * before, to keep a request that arrives in the meantime.
-+	 */
-+	pending = ctx->hs_pending;
-+	ctx->hs_pending = false;
-+
-+	/* A control record closes the open record first, so all data
-+	 * written so far goes out with the current key, ahead of it.
-+	 */
-+	ret = tls_sw_sendmsg_locked(sk, &msg, len);
-+	if (ret < 0) {
-+		/* Not encrypted: try again before the next data record */
-+		ctx->hs_pending |= pending;
-+		return ret;
-+	}
-+	/* The length counts the bytes taken from @msg. It does not tell
-+	 * that the record was encrypted, or that TCP accepted it.
-+	 */
-+	if (ret != len || ctx->open_rec || sk->sk_err ||
-+	    sk->sk_shutdown & SEND_SHUTDOWN) {
-+		ret = sk->sk_err ? -sk->sk_err : -EPIPE;
-+		goto abort;
-+	}
-+
-+	/* Nothing may be encrypted with the next key before this record
-+	 * is encrypted with the current one.
-+	 */
-+	ret = tls_encrypt_async_wait(ctx);
-+	if (!ret)
-+		ret = tls_hs_rekey(sk, true);
-+	if (ret)
-+		goto abort;
-+
-+	return 0;
-+
-+abort:
-+	TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYERROR);
-+	tls_err_abort(sk, ret);
-+
-+	return ret;
-+}
-+
-+/* Before a new data record: send the handler's record if one is pending
-+ * or the TX key reached the handler's record limit.
-+ */
-+static int tls_tx_maybe_update_key(struct sock *sk, int flags)
-+{
-+	struct tls_context *tls_ctx = tls_get_ctx(sk);
-+	struct tls_sw_context_tx *ctx = tls_sw_ctx_tx(tls_ctx);
-+	bool limit;
-+
-+	/* Both fields stay zero without a handler */
-+	limit = ctx->hs_rec_limit &&
-+		get_unaligned_be64(tls_ctx->tx.rec_seq) >= ctx->hs_rec_limit;
-+	if (likely(!limit && !ctx->hs_pending))
-+		return 0;
-+
-+	return tls_tx_key_update(sk, limit, flags);
-+}
-+
- int tls_sw_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- {
- 	struct tls_context *tls_ctx = tls_get_ctx(sk);
-@@ -1551,6 +1713,40 @@ tls_decrypt_device(struct sock *sk, struct msghdr *msg,
- 	return 1;
- }
- 
-+/* Pass a received handshake record to the handshake handler. Return 1
-+ * if the handler consumed it, 0 to pass it to the user, or a negative
-+ * errno.
-+ */
-+static int tls_rx_handshake(struct sock *sk, struct tls_context *ctx,
-+			    struct sk_buff *skb)
-+{
-+	const struct strp_msg *rxm = strp_msg(skb);
-+	u8 data[TLS_HS_RECORD_MAX];
-+	unsigned int len = min_t(unsigned int, rxm->full_len, sizeof(data));
-+	int rc;
-+
-+	if (skb_copy_bits(skb, rxm->offset, data, len))
-+		return -EBADMSG;
-+
-+	rc = ctx->hs_ops->rx_record(ctx->hs_priv, data, len, rxm->full_len);
-+	memzero_explicit(data, sizeof(data));
-+	if (rc < 0)
-+		return rc;
-+
-+	if (rc & TLS_HS_RX_REKEY) {
-+		int err = tls_hs_rekey(sk, false);
-+
-+		if (err) {
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYERROR);
-+			return err;
-+		}
-+	}
-+	if (rc & TLS_HS_TX_PENDING)
-+		tls_sw_ctx_tx(ctx)->hs_pending = true;
-+
-+	return rc & TLS_HS_CONSUMED ? 1 : 0;
-+}
-+
- static int tls_check_pending_rekey(struct sock *sk, struct tls_context *ctx,
- 				   struct sk_buff *skb)
- {
-@@ -1562,8 +1758,13 @@ static int tls_check_pending_rekey(struct sock *sk, struct tls_context *ctx,
- 	if (likely(tlm->control != TLS_RECORD_TYPE_HANDSHAKE))
- 		return 0;
- 
--	if (rxm->full_len < 1)
--		return 0;
-+	if (rxm->full_len < 1) {
-+		if (!ctx->hs_ops)
-+			return 0;
-+		/* RFC 9846 section 5.1 does not allow such a record */
-+		err = -EBADMSG;
-+		goto abort;
-+	}
- 
- 	err = skb_copy_bits(skb, rxm->offset, &hs_type, 1);
- 	if (err < 0) {
-@@ -1571,18 +1772,36 @@ static int tls_check_pending_rekey(struct sock *sk, struct tls_context *ctx,
- 		return err;
- 	}
- 
-+	if (hs_type == TLS_HANDSHAKE_KEYUPDATE)
-+		TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYRECEIVED);
-+
-+	if (ctx->hs_ops) {
-+		err = tls_rx_handshake(sk, ctx, skb);
-+		if (err < 0)
-+			goto abort;
-+		if (err)
-+			return 1;
-+	}
-+
- 	if (hs_type == TLS_HANDSHAKE_KEYUPDATE) {
- 		struct tls_sw_context_rx *rx_ctx = ctx->priv_ctx_rx;
- 
- 		WRITE_ONCE(rx_ctx->key_update_pending, true);
--		TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYRECEIVED);
- 	}
- 
- 	return 0;
-+
-+abort:
-+	tls_err_abort(sk, err);
-+	/* callers free the record only on success */
-+	consume_skb(skb);
-+
-+	return err;
- }
- 
- /* On decrypt failure the connection is aborted (sk_err set) before
-- * returning a negative errno.
-+ * returning a negative errno. Return 1 for a record the kernel consumed
-+ * (a KeyUpdate): the caller frees it and does not pass it to the user.
-  */
- static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 			     struct tls_decrypt_arg *darg)
-@@ -1591,6 +1810,7 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
- 	struct tls_prot_info *prot = &tls_ctx->prot_info;
- 	struct strp_msg *rxm;
-+	bool empty;
- 	int err;
- 
- 	err = tls_decrypt_device(sk, msg, tls_ctx, darg);
-@@ -1606,20 +1826,27 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 	rxm->full_len -= prot->overhead_size;
- 	tls_advance_record_sn(sk, prot, &tls_ctx->rx);
- 
-+	empty = !rxm->full_len &&
-+		tls_msg(darg->skb)->control == TLS_RECORD_TYPE_DATA;
-+
-+	err = tls_check_pending_rekey(sk, tls_ctx, darg->skb);
-+	if (err < 0)
-+		return err;
-+
- 	/* A peer may send empty data records, e.g. as cover traffic, but
- 	 * a burst of them traps the reader in the kernel. Treat more than
- 	 * 128 in a row, without the reader sleeping or returning to the
--	 * caller in between, as a protocol violation. Stop the strparser
--	 * before the next record gets parsed, so the reader finds the
--	 * error in tls_rx_rec_wait().
-+	 * caller in between, as a protocol violation. A record consumed
-+	 * by the handshake handler counts too. Stop the strparser before
-+	 * the next record gets parsed, so the reader finds the error in
-+	 * tls_rx_rec_wait().
- 	 */
--	if (rxm->full_len ||
--	    tls_msg(darg->skb)->control != TLS_RECORD_TYPE_DATA)
-+	if (!empty && !err)
- 		ctx->empty_run = 0;
- 	else if (unlikely(++ctx->empty_run > 128))
- 		tls_strp_abort_strp(&ctx->strp, -EBADMSG);
- 
--	return tls_check_pending_rekey(sk, tls_ctx, darg->skb);
-+	return err;
- }
- 
- int decrypt_skb(struct sock *sk, struct scatterlist *sgout)
-@@ -1923,6 +2150,11 @@ int tls_sw_recvmsg(struct sock *sk,
- 		err = tls_rx_one_record(sk, msg, &darg);
- 		if (err < 0)
- 			goto recv_end;
-+		if (err > 0) {
-+			tls_rx_rec_done(ctx);
-+			consume_skb(darg.skb);
-+			continue;
-+		}
- 
- 		async |= darg.async;
- 
-@@ -2083,6 +2315,11 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 				goto splice_read_end;
- 
- 			tls_rx_rec_done(ctx);
-+			if (err > 0) {
-+				/* consumed by the handshake handler */
-+				consume_skb(darg.skb);
-+				continue;
-+			}
- 			skb = darg.skb;
- 		}
- 
-@@ -2172,6 +2409,11 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 			err = tls_rx_one_record(sk, NULL, &darg);
- 			if (err < 0)
- 				goto read_sock_end;
-+			if (err > 0) {
-+				tls_rx_rec_done(ctx);
-+				consume_skb(darg.skb);
-+				continue;
-+			}
- 
- 			released = tls_read_flush_backlog(sk, prot, INT_MAX,
- 							  0, decrypted,
-@@ -2571,6 +2813,12 @@ static void tls_finish_key_update(struct sock *sk, struct tls_context *tls_ctx)
- {
- 	struct tls_sw_context_rx *ctx = tls_ctx->priv_ctx_rx;
- 
-+	/* Only a pending KeyUpdate holds poll() back. The in-kernel rekey
-+	 * runs while the KeyUpdate record is still queued.
-+	 */
-+	if (!READ_ONCE(ctx->key_update_pending))
-+		return;
-+
- 	WRITE_ONCE(ctx->key_update_pending, false);
- 	/* wake-up pre-existing poll() */
- 	ctx->saved_data_ready(sk);
+---
+Martin Belanger (4):
+      tls: move the key install out of do_tls_setsockopt_conf()
+      tls: let an in-kernel handler process post-handshake messages
+      handshake: pass the traffic secrets in the DONE command
+      handshake: perform TLS 1.3 KeyUpdate
 
--- 
-2.55.0
+ Documentation/admin-guide/kernel-parameters.txt |  15 ++
+ Documentation/netlink/specs/handshake.yaml      |  13 +
+ include/net/tls.h                               |  94 +++++++
+ include/uapi/linux/handshake.h                  |   2 +
+ net/Kconfig                                     |   2 +
+ net/handshake/Makefile                          |   2 +-
+ net/handshake/genl.c                            |   6 +-
+ net/handshake/handshake.h                       |   2 +
+ net/handshake/keyupdate.c                       | 311 ++++++++++++++++++++++++
+ net/handshake/netlink.c                         |  25 +-
+ net/handshake/tlshd.c                           |  29 ++-
+ net/tls/tls.h                                   |   2 +
+ net/tls/tls_main.c                              | 123 ++++++----
+ net/tls/tls_sw.c                                | 268 +++++++++++++++++++-
+ 14 files changed, 822 insertions(+), 72 deletions(-)
+---
+base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
+change-id: 20261210-keyupdate-handshake-rfc-d24b5f22d955
+
+Best regards,
+--  
+Martin Belanger <martin.nvme.dev@gmail.com>
 
 
 
