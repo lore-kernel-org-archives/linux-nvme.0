@@ -2,63 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41A6606A321
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 04:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF74C606A31D
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 05:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ytqr8eIV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iv9GqzPh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PKbUev8f;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMMHvt4/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zEMwtffezagExRpG7o4P4PbC/apy5SvYfR01wkK13/Q=; b=Ytqr8eIV5QOI/m
-	6u+GQvcbbKK2nwNEExpdshWCaDRW7XEpQAfNvL3+gSQ4+4R2qKZkK8wZ3RJWBPV8nQyS1e8JbZRar
-	aQgYa5zOpo3Cidt+Gbb4qZsgpm8zCWAHan80Wvxl+rxBMLGAwp2RFh6Hs77ZAXwpaHAVv8I9y8ceD
-	D812DVEeVlEV0i/ROr+al8LQ8epWmCQY5OirpY93OOg5MqBHVf8TwtYfEZScfpxgnchv771rqu6ZT
-	qF9k9aEXoQnCbcezOtc/7Ip0CUwR8g+yNG0fyMkXtjwM4U4niXf4nBQUSO2dcl3FGLfXSNCTKi55R
-	wsBUfL3rBlECage+RKig==;
+	List-Owner; bh=nOMUTvpUMwGYv3RQ/l1+EThzwbgx4GrQu2m+WhRrMhk=; b=PKbUev8ffoWMD0
+	9MePohXBfjGM+VpeUo2x1a54VBf8bkRgCD57qOhdAj/0ORpcBl3KCE/gI5DZd9PqpsY7NYCCWKj1Y
+	VMmp6ucdVjneeLWl37KJgcSnj8vBnSffn6je+hZ9B9PJ/47KB6B/JyNw7IotSR43gRW99WI3hcWV8
+	lG2AdQCx5lV7AzhibsOKM6yU9u9rh9CPBHq7qAdFUwvK88GDqLxEkucC4vsj/aQSs6p68cDG6T/SK
+	7TAJ3d62iVzeHG8HMZCWPHGCsnrxwtJOIaHnUoNbMzqjm34bd5tBsxulzgo2mjhyAJWz9XJZxZOKL
+	Zol0xb6O545e8CAuBPsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3Pe-0000000Fh6U-2peb;
-	Thu, 17 Dec 2026 04:48:18 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xe3i2-0000000FiCF-0iAM;
+	Thu, 17 Dec 2026 05:07:18 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3Pd-0000000Fh6M-2gZI
+	id 1xe3i1-0000000FiC9-0kb3
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 04:48:17 +0000
+	Thu, 17 Dec 2026 05:07:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D17F660D46;
-	Thu, 17 Dec 2026 04:48:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040DC1F00936;
-	Thu, 17 Dec 2026 04:48:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 07D8C601E4;
+	Thu, 17 Dec 2026 05:07:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC74E1F00936;
+	Thu, 17 Dec 2026 05:07:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797482896;
-	bh=zEMwtffezagExRpG7o4P4PbC/apy5SvYfR01wkK13/Q=;
+	s=k20260515; t=1797484035;
+	bh=nOMUTvpUMwGYv3RQ/l1+EThzwbgx4GrQu2m+WhRrMhk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iv9GqzPhwF1snK/5+KVUorL4i6bnQK9IkbCioIW0/xlIEF8ldkrEXhWfuseFKkXg8
-	 pumYvGm0Gs4gDBbZIWxbreS98MGMDz85dt3Cuti7RftMjYX9/EcoyxQEmKai997t0x
-	 rvtdQ80liFVv/+fzG1HBYSBGWhJfWQPbP8Ihx5pL1ZDdIPkgmWD8ov/qzRBgc1DBHX
-	 JZ1bNTIcOTU4FOryjpCnJF2MMIDB2bekZ6MeWYUsnerKz9NoRmtLZJue88mGut6pa4
-	 RXUfuma/3ds2DYUeG8Shs1Siq9qHmGhny0qnZjsOO9h6QRsVX9zWOFXqufyk4s2ZMl
-	 kXKgBOMT4TCfQ==
-Message-ID: <8b117275-ee9f-4acb-a05e-2bcb3f16812d@kernel.org>
-Date: Thu, 17 Dec 2026 13:48:12 +0900
+	b=ZMMHvt4/b/ISBv5nQCzZiT8WiUTBMpZdlFC8X3p66L1H/Em2JEmcf31Izy71kLrFz
+	 RMIwnqC8BTVr1yCl2pWICOpCCiKpwFuTjRRNte55XG2atSBqI/d7Rr0B5RgoPpSZcA
+	 CVQgChZhUAJUA2opeTEVz9HY8VySGqtBhZsuXMKCG8vlKOFeA6plb1cE484P5ItEsZ
+	 tZJotjHDmYLmm1ce4BSoTCluURyDvYViKJ/TwBB/ew8w+wWZ5G5LoEcCg4+OfTbGWT
+	 PWXT+znGoyT+dS6SHKIc5tcA8xOvaW3zNN2h6sZxUKR7EZgGFQ/gpIDgKZnfrbpE1I
+	 fC56ArEqaY1AQ==
+Message-ID: <2804cf78-a59c-4ee7-b525-1a737c9843ca@kernel.org>
+Date: Thu, 17 Dec 2026 14:07:12 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] nvmet: pci-epf: complete commands on the SQ's bound CQ
+Subject: Re: [PATCH] nvmet: pci-epf: bound the SGL segment walk
 To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
  <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
  Chaitanya Kulkarni <kch@nvidia.com>
 Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
  linux-kernel@vger.kernel.org
-References: <20261216151916.84147-1-bugs@stellman-greene.com>
+References: <20261216151918.84169-1-bugs@stellman-greene.com>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <20261216151916.84147-1-bugs@stellman-greene.com>
+In-Reply-To: <20261216151918.84169-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -82,48 +82,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/17/26 00:19, Andrew Stellman wrote:
 > From: Andrew Stellman <astellman@stellman-greene.com>
 > 
-> The endpoint records which CQ an SQ is bound to but uses the SQ ID to
-> select the CQ when allocating an IOD. If SQ 2 is bound to CQ 1, the IOD
-> ends up on CQ 2 instead of CQ 1. Use the CQ bound to the SQ when
-> allocating the IOD.
+> A PCI host can send an SGL segment containing only a descriptor that
+> points back to the segment itself. The parser keeps fetching the same
+> segment with no limit. Limit the number of segments the parser can
+> process to 256 per command. Commands with longer chains now fail with
+> status 0x400e.
 > 
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
+> The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+> Quality Playbook, an LLM-driven code review tool:
 > https://github.com/andrewstellman/quality-playbook
 > The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 > 
-> Fixes: 94ee8708c91f ("nvmet: support completion queue sharing")
+> Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
 > Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 > ---
-> Tested only with pci-epf.c compiled into a userspace test on mainline
-> 368c8aaaef5e; no PCI endpoint hardware.
+> Tested on nvme-7.5 c39d0347ad6e in arm64 QEMU with KASAN, using a test
+> module that builds the pci-epf.c SGL parser; no PCI endpoint hardware.
 > 
 > A reproducer is available on request.
 > 
->  drivers/nvme/target/pci-epf.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  drivers/nvme/target/pci-epf.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
 > 
 > diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-> index 4199fead04ff..d9f502c00e95 100644
+> index 8bc660937a92..f29fbe8d29c1 100644
 > --- a/drivers/nvme/target/pci-epf.c
 > +++ b/drivers/nvme/target/pci-epf.c
-> @@ -664,7 +664,8 @@ nvmet_pci_epf_alloc_iod(struct nvmet_pci_epf_queue *sq)
->  	iod->req.port = ctrl->port;
->  	iod->ctrl = ctrl;
->  	iod->sq = sq;
-> -	iod->cq = &ctrl->cq[sq->qid];
-> +	iod->cq = container_of(sq->nvme_sq.cq, struct nvmet_pci_epf_queue,
-> +			       nvme_cq);
+> @@ -32,6 +32,7 @@ static DEFINE_MUTEX(nvmet_pci_epf_ports_mutex);
+>   * use 4 times the default (which is completely arbitrary).
+>   */
+>  #define NVMET_PCI_EPF_MAX_SEGS		128
+> +#define NVMET_PCI_EPF_MAX_SGL_SEGMENTS	256
 
-Good catch, but:
+The actual maximum that we can and should support will depend on the mdts set by
+the user when setting up the endpoint. So we should not have the maximum number
+of sgl segments as a macro and instead...
 
-	iod->cq = &ctrl->cq[sq->nvme_sq->cq->qid];
+>  #define NVMET_PCI_EPF_MDTS_KB		\
+>  	(NVMET_PCI_EPF_MAX_SEGS << (PAGE_SHIFT - 10))
+>  #define NVMET_PCI_EPF_MAX_MDTS_KB	(NVMET_PCI_EPF_MDTS_KB * 4)
+> @@ -1020,6 +1021,7 @@ static int nvmet_pci_epf_iod_parse_sgl_segments(struct nvmet_pci_epf_ctrl *ctrl,
+>  	struct nvme_sgl_desc seg = cmd->common.dptr.sgl;
+>  	struct nvme_sgl_desc *sgls = NULL;
+>  	int n = 0, i, nr_sgls;
+> +	unsigned int nr_segments = 0;
+>  	int ret;
 
-is a little easier to understand, no?
+...calculate the maximum here I think.
+Or even better, since that maximum does not change at runtime, have it as a
+field of struct nvmet_pci_epf_ctrl, initialized in nvmet_pci_epf_create_ctrl()
+together with the mdts.
 
->  	INIT_LIST_HEAD(&iod->link);
->  	iod->dma_dir = DMA_NONE;
->  	INIT_WORK(&iod->work, nvmet_pci_epf_exec_iod_work);
+>  
+>  	/*
+> @@ -1033,6 +1035,12 @@ static int nvmet_pci_epf_iod_parse_sgl_segments(struct nvmet_pci_epf_ctrl *ctrl,
+>  	}
+>  
+>  	while (seg.length) {
+> +		if (++nr_segments > NVMET_PCI_EPF_MAX_SGL_SEGMENTS) {
+> +			iod->status = NVME_SC_SGL_INVALID_COUNT |
+> +				NVME_STATUS_DNR;
+> +			return -EIO;
+> +		}
+> +
+>  		sgls = nvmet_pci_epf_get_sgl_segment(ctrl, &seg, &nr_sgls);
+>  		if (!sgls) {
+>  			iod->status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
 
 
 -- 
