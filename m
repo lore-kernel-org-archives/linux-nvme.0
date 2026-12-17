@@ -2,103 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E05C606A329
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 15:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22EDC606A331
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 16:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sJ7zdZNE;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=VPk9H+JB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z6tndvfH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btBZFZ2A
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yB6Lmz6wf+P6JXGk1to6mFxpnb9KF0THeowPyZshYLw=; b=sJ7zdZNEaAjPI9
-	RC/J0lxteS46Zb9R9StVNhfbqrQsB7MIEOVJ8Ww2wxyIi1BHILdDBHq/u/ijy4+jgCN1rAVEQSfk7
-	EIfRYs284NtGJTP5/E2tfRbrad0MgwWCvDQhut3ZgdwSK8CUl2ZYNJ+np9wyj5Nt9ew7tBng5+oFp
-	oTqyovm18saYnQuFbahlXrTafMj3LKMe1llSIjls54liaCkJvwCGMZzcthPj1Qy9FknLfUU0+bA9Q
-	xpGceBk5udepKWpIWBQP4gP3ZFuadTm/07oF6DCGhB33+CpzuBcqPDb41EXlbiu+ccgywqv7WMbMF
-	JzmX+ehn7VwlZMPQ/3vQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=; b=z6tndvfH+S20+aFbaK11v9Xlr1
+	dKP58lOOkYz12tXhw1Ahc9JjfprstrO5lvp2BwigOjkpb46oOa5RbI7q7QZ8dXG4+6OnLHLoGTbXl
+	QoCJbDIqAYeFwLFBgwGRHZykiZIE3jF7TyS0/HXeSe86t+iXbARd0+A4F+zrzUQXWISCB3Fzw7Kqu
+	jmkRbM5jwLD58IcG85GywzOEM8+HIO/F67CSbliMZImxXjPD9UEfWYAVQP/POWU4Wyw6SOxrmxkKJ
+	V4CarzeAK0rxnOSU6cXagGDBUvDoZL/AwICsPhsdRzWWzu+EBZBkgVIMXKBc2BgEfOJXzoOWGCxjp
+	uBaCNw8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDkz-0000000HFTC-1tAh;
-	Thu, 17 Dec 2026 15:51:01 +0000
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30])
+	id 1xeDv1-0000000HGtY-22wh;
+	Thu, 17 Dec 2026 16:01:23 +0000
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDkq-0000000HFRR-0F2K
+	id 1xe8PJ-0000000GNgn-06GQ
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 15:50:58 +0000
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHF9NXw3676527
-	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 07:50:50 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=yB6Lmz6wf+P6JXGk1to6mFxpnb9KF0THeowPy
-	ZshYLw=; b=VPk9H+JBn1LHwlnbqVC5svKLWU6NF7LJ20ljRi5uHVCGp0Ha+Cboq
-	oHQ2g04VKMT86LzIEv4Vv5heSn75S5aJMcntmMSzqtiT828Qqb24Jv6sWEdS3EGc
-	1XgAldI+y5Y7Dj9iL5yjC/QVTQ3JSh/XGUUoclN78XzP1ZmkmqZpUU4lK4RdR36l
-	N4zbxioQTxvG4ITLNGXIlbjXeQ9C4/G1EicAI1SXIk0+S7zr5aZzeEDDlrs1Qnr9
-	QV3KuPc4N7XQvRMqezg4NPAOHUE+EUxSxpRCM1llJ7EEKeqvMOaywryGq9wRWGLt
-	2NqjrjbC6cO4U8VvVh6sAlheFWVQR3qFQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jmcnca1gd-6
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 07:50:50 -0800 (PST)
-Received: from twshared116698.16.frc2.facebook.com (2620:10d:c08b:7f::4fac) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Thu, 17 Dec 2026 15:50:47 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 8C8DA30D6EDD4;
-	Thu, 17 Dec 2026 07:50:44 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-        Christoph
- Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Moncef Mechri
-	<moncef.mechri@gmail.com>
-CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-        Mario
- Limonciello <mario.limonciello@amd.com>,
-        <linux-pci@vger.kernel.org>
-In-Reply-To: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
-References: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
-Subject: Re: [PATCH v2] nvme-pci: Ignore StorageD3Enable on Dell XPS 13
- 7390
-Message-ID: <179752264457.3006236.872028993778927472.b4-ty@meta.com>
-Date: Thu, 17 Dec 2026 07:50:44 -0800
+	Thu, 17 Dec 2026 10:08:26 +0000
+Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-48e09aa5264so337756f8f.2
+        for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 02:08:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797502095; x=1798106895; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+        b=btBZFZ2ApEc/0xa6dUruWtv7gIcMJrcM/TR6mB5mGShjeG3725RgKOViytHJVMSqWk
+         t47SPJs/GUEbrJ1E+u+FSClQq/1wd4/4m7O7l7me5HwR/Pcyb9twloLO2MRvjxdl1V8Y
+         xDjz79MHFkI58eOB6HrITMpbqvfo20K+piFc/HTHc4acPIjaHCEZDFz8WrNS0dfTlP53
+         /9AhpfjU3s/frfqXGnMCwSPPCRSTGWGu5Yt1NvfPK6B94w9muI9jYqhAjJD2tyvF1Qpy
+         cyULqE9DQ4n77++8HEI5kHPtq14sTCKgytAikEOm0gO4GQsGmgwx6y+QGTQMABJjbyaU
+         qIJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797502095; x=1798106895;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+        b=ZFVfDtUfvLWWUGMZJFbFs7WAfJA0SSG/h+FDlTfrld5jhNUp7awax1tLF9fbBluq68
+         +ULhUWBcYMfILJGCPsEcSfF+jw39XGKhbHd3AypD1cpeorF+QihNCxAyyno+rkuUb024
+         b/ArckzhEn24WTRYuFDirY48ftdOVLMqB2/Kj9SNPDXiaPTsjFZSvVfyjOrBvKOkQwcK
+         bW83Xpysy/kRMN4i/56sgVymANplE4RXclPujTsqrENQlJmi0Cpk/8LQDSvJrG+igHIF
+         qdEARZYGQdhE35LapYOaIifPis0BbeCFp9kIDRCnyGeEibcyUkl8ch7WgH8jNISjMdWp
+         eStw==
+X-Forwarded-Encrypted: i=1; AL+hErEswtm1QpnHspCbzNYqGLo5Dh5W2mEPdlwe08xilLMJKtZhHhrUukGLcGslM3J21RKm+mMJk29Vnrk6@lists.infradead.org
+X-Gm-Message-State: AB4q+uGABEde6zl7pSkY0Cmq7hPL/prTIrO0zE0r2VjbSG5gApkml10r
+	NQwmaUDvuRZDQTESB6gTL6BBuF4gKO3r3Jcr7Fn8Wapz+bB73aB2uXdQ
+X-Gm-Gg: AZFdTZe6vMoG4H0mIJtTd45AfOl0KqT/8DhU+R7qs2r5sp0RB02u2NVX0ybRyqDTO+f
+	mPh0sbp4MTyDXpBpOOV44x8UvLuib3XC+3qGzSakY9RhEFxqld1F9eL/9qF4H52y8dU73qQBN+w
+	7pWSUhI1/Izx/i+NWc0kqKxL8CV2QgsBR17e4YONbhIjvuvYNdFwIToiBllpKW/tprw2sBCDTt9
+	eQq3SLz5BLsXFX0LOf4jTop2GdnmcZFpsrbAPqdz9nteWzzxYQIx6fHPZztzzozIYPaY2cXtF29
+	OjxRPpwq03A5uV/it+dQ9RRL+GbHHZdZZvQo12dFK6q3LZ9wSbCkXaIQApY4sLhtvz8/BbgHFU0
+	k/2KvCRgGZWnh4bZHqMSLnksXgtjnIC0Pw+upkmV3SY/wblt023OMmGn1uQQDZkok4rrtwq+H+2
+	GnsMStXvZ0m/EV8aKkWNKnUNCAZbVq4hOaEbdAwvUomqceP2Svvh974V6fyi5XmCwNWMVk9E0Hq
+	Gtzwve9fuaM6e82M1aZrLJIbZHoN7RWv6kTgI+8APvCbpIchT7rSF6zqshif5SFYTdVN/1GEK8/
+	Fxei6+chXEdu7BP9+HqbXIbgUBwk7on0uGf3wGIm0SdR6/LwTa1oqMzPcDwjlwJSt0tSFPO9mop
+	KUcL9ahwBzM4wl0c4+WfS0Ai0b9is1Zx/b0/y7A0jzarADclEmkHW9Ye9j/rZKVdeRzgHJ65C7n
+	ewKrwXvNhqv85Z6w==
+X-Received: by 2002:adf:e007:0:20b0:4a7:1428:13dd with SMTP id ffacd0b85a97d-4ec1ecd5f7emr1695616f8f.21.1797502094781;
+        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4648sm254441f8f.48.2026.12.17.02.08.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:08:10 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Richard Cheng <icheng@nvidia.com>
+Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
+	dave.jiang@intel.com, alison.schofield@intel.com,
+	vishal.l.verma@intel.com, djbw@kernel.org,
+	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org, yangxingui@huawei.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
+	qat-linux@intel.com, dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
+	kobak@nvidia.com
+Subject: Re: [PATCH v4 2/7] PCI: Propagate state restoration failures through
+ function reset
+Message-ID: <ayO0ilvHXE2GxnY9@stanley.mountain>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+ <20261217091617.24097-3-icheng@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX2d4j4MuVYnRp
- ESyPylho7Pw4+/Qpdcdj53kjtC5QucBz6bDPZERgUk2gUPY16qXAhQZeeXBrTz9+tPk2pMQg66n
- NTeqcLoXwfX32/rY/lab2aG1GZ5Sm5TqDTgRkr59zEEnwNG7SyhurZOa8/kjlkyvKRH7MIhjsqN
- xeVcMqTgjR6CtdsxGzJX7AYU1dIxUj07XvKkMptH4bmYeV9Klc5BHNtND58xm6MxnPidVXrQiJI
- wCisT92Vr97GIUIRj6ZhkmOKb8uKm6mZhlZpO52hEFlX/s/YbOQLnkhGaO0d+yTq8hy1Oy95X5S
- 8Bvq/BRu/1CbSTPa64YJiyubnQmqglqB1+QbZedDujuGATXia8ENUyWXohjKe3ss3wN+XW1J/QF
- PbJWkHznjAkJLXzddujc7wl9jR5aIF50SZHSyKLZUNAT9C0CLZb7QmWJnlconIOBTYPsv7/qqSY
- Fig7hoanFN2HdSK8obA==
-X-Proofpoint-GUID: xuQVAihrP0V2a6crqbo39ktK2tIgOlTq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX14tajQwkt2NV
- +Lm+M8aZFXG8karKP3Ko0CaQfLofQtUGEGbKp7qw1kGGudwPMEeexHBxsP5qWxwyQ27FrXEopKG
- T1MygcYhWX5qAlWvIcotSKSI6cITdGM=
-X-Proofpoint-ORIG-GUID: xuQVAihrP0V2a6crqbo39ktK2tIgOlTq
-X-Authority-Analysis: v=2.4 cv=GfaCDgXL c=1 sm=1 tr=0 ts=6b2404da cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22
- a=VwQbUJbxAAAA:8 a=OZUzch_xAECqYjzicYIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217091617.24097-3-icheng@nvidia.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_075052_215995_8D3BD316 
-X-CRM114-Status: GOOD (  10.32  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261217_020818_157777_49A32729 
+X-CRM114-Status: GOOD (  11.34  )
+X-Spam-Score: -0.8 (/)
+X-Mailman-Approved-At: Thu, 17 Dec 2026 08:01:19 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,34 +123,30 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 11:21:03 -0300, Moncef Mechri wrote:
-> The Dell XPS 13 7390 firmware sets StorageD3Enable for the internal
-> NVMe slot. With an Intel 760p in that slot, honoring the hint selects
-> simple suspend and puts the controller in D3hot during s2idle. The
-> CPU package reaches C10, but the PCH SLP_S0 residency counter does
-> not move. The laptop draws roughly 0.8 W in this state.
+On Thu, Dec 17, 2026 at 05:16:12PM +0800, Richard Cheng wrote:
+> A successful reset does not guarantee successful state restoration.
+> Currently, PCI function reset interfaces return only the reset result
+> and may report success even when state restoration fails.
 > 
-> Booting with nvme.noacpi=1 restores 556.8 s of S0ix residency over a
-> 596.7 s suspend. An Intel 760p-specific override measured 556.5 s of
-> S0ix over a 596.5 s suspend and roughly 0.2 W over a 5.8 h suspend.
-> These measurements are from a 7390 with BIOS 1.29.0 and an Intel
-> SSDPEMKF512G8 (firmware 7002) on Linux 7.3.6.
-> 
-> [...]
+> Return the restoration error if the reset succeeded.
+> Preserve reset error even both operation fail.
 
-Thanks, applied to nvme-7.5.
+It's unclear what the motivation is for this.  Is this part of an
+incoming feature or does it fix a bug for users or is it just a
+correctness issue that doesn't have a known effect for runtime?
 
-[1/1] nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
-      commit: b7c9c2391afe3e971840ce8adba1b0bbe8a34b40
---
-Keith Busch <kbusch@kernel.org>
+I'm all in favour of correctness fixes, but the commit message
+should be a bit more clear.
 
+regards,
+dan carpenter
 
 
