@@ -2,120 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE35A606A31D
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 11:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC060606A31D
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 11:38:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XJZQj7TV;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fI82BHC/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IzcHF7gG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQYItxqB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=473c6Q/NePmhGJgNa8PRhLl46hgcQriNFuvLIe4rNWA=; b=XJZQj7TVwYRQFt
-	H1GQsZ0Eha6srP7fBP6NFUjRGQKscTVBJpGrf7YdNhgnF4/NbmTVFDq/FCNTSB+QJYHXj31xvfjL8
-	i8erHbUDbIjt/hLX91ZzvUAJ3MMSweM062SwOSGgmjgQOA9Q1JFniwSa/blFl1Z3dZwNl2cxLYKem
-	7yT93hdxSFtOn2m6QfMEzskaeyrrhoER1BP5Ibhms4uD289O1MX0hqzMcvCknW+ts5n5YTRyO5lIt
-	KIdg5oJd40iYgY814tzTjKqjqJbwoXbJEArakrjiD3vhuRC1TXXxKSPCNXykm60MC/e8V9/yysq+w
-	42DMELRibGrp+kdTbTzw==;
+	List-Owner; bh=02lsGl1WQGxpGv2KsjylM6rrUPEdHOnYersStYoriAs=; b=IzcHF7gGtVBRrD
+	ebMJ/a5zgszk3uuTuf484izrFD7vIZqp1IfZGNp2bk+2L6RAffUpsYwdc64mvNIRHNr5hkyr2c2UE
+	1lpzmk/79N4/G2jvr1qBcLdbjp44Qlgs8sFVMqxX1hbSkR82LbhKWas+uWCGp4jYiScg4MYFSJ+rb
+	VtHCeluIhiJTfUfL5K5h48M/Th8MleSSKTKlsq6mCOFiLBlBMVPho6ze6A4TD2Mg4mvU7e3mjJAni
+	/D/Fm1kfuWczdCS7N110ciwszP8DkD/aHH0fQLRUsYT2QsFWajlCyGfbOAKFXZj8SN1KtBE4CJDD6
+	z59KIo6QHJ8P0lr9NbVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9je-0000000GaMG-3P74;
-	Thu, 17 Dec 2026 11:33:22 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xe9ok-0000000GbNs-45x5;
+	Thu, 17 Dec 2026 11:38:38 +0000
+Received: from mail-lj1-x22a.google.com ([2a00:1450:4864:20::22a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9jZ-0000000GaLB-0a3G
+	id 1xe9od-0000000GbKO-0E3D
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 11:33:21 +0000
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBULil1095189;
-	Thu, 17 Dec 2026 11:33:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=473c6Q
-	/NePmhGJgNa8PRhLl46hgcQriNFuvLIe4rNWA=; b=fI82BHC/eYPXpsJSAaOcMa
-	fXq5TgIVBv02bdIXNGIVXDXLz/JGOJMp+y2leKBxlpdz8THEgG20Ps8OfY6JeTzu
-	IpXv5OKh7tjyR391DMdQgQKGRSFFhbVrIVv6TTcxUBUYsRTceBNDEB8Tb/Gia2gl
-	NDhj/OJ8fWVqlgbmVt8iIm2TFI5Le9vXHBTExIFNJAVVXLM4qOAWjt2KhwCOcC67
-	3qNxvdboLgpQqPezOdwGsGqB7oEEKcB0uO2pHxtAS0TDdRYVlmMtQq9uqtxGhYXp
-	YqZcECMsZN/FckJCPr9CtzspbxUg/h4R4ZKm8wZ17o1wBuXoQvgWqX1A+KwCbSeA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg1xnw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 11:33:02 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBJP70262579;
-	Thu, 17 Dec 2026 11:33:02 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbf0rr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 11:33:02 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BHBX1fR10486558
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 17 Dec 2026 11:33:01 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 09CE458060;
-	Thu, 17 Dec 2026 11:33:01 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3ACDF5805A;
-	Thu, 17 Dec 2026 11:32:58 +0000 (GMT)
-Received: from [9.123.7.57] (unknown [9.123.7.57])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 17 Dec 2026 11:32:57 +0000 (GMT)
-Message-ID: <3bc70cef-e7bd-41aa-848d-2817abe38754@linux.ibm.com>
-Date: Thu, 17 Dec 2026 17:02:57 +0530
+	Thu, 17 Dec 2026 11:38:37 +0000
+Received: by mail-lj1-x22a.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso6511541fa.2
+        for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 03:38:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797507509; x=1798112309; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=02lsGl1WQGxpGv2KsjylM6rrUPEdHOnYersStYoriAs=;
+        b=yQYItxqBx9E8zeyCpNUUZVVsXnpYP9Capxc8Dcyp5r6cVFcEJrceMpQldMPz3RBS/N
+         KrVWOFEOp3YhOBcwMzeoJbQMAiMaI3jmgDd/zys7khKjsaiQyKb62lYeQZHaSCe8iosg
+         BBqxLpLFIxhEKIbz6FY8Zwnx4VJ5AsGHdB//AQrxjIYIrceNAgBP70sA67yt9ANT/AW6
+         9K0mm9aQ1mi/qk5JtRoDpgUXhjM/m+9fdyj7PnwD/XvzZ1H9B2NIoVfh0aOiOCCDxIbW
+         gRQ2lEJQMGytqJawMfxrJdbkeo04euxcwNJEH75oU+7G/cXgN3fYnqdOGaBqxlK1AOfQ
+         warQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797507509; x=1798112309;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=02lsGl1WQGxpGv2KsjylM6rrUPEdHOnYersStYoriAs=;
+        b=QD0Y+ZPVW8ksNv5qrfpBZbKAltbMZc2DIn7M0VwSaPwdxKE0rz7Lz5O3LiLrDzg2IE
+         uoZjAhIBf0/yLsP0rtluYTP8YK4gyvZVNPoqaa/A14xMEUWu8sdT50jhYl3lyW9nlJfs
+         Q9vI0GFE+vCdJDiwLYY6T+S5JJJ4vmOKlHxg5VspAEBRLGQLeK2GKlrzUz8Jty73GsJz
+         /hNYMjO5vRs1bR1YVchBzf9ryubzmf9R4Z1X1ILuw2d0ICa9RM9HOVXYt65bA5tDJzHM
+         E5xqpt7uaxiY7NjVI5juw89JuV+KpH9NI5z63abO0PWM7Nh8MgcioB5oZXcRkQ/eLgYy
+         GXRg==
+X-Forwarded-Encrypted: i=1; AL+hErGBMf02JPeQk0lYgyzAMaDm67daiZTmEQE5/Csp2h+FN8JC3n7Mvw/PQ3X4z9qPww2vQF4mVqi+bMoD@lists.infradead.org
+X-Gm-Message-State: AB4q+uGFKe5L2A/aCVkzIzTLRJam+PlGhwXfkVS7xZnZhHqtP78pw1QA
+	EnJRS67whYE6zyapX4QPxsPVrG3pVRK8mMaR5Of5EsrzDbcET4f1yQO0
+X-Gm-Gg: AZFdTZelRfE0n4lp0eCG+Yz/Xw2AmRUBpugKnYLuLOFXGQRn/I2MPLpiTImEwgPXELU
+	VtbHieNogOoCi2IMpo9PyLihAy4cRoiJE5f5ych/3TxGNb14oscuMvHiz4rRkUq1eF8Ns8JmgnN
+	VKKCKDbBhSM+8QkHjSoXzLhm5T+0DSeIxLGZ6p8Mo8XAYVi4mkLuNmOkphflvx6Fq6X0lNtHxQR
+	2YdQjm+dTFsMaMeeSP2alvvEbtbESIfs2pzR7IUe1UO+UIQ2mdlGJdKElzXWvWviyicqoaafpV3
+	FV7lz3jKiEled+xz6UfR414jSPTRRxS2ohG+LoxYUNVC63byIW+8rlSBvPgcGPEDWTzTKhZoPN7
+	hI1WRgtomm+n+CSnNnHpIG3o/vMHTyau10HFAh6mYWurkL60jNQxzJe0RDjwozVq3gwzrYIK7GS
+	UF/C/2yNTONkvMPKvfAq+O5HW30lRAeO9P+r4BHidVYZzv2K83+02EsyVHPlmTaMzMMzY63J8rq
+	MC24XHESDeFAfawoYrWjO4rnqR6z/biQpFPHfRSpCreQ9ufAqI47PY6oe5smyB4qMcFzdDbED4O
+	Knl5FHxfbmgBSvX2XK5d6KVcFKXsZrNdrIYDB2PvgKXmIt9e+TQHKSpEBDKVn1jNG5KJhTeLSCB
+	T8HigMguC3nat3PTfEDlpcSDKhXjww0wnOQ==
+X-Received: by 2002:a05:651c:996:b0:3ac:e902:f22d with SMTP id 38308e7fff4ca-3bba67a78ecmr3782241fa.27.1797507508560;
+        Thu, 17 Dec 2026 03:38:28 -0800 (PST)
+Received: from sc-mac-012.corp.sbercloud.ru ([188.191.29.26])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dddb700csm12279301fa.11.2026.12.17.03.38.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 03:38:28 -0800 (PST)
+From: Dmitry Kandybka <d.kandybka@gmail.com>
+To: stable@vger.kernel.org
+Cc: Yao Sang <sangyao@kylinos.cn>,
+	linux-nvme@lists.infradead.org,
+	Dmitry Kandybka <d.kandybka@gmail.com>
+Subject: [PATCH v3 6.1] nvme: fix command effects log lifetime for multipath heads
+Date: Thu, 17 Dec 2026 14:38:24 +0300
+Message-ID: <20261217113825.48362-1-d.kandybka@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261210180830.55685-1-d.kandybka@gmail.com>
+References: <20261210180830.55685-1-d.kandybka@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/5] nvme: add a tracepoint for I/O without a usable
- path
-To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
-        Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-        Sagi Grimberg <sagi@grimberg.me>, Daniel Wagner <dwagner@suse.de>,
-        Hannes Reinecke <hare@suse.de>
-Cc: linux-nvme@lists.infradead.org
-References: <20261217094709.2815517-1-kanie@linux.alibaba.com>
- <20261217094709.2815517-6-kanie@linux.alibaba.com>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261217094709.2815517-6-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: fIdim738VLIA2-1WRcfF1n0aWY2vxbQF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0NSBTYWx0ZWRfXySQ7ubRNdiAX
- 54HtN1bOi5PSJCgvLmkWuMEHYvnYcOUC4xHYVi50zQdoVhO4i/JD6RSdKVqk964NWoB15w3sSvd
- ZXqWJSfhGYmP9dAidLz9A/NVHRlFXZc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0NSBTYWx0ZWRfX4UkxFwa+ajqR
- is4Jnf3o6PRWn0OxASE+Vpr1jS7kCT46ZM1SOCya4neAOisYMl7aYaMrTxajjOrDC2Ub0hqo/mE
- IizppXq9Dbr3ayjoCAwPzGUsdGSDwtpEX5eesnhwBND0VslqXvtemMm8JYAZ4L1lGjP/yzPKR7n
- cRbW1XbvjHfOMn3KIgL8xia0IcxHmTTcU2WLi4fxfYo9NhJrzI825prD+a7IJstBV28eBvQQ7SZ
- ZtrPgaxudW7X+nfslJ0dy+0jn9Ps6vcsrWCaAcnamIh/HZ65MAWPcoX+bTAESBApuHEuM1EmeFf
- Lutoxf4CPNo46CEoCY26RaxO3ztSCNoF0Yq83NjINGVZ8ESzGYBSORxyfYcpYfVQpHi4mdi4Bzu
- oYOGWMvy5Lc3EFHwVDSGvADGVzU8PMhRiygrF+c8sMzRnKR0+OQZu4AHp4wlSdDSVOwxgMi27I9
- kuXr0Ff4/iJLf9Ht3Tg==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b23c86f cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=q8FS2WuydOIGLz5rzQIA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: u_jy03fp4rddWAC5bUNeoTcOIEDXSAXY
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170045
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_033317_298538_D73D39B9 
-X-CRM114-Status: GOOD (  18.06  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261217_033831_185438_300E8DF3 
+X-CRM114-Status: GOOD (  21.47  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,49 +101,201 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 3:17 PM, Guixin Liu wrote:
-> When none of the paths of a namespace can take I/O,
-> nvme_ns_head_submit_bio() either requeues the bio until a path is usable
-> again or, if no path is available at all, fails it.  Both cases are
-> reported with a ratelimited warning, so a burst of requeued or failed
-> I/O leaves only a few lines in the kernel log, and the trace does not
-> show that the I/O was held back at all.
-> 
-> Emit a nvme_no_path event for each such bio with the action taken on
-> it, the sector and the number of sectors.
-> 
-> Example output:
-> 
->    nvme_no_path: disk=nvme0n1, requeue, sector=1234, nr_sectors=128
+From: Yao Sang <sangyao@kylinos.cn>
 
-This looks good. Could we also include the namespace ID, bio operation,
-and the corresponding I/O counter in the event?
+[ Upstream commit 72ece656abd4de8645a421fb482d7a11e6533a45 ]
 
-For example:
+KASAN reported a use-after-free when an I/O passthrough command was sent
+through a multipath namespace head after the controller path that first
+created the head had been removed:
 
-nvme_no_path: disk=%s, nsid=%u, reason=%s, count=%lu, op=%s
+  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]
+  Read of size 4 at addr ffff888141b14400 by task nvme/19811
+  nvme_command_effects+0x192/0x200 [nvme_core]
+  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]
+  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]
+  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]
 
-Where:
-disk = disk-name
-nsid = head->nsid
-op = bio_op(bio)
-reason = requeue or fail
-count = head->io_requeue_no_usable_path_count when the reason is requeue,
-         or head->io_fail_no_available_path_count when the reason is fail.
+Move the log cache to the subsystem, with one entry per command set. Both
+controllers and namespace heads hold subsystem references, keeping their
+log pointers valid until subsystem release.
 
-Including the counter would make it easier to understand the frequency of
-these events without having to rely on the rate-limited kernel messages.
+Fixes: be93e87e7802 ("nvme: support for multiple Command Sets Supported and Effects log pages")
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Yao Sang <sangyao@kylinos.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+[Dmitry: dropped __guarded_by() usage (not available in this branch).
+Removed changes to nvme_init_effects(), nvme_init_effects_log() and
+nvme_check_ctrl_fabric_info() - these are not present in this version.
+v2: moved fetch the effects log after nvme_init_subsystem()
+and keeps subsys->lock;
+v3: moved fetch the effects log under !ctrl->identified condition.]
+Suggested-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Dmitry Kandybka <d.kandybka@gmail.com>
+---
+Changes in v3:
+- Moved the call to nvme_get_effects_log() into the first 
+  nvme_init_identify() call, as effects log configuration remains 
+  unchanged while the controller is connected.
+  
+Changes in v2:
+- Moved nvme_get_effects_log() call after nvme_init_subsystem() in
+ nvme_init_identify(). (suggested by Sasha Levin)
+- Added subsys->lock protection around nvme_get_effects_log() to avoid
+ avoid the leak. (suggested by Sasha Levin)
+- Deleted (CVE-2026-98814) label in subject.
+- Added linux-nvme@lists.infradead.org list to CC.
 
-IMO, sectors/nr_sectors may not be that useful and so could be dropped from
-the tracing output.
+v1: https://lore.kernel.org/all/20261210180830.55685-1-d.kandybka@gmail.com
 
-Thanks,
---Nilay
+ drivers/nvme/host/core.c | 43 ++++++++++++++++++----------------------
+ drivers/nvme/host/nvme.h |  2 +-
+ 2 files changed, 20 insertions(+), 25 deletions(-)
+
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index f35165aa0bb7..c1e0b74e47b0 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2849,9 +2849,16 @@ static void nvme_release_subsystem(struct device *dev)
+ {
+ 	struct nvme_subsystem *subsys =
+ 		container_of(dev, struct nvme_subsystem, dev);
++	struct nvme_effects_log *cel;
++	unsigned long i;
+ 
+ 	if (subsys->instance >= 0)
+ 		ida_free(&nvme_instance_ida, subsys->instance);
++	xa_for_each(&subsys->cels, i, cel) {
++		xa_erase(&subsys->cels, i);
++		kfree(cel);
++	}
++	xa_destroy(&subsys->cels);
+ 	kfree(subsys);
+ }
+ 
+@@ -3021,6 +3028,7 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
+ 	kref_init(&subsys->ref);
+ 	INIT_LIST_HEAD(&subsys->ctrls);
+ 	INIT_LIST_HEAD(&subsys->nsheads);
++	xa_init(&subsys->cels);
+ 	nvme_init_subnqn(subsys, ctrl, id);
+ 	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
+ 	memcpy(subsys->model, id->mn, sizeof(subsys->model));
+@@ -3120,7 +3128,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
+ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
+ 				struct nvme_effects_log **log)
+ {
+-	struct nvme_effects_log *old, *cel = xa_load(&ctrl->cels, csi);
++	struct nvme_effects_log *old, *cel = xa_load(&ctrl->subsys->cels, csi);
+ 	int ret;
+ 
+ 	if (cel)
+@@ -3137,7 +3145,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
+ 		return ret;
+ 	}
+ 
+-	old = xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
++	old = xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
+ 	if (xa_is_err(old)) {
+ 		kfree(cel);
+ 		return xa_err(old);
+@@ -3222,12 +3230,6 @@ static int nvme_init_identify(struct nvme_ctrl *ctrl)
+ 		return -EIO;
+ 	}
+ 
+-	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
+-		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
+-		if (ret < 0)
+-			goto out_free;
+-	}
+-
+ 	if (!(ctrl->ops->flags & NVME_F_FABRICS))
+ 		ctrl->cntlid = le16_to_cpu(id->cntlid);
+ 
+@@ -3250,7 +3252,16 @@ static int nvme_init_identify(struct nvme_ctrl *ctrl)
+ 		ret = nvme_init_subsystem(ctrl, id);
+ 		if (ret)
+ 			goto out_free;
++		
++		if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
++			mutex_lock(&ctrl->subsys->lock);
++			ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
++			mutex_unlock(&ctrl->subsys->lock);
++			if (ret < 0)
++				goto out_free;
++		}
+ 	}
++
+ 	memcpy(ctrl->subsys->firmware_rev, id->fr,
+ 	       sizeof(ctrl->subsys->firmware_rev));
+ 
+@@ -5193,19 +5204,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
+ }
+ EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
+ 
+-static void nvme_free_cels(struct nvme_ctrl *ctrl)
+-{
+-	struct nvme_effects_log	*cel;
+-	unsigned long i;
+-
+-	xa_for_each(&ctrl->cels, i, cel) {
+-		xa_erase(&ctrl->cels, i);
+-		kfree(cel);
+-	}
+-
+-	xa_destroy(&ctrl->cels);
+-}
+-
+ static void nvme_free_ctrl(struct device *dev)
+ {
+ 	struct nvme_ctrl *ctrl =
+@@ -5218,8 +5216,6 @@ static void nvme_free_ctrl(struct device *dev)
+ 		blk_put_queue(ctrl->fabrics_q);
+ 	if (!subsys || ctrl->instance != subsys->instance)
+ 		ida_free(&nvme_instance_ida, ctrl->instance);
+-
+-	nvme_free_cels(ctrl);
+ 	nvme_mpath_uninit(ctrl);
+ 	nvme_auth_stop(ctrl);
+ 	nvme_auth_free(ctrl);
+@@ -5253,7 +5249,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
+ 	spin_lock_init(&ctrl->lock);
+ 	mutex_init(&ctrl->scan_lock);
+ 	INIT_LIST_HEAD(&ctrl->namespaces);
+-	xa_init(&ctrl->cels);
+ 	init_rwsem(&ctrl->namespaces_rwsem);
+ 	ctrl->dev = dev;
+ 	ctrl->ops = ops;
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 338f98b45c89..5592f17a1411 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -327,7 +327,6 @@ struct nvme_ctrl {
+ 	unsigned long quirks;
+ 	struct nvme_id_power_state psd[32];
+ 	struct nvme_effects_log *effects;
+-	struct xarray cels;
+ 	struct work_struct scan_work;
+ 	struct work_struct async_event_work;
+ 	struct delayed_work ka_work;
+@@ -409,6 +408,7 @@ struct nvme_subsystem {
+ 	struct mutex		lock;
+ 	struct list_head	ctrls;
+ 	struct list_head	nsheads;
++	struct xarray		cels;
+ 	char			subnqn[NVMF_NQN_SIZE];
+ 	char			serial[20];
+ 	char			model[40];
+-- 
+2.54.0
+
 
