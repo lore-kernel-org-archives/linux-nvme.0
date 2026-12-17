@@ -2,105 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8B5606A323
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 16:11:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F546606A334
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 16:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2eDmfsAQ;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BHMdUYnL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uxElZeQJ;
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=C5pH4Oor
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=z3vjXybdcmxSqucep3uMjI0/9bnhHAYenxDqWNtk4+c=; b=2eDmfsAQv1Q7s+
-	B32tnBEukMennt5Kaiwu9B99hBmjTzG9wN/3x8hE1b0hYcDqcQ+N0dGP9VPlR/Ic9jZW05Aba8UZn
-	w8xkg++o3LktqKz5z6oQp0gZTFzImu6k3eKsjbHa0dvKpkKYiAzNZTjfHrASM9KbQ9OnQMUxLTlDv
-	c2lu1VkXUn52LvqdSfsBse+JPxFjeHBKl8gB6P1SBwr2/yml4IXc/MkfsD4rLRM5UfbfrLz3cEOw6
-	uMEQKqj+IDR426RLZkLL/c2PnPA+BONb55g1vzIF7k6FZ2VYf/+knhTU79G5y+eLOKVi0h0YSXOY9
-	U7p1NwCcLv0dYZCjF2Pw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=KVN3kK/2V4XsWhywDp8/rQuQeM8rF5hzTmBpeMpkzh8=; b=uxElZeQJRR4cjOoyl5mqkAykeM
+	A7baWay/Xrb61Ey9zgZed6BC6L8oJmOpHqcZxNj7/G2sgjVyAKbfSobsuRm0VLRJXUxMGV4Hf74vc
+	57ZyLys4AyU1FgIuTyozRgQTQ0HZB/T76Kt+tTqdjWkBDBHqtIy/kV3UVtYf9wST5QSQB2rNsKDyo
+	UPRwoAS1tymEY+Ye3kiHXy0+bucFAsfmjIiCFUYqtxLSszHhCd9hOFu6OFRDcxk8yc/ql8Sl1g5GQ
+	aCca69Rx9guND7GcxrtMIJvEKG9NmngnkIcj1iaZdNemma9XyAKNdpXL2E8zavfQC9DYWCI2+kBTi
+	/Q+iqE9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeE4y-0000000HJg3-3hj2;
-	Thu, 17 Dec 2026 16:11:40 +0000
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30])
+	id 1xeEHG-0000000HLth-2Bvy;
+	Thu, 17 Dec 2026 16:24:22 +0000
+Received: from mx0a-00082601.pphosted.com ([67.231.145.42])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeE4w-0000000HJfY-2XTx
+	id 1xeEHD-0000000HLrG-2YYh
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 16:11:39 +0000
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHG26lW447147
-	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 08:11:37 -0800
+	Thu, 17 Dec 2026 16:24:21 +0000
+Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHG1cax513214
+	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 08:24:19 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=z3vjXybdcmxSqucep3uMjI0/9bnhHAYenxDqW
-	Ntk4+c=; b=BHMdUYnLQQ7YIp8jOoWXhHsMZ5f5gH87og0YqRwJKHzCWp00PLT+Y
-	uHHVc75vkqJ/0MST0XdtqhceBr5PzxSGtgEwbQUTVI7ch8LIKjOFZu97id5u05N7
-	ZKXIDPQe5kRzYPeMMKgpnUGa5Zau5B6bYd6iNXOEYXH+fQWOudKw2VkwXRUvL8k6
-	fDvnIzw4zvyVql1FmB+iLycrBIkz9AxWKVkJq5Z/Dtte5lsgyrzEl+HGQK5NBiZU
-	LO1DwtnVEP1/P6SacVfQOyfKRNovsnqWbIA0k46tpE7yaeLWJtfjgf2LvcEVlpc7
-	mlBLfn6k77aQnWuNdeqe+O8/Yf8M8fyOQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jmad02r9b-16
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=KVN3kK/2V
+	4XsWhywDp8/rQuQeM8rF5hzTmBpeMpkzh8=; b=C5pH4OorT3YEU5q7imblqEQiO
+	UxCBBWCYqmGsC6KWQT20BUPxC7m+X0Suvq9FSpjY8kLsg8apmNYFMeiBFr/aw5ky
+	1Aa3OE71tpYFEW6rRrcZFXwtud6Wj/Ke0+tD5IgtgQJqXjHNPaRH3MqTNYTskJ+C
+	BXuLU2jXYRmn7072IOdOKOAz4vJ0XuJowCgs7D+L7EtOuk1hAOPbjWpR3q6x/kbJ
+	pABYUG1LNS6IlmfcNND0usUtRAQr18JhdX3xsQRvqqwLi/Gm7y64tJuFjv2wI+Wi
+	rfnOAqNiM3zaKrF0BEAO5CcWTsrrq7fjtzTxsJcyRsnUbzvPsHpyvKj/FcYOQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm57uv8rj-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 08:11:37 -0800 (PST)
-Received: from twshared116698.16.frc2.facebook.com (2620:10d:c08b:7f::c847) by
- mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 08:24:18 -0800 (PST)
+Received: from twshared47110.34.frc3.facebook.com (2620:10d:c0a9:76::dac1) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Thu, 17 Dec 2026 16:11:35 +0000
+ 15.2.2562.58; Thu, 17 Dec 2026 16:24:17 +0000
 X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id A0BC030D6EDD5;
-	Thu, 17 Dec 2026 07:50:44 -0800 (PST)
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id C11B430D72FD2; Thu, 17 Dec 2026 08:24:15 -0800 (PST)
 From: Keith Busch <kbusch@meta.com>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>, Peng Yu <yupeng0921@gmail.com>
-CC: Keith Busch <kbusch@kernel.org>, Tejun Heo <tj@kernel.org>,
-        Johannes
- Weiner <hannes@cmpxchg.org>,
-        =?utf-8?q?Michal_Koutn=C3=BD?=
-	<mkoutny@suse.com>,
-        Josef Bacik <josef@toxicpanda.com>, Jens Axboe
-	<axboe@kernel.dk>,
-        Maurizio Lombardi <mlombard@arkamax.eu>, <cgroups@vger.kernel.org>,
-        <linux-block@vger.kernel.org>, <linux-nvme@lists.infradead.org>,
-        <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261106163123.208454-1-yupeng0921@gmail.com>
-References: <20261106163123.208454-1-yupeng0921@gmail.com>
-Subject: Re: [PATCH v13] nvmet: add cgroup_id to charge namespace I/O to a
- cgroup
-Message-ID: <179752264465.3006236.3607624236533626334.b4-ty@meta.com>
-Date: Thu, 17 Dec 2026 07:50:44 -0800
+To: <linux-block@vger.kernel.org>, <linux-nvme@lists.infradead.org>,
+        <axboe@kernel.dk>, <hch@lst.de>, <mkp@kernel.org>
+CC: <anuj20.g@samsung.com>, <cachen@purestorage.com>, <joshi.k@samsung.com>,
+        Keith Busch <kbusch@kernel.org>
+Subject: [PATCH v2 00/11] block: better user integrity handling
+Date: Thu, 17 Dec 2026 08:24:02 -0800
+Message-ID: <20261217162413.3308252-1-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NCBTYWx0ZWRfX1gwT/I0NER65
- RuUfCIlto4gnjrj2Q//bkQiY98XACSkBUHNRG9zJoQeW2EY/ocw9pyVHNbTGmtC3vg7ckzB0esi
- 8u9ifI1KJxIbk+mL/fVft1SeFfc2Q3SD6BansPfrZYUEoVln7u9S/rmGDjP/dxwHqulZPZgIt4v
- zwmHfl/0pH0jwUQVTetj504wZcdy8vAGZMg5RnuQW66yAo9Aexhjj+PcpGMxL0WAQ0ADP+ePCRj
- irdwLf1ZW0KQ264800DrsXbOEkwvI1pSwRfRDJnxQjxcqAd1q/g76BSfqxJg7BUKOZ82XdmZHZa
- 5qlCZ3tahazs84Xm9teMUPqcA5iZVTcDDJowNN/PkPsf1XIIzeb9s2Tl9Sn/xbwv5lKezOEMOC2
- pQQley/kKnNap3CrD2JWtYYtzhfDUCGrqgh2ke6RSYMxuOZ2rMThtG6wJgkaqhR3mYCT4htJZob
- xan60X1rJLay1u1Xtag==
-X-Proofpoint-ORIG-GUID: bFAWsnWachsb5ByxwwTMfOTOvy9Li0tG
-X-Authority-Analysis: v=2.4 cv=dt5OmFg4 c=1 sm=1 tr=0 ts=6b2409b9 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22
- a=VwQbUJbxAAAA:8 a=h5MWitmk_YAUgLXgYMgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: bFAWsnWachsb5ByxwwTMfOTOvy9Li0tG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NCBTYWx0ZWRfX/Z2dBR1fDI9H
- J/9btwTrJJOeeR+iYcO+hkssb0/0nBq1LonVHg7uPum/GoLkzamgtzF6UcvylN3E2BX4q3c6ZHH
- uRUH0t0WtyUVXZOMms6VQaCCVK+AJck=
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfXzcE55t3QskTA
+ AZ+9wBpXA2AhOJUeDOvalPmYo1ZlZiTgxiBSo4tY7gLu9grOET4L9L+PA5W5tUUS0OunZokEtRo
+ YBFsrRkj8oUY5zWHdXIkrDpaY+Cb64Q=
+X-Proofpoint-GUID: 5jg1AlpekpMA0m5LUfIK6ONdJ1rM2yto
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfX9FRH+0z7Kn1a
+ nr9kd7SeKkcOupARcqW69vP6lgucD3vgqZo4VHoNNj/8wOknPp7LCCYb+MB7eAFl9L1QchKnUD6
+ fGwPB79l2ayqRHO4CmsFBrXtBh9I47k3hoZ+LD3+7yBc7gNuYzrDXHzFqa+4EhbWpWD8HyfbPv7
+ CZKgzL8rDRo3FUPM/GT4nce6wouX7hGMWsvfGPZWrF41i9s4xuB2qLVErlJHJooDRkXotvIQ5Ye
+ CQ9dilvRyib/Tdpk4DemHcKOPTbEObtGvJWSPOfzWgsdLn3JrEqW9G8ZSARelo4DGtJpQSDS5hR
+ +ukbIdE033CDsO8hxHAT8cavxvx5IXSGJgV/x9pYfSpgCG97lXGednaQb5rNah5Mg6xZ03Y5Dar
+ oTqWkYtI5QK4NSbIQNxIR0ZpKhfRCnAFTXsXgcbDuXlsdTaXwupIIVMu37iAxL5RKpLuigN5Lqw
+ Btqz1Miy5E+3cYnym/Q==
+X-Authority-Analysis: v=2.4 cv=Zox4uN7G c=1 sm=1 tr=0 ts=6b240cb2 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=_1IyUuN4QrATX339ibzo:22 a=VwQbUJbxAAAA:8 a=VabnemYjAAAA:8
+ a=uc2DGMMq9HfJK-oOrAgA:9 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-ORIG-GUID: 5jg1AlpekpMA0m5LUfIK6ONdJ1rM2yto
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_081138_801239_A9411EC6 
-X-CRM114-Status: GOOD (  10.46  )
+X-CRM114-CacheID: sfid-20261217_082419_683013_BA4DDCE4 
+X-CRM114-Status: UNSURE (   9.53  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,31 +101,64 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 6 Nov 2026 08:31:23 -0800, Peng Yu wrote:
-> The nvmet issues namespace IOs from kernel threads. So the io.max and
-> other cgroup controllers can't apply limits to the namespaces.
-> Consider this scenario: LVM creates multiple logical volumes on the
-> same physical disk, and the logical volumes are assigned to different
-> nvmet subsystems/namespaces. We want to stop a remote noisy user from
-> using all the disk iops via nvmet. So add a per namespace cgroup_id to
-> associate the namespace with a cgroup. Each namespace can then be
-> throttled separately.
-> 
-> [...]
+From: Keith Busch <kbusch@kernel.org>
 
-Thanks, applied to nvme-7.5.
+v1:
+  https://lore.kernel.org/linux-block/20261214175152.2978421-1-kbusch@met=
+a.com/
 
-[1/1] nvmet: add cgroup_id to charge namespace I/O to a cgroup
-      commit: fafcd5f7f61617a75e5f91d5a52667be7bc2e222
---
-Keith Busch <kbusch@kernel.org>
+Changes since v1: Address issues raised by Sashiko:
+
+ - Patch 1: user space can hit this, so reworded and marked for stable
+ - Check the integrity vector on the bio split fast path, and count
+   the segments of allocated integrity buffers instead of assuming one
+ - Count integrity segments the same way the DMA mapping builds them
+ - Stop counting at the payload for the split size, and don't count
+   when trimming bios on bio based queues, avoiding repeated rescans
+ - Fail a dmabuf bio whose integrity split limit is zero instead of
+   sending it unsplit
+ - Bounce REQ_NOWAIT user integrity rather than relying on a split
+ - Round the direct I/O cap to the split and DMA alignment, and cap
+   the metadata at BLK_INTEGRITY_MAX_SIZE for a bounce buffer
+ - Guard against integrity limits changing while mapping
+ - Patch 5: the struct size is unchanged only on 64-bit
+
+Keith Busch (11):
+  block: stop integrity walks at the end of the payload
+  blk-mq-dma: don't coalesce integrity mappings
+  nvme-pci: fall back to the DMA iterator for a multi-vector MPTR
+    payload
+  block: split bios to the integrity segment limit
+  block: cache the integrity segment count
+  block: remove blk_rq_count_integrity_sg
+  block: don't bounce user integrity that can be split
+  block: limit user integrity size only for passthrough
+  block: cap direct I/O bios to the mappable integrity size
+  block: cache the integrity segment gaps
+  blk-mq-dma: coalesce aligned integrity mappings
+
+ block/bio-integrity.c         | 139 +++++++++++++++++++++++++++++++++-
+ block/blk-integrity.c         |  45 ++---------
+ block/blk-merge.c             |  22 ++----
+ block/blk-mq-dma.c            |  52 +++++++++++--
+ block/blk-mq.c                |  10 ++-
+ block/blk.h                   |  57 ++++++++++++++
+ block/fops.c                  |  19 ++++-
+ drivers/nvme/host/pci.c       |   5 +-
+ include/linux/bio-integrity.h |  11 +++
+ include/linux/blk-integrity.h |   6 --
+ 10 files changed, 286 insertions(+), 80 deletions(-)
+
+--=20
+2.52.1
 
 
 
