@@ -2,79 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B55606A682
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 08:38:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75267606A68A
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 08:38:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TAtptLdl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2PfqHFi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nHHPV77Z;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QdJaDvB9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=GeEFEqwE/Jx9C6Vr0rxGtQgYN4SRZXbbeI+xZHAAkUc=; b=TAtptLdluUbJrYPDbI34xZ/Pal
-	McT7dhvN7pq+tsJkzCwCd2GkRiKgRYdfsvvBgR9aSBgBCveRsyQs/gE3Q7hwHiPgIsdmKz1QqclSf
-	f0R256XVkjwH0I/LOKvgmV0swa/RIldv6xejYO41GpBC3bSjlGDANMLgjMz+eRda5zKn51c8fyzZM
-	p9GD4v9CCQ6IiBRZf/ztaHcW/2117A18AZ+3kQKmKFfWBvdjymzlhfRO3jyUH2kwe8Of1xAyp5FFL
-	36bb9/qBJf7ulpokKgSED6Y5XKNatWPaOovU0CfmLAmRftPGKmGz/A42IN7HhvJbqzTDLI8w645/Y
-	ibfaXwsg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=/CDBdoU4ePvJSZFl4HR+A0oT064UL9GGyxbl/eLpBrw=; b=nHHPV77Ze+kHJt
+	culxoTATH1wmuve0QodIBN4p8AWtwELVLs/FX1xEPvjNeLCdVmr7mxsMjWVqYWzVFuhk47if84I8k
+	n0AmHZxtkBpaLJkEA4emuCMT50VdUepo0qejMjD4nTESddAewD9MWRl7msap6EF1KOC6OUdXsi+7m
+	lcdrkpqM0G72dgbdUfjfVFD1LSiEuGcXDq9/IOnz4Huu74zgnJo4KPvrAne1TF94pg4qlS25lnjF/
+	+6omUBhRc87oT7wOxLp9R1aLgzhBsfc3I5JED+vp+9Rv1d7FCLHdFJoHUHs/3L57dbw7Ovu4QdDzk
+	ge0z8Mynuowth3GIdQvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe70H-0000000G5Dw-2WsI;
-	Thu, 17 Dec 2026 08:38:21 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xe70j-0000000G5NX-0NMT;
+	Thu, 17 Dec 2026 08:38:49 +0000
+Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe70G-0000000G5DK-0IDz
+	id 1xe70e-0000000G5Ld-1zmw
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 08:38:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 6E89A40A24;
-	Thu, 17 Dec 2026 08:38:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CE10C1F00936;
-	Thu, 17 Dec 2026 08:38:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797496699;
-	bh=GeEFEqwE/Jx9C6Vr0rxGtQgYN4SRZXbbeI+xZHAAkUc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T2PfqHFiSXc41x/CZLn+3mdPLpMMcFQ609f7hjjJ7KaA6kuJWKMYpAMkwEJ+fMhO/
-	 nL8o+uXsYB69MRWUM4JCD8CIipyZqQW5Hv/+8NAE/TYC1QdCFV0zsP41BPPsAKYsPU
-	 eU1hCEmyH8+g/rv3nmlekJtKyeOnRYsb9NKvaGY5qg3q2aLKqzBChLlobmsjzJGxdH
-	 swLg2d+SlhM+bzMCWvZJayuRgFIFt3DnbrAV+MMhjq9zIf9Y8bp+N0BuFWdqDwBSPU
-	 GS0Y65yV+egJpqsXa+xJjSghf6OXA0YoFVqktv0N5blSlUA+jTpJR1POBgJLObtx5p
-	 SSJDA6lBuZsxQ==
-Date: Thu, 17 Dec 2026 10:38:15 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@suse.de>
-Cc: Martin Belanger <martin.nvme.dev@gmail.com>,
-	Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
-Message-ID: <ayOfd_5tLFD30UI6@kernel.org>
-References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <ayLcjNY4B3mUHORX@kernel.org>
- <75b5470f-ee1a-41d6-99ee-3c8d1856ffe5@gmail.com>
- <ayLjJVweTf-SlMY5@kernel.org>
- <ayLotkoKqplCNUgI@kernel.org>
- <c9679b24-c2a3-412a-b9cc-9560827cb076@suse.de>
- <ayOeFw4YZpWJYdBr@kernel.org>
+	Thu, 17 Dec 2026 08:38:46 +0000
+Received: by mail-pf1-x42f.google.com with SMTP id d2e1a72fcca58-8b2f59de176so358160b3a.2
+        for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 00:38:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797496723; x=1798101523; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/CDBdoU4ePvJSZFl4HR+A0oT064UL9GGyxbl/eLpBrw=;
+        b=QdJaDvB9yAo8i6QJhkSopTV7nHzxLXhYh+nDH+OQtWa+hAEBxa8YffdW6EBNRZ3j4j
+         9gO+zvKa+P3of6jKqYHvZbBq067nj1mtMEODOo9P9me7Zd0UGsmv+EsyMG185ck7+OD+
+         M/j/8kquj7qP0PT50x/gKfeT9J+rHDeTFwzAjscv7/gi/mbBnKE7cSZp9eLo4xt5UfTR
+         CnMlRauWdxnhD/ddSy6sMZd4KRbRXKZpX185MAeAnnVxqJ74K4a6CkIoLHrXMJTjvhwM
+         hEu/NJiYLAk5F8GTgIjJajkGspRqB2iSz7zAuFGSMDPRExhOW61KVBI1RLR4dBd6CqsA
+         H1CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797496723; x=1798101523;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/CDBdoU4ePvJSZFl4HR+A0oT064UL9GGyxbl/eLpBrw=;
+        b=b5ypGZx5USaCXcp++FZJz6+uthMs3N+3pXQfeL8V8hudyJv4YxtYCwXbj1zOYdPtWX
+         bf7YxSzWF7161PxcciGlZbgGN4LPvt1Wg5tO9fsupGO0zqBMQ1uapZEv1aSdVgn0c0r9
+         OeVUFso/IW42UAyw7rxHc0oYPROgJ+DDNCkAnmlg16jWTucQI6y9eVqUAQau/uF2NZ3R
+         l6GQgw4T0wt6yaiIKfqeWGAa6Vj5oMryVy5t/th1IP4mWFAza5dYuCDmwpKulsp3uC9o
+         ggqD3xXRfDxOEgvMtU/4Bn2ZMHNf6miEWczC1od+Ou1LlPq/UHUCmPyXwLyjiM/cziVX
+         N2YA==
+X-Gm-Message-State: AB4q+uGjSDWayZy5iCWpgkLlQdSlKankXFADp9G/JXT3deose311SbHl
+	s4ztUulZixGwdmSW71l/cATxSI+hrSzWHVj/x01djK/+cu9fztJDhekgKH6VS3FeuXc=
+X-Gm-Gg: AZFdTZfK230HTXDfUWj72Ve9FiC93GRh6jsTz+Nn0RY+jcN2g1ppDjQlzi6e68d0pbg
+	vWk7A9OIlaPdK/ZPxAx/V25YPtxoHW40oXY1YyGrs4BKkNxGX+9WKQYpNQJVj6nndJ4l26s3APO
+	gZVqZ3wjhpWp/KM6RRvZzYBfgXJ4S2LX1kHI3SlaLB39ah3ZTcMJu9k0Wj/zBcp6KlpUD/Sgk/A
+	Dr7u0MqyPA4iQ4xGsh4+pDnZZ+cI5KioS9GoVnZpLehaPjgcDpP1KfFLNT3OKgJNKy5e9OD2Ehi
+	TUTGn16p6umUwABp5GfBgMcaZipqbefzoGnuQRAnpE6H61vSOU3qRiNHAsqUEgknqVnp0L5SR6C
+	g4GOLIGbid3JEd1bE5JUF9yDqWdWM+uJL37gtGN7vgjUxBX5JTxyW/7mezsCUpYbBsJ6gy87rek
+	KQxIBE+HCXmzmxntyIll090jPpUW70IlsEi68jmYknMug70Y5kFPnhfylbo/mBDFpnrums7+MH4
+	YH+D1LJmujKfo30uZnBQNLRbeuvIIv2tyspNOp0RcZK6sKXXXcWIzwMFgWOeruEfPYoiyRZgyFR
+	naZXTzjD4gihzu8nZQCQpTCqkTmDgXgcxdZ4Gq8kk2GFORJP3W34Hf7kKoRzonLqRElen3OP0aL
+	p
+X-Received: by 2002:a05:6a00:997:b0:8e3:8df6:2d82 with SMTP id d2e1a72fcca58-8f21279c9b1mr921053b3a.27.1797496723405;
+        Thu, 17 Dec 2026 00:38:43 -0800 (PST)
+Received: from Ubuntu.netapp.com ([136.226.244.164])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c3esm7459410b3a.11.2026.12.17.00.38.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:38:43 -0800 (PST)
+From: Martin George <martinus.gpy@gmail.com>
+To: linux-nvme@lists.infradead.org
+Cc: hch@lst.de,
+	kbusch@kernel.org,
+	sagi@grimberg.me
+Subject: [PATCH 1/2] nvme-fabrics: bound ctrl_loss_tmo
+Date: Thu, 17 Dec 2026 14:08:21 +0530
+Message-ID: <20261217083822.8174-2-martinus.gpy@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217083822.8174-1-martinus.gpy@gmail.com>
+References: <20261217083822.8174-1-martinus.gpy@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayOeFw4YZpWJYdBr@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_003844_517329_24645A31 
+X-CRM114-Status: GOOD (  15.69  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,79 +100,83 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 10:32:27AM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 09:04:57AM +0100, Hannes Reinecke wrote:
-> > On 12/16/26 8:38 PM, Jarkko Sakkinen wrote:
-> > > On Wed, Dec 16, 2026 at 09:14:49PM +0200, Jarkko Sakkinen wrote:
-> > > > On Wed, Dec 16, 2026 at 02:00:13PM -0500, Martin Belanger wrote:
-> > > > > 
-> > > > > 
-> > > > > On 12/16/26 13:46, Jarkko Sakkinen wrote:
-> > > > > > I think it would make sense to support provisioning a dhchap key from an
-> > > > > > encrypted key backed by a TPM trusted key.
-> > > > > 
-> > > > > Some background on where the keys come from today. nvme-cli has a
-> > > > > daemon, nvme-keysd, that adds the keys to the .nvme keyring. It gets
-> > > > > them from a KMS (over KMIP) or from systemd credentials. A systemd
-> > > > > credential can be bound to the TPM, including a PCR policy.
-> > > > > 
-> > > > > The plaintext is in user space for a short time in both cases. With your
-> > > > > proposal, nvme-keysd could load an encrypted blob instead, and only the
-> > > > > kernel would see the plaintext. That would help for locally stored keys.
-> > > > > With a KMS, the secret arrives in user space anyway.
-> > > > > 
-> > > > > I think this can be a follow-up: another way to create a dhchap key,
-> > > > > while the NVMe code still finds the key by its serial. Hannes, do you
-> > > > > agree?
-> > > > 
-> > > > Thanks for very thoughtful response. The amount of work I request
-> > > > is the amount of making it possible to extend the feature later;
-> > > > or not doing anything that would block that path.
-> > > > 
-> > > > Keep in mind that I've not done a detailed look at your code, so
-> > > > this a non-factual concern in that sense :-) I'll do this part
-> > > > too later on.
-> > > 
-> > > With dm-crypt, trusted keys is the direction where we are at my work we
-> > > are considering shifting the school laptop org-provisioning process
-> > > (only provisioned laptops get to the cloud).  It's just so flexible at
-> > > initramfs when you can pass on a serial gotten from payload.pem to
-> > > dm-crypt, and after that just drain the trusted key out, and let the
-> > > boot process continue forward.
-> > > 
-> > > I.e., while you can throttle your way out with e.g., /dev/tpmrm0,
-> > > it's also management/flexibility update for all of this (which
-> > > often tends to translate into better security overall).
-> > > 
-> > The only 'real' restriction with these patches is that keys are
-> > lookup up by serial number in the session keyring via
-> > user_key_lookup(). If that works with trusted keys we're good.
-> > If not we'll have to work on that, but as a separate patchset.
-> > With the current patchset we only should ensure that we don't
-> > conflict with your series.
-> 
-> I don't believe there is conflict. Trusted keys are regular kernel keys,
-> and lookup_user_key() is agnostic to the key type.
-> 
-> Once instantiated, it is just a trusted key with a serial number, as
-> before.
+From: Martin George <marting@netapp.com>
 
-One use case that is simply not possible with /dev/tpmrm0 is that
-policy-enhanced trusted keys could be also passed to kernel before
-it starts running from firmware/bootloader as a PEM blob. It is
-not part of my patch set but it sets basic enablers for this.
+ctrl_loss_tmo is accepted up to INT_MAX in both the connect option
+parser and the sysfs store, and is converted to max_reconnects via
+DIV_ROUND_UP(ctrl_loss_tmo, reconnect_delay). nvme_ctrl_loss_tmo_show()
+reports it back as max_reconnects * reconnect_delay, a product that can
+exceed the int it returns.
 
-And generally I think it would be pretty ideal world is basic
-platform tied block device unlocking applications would not
-require a huge stack but you could get that with not much
-else than just kernel.
+Reject a ctrl_loss_tmo whose max_reconnects * reconnect_delay does not
+fit in an int, in both the parser and the sysfs store, returning -EINVAL
+as reconnect_delay and fast_io_fail_tmo already do. This completes the
+bounding of the fabrics timeout options and keeps ctrl_loss_tmo within
+the range nvme_ctrl_loss_tmo_show() can represent.
 
-Br, Jarkko
+The show-side clamp is retained, since reconnect_delay can be changed
+after ctrl_loss_tmo is set.
+
+No functional change for in-range values.
+
+Signed-off-by: Martin George <marting@netapp.com>
+---
+ drivers/nvme/host/fabrics.c |  5 +++++
+ drivers/nvme/host/sysfs.c   | 16 +++++++++++++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+index c1a23757f642..d89db7302ab0 100644
+--- a/drivers/nvme/host/fabrics.c
++++ b/drivers/nvme/host/fabrics.c
+@@ -1097,6 +1097,11 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ 	} else {
+ 		opts->max_reconnects = DIV_ROUND_UP(ctrl_loss_tmo,
+ 						opts->reconnect_delay);
++		if (opts->max_reconnects > INT_MAX / opts->reconnect_delay) {
++			pr_err("Invalid ctrl_loss_tmo %d\n", ctrl_loss_tmo);
++			ret = -EINVAL;
++			goto out;
++		}
+ 		if (ctrl_loss_tmo < opts->fast_io_fail_tmo)
+ 			pr_warn("failfast tmo (%d) larger than controller loss tmo (%d)\n",
+ 				opts->fast_io_fail_tmo, ctrl_loss_tmo);
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 65850d38337a..34ce2e55341d 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -612,9 +612,19 @@ static ssize_t nvme_ctrl_loss_tmo_store(struct device *dev,
+ 
+ 	if (ctrl_loss_tmo < 0)
+ 		opts->max_reconnects = -1;
+-	else
+-		opts->max_reconnects = DIV_ROUND_UP(ctrl_loss_tmo,
+-						opts->reconnect_delay);
++	else {
++		int max_reconnects = DIV_ROUND_UP(ctrl_loss_tmo,
++						  opts->reconnect_delay);
++
++		/*
++		 * nvme_ctrl_loss_tmo_show() returns ctrl_loss_tmo as the
++		 * product of max_reconnects and reconnect_delay in an int.
++		 * Reject values that would cause this product to overflow.
++		 */
++		if (max_reconnects > INT_MAX / opts->reconnect_delay)
++			return -EINVAL;
++		opts->max_reconnects = max_reconnects;
++	}
+ 	return count;
+ }
+ static DEVICE_ATTR(ctrl_loss_tmo, S_IRUGO | S_IWUSR,
+-- 
+2.53.0
+
 
