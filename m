@@ -2,60 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D35606A339
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 17:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B12606A329
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 17:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QbERny43;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CshkFUnL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tPNzPXuY;
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TiyvWL42
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
-	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dYuNdjQgOLyugPM9egUBmQ265B05Yu7QP04NRTRCP2s=; b=QbERny435u6QU2
-	I+Yeukb4kV6Yyxlu5jLEyRUNbRljPeODjOyhL4AClPaWMvU4sNG1+InTxQdkN7rOBXA8MlZ0/viiK
-	km1ITsL7DncYaUt0XA+aqpgi6yPRXMAs+/6wvU0uve8KoBiovmUdb6IZzbq8eGJuez6iYUeWa4V9L
-	Pvt9zSFi8iUMxAdDbD1JB+l64OrVLSYh4ha/HX8xWIIQMgbjhq6IvTHYw6r9jok/UY671P/phBFF5
-	psoHWrJnJ05bIXC17ZUF8ad0WV08nYBHanx+JoYkcmg+Kug9hTaUNYPEYizkUskAxuUwyf53bficM
-	twvf04Y8lpZmv8HT241w==;
+	List-Owner; bh=qf4MvSEfJ4qqo143WDmjhs6xBSDlA3IcDyz/a0FAiro=; b=tPNzPXuYlFxJWd
+	3q+bFnrx76EyTg7EhlIsmOiyPQX6WiusjLB6J4+eu8Knxq2t93bt8JtsQEmZ76bM//nAPAshFD1EM
+	q0wohbPZWU6P/21Cba6hgEkNnYYt5JTPZWigc8YeKKfZOw9nSw2uFLJPlyHX9JAcHIah0S5+L+Lm2
+	H7eKr9ZbEiYuQxZsyh0Jpvo6Cv/9XQCwcogOtZWKvT275nDHn5+sfvA4861tWgziTx798P4Ut6zds
+	cjQr4dJLGcg/96kfFGzAzYLwu/U6gQdM7/mHvsvxhbTHiN03y7s7jrqv1B3DXIcZhe0S6K4tSvdtA
+	bKLVRi2qSiSnFVMsSOKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeF2G-0000000HWDg-49fc;
-	Thu, 17 Dec 2026 17:12:56 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeF8k-0000000HXND-3tk6;
+	Thu, 17 Dec 2026 17:19:38 +0000
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30] helo=mx0a-00082601.pphosted.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeF2E-0000000HWCs-1OPa
+	id 1xeF8i-0000000HXMO-1prL
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 17:12:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0AF824246F;
-	Thu, 17 Dec 2026 17:12:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCBA1F000DC;
-	Thu, 17 Dec 2026 17:12:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527573;
-	bh=dYuNdjQgOLyugPM9egUBmQ265B05Yu7QP04NRTRCP2s=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=CshkFUnLFIMIRyPOcFl5jFuuBw+UvHuUt/FmWQSFm3qkqKMe60VA1v8cyn3JXa1R2
-	 teyAtL02+sCApFMojiDUsJ6HNdMRHIz9G6QUsLS8oXyC0uqfHbWgAXURSD56RKGsqR
-	 awHsbjMhh728DEOWJoTVZLL7Fad1JCesGLP+f2nbeEae0Ve5vzvME4PdqpPGn8Czcx
-	 C+IgjPet9CDb8tQCnX98jlHzaVFfblNYZJKcnXu5ojcc/xztpVPsH0XaA8ok/LMv+g
-	 k2Nwlh8+BH+CcoaDSyTkWGkxDPvGdUHe/FnlE9llDnVs6E9H9ZW2WI5aR01sMkk+0f
-	 9GRFAtg/OqnMQ==
-Message-ID: <sashiko-outbox-275741@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 09/11] block: cap direct I/O bios to the mappable
- integrity size
-To: "Keith Busch" <kbusch@meta.com>, linux-nvme@lists.infradead.org
-In-Reply-To: <20261217162413.3308252-10-kbusch@meta.com>
-References: <20261217162413.3308252-1-kbusch@meta.com>
- <20261217162413.3308252-10-kbusch@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Thu, 17 Dec 2026 17:19:38 +0000
+Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
+	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BHH4Mnm4096635
+	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 09:19:35 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=qf4MvSEfJ4qqo143WDmjhs6xBSDlA3IcDyz/a
+	0FAiro=; b=TiyvWL425va+zqpBr/ynwsbew+gZtRD1wJfnDZTvIaQRRDRJOq/zC
+	LHe7a32qydHpxSipK+/PpVpzePZEWU8Di8EAtZR7Su5xwWk24Z0mk5lgNsjQ9mSM
+	XxgDp7riBO4ZqrtPUDoF1xa8B9sCIT7g6c1hpvQ97d9/wDHz7KOODAZS+YTQmzW5
+	U+eQtpBY9xvIotNVy4xix1LJwGnegGUnc8p3PqoJQgDD4xOYpK7/F5Wcrl0m+tsQ
+	eChevq1dl7o00AiZVt7CGKrY2NsZxiSddODlFaIj0zRPwKXkaARUrqycvGrDGfqL
+	aj/YMv92W8FAOMaYYdD9m6pqDmzX853NA==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by m0089730.ppops.net (PPS) with ESMTPS id 4jkpxd36se-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 09:19:35 -0800 (PST)
+Received: from twshared26732.04.snb2.facebook.com (2620:10d:c0a9:76::238a) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.58; Thu, 17 Dec 2026 17:19:34 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 0021430D7C009;
+	Thu, 17 Dec 2026 09:19:28 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: Keith Busch <kbusch@kernel.org>,
+        Hang Zhengyang
+	<hang.zhengyang1010@gmail.com>
+CC: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi
+ Grimberg <sagi@grimberg.me>,
+        Pavel Begunkov <asml.silence@gmail.com>,
+        Chris
+ Mason <mason@kernel.org>, <linux-nvme@lists.infradead.org>,
+        <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261207005219.2228793-1-hang.zhengyang1010@gmail.com>
+References: <20261207005219.2228793-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH] nvme-pci: charge dma-buf map memory to memcg
+Message-ID: <179752796898.3691346.17050211524756261289.b4-ty@meta.com>
+Date: Thu, 17 Dec 2026 09:19:28 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:12:53 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NyBTYWx0ZWRfX5RjmprgU/OCQ
+ 7ENZ2wHRufdYKuFYyhwN7RcECqHq0CJQx2gcdZ+kttVAGDsRb9Ek2qf10u0EYjgNMZvY0petlZV
+ uMlcHu27Sw9eHlMfgo+Tpm6QrhDMTNjcs4sPqOeagRy0+3q31H/Kk3k8Vy7wEvxVpRaxSGwLACR
+ PjqYcZ81dX0VJgQwrGXdoJlF8V3OETUX6F8Z3m63F/Zr22pBJepvxo6xC+cbW4g86GyVl34ph3z
+ woqu4kv8I1OmSjKvXLNE//e1neXodskNQhfaFbTL8XoCbX8TTpf9SmsxlFlBaTh53BpQZM/20Jh
+ y93eqMPQS3ZEGnb/de/+iOQlO7zt1YSOvys+Axi/wxTo4/24ar4i0JOAvo2jiFMzf+S/CD5eIcj
+ 6CudXurSG98RDbo4Wx3aSjaqw/8aWRi0xaqPU7HGgE68jDs84aQRIxnx+mSLFNXfbnYAipjsaET
+ osAJrzdn8NL8bon04WQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NyBTYWx0ZWRfX7AIVGsF+SaPE
+ DdqwAcPB1UXrT+iZX5MWnzmBO40F90iISinB/uVjBd0muDsa2PImWqrKoCHM2rV8i5ji3J322NC
+ LaOszjVCKqG27xpqsQ7xQzpVhvJBsto=
+X-Authority-Analysis: v=2.4 cv=a9+lZkSF c=1 sm=1 tr=0 ts=6b2419a7 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=855S8uPTkML1Oy45N9_h:22
+ a=VwQbUJbxAAAA:8 a=6xqKMgoj_1s5vwRuh5QA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: HtOwSHaQLENO7fDPDSpSaUbDXHIJmf-U
+X-Proofpoint-ORIG-GUID: HtOwSHaQLENO7fDPDSpSaUbDXHIJmf-U
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_091936_594268_D7EF99AD 
+X-CRM114-Status: GOOD (  10.91  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,128 +108,32 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] block: unchecked zero length after round_down() in
-  __blkdev_direct_IO()
-- [Medium] block: unlocked torn read of integrity limits in
-  bio_integrity_max_map_bytes()
+On Mon, 7 Dec 2026 00:52:19 +0000, Hang Zhengyang wrote:
+> nvme_dma_buf_io_map() allocates the map, an 8 byte entry for every 4K
+> of the dma-buf, with GFP_KERNEL. Each dma-buf I/O context creates its
+> own map on its first I/O, and io_uring creates a context for every
+> registered buffer slot, so a dma-buf registered in many slots gets as
+> many maps, none of them charged to the memcg. For a 256MiB dma-buf, the
+> map takes 1MiB with the struct header. Registering one in 2000 slots
+> and reading once through each took almost 2GiB, while the cgroup, with
+> a 64MiB memory.max, was charged only 5.7MiB.
+> 
+> [...]
+
+Thanks, applied to nvme-7.5-staging.
+
+[1/1] nvme-pci: charge dma-buf map memory to memcg
+      commit: 51eeae9c13d686c90cde96159302b5c8b959b523
 --
+Keith Busch <kbusch@kernel.org>
 
-commit e5d3894a2d07719a35243997a1db35b366c08ad2
-Author: Keith Busch <kbusch@kernel.org>
 
-block: cap direct I/O bios to the mappable integrity size
-
-This commit caps direct I/O bios in __blkdev_direct_IO() to the maximum
-data length whose user integrity metadata fits in bio_integrity_map_user(),
-and terminates the submission loop when the iterator is empty.
-
-> diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-> index 7722431825de2..fb23245d9beb0 100644
-> --- a/block/bio-integrity.c
-> +++ b/block/bio-integrity.c
-> @@ -560,6 +560,26 @@ static void bio_uio_meta_to_bip(struct bio *bio, str=
-uct uio_meta *meta)
->  	bip->app_tag =3D meta->app_tag;
->  }
-> =20
-> +/*
-> + * Largest data length whose metadata fits in what bio_integrity_map_use=
-r()
-> + * can map from the current position of @meta.
-> + */
-> +unsigned int bio_integrity_max_map_bytes(struct block_device *bdev,
-> +		struct uio_meta *meta)
-> +{
-> +	struct blk_integrity *bi =3D blk_get_integrity(bdev->bd_disk);
-> +	unsigned int ms =3D bi ? READ_ONCE(bi->metadata_size) : 0;
-> +	size_t bytes;
-> +
-> +	if (!ms || !iter_is_ubuf(&meta->iter))
-> +		return BIO_MAX_SIZE;
-> +
-> +	bytes =3D min_t(size_t, BIO_MAX_VECS * PAGE_SIZE -
-> +			offset_in_page(meta->iter.ubuf + meta->iter.iov_offset),
-> +		      BLK_INTEGRITY_MAX_SIZE);
-> +	return min_t(u64, (u64)(bytes / ms) << bi->interval_exp, BIO_MAX_SIZE);
-> +}
-
-[Severity: Medium]
-Can bio_integrity_max_map_bytes() observe a torn read between
-bi->metadata_size and bi->interval_exp?
-
-__blkdev_direct_IO() calls bio_integrity_max_map_bytes() before
-submit_bio() enters the queue and without holding q->limits_lock.  A
-concurrent disk revalidation or format change can freeze the queue and
-update q->limits via non-atomic struct assignment between the two loads:
-
-CPU0                                 CPU1
-__blkdev_direct_IO()                 nvme_update_ns_info_block()
-  bio_integrity_max_map_bytes()        queue_limits_commit_update()
-    ms =3D READ_ONCE(bi->metadata_size)
-                                         q->limits =3D *lim
-    ... << bi->interval_exp  <-- torn read against ms
-
-If integrity is cleared between the loads, interval_exp is read as 0 and
-the cap can round down to 0 in __blkdev_direct_IO().  If the format grows
-metadata_size and interval_exp, pairing the old ms with the new
-interval_exp defeats the cap and fails the I/O with -E2BIG.
-
-> diff --git a/block/fops.c b/block/fops.c
-> index 0a5b6922b5eeb..b13b252c96ee8 100644
-> --- a/block/fops.c
-> +++ b/block/fops.c
-
-[ ... ]
-
-> @@ -233,7 +235,20 @@ static ssize_t __blkdev_direct_IO(struct kiocb *iocb=
-, struct iov_iter *iter,
->  		bio->bi_end_io =3D blkdev_bio_end_io;
->  		bio->bi_ioprio =3D iocb->ki_ioprio;
-> =20
-> +		/* Cap the bio so its metadata can be mapped */
-> +		if (iocb->ki_flags & IOCB_HAS_METADATA) {
-> +			unsigned int align =3D max(bdev_dma_alignment(bdev) + 1,
-> +				bio_split_alignment(bio, bdev_limits(bdev)));
-> +			size_t len =3D round_down(bio_integrity_max_map_bytes(
-> +					bdev, iocb->private), align);
-> +
-> +			if (iov_iter_count(iter) > len) {
-> +				shorted =3D iov_iter_count(iter) - len;
-> +				iov_iter_truncate(iter, len);
-> +			}
-> +		}
->  		ret =3D blkdev_iov_iter_get_pages(bio, iter, bdev);
-> +		iov_iter_reexpand(iter, iov_iter_count(iter) + shorted);
-
-[Severity: Medium]
-Can len become 0 after round_down(), causing __blkdev_direct_IO() to loop
-forever?
-
-On a zoned device with integrity enabled, sd_zbc_read_zones() sets
-zone_write_granularity to physical_block_size (up to 128 MiB), so align
-can exceed bio_integrity_max_map_bytes() and round len down to 0.
-
-With iter truncated to 0 on ITER_BVEC or ITER_DMABUF_MAP,
-bio_iov_iter_get_pages() succeeds with a 0-byte bio and
-iov_iter_reexpand() restores the original non-zero count.  The loop then
-allocates and submits empty bios forever, exhausting memory.
-
-On ITER_UBUF or ITER_IOVEC iterators, this returns -EFAULT instead of
--EINVAL.  Checking for !len and failing with -EINVAL, as bio_split_io_at()
-does, would avoid zero-progress iterations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217162413.3308=
-252-1-kbusch@meta.com?part=3D9
 
