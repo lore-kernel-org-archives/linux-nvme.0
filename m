@@ -2,65 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF74C606A31D
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 05:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F9F606A31D
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 06:48:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PKbUev8f;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMMHvt4/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SjpN64OK;
+	dkim=pass (2048-bit key, unprotected) header.d=2980.com header.i=@2980.com header.a=rsa-sha256 header.s=dkim2026 header.b=gRtt53Z/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nOMUTvpUMwGYv3RQ/l1+EThzwbgx4GrQu2m+WhRrMhk=; b=PKbUev8ffoWMD0
-	9MePohXBfjGM+VpeUo2x1a54VBf8bkRgCD57qOhdAj/0ORpcBl3KCE/gI5DZd9PqpsY7NYCCWKj1Y
-	VMmp6ucdVjneeLWl37KJgcSnj8vBnSffn6je+hZ9B9PJ/47KB6B/JyNw7IotSR43gRW99WI3hcWV8
-	lG2AdQCx5lV7AzhibsOKM6yU9u9rh9CPBHq7qAdFUwvK88GDqLxEkucC4vsj/aQSs6p68cDG6T/SK
-	7TAJ3d62iVzeHG8HMZCWPHGCsnrxwtJOIaHnUoNbMzqjm34bd5tBsxulzgo2mjhyAJWz9XJZxZOKL
-	Zol0xb6O545e8CAuBPsg==;
+	Content-Type:MIME-Version:Subject:Message-ID:To:From:Date:Reply-To:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tWb0DmeCk172OzxrOcqJFch9RtagbMW295M98WMN90I=; b=SjpN64OKvaJxAQEq6dxKiaOAMH
+	O+JUEvsj5oqT+7e8eX3qGLRqIoCZCEqfz3FdC2KKpZbGaku6Koj84cm7JTz9fXaafo0HOUobQ9goF
+	SnyIw7w9YwZJnTFpDOkt9twKJEqbGSugVPfAfZyRCo4B6WIFImMrMS8rdoV5f0R+cOACEikU9Eq/m
+	eDa2LGZDu58xuci5+4VNRhsWugYb8hNa6jZsCtBahg5sCTRl3CV2tWym6Lf8EiDFDqAM2WzC0Kmtm
+	i1cSIfAZoUg1gGA1q1IMNmlN0BqCLU+37ZP9ObSPgZ6ayliRRU36NsBuD+YY22wFnmOmfYdhCdcbI
+	N/cdhFOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3i2-0000000FiCF-0iAM;
-	Thu, 17 Dec 2026 05:07:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xe5Hb-0000000Fsip-0xXq;
+	Thu, 17 Dec 2026 06:48:07 +0000
+Received: from mailex.2980.com ([123.1.147.92])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3i1-0000000FiC9-0kb3
+	id 1xe5HU-0000000Fsgl-01vH
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 05:07:17 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 07D8C601E4;
-	Thu, 17 Dec 2026 05:07:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC74E1F00936;
-	Thu, 17 Dec 2026 05:07:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797484035;
-	bh=nOMUTvpUMwGYv3RQ/l1+EThzwbgx4GrQu2m+WhRrMhk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZMMHvt4/b/ISBv5nQCzZiT8WiUTBMpZdlFC8X3p66L1H/Em2JEmcf31Izy71kLrFz
-	 RMIwnqC8BTVr1yCl2pWICOpCCiKpwFuTjRRNte55XG2atSBqI/d7Rr0B5RgoPpSZcA
-	 CVQgChZhUAJUA2opeTEVz9HY8VySGqtBhZsuXMKCG8vlKOFeA6plb1cE484P5ItEsZ
-	 tZJotjHDmYLmm1ce4BSoTCluURyDvYViKJ/TwBB/ew8w+wWZ5G5LoEcCg4+OfTbGWT
-	 PWXT+znGoyT+dS6SHKIc5tcA8xOvaW3zNN2h6sZxUKR7EZgGFQ/gpIDgKZnfrbpE1I
-	 fC56ArEqaY1AQ==
-Message-ID: <2804cf78-a59c-4ee7-b525-1a737c9843ca@kernel.org>
-Date: Thu, 17 Dec 2026 14:07:12 +0900
+	Thu, 17 Dec 2026 06:48:04 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=2980.com; s=dkim2026; c=relaxed/relaxed;
+	t=1797490064; h=from:date:subject:to:message-id;
+	bh=tWb0DmeCk172OzxrOcqJFch9RtagbMW295M98WMN90I=;
+	b=gRtt53Z/xrX8QNHe4IPVynpNLhFuC4sx5NF7vE3ULt23YXtWoyu3SJRe9PZ8p/I9l6e3cqUbQBh
+	hJLzG+8sdynn2nAWtTuvGtLUtFxgmWVJvSPA3+DsyhEIWr7ecrX15KsLBcQ20TyCZtHESJzBOyN+L
+	VtkUJ1RdrrXtE4gRX5wwk8QlqkeQfng5I+bb4LIIaU/H3r0C1svDLCos7WSPeTMjCgXPu8ghqPGg3
+	LxZRvQAk+B9fvA2SoceiWVPAIDBlZEzrAm5A5unnlZ9oacR/RoaP43ZmuQk1d3EMTmZhdRU1MkC5u
+	j9XqXiZRrqksU9xvfwr0peziJw37bg51Fy6w==
+Received: from f3a653e1a15d ([144.255.87.107]) by 2980.com via TCP with ESMTPA; Thu, 17 Dec 2026 06:47:42 +0000
+Date: Thu, 17 Dec 2026 14:47:41 +0800 (CST)
+From: northwave8642@2980.com
+To: linux-nvme@lists.infradead.org
+Message-ID: <1622565323.4347.1797490061120@f3a653e1a15d>
+Subject: Will translate.js  Solution to access Devin training platform
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] nvmet: pci-epf: bound the SGL segment walk
-To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
- <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261216151918.84169-1-bugs@stellman-greene.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261216151918.84169-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_224800_891195_12B331EC 
+X-CRM114-Status: UNSURE (   3.57  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,86 +62,22 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,PDS_NAKED_TO_NUMERO,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 00:19, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> A PCI host can send an SGL segment containing only a descriptor that
-> points back to the segment itself. The parser keeps fetching the same
-> segment with no limit. Limit the number of segments the parser can
-> process to 256 per command. Commands with longer chains now fail with
-> status 0x400e.
-> 
-> The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-> Quality Playbook, an LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
-> 
-> Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> ---
-> Tested on nvme-7.5 c39d0347ad6e in arm64 QEMU with KASAN, using a test
-> module that builds the pci-epf.c SGL parser; no PCI endpoint hardware.
-> 
-> A reproducer is available on request.
-> 
->  drivers/nvme/target/pci-epf.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-> index 8bc660937a92..f29fbe8d29c1 100644
-> --- a/drivers/nvme/target/pci-epf.c
-> +++ b/drivers/nvme/target/pci-epf.c
-> @@ -32,6 +32,7 @@ static DEFINE_MUTEX(nvmet_pci_epf_ports_mutex);
->   * use 4 times the default (which is completely arbitrary).
->   */
->  #define NVMET_PCI_EPF_MAX_SEGS		128
-> +#define NVMET_PCI_EPF_MAX_SGL_SEGMENTS	256
+Hello Devin Training & Hands-On Labs.
 
-The actual maximum that we can and should support will depend on the mdts set by
-the user when setting up the endpoint. So we should not have the maximum number
-of sgl segments as a macro and instead...
+ I noticed on GitHub that codev-workshops is providing technical training content to developers around the world through open source projects. This type of developer-oriented learning platform is naturally suitable for multi-language support. Especially for non-native English-speaking users, the language threshold directly affects learning efficiency.
 
->  #define NVMET_PCI_EPF_MDTS_KB		\
->  	(NVMET_PCI_EPF_MAX_SEGS << (PAGE_SHIFT - 10))
->  #define NVMET_PCI_EPF_MAX_MDTS_KB	(NVMET_PCI_EPF_MDTS_KB * 4)
-> @@ -1020,6 +1021,7 @@ static int nvmet_pci_epf_iod_parse_sgl_segments(struct nvmet_pci_epf_ctrl *ctrl,
->  	struct nvme_sgl_desc seg = cmd->common.dptr.sgl;
->  	struct nvme_sgl_desc *sgls = NULL;
->  	int n = 0, i, nr_sgls;
-> +	unsigned int nr_segments = 0;
->  	int ret;
+ I am translate.js  The author of , it is an open source JavaScript translation plug-in under the MIT license. You only need to add two lines of code to achieve automatic multi-language switching of web content and is fully compatible with existing HTML structures. It has been adopted by multiple open source projects and developer communities, supporting various scenarios such as websites and management backends. translate.js  It is completely free. You can search xnx3/translate directly on GitHub to view project details.
 
-...calculate the maximum here I think.
-Or even better, since that maximum does not change at runtime, have it as a
-field of struct nvmet_pci_epf_ctrl, initialized in nvmet_pci_epf_create_ctrl()
-together with the mdts.
-
->  
->  	/*
-> @@ -1033,6 +1035,12 @@ static int nvmet_pci_epf_iod_parse_sgl_segments(struct nvmet_pci_epf_ctrl *ctrl,
->  	}
->  
->  	while (seg.length) {
-> +		if (++nr_segments > NVMET_PCI_EPF_MAX_SGL_SEGMENTS) {
-> +			iod->status = NVME_SC_SGL_INVALID_COUNT |
-> +				NVME_STATUS_DNR;
-> +			return -EIO;
-> +		}
-> +
->  		sgls = nvmet_pci_epf_get_sgl_segment(ctrl, &seg, &nr_sgls);
->  		if (!sgls) {
->  			iod->status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
+ If you are interested in learning how to quickly translate.js  To connect to your training platform, I can provide a simple access guide or demonstration.
 
 
--- 
-Damien Le Moal
-Western Digital Research
+----------
+Email management powered by https://github.com/xnx3/bizbot
 
