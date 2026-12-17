@@ -2,117 +2,166 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6A4606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F9C606A329
 	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 09:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v07NX1uA;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3y4fjdM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mqoL2gUe;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PGPwUP/k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=krhkx6wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=; b=v07NX1uAsXkZSc
-	VuQWgoXyECcaSG4epIcAIUJ3qMNsAzh/XfHz2AxENgCQCbtAMuSwSPt0rt+CqAOieRmz/TGPG5pCV
-	6JW33znyDbvbC3E7dxRzcHga1YOdVt9eR7f3UqonXdNqbgQD+OC78N0zuGkm5f4FGxKcitbDH6HxC
-	Uqqd9DQfaNK303Icw1nbfGDxjK1w07nw7yekjsz5B7TvzcPVz3EAK32onmpHAcqnCB6fIWZ1HGb7g
-	jLGL3aIuSHSmW5G8Sgr9TMIDXAaDZlYfN9ARipyyi91zeUGHyRyORqJyZlWJ9k/h4y2/AMgR4IdMT
-	rl+8tEMX0RtiUoBHDxpw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=; b=mqoL2gUeOFJRidT0+cZOHJEzEz
+	RIWytAthYZJIbZHuomCEASHCe+/aib52JJoR134WMJEybTofDDo9M0vjPii1/rN5JG4dN6QwyuDZ8
+	O9CExblKIc2QMHBKTqj/PUSI3gF4sfBQFCQypmSn+xyqqoPhOQUfM4VULJCyPkie4dYMq5ToKbub8
+	o7y2VJQ+hd8E4xBWZX31Vd2GPKtjaNZQWLQujKE8K3cFj+wmER4uvXtRNT1Tl+JYNseLRQJC93WGV
+	LDivzQ/Orxz2iLKn07gN+5DIzuPAckduHUhKvnhmcAqZYq6a0FXjtfOnF3uaLoj6PFcsck+xwoUEu
+	pdC/R+Xw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7lg-0000000GD4D-1Gta;
-	Thu, 17 Dec 2026 09:27:20 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xe7lh-0000000GD5W-01MB;
+	Thu, 17 Dec 2026 09:27:21 +0000
+Received: from mail-centralusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c111::5] helo=DM1PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe6XO-0000000G1nV-3D3O;
-	Thu, 17 Dec 2026 08:08:32 +0000
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH80Fah663714;
-	Thu, 17 Dec 2026 08:08:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=krhkx6
-	wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=; b=Y3y4fjdMTCloawZ1zoPvbP
-	o6xKoQaJHU8QrAhUT+y/h2AELKn/6ksFKhmj/ffQVlDsfhP/Uj1m0GdeysxxfrOu
-	H9jmUQdW9XOvfBKED5azujFxENUVZMyHQc4fi+HSd2pSIMk+CTOb009d+jlrhdS6
-	bR0Gy/XBScbtpje4L/BnIUxuF3aYZQu/tQJ2FrGLXKPPFoo6mlqdBuCIWz9Fknm8
-	ENFTRqwcle5KAL9QOqOQB25zJxMKkYMwra0++0m3PN5rN5YKnn5R/t7jJDk7FooE
-	/oy0WVqESvi/cgq4LLeM5hS94p+omae84J3DNBrad2QUhcSTHA3/maM/B+awIctQ
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg18y6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:08:20 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7nKsQ2617463;
-	Thu, 17 Dec 2026 08:08:19 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k3949j-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:08:19 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH88HWK30933376
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 17 Dec 2026 08:08:18 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5317158062;
-	Thu, 17 Dec 2026 08:08:17 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0C27858056;
-	Thu, 17 Dec 2026 08:07:42 +0000 (GMT)
-Received: from [9.123.13.84] (unknown [9.123.13.84])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 17 Dec 2026 08:07:41 +0000 (GMT)
-Message-ID: <93ed780c-814b-448c-afec-b776c4bff95e@linux.ibm.com>
-Date: Thu, 17 Dec 2026 13:37:40 +0530
+	id 1xe7bG-0000000GBGJ-0bIF
+	for linux-nvme@lists.infradead.org;
+	Thu, 17 Dec 2026 09:16:38 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZelO3A2to/0qItTNiW+t1xCFhraZBgxLqUW+MZzKDErlo0QEFmefswp4E6HmgYVIzoFhJgW7+lBGbbJZLY9K+eZSDjmHmwXvxkfouWOkMdkzXdACun2rT3ONoejvFPwAlZLrnbn7S7THDK2ZYATJ33R2+6VqYROtXz43xMokhFgyNiioDmXRkdZgK9SfYg1i5alkvUO842+SPfzSnpyYtGuy7TtYxgiUtjT4IllYXn6pXvBTnKClZ8Zm1HrUwSBgUj/rEA4ujfeOljpkozrY2uK+F4SN3o8nu6TrqAoVq0Sz1mjn5mXBsKLKJkR2I1VVDpYCyMqtSDSRPPxVQZhCCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=;
+ b=OyiCGdmFR+cFYQcEWAO3iF+o9hv7oHoCinypheQwYvKddpXfzifwDqnmLSxuhtJc0JILucqCljlURn2TxV/2CqDICPkVxl2dKN833XzOthQUoTjNeEdePA6Kdldx1S5dGVC6JEYyzRDGOZt8njs5setXoGWEyeFBzqJNImK3bk72b77ptXPoKm3PFjJtqiPsK9EYyxKXW+t0s1Y3g8m1YaUKOqcEIeZ8OvK6/sWnKrJx4XfLE4X9zXTIYc83iWHLUiilZXDyHlxI7LNCzVHgpdEnY3vKSnqhuPUEIRPRAqDL+1ydYnvkt9w1PhesoEGBpwqSCV7uDRLE44uR0viPnQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=;
+ b=PGPwUP/k8FLWO0RVQt8j2+6vCQQyiy/q1jVOxsGjOdYtAQOgzjWS/QGhI/Jd5NG7lp5/1FhJhnFCWqrfXdrS3HqNXLJjMwSe2jlQM8Neb6h1JaYEw8EojAIDDQZlV2gG39Ul7zpSpbzg0G3zQqFu+Mq0LxbK9k09YBML/D2EQMgrt8ZYEzW0fqM08sZJKlbsVBH04MJVWhMsXGLmn4JjmT9EbJoCcYtUUY3HcOWQNrnCfuIJqbat0Afiv8MpbCEGKUBDTk5JRM+ycZtHbi/bMT4cOGffPJLazx4wEEFTVWrzBsMpLs8jdV53hHCEjibXgzHwas3gzM6MlA+EV7K4cQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
+ (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 09:16:26 +0000
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 09:16:26 +0000
+From: Richard Cheng <icheng@nvidia.com>
+To: bhelgaas@google.com,
+	dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	djbw@kernel.org,
+	karol.wachowski@linux.intel.com,
+	andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org,
+	yangxingui@huawei.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org,
+	ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	qat-linux@intel.com,
+	dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com,
+	kristinc@nvidia.com,
+	kaihengf@nvidia.com,
+	kobak@nvidia.com,
+	Richard Cheng <icheng@nvidia.com>
+Subject: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
+Date: Thu, 17 Dec 2026 17:16:10 +0800
+Message-ID: <20261217091617.24097-1-icheng@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR04CA0010.apcprd04.prod.outlook.com
+ (2603:1096:4:197::11) To LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>, Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com, Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, Arend van Spriel <arend.vanspriel@broadcom.com>, Miri Korenblit <miriam.rachel.korenblit@intel.com>, Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>, "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen" <mkp@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>, Marek Lindner <marek.lindner@mailbox.org>, Simon Wunderlich <sw@simonwunderlich.de>, Antonio Quartulli <antonio@mandelbit.com>, Sven Eckelmann <sven@narfation.org>, Nikolay Aleksandrov <razor@blackwall.org>, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>, Jamal Hadi Salim <jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen <tung.quang.nguyen@est.tech>, Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Krzysztof Kozlowski <krzk@kernel.org>, Qingfang Deng <qingfang.deng@linux.dev>, Julian Braha <julianbraha@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>, Martin KaFai Lau <martin.lau@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
- target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-Content-Language: en-US
-From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: tEfb4yxDkRrNZeL-SvL_9nErPhl1FqdT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfX9+RYEuj8FEzv
- A1XvcYCkjPcbnyo8L0zMbnW9xO7m+cH6KwPhjktaDuJAUdJypb1Kohv4A6EOaRmG9UNx67pcKN4
- yIHg/F2bh9HXl17k/bG7epT6PtKkD/g=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfXzdiLnxuys0TG
- 2YQAkOtf9nvWIHABNBleFvuqJARxf1paEtNrcGS7+uX75ITGc3/4Q7INC1XMerXN0wwBEbTllMb
- C6kLXB5ahbPWpSYlryFOQSUxaRWXGb1o3N2ujkaEyeyvy1WshWf/b6n34mmp5y222QGP3dfRnrn
- R3+0rCwWQMGqAOgBfPx5tvLRnRlsrzA/FzPRL+Q20DAYs7CK9oPcrQyi1icYs4x1riazLk+psgq
- VfsZ209v+hxSmgn25YaXztBcFXZJBUHP60A7lsSHv7Xery5ZLcxHYNLbHwo7AYZbsv/wOm4KQXw
- iPJCjBLc6nzBEVTmFkrBHU8R19BuGwT2icZbcByH7eQx/mvM+a6LQIjq00LEadN+gH+9VEB0kuJ
- lK438qBGcntPW7pedjH0V8NJ6PqeJdRJCIQvHv669ad4aVvE8qRAXc6C8il8g8td/907ZdCdR1l
- KJqQIfnnbsgXCYZ7xmg==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b239874 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=6F7geGFvSPRQP7xLMPEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 0Y2eitP6SINC29SGBdekiAtSvzpzcLr_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1011 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170031
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
+X-MS-Office365-Filtering-Correlation-Id: e361c40a-391e-4ca5-5cad-08df5c1e6d03
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|921020|10067099003|56012099006|261102123227099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021135927099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: yxxOF+/bTM7qkEovq6+zTRltKnNJl13Muqm4tk8acV0ZR1ySt970At+Wh+Mq7hvTxm5N3q9JFJDvvaoQ5u1EJRz4OzkwR0JocfwEHfemW2vxA86Z5WGyI7Y9wQE+laH0cAbBUncxb1CpJKmyvkFzsyoC7HeAd9NhtrCzZJW9Yi5jeOrjjtPSvaJjFWg4850kFrpvky5qfA7CmUR1u/aeToR/Q51p5C6CzVZTQijYNvCLwWVnlrio3MyOQp1xxGtWKR7S3PQgSVTFHsp02NX00AOKr9awBN7ySECyCXWtWNIEqJZQaFCVo4DmIbdAL3wCng8etVcf+bjIP2XcVG0W2+Ln4TA0zwkYL3Ha/GW5MON3ejI9rGRqH+OcFoiv0S3UJjFcaTOMBjok+NSoRcBsljaiJQOyD2fOJD2/T3i1XzoZlTQUptIQvqnDrsUfQtE0isn2TLkHXPupr8eE3Zs8gJ+HrmmF161QELtO2A3lnxmaT+7+UADczuECJlpoHvGerCOzA6doNMVuRMo4ur5OpZ7Eo0uUDlhwGNvOMTYG8LFr9yQchSTfRDoL2/959yykywhvwxCdnIaCWdyVJtGNsbviB8tn8FfSagFGNBcc2z0v2MmLeaG/J4Z/sQ+jl25m38eKl8sHNb5whQAYdfC7sFbt3ZMFqPgpkGky8v1arhwfGYu8Pvs3uuRnYmTAuph+8An1tH5hK3j/x9F+43cMfw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021135927099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?sOOYECAxFoNcWFVyjDENtEVmrTSifkwh+9h/t9p69bRTiM+cIyxM4g2QYOzz?=
+ =?us-ascii?Q?LcniJLGrqQdISrq4LphATA6NRlr+7vhWxIuf4XfDZpSqsx9pFLgiJM4n+9ae?=
+ =?us-ascii?Q?NahZrTtjMVnF/FgFxo91vXKuqBQ18noesGU22fr3+jlOjp1q63OnUD2T0DNf?=
+ =?us-ascii?Q?KGzQE24YIcCgcIxx2UBhaKV9er+kVIdkeAjoRSfH14QNOkukS1ArP6/+Lqp0?=
+ =?us-ascii?Q?ZFhdzutc431RdiEze9XwQpBQTY5+z7bIe9/lj2nVKiGo3hI0uhv1K0omNrMq?=
+ =?us-ascii?Q?sjloRAUO4kSiT05K/yMjK56GPFQt/mUFMpmlSF+6V0x38Pes5RjKrFR89YZL?=
+ =?us-ascii?Q?h9lHGxruYmix0qEDYPunBcIQlaMp4hv5nGoKvnSvYXfIeN+a/W2v3Z3q7CuO?=
+ =?us-ascii?Q?/ofUQizsGLh1Nr/yxdYTJN9npyriO+vk4FnHc/XrHopq2rqD+2Ir9mcS1TDS?=
+ =?us-ascii?Q?DXrMOoVkRQzcQQH0Hzw4R6VAYmcrWGPjAIVFQtIso0tkKGo3A+i9B1E4LbA2?=
+ =?us-ascii?Q?a8eV3JUE040jNR6jEpa+1IiVH9qPQkBdpAEFJn77xvf3ulSL46zkIWr6C70F?=
+ =?us-ascii?Q?nFJilr5xJ6zQVkCfCql8dqGhf4cfeDhlCp6o+h46uRM6uJNooRmgYAtvpJL2?=
+ =?us-ascii?Q?l8kyC6ToCw0Nx6y5dZNZ1VLkmzOT+V3JztIUGSOz5kQrxIfpMXLzEOQRW6FH?=
+ =?us-ascii?Q?2FuSqX9APq/iXbdn5NY0yZKw1lfIqwyu/ultqx+OHnkFox6DPFb49nF7ul6d?=
+ =?us-ascii?Q?BogBv6+byns0wbxeSXCO7/yfn9vgnl/eIc+uhhvWmrW9Irl/ZAK8zxu7HGFL?=
+ =?us-ascii?Q?sb9SXGslFwbczpT5abKhq5syZnn8vM04Cglfr9G6LH4Qk/5mAZfFZgv3KhEc?=
+ =?us-ascii?Q?PWkXUjhHyHx91NrOXkiceDwbgdxKCIsTc+cBnqzJ+99EH5JrRhjNnCdPOFqB?=
+ =?us-ascii?Q?UkewPIOU9v4CJII1/PdHdL1xBT88EewzmommYpiSansmg9U4Qtgu5zIlhpUo?=
+ =?us-ascii?Q?MdncJi4RDK0L9DUP6Zw47Jx36gHjp+WH6ch3uAtEPrlH0hDJeJoRPTykebbP?=
+ =?us-ascii?Q?cCn1/T55IL1Xt2icFu8EQtsel+bQOSX8dj4Vw/9SAQPgPNxO4YvX7Gislflq?=
+ =?us-ascii?Q?RP6bMhLjHc23nqmqE5SfCifKF0f8eNJwV28SpGjQd7TJCZD03aDS+GG6wO3z?=
+ =?us-ascii?Q?1Z4dYR5xib8+aYmQay1Yj2ZsNSxBBjb0lvawLpkSk19Jg4Wv/n4COs1ytzx6?=
+ =?us-ascii?Q?9Tv1lU3q01Ya1J3ZfW4Mla+LoX6WBBMkZ6uN5vlS4P6c7C/3lJNPTk/zJ1c7?=
+ =?us-ascii?Q?3yGPQ35FsD8g1d8b6uk618/G76hKpkwYXNwrkBgy2YmQU+MaruwZm8fZswga?=
+ =?us-ascii?Q?/6vm3JOgQzPcXn7hGa8QPRnXh+Ms8Uv+oYRUy3S9x96COg3wSSBNx+6XFF+i?=
+ =?us-ascii?Q?ASNzOXi9upZ209SpbTRftUlceK28XVTEryTz/oNV+xYU2dS6uejMxmCaQ8f6?=
+ =?us-ascii?Q?NBaP/F9OT8N9ohYpSz7SdHZXzXwaxdQCRHEEa/AbNvLhGcSkqD8bVvOUf66Q?=
+ =?us-ascii?Q?zzy5mzbAcUhF68qAM/yzSjaQ/O5pWnbu1pZnSWF3Jp3JI81RIglLYk5et8ka?=
+ =?us-ascii?Q?cRPkwNiBdVQAqaJQ0p7b1WnhgtKOs0a8dmrjG9l1mNYujx5tMI87XWvcynxA?=
+ =?us-ascii?Q?HGO9lnEk/0tQXmi1PZ4AqAC2YVMfJTcnRAje5AEwTtZPRRwn8lsJxz6Txb7c?=
+ =?us-ascii?Q?ctVIipPF9w=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e361c40a-391e-4ca5-5cad-08df5c1e6d03
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:16:26.0447
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Y0XZF+YOfkuRc/cSATyg9eOfIiIDbS6tsNi9AruUHX3kPWrZ7p7ynxpUH+6DC5DtozBoL2cV3PrVYnvCWDSazg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_000830_959369_0A309B2A 
-X-CRM114-Status: GOOD (  23.48  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261217_011634_184265_12CC4255 
+X-CRM114-Status: GOOD (  10.98  )
+X-Spam-Score: -3.4 (---)
 X-Mailman-Approved-At: Thu, 17 Dec 2026 01:27:17 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,158 +173,108 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+PCI state restoration may proceed even when a device is inaccessible.
+Accessing the device in that state can cause additional errors,
+including Downstream Port Containment (DPC), as observed during
+MSI-X table restoration.
+
+A PCI device may become inaccessible at any time for various reasons,
+including surprise removal, power failure or DPC. Therefore, checking
+device accessibility is inherently racy and can only be done on a
+best-effort basis.
+
+Reset and state restoration can fail independently. This series handles
+the case for restoration failure, while leaving the reset part unchanged.
+
+This patch series guards the restoration of PCI device state with
+accessibility check and propagate the result so callers can decide
+how to handle the situtiation by themselves.
+
+The series is categorized in the following way:
+
+Patch 1~2: Report inaccessible device and propagate the result
+           to the caller of restoration operation.
+Patch 3: Pass restoration result to reset_done() and modify
+         the drivers without changing their behavior.
+Patch 4~7: Modify the driver that will affect their original behavior
+           due to inaccessible device.
+
+Changelog:
+
+v3 -> v4:
+- Add checks at the beginning and end of pci_restore_state() to cover
+  PCI state restoration to the best effort.
+- Make pci_restore_state() return an integer to indicate the result of
+  state restoration.
+- Pass the restoration result to .reset_done() so driver can avoid
+  accessing an inaccessible device, at the same time preserve the
+  ability to perform cleanup required by .reset_prepare().
+- Update all the drivers to pass the restoration result to .reset_done()
+  and handle the inaccessible device situation by themselves if required.
+
+v3:
+https://lore.kernel.org/all/20261116065229.38194-1-icheng@nvidia.com/
+
+Best regards,
+Richard Cheng.
 
 
-On 13/12/26 7:54 pm, Fernando Fernandez Mancera wrote:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
+Richard Cheng (7):
+  PCI: Report inaccessible devices during state restoration
+  PCI: Propagate state restoration failures through function reset
+  PCI: Pass state restoration result to reset_done() callbacks
+  cxl/pci: Skip HDM decoder checks on PCI state restoration failure
+  accel/ivpu: Skip hardware resume on PCI state restoration failure
+  scsi: hisi_sas: Handle PCI state restoration failure after reset
+  accel/qaic: Skip MHI restart on PCI state restoration failure
 
-[..]
+ .../accel/habanalabs/common/habanalabs_drv.c  |  2 +-
+ drivers/accel/ivpu/ivpu_pm.c                  | 13 +++--
+ drivers/accel/ivpu/ivpu_pm.h                  |  2 +-
+ drivers/accel/qaic/qaic_drv.c                 | 11 ++--
+ drivers/bus/mhi/host/pci_generic.c            |  2 +-
+ drivers/crypto/hisilicon/qm.c                 |  2 +-
+ drivers/crypto/intel/qat/qat_common/adf_aer.c |  2 +-
+ drivers/cxl/pci.c                             |  5 +-
+ drivers/dma/idxd/init.c                       |  2 +-
+ drivers/media/pci/intel/ipu6/ipu6.c           |  2 +-
+ drivers/net/ethernet/amd/pds_core/main.c      |  2 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  2 +-
+ .../net/ethernet/hisilicon/hibmcge/hbg_err.c  |  2 +-
+ .../net/ethernet/hisilicon/hns3/hns3_enet.c   |  2 +-
+ drivers/net/ethernet/intel/fm10k/fm10k_pci.c  |  3 +-
+ drivers/net/ethernet/intel/i40e/i40e_main.c   |  3 +-
+ drivers/net/ethernet/intel/ice/ice_main.c     |  3 +-
+ drivers/net/ethernet/intel/igbvf/netdev.c     |  3 +-
+ drivers/net/ethernet/mellanox/mlxsw/pci.c     |  2 +-
+ .../ethernet/pensando/ionic/ionic_bus_pci.c   |  2 +-
+ drivers/net/wireless/marvell/mwifiex/pcie.c   |  2 +-
+ drivers/nvme/host/pci.c                       |  2 +-
+ drivers/pci/pci.c                             | 53 +++++++++++++------
+ drivers/scsi/hisi_sas/hisi_sas_v3_hw.c        | 11 ++--
+ drivers/scsi/qla2xxx/qla_os.c                 |  2 +-
+ drivers/staging/media/ipu7/ipu7.c             |  2 +-
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  2 +-
+ drivers/vfio/pci/mlx5/main.c                  |  2 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  2 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  2 +-
+ drivers/vfio/pci/qat/main.c                   |  2 +-
+ drivers/vfio/pci/virtio/main.c                |  2 +-
+ drivers/vfio/pci/xe/main.c                    |  2 +-
+ drivers/virtio/virtio_pci_common.c            |  2 +-
+ include/linux/hisi_acc_qm.h                   |  2 +-
+ include/linux/pci.h                           |  6 +--
+ 36 files changed, 96 insertions(+), 67 deletions(-)
 
-> diff --git a/net/smc/Kconfig b/net/smc/Kconfig
-> index 277ef504bc26..faac6586b848 100644
-> --- a/net/smc/Kconfig
-> +++ b/net/smc/Kconfig
-> @@ -1,7 +1,7 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  config SMC
->  	tristate "SMC socket protocol family"
-> -	depends on INET && INFINIBAND && DIBS
-> +	depends on INET && IPV4 && INFINIBAND && DIBS
->  	help
->  	  SMC-R provides a "sockets over RDMA" solution making use of
->  	  RDMA over Converged Ethernet (RoCE) technology to upgrade
-
-For the SMC part:
-Acked-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-
-> diff --git a/net/sunrpc/Kconfig b/net/sunrpc/Kconfig
-> index e7808e5714dc..58e6f6db3100 100644
-> --- a/net/sunrpc/Kconfig
-> +++ b/net/sunrpc/Kconfig
-> @@ -1,7 +1,7 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  config SUNRPC
->  	tristate
-> -	depends on MULTIUSER
-> +	depends on MULTIUSER && IPV4
->  
->  config SUNRPC_GSS
->  	tristate
-> diff --git a/net/tipc/Kconfig b/net/tipc/Kconfig
-> index 18f62135e47b..2db479597c79 100644
-> --- a/net/tipc/Kconfig
-> +++ b/net/tipc/Kconfig
-> @@ -30,6 +30,7 @@ config TIPC_MEDIA_IB
->  config TIPC_MEDIA_UDP
->  	bool "IP/UDP media type support"
->  	depends on TIPC
-> +	depends on IPV4
->  	select NET_UDP_TUNNEL
->  	default y
->  	help
-> diff --git a/net/xfrm/Kconfig b/net/xfrm/Kconfig
-> index 4a62817a88f8..203188b05be4 100644
-> --- a/net/xfrm/Kconfig
-> +++ b/net/xfrm/Kconfig
-> @@ -4,7 +4,7 @@
->  #
->  config XFRM
->  	bool
-> -	depends on INET
-> +	depends on INET && IPV4
->  	select GRO_CELLS
->  	select SKB_EXTENSIONS
->  
-> @@ -13,6 +13,7 @@ config XFRM_OFFLOAD
->  
->  config XFRM_ALGO
->  	tristate
-> +	depends on IPV4
->  	select XFRM
->  	select CRYPTO
->  	select CRYPTO_AEAD
-> @@ -23,6 +24,7 @@ if INET
->  config XFRM_USER
->  	tristate "Transformation user configuration interface"
->  	select XFRM_ALGO
-> +	depends on IPV4
->  	help
->  	  Support for Transformation(XFRM) user configuration interface
->  	  like IPsec used by native Linux tools.
-> @@ -42,7 +44,7 @@ config XFRM_USER_COMPAT
->  
->  config XFRM_INTERFACE
->  	tristate "Transformation virtual interface"
-> -	depends on XFRM && IPV6
-> +	depends on XFRM && IPV4 && IPV6
->  	help
->  	  This provides a virtual interface to route IPsec traffic.
->  
-> @@ -83,6 +85,7 @@ config XFRM_STATISTICS
->  # RFC 8221 lists as MUST be implemented.
->  config XFRM_AH
->  	tristate
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	select CRYPTO
->  	select CRYPTO_HMAC
-> @@ -92,6 +95,7 @@ config XFRM_AH
->  # algorithms that RFC 8221 lists as MUST be implemented.
->  config XFRM_ESP
->  	tristate
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	select CRYPTO
->  	select CRYPTO_AES
-> @@ -105,12 +109,14 @@ config XFRM_ESP
->  
->  config XFRM_IPCOMP
->  	tristate
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	select CRYPTO
->  	select CRYPTO_DEFLATE
->  
->  config NET_KEY
->  	tristate "PF_KEY sockets (deprecated)"
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	help
->  	  PF_KEYv2 socket family, compatible to KAME ones.
-> diff --git a/security/smack/Kconfig b/security/smack/Kconfig
-> index 5a8dfad469c3..b4e6d0168bd1 100644
-> --- a/security/smack/Kconfig
-> +++ b/security/smack/Kconfig
-> @@ -3,6 +3,7 @@ config SECURITY_SMACK
->  	bool "Simplified Mandatory Access Control Kernel Support"
->  	depends on NET
->  	depends on INET
-> +	depends on IPV4
->  	depends on SECURITY
->  	select NETLABEL
->  	select SECURITY_NETWORK
+-- 
+2.43.0
 
 
