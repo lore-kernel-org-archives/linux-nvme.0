@@ -2,61 +2,138 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9828C606A31D
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 10:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E88606A31D
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 10:29:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i03lZAv3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=capU5j37
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=axa5knCw;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=b3vqUYHW;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qQLlHy9B;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=b3vqUYHW;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qQLlHy9B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Wn+K6GmUf4mAoRkRCXPeW5r/ktqq2UpbPA5D8dgA/rs=; b=i03lZAv3WxfO+S
-	euXL9U7Iq5ZKmRM07vycq3FMw6+E3lrphGc7afv2tgIaj+iv+qQgt5vUVISVBIzOvxP+D188nJKas
-	z/KYZ9Uru29i0Oadb/jdts08A4NMxm4vUqvkauDzpj6M9gBWYj9Z5gN+7r4dKfDGUjjok+kByTEcj
-	JjQUMqPW63nceWLkBEXHrQuFV8DdBPRLBzbkXsMXx1mTe3S13M+RlN3wfUw8tjGbVtNQL6kiLlJCM
-	PRbo5mdxbgliyhMYR8G3lzMIew45119iXnevxjbKQvj+gbbS7s3HQRTdmQ1TbxGwRzDneELoEvKH+
-	1JdX3HGr5gECIi38O4Bg==;
+	List-Owner; bh=NAYRgLZ2C8AcUd6WDFIzdL31hDFhVdbNRS6WWqnp22c=; b=axa5knCwjZb8jN
+	xOkgzdfvjcrb6JxC4QMre4HIti9+V5jCuBJ5iQuIYdOI+i6XDrVuImsuGrwsgI/LJr9ZnmzSrQbxn
+	f4DBzl9O3aXjL7pHsFA3mGrqknZ1xzyY8sJDpZxrKrtsilNVsjEyAM6CZHJ+9UNyPrhN79ReKzXvP
+	sbMjMuSDWR7VAuT4NPYDiMemf6LKMBAwG2BcBPjaBFF2GMU930rzGjPao72lAKt5hWp5bvPqi3RQX
+	sBVXzzGi4F3ymsFaBU2+PCqy53Q4irTo/dyy42XiyAN9qzH3dpiSTpbm0UbdYBa93MfMXxkzsjBMy
+	6M1Xve0xQYwc1+JSQEsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Ju-0000000GLz3-13DU;
-	Thu, 17 Dec 2026 10:02:42 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xe8k5-0000000GQ8s-39HA;
+	Thu, 17 Dec 2026 10:29:45 +0000
+Received: from smtp-out2.suse.de ([2a07:de40:b251:101:10:150:64:2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Jt-0000000GLyA-1wNo
+	id 1xe8k2-0000000GQ8F-1aW4
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 10:02:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AD7066018A;
-	Thu, 17 Dec 2026 10:02:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5360F1F01564;
-	Thu, 17 Dec 2026 10:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797501760;
-	bh=Wn+K6GmUf4mAoRkRCXPeW5r/ktqq2UpbPA5D8dgA/rs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=capU5j371ay+Wg7Jgts8b7XEtW0qTqu60JX+u5QRHH5w+MCKxw3AecJUT5Zs9Ir6Y
-	 2T9p6C9BWC3AEnDyRFZojfmQK5t9Omofwi+uUj3ggoLy1nMRION9oqFDt/9Z3RlkhR
-	 ykKCgClBf6efAXuyMIwNtMU3oDVE2h8uN+tlyYljh/g9QuAoo9bh6HJn+dq/8nDNKy
-	 5xSWqP47qosjpfb2Gmcf7d7/bfnh+Cu99Kdxpn4MrmY6AMTFthFy45knWaLPKmshId
-	 4vQ735HkjnmG5U/m8iXaxzaRXjkvHYzOe6BLtwhSFNgsAhyv31M8K0YyxnHtn7P0O5
-	 9sjH/r1mQe2Qw==
-Message-ID: <sashiko-outbox-274950@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/5] nvme: multipath: serialize the ANA state update
- of a namespace path
-To: "Guixin Liu" <kanie@linux.alibaba.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261217094709.2815517-4-kanie@linux.alibaba.com>
-References: <20261217094709.2815517-1-kanie@linux.alibaba.com>
- <20261217094709.2815517-4-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Thu, 17 Dec 2026 10:29:43 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 71C181FF87;
+	Thu, 17 Dec 2026 10:29:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797503380; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NAYRgLZ2C8AcUd6WDFIzdL31hDFhVdbNRS6WWqnp22c=;
+	b=b3vqUYHWzDWpxSsB21E58xkHfihUSXKS0N/K7oIQEYxBTgL5zAZFdn9NvOSpuT5snU+ILu
+	6azJ9FSHYbJK7yh9BMPR5KfUaYsSVnapF9RfbR2N1TIUnlvu0Jg5MNAN6sxq2Hx604n7JI
+	MTMCqic+QuIBBbR3JzMyL7k+gFNamd0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797503380;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NAYRgLZ2C8AcUd6WDFIzdL31hDFhVdbNRS6WWqnp22c=;
+	b=qQLlHy9BpmOHJ2y8rcdjZdWknRsHvtTMmfHFKxUvMFxi5r+0hbLWiwAKSeVVof3z4/KeaE
+	0BqsfRWg7T0SdeBw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797503380; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NAYRgLZ2C8AcUd6WDFIzdL31hDFhVdbNRS6WWqnp22c=;
+	b=b3vqUYHWzDWpxSsB21E58xkHfihUSXKS0N/K7oIQEYxBTgL5zAZFdn9NvOSpuT5snU+ILu
+	6azJ9FSHYbJK7yh9BMPR5KfUaYsSVnapF9RfbR2N1TIUnlvu0Jg5MNAN6sxq2Hx604n7JI
+	MTMCqic+QuIBBbR3JzMyL7k+gFNamd0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797503380;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NAYRgLZ2C8AcUd6WDFIzdL31hDFhVdbNRS6WWqnp22c=;
+	b=qQLlHy9BpmOHJ2y8rcdjZdWknRsHvtTMmfHFKxUvMFxi5r+0hbLWiwAKSeVVof3z4/KeaE
+	0BqsfRWg7T0SdeBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DB44413408;
+	Thu, 17 Dec 2026 10:29:39 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id fi5iMZO5I2uDHwAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 17 Dec 2026 10:29:39 +0000
+Message-ID: <19cf60b9-53a8-4cc6-88d2-800df9e98806@suse.de>
+Date: Thu, 17 Dec 2026 11:29:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:02:39 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 08/11] nvme-auth: switch to use 'struct key'
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
+ <20261216-dhchap-keyring-v4-v10-8-2aa8028e00fa@kernel.org>
+ <sashiko-outbox-273536@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-273536@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	ARC_NA(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -13.29
+X-Spam-Level: 
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_022942_588799_969B96BE 
+X-CRM114-Status: GOOD (  31.51  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,171 +143,238 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] nvme: context analysis lock mismatch in
-  nvme_update_ana_state()
-- [Medium] nvme: nvme_mpath_add_disk() still clobbers ANA state and
-  pending flag
---
+On 12/16/26 5:51 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [High] nvme-auth: NULL deref on revoked key in
+>    nvme_auth_transform_key()
+> - [High] nvme-auth: nvme_auth_init_ctrl() fails on optional NULL secrets
+> - [Medium] nvme-keyring: excessive KEY_POS_WRITE/SETATTR on generated
+>    dhchap keys
+> - [Medium] nvme-keyring: global keyring lock contention and GC storms on
+>    dhchap keys
+> - [Low] nvme-keyring: dhchap keys in nvme_keyring slow linear TLS PSK
+>    lookups
+> --
+> 
+> commit 98697dedbf683b82435a89b4490e264f0f264335
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvme-auth: switch to use 'struct key'
+> 
+> This commit converts NVMe DH-HMAC-CHAP authentication on the host and target
+> from using internal struct nvme_dhchap_key objects to kernel struct key
+> objects of the 'dhchap' key type, and drops the unused nvme_dhchap_key
+> helpers.
+> 
+>> diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
+>> index 308af3d7c7383..0a474b8e621fe 100644
+>> --- a/drivers/nvme/common/auth.c
+>> +++ b/drivers/nvme/common/auth.c
+> 
+> [ ... ]
+> 
+>> @@ -329,28 +273,65 @@ int nvme_auth_transform_key(const struct nvme_dhchap_key *key, const char *nqn,
+>>   		pr_warn("No key specified\n");
+>>   		return -ENOKEY;
+>>   	}
+>> -	if (key->hash == 0) {
+>> -		key_data = kzalloc(key->len, GFP_KERNEL);
+>> -		if (!key_data)
+>> -			return -ENOMEM;
+>> -		memcpy(key_data, key->key, key->len);
+>> -		*transformed_secret = key_data;
+>> -		return key->len;
+>> +	down_read(&key->sem);
+>> +	if (key_is_negative(key)) {
+>> +		pr_warn("%s: key %08x invalid\n",
+>> +			__func__, key_serial(key));
+>> +		up_read(&key->sem);
+>> +		return -ENOKEY;
+>>   	}
+>> -	ret = nvme_auth_hmac_init(&hmac, key->hash, key->key, key->len);
+>> -	if (ret)
+>> -		return ret;
+>> -	transformed_len = nvme_auth_hmac_hash_len(key->hash);
+>> -	key_data = kzalloc(transformed_len, GFP_KERNEL);
+>> +	key_len = user_read(key, NULL, 0);
+>> +	if (key_len <= 0) {
+>> +		pr_warn("failed to get length from key %08x: error %ld\n",
+>> +			key_serial(key), key_len);
+>> +		up_read(&key->sem);
+>> +		return key_len < 0 ? key_len : -ENOKEY;
+>> +	}
+>> +
+>> +	key_data = kzalloc(key_len, GFP_KERNEL);
+>>   	if (!key_data) {
+>> -		memzero_explicit(&hmac, sizeof(hmac));
+>> +		up_read(&key->sem);
+>>   		return -ENOMEM;
+>>   	}
+>> +	ret = user_read(key, (char *)key_data, key_len);
+>> +	key_hash = nvme_dhchap_psk_hash(key);
+>> +	up_read(&key->sem);
+> 
+> [Severity: High]
+> Can nvme_auth_transform_key() crash with a NULL pointer dereference if the
+> key has been revoked?
+> 
+> nvme_dhchap_psk_key_type uses user_revoke(), which clears the key payload
+> pointer to NULL while leaving key->state positive.  Because this check only
+> tests key_is_negative(key) and does not call key_validate(key), revoking an
+> active dhchap key (for example via keyctl revoke) causes user_read() to
+> dereference the NULL payload on the next authentication or reconnect.
+> 
+Obviously. Dropped 'user_revoke()' as it'll interfere with the intended
+key usage.
 
-commit badd1c479260b769824d405de5c228aeee1d3466
-Author: Guixin Liu <kanie@linux.alibaba.com>
+> Invalidated or expired keys also bypass rejection here, and
+> nvme_dhchap_psk_hash() similarly dereferences user_key_payload_locked(key)
+> without checking for NULL.  Validating the key (including key_validate(key)
+> and key type) while holding key->sem before reading the payload would avoid
+> both issues.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+>> index 9f8f7d545d893..1a0ebb725d11a 100644
+>> --- a/drivers/nvme/common/keyring.c
+>> +++ b/drivers/nvme/common/keyring.c
+>> @@ -166,6 +166,54 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
+> 
+> [ ... ]
+> 
+>> +struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
+>> +{
+>> +	struct key *key = ERR_PTR(-ENOKEY);
+>> +#if IS_ENABLED(CONFIG_NVME_KEYTYPE_DHCHAP)
+>> +	key_perm_t keyperm =
+>> +		KEY_POS_SEARCH | KEY_POS_VIEW | KEY_POS_READ |
+>> +		KEY_POS_WRITE | KEY_POS_LINK | KEY_POS_SETATTR |
+>> +		KEY_USR_SEARCH | KEY_USR_VIEW | KEY_USR_READ;
+> 
+> [Severity: Medium]
+> Should kernel-managed ephemeral dhchap keys be created with KEY_POS_WRITE,
+> KEY_POS_SETATTR, and KEY_USR_SEARCH?
+> 
+> nvme_keyring_init() grants KEY_USR_LINK on .nvme to UID 0, so a UID 0
+> process (even without CAP_SYS_ADMIN) can link .nvme into its process keyring
+> to gain possessor permissions.  Unlike nvme_tls_psk_key_type,
+> nvme_dhchap_psk_key_type implements .update and .revoke, allowing that
+> process to overwrite or revoke a live controller's key in place via
+> keyctl(KEYCTL_UPDATE/REVOKE), or invalidate it via KEY_USR_SEARCH,
+> bypassing sysfs/configfs authentication state management.
+> 
+Indeed. Dropped 'KEY_POS_WRITE','KEY_POS_SETATTR', and 'KEY_USR_SEARCH'.
 
-nvme: multipath: serialize the ANA state update of a namespace path
+> [ ... ]
+> 
+>> +	keyref = key_create(make_key_ref(nvme_keyring, true),
+>> +			    "dhchap", identity, data, data_len,
+>> +			    keyperm, KEY_ALLOC_NOT_IN_QUOTA |
+>> +			    KEY_ALLOC_BUILT_IN |
+>> +			    KEY_ALLOC_BYPASS_RESTRICTION);
+> 
+> [Severity: Medium]
+> Does linking every ephemeral dhchap key into the global nvme_keyring
+> introduce lock contention and global GC overhead?
+> 
+> Nothing in the kernel searches nvme_keyring for these random-UUID keys, yet
+> key_create() serializes on nvme_keyring->sem and teardown paths must call
+> key_invalidate().  Each key_invalidate() schedules key_schedule_gc_links(),
+> causing key_garbage_collector() to scan the entire global key_serial_tree,
+> run keyring_gc() on every keyring in the kernel, and wait on
+> synchronize_rcu(), degrading multi-controller connect/disconnect scalability.
+> Creating ephemeral inline secrets as unlinked keys would avoid both the
+> global write lock and the link-reaping GC passes.
+> 
+Indeed. I'll check if ephemeral keys will work here.
 
-This patch splits nvme_update_ns_ana_state() into nvme_set_ns_ana_state()
-and nvme_finish_ns_ana_state(), moving the ANA state write and
-NVME_NS_ANA_PENDING clear under ctrl->ana_lock in nvme_mpath_add_disk()
-while keeping path activation outside the lock.
+> [Severity: Low]
+> Will storing unsearched dhchap keys in nvme_keyring also slow down NVMe-TCP
+> TLS PSK lookups?
+> 
+> nvme_tls_psk_match_preparse() sets KEYRING_SEARCH_LOOKUP_ITERATE, so
+> nvme_tls_psk_default() runs up to 8 linear assoc_array_iterate() scans over
+> every entry in nvme_keyring, including all active dhchap keys, on each TLS
+> connection setup.
+> 
+See above. Let's see if ephemeral keys work.
 
-> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
-> index cab93fbb903d6..685363243d002 100644
-> --- a/drivers/nvme/host/multipath.c
-> +++ b/drivers/nvme/host/multipath.c
-> @@ -905,12 +905,23 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctr=
-l, void *data,
->  	return 0;
->  }
-> =20
-> -static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
-> +/*
-> + * Must be called with ctrl->ana_lock held, so that the state and the pe=
-nding
-> + * flag are changed together and not interleaved with the ANA log update.
-> + */
-> +static void nvme_set_ns_ana_state(struct nvme_ana_group_desc *desc,
->  		struct nvme_ns *ns)
-> +		__must_hold(&ns->ctrl->ana_lock)
->  {
-> +	lockdep_assert_held(&ns->ctrl->ana_lock);
-> +
->  	ns->ana_grpid =3D le32_to_cpu(desc->grpid);
->  	ns->ana_state =3D desc->state;
->  	clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
-> +}
-> +
-> +static void nvme_finish_ns_ana_state(struct nvme_ns *ns)
-> +{
->  	/*
->  	 * nvme_mpath_set_live() will trigger I/O to the multipath path device
->  	 * and in turn to this path device.  However we cannot accept this I/O
-> @@ -948,12 +959,15 @@ static void nvme_update_ns_ana_state(struct nvme_an=
-a_group_desc *desc,
-> =20
->  static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
->  		struct nvme_ana_group_desc *desc, void *data)
-> +		__must_hold(&ctrl->ana_lock)
->  {
->  	u32 nr_nsids =3D le32_to_cpu(desc->nnsids), n =3D 0;
->  	unsigned *nr_change_groups =3D data;
->  	struct nvme_ns *ns;
->  	int srcu_idx;
-> =20
-> +	lockdep_assert_held(&ctrl->ana_lock);
-> +
->  	dev_dbg(ctrl->device, "ANA group %d: %s.\n",
->  			le32_to_cpu(desc->grpid),
->  			nvme_ana_state_names[desc->state]);
-> @@ -972,8 +986,10 @@ static int nvme_update_ana_state(struct nvme_ctrl *c=
-trl,
->  		nsid =3D le32_to_cpu(desc->nsids[n]);
->  		if (ns->head->ns_id < nsid)
->  			continue;
-> -		if (ns->head->ns_id =3D=3D nsid)
-> -			nvme_update_ns_ana_state(desc, ns);
-> +		if (ns->head->ns_id =3D=3D nsid) {
-> +			nvme_set_ns_ana_state(desc, ns);
-> +			nvme_finish_ns_ana_state(ns);
-> +		}
->  		if (++n =3D=3D nr_nsids)
->  			break;
->  		if (ns->head->ns_id > nsid)
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+>> index 295e0a9533c89..191ac33e57979 100644
+>> --- a/drivers/nvme/host/auth.c
+>> +++ b/drivers/nvme/host/auth.c
+>> @@ -1032,19 +1032,31 @@ static void nvme_ctrl_auth_work(struct work_struct *work)
+>>   int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
+>>   {
+>>   	struct nvme_dhchap_queue_context *chap;
+>> +	const char *secret;
+>> +	size_t secret_len;
+>>   	int i, ret;
+>>   
+>>   	mutex_init(&ctrl->dhchap_auth_mutex);
+>>   	INIT_WORK(&ctrl->dhchap_auth_work, nvme_ctrl_auth_work);
+>>   	if (!ctrl->opts)
+>>   		return 0;
+>> -	ret = nvme_auth_parse_key(ctrl->opts->dhchap_secret, &ctrl->host_key);
+>> -	if (ret)
+>> +	secret = ctrl->opts->dhchap_secret;
+>> +	secret_len = secret ? strlen(secret) : 0;
+>> +	ctrl->host_key = nvme_auth_extract_key(secret, secret_len);
+>> +	if (IS_ERR(ctrl->host_key)) {
+>> +		ret = PTR_ERR(ctrl->host_key);
+>> +		ctrl->host_key = NULL;
+>>   		return ret;
+>> -	ret = nvme_auth_parse_key(ctrl->opts->dhchap_ctrl_secret,
+>> -				  &ctrl->ctrl_key);
+>> -	if (ret)
+>> +	}
+>> +
+>> +	secret = ctrl->opts->dhchap_ctrl_secret;
+>> +	secret_len = secret ? strlen(secret) : 0;
+>> +	ctrl->ctrl_key = nvme_auth_extract_key(secret, secret_len);
+>> +	if (IS_ERR(ctrl->ctrl_key)) {
+>> +		ret = PTR_ERR(ctrl->ctrl_key);
+>> +		ctrl->ctrl_key = NULL;
+>>   		goto err_free_dhchap_secret;
+>> +	}
+>>   
+>>   	if (!ctrl->opts->dhchap_secret && !ctrl->opts->dhchap_ctrl_secret)
+>>   		return 0;
+> 
+> [Severity: High]
+> Does nvme_auth_init_ctrl() now fail with -EINVAL whenever dhchap_secret or
+> dhchap_ctrl_secret is NULL?
+> 
+> nvme_dhchap_psk_create() rejects a NULL or zero-length secret with
+> ERR_PTR(-EINVAL), so calling nvme_auth_extract_key() unconditionally breaks
+> all unauthenticated and unidirectional DH-HMAC-CHAP NVMe-oF connections when
+> CONFIG_NVME_HOST_AUTH is enabled and makes the early return below
+> unreachable.  Skipping nvme_auth_extract_key() when the corresponding secret
+> is NULL preserves the previous behavior; although commit "nvme: parse dhchap
+> keys during option parsing" later in this series rewrites this function and
+> fixes the regression, leaving it here breaks git bisect.
+> 
+Yeah, allright. I'll fix it up.
 
-[Severity: Medium]
-Does calling nvme_set_ns_ana_state(desc, ns) here trigger a
--Wthread-safety-analysis warning with Clang context analysis?
+Cheers,
 
-drivers/nvme/host/Makefile sets CONTEXT_ANALYSIS :=3D y, which enables
--Wthread-safety on Clang >=3D 23 builds where CONFIG_WARN_CONTEXT_ANALYSIS
-defaults to y, breaking the build under CONFIG_WERROR=3Dy.
-
-nvme_update_ana_state() holds &ctrl->ana_lock while nvme_set_ns_ana_state()
-requires &ns->ctrl->ana_lock, and Clang cannot statically prove that
-ns->ctrl =3D=3D ctrl across list_for_each_entry_srcu().
-
-Passing struct nvme_ctrl *ctrl explicitly to nvme_set_ns_ana_state() with
-__must_hold(&ctrl->ana_lock) would align both callers.
-
-> @@ -1484,10 +1500,12 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le=
-32 anagrpid)
->  		mutex_lock(&ns->ctrl->ana_lock);
->  		ns->ana_grpid =3D le32_to_cpu(anagrpid);
->  		nvme_parse_ana_log(ns->ctrl, &desc, nvme_lookup_ana_group_desc);
-> +		/* found the group desc: update */
-> +		if (desc.state)
-> +			nvme_set_ns_ana_state(&desc, ns);
->  		mutex_unlock(&ns->ctrl->ana_lock);
->  		if (desc.state) {
-> -			/* found the group desc: update */
-> -			nvme_update_ns_ana_state(&desc, ns);
-> +			nvme_finish_ns_ana_state(ns);
->  		} else {
->  			/* group desc not found: trigger a re-read */
->  			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
-
-[Severity: Medium]
-Can nvme_mpath_add_disk() still clear NVME_NS_ANA_PENDING prematurely and
-revert ns->ana_grpid and ns->ana_state to stale cached values?
-
-nvme_alloc_ns() links ns onto ctrl->namespaces and sleeps in
-synchronize_srcu() and device_add_disk() before calling
-nvme_mpath_add_disk().  During that window, nvme_ana_work() can update ns
-and bring it live, and nvme_failover_req() sets NVME_NS_ANA_PENDING without
-holding ctrl->ana_lock:
-
-CPU0                              CPU1
-nvme_alloc_ns()
-  nvme_ns_add_to_ctrl_list(ns)
-  device_add_disk(...)
-                                  nvme_ana_work() -> nvme_read_ana_log()
-                                    nvme_update_ana_state()
-                                      ns->ana_state =3D NVME_ANA_OPTIMIZED
-                                      nvme_mpath_set_live(ns)
-                                  nvme_failover_req()  /* no ana_lock */
-                                    set_bit(NVME_NS_ANA_PENDING, ...)
-                                    queue_work(..., &ctrl->ana_work)
-  nvme_mpath_add_disk()
-    mutex_lock(&ctrl->ana_lock)
-    nvme_set_ns_ana_state()
-      clear_bit(NVME_NS_ANA_PENDING, ...)  <-- clears before ana_work runs
-
-Even inside nvme_set_ns_ana_state(), ns->ana_state is written before
-clear_bit(NVME_NS_ANA_PENDING, &ns->flags), so on an already-live head disk
-nvme_failover_req() can still set NVME_NS_ANA_PENDING right before it is
-cleared.  This also contradicts the commit message's claim that holding
-ctrl->ana_lock prevents clearing a pending flag set by nvme_failover_req().
-
-Separately, if ns moved to a different ANA group before nvme_mpath_add_disk=
-()
-acquires ctrl->ana_lock, nvme_mpath_add_disk() overwrites ns->ana_grpid with
-the stale Identify anagrpid and looks up that old group via
-nvme_lookup_ana_group_desc(), reverting ns->ana_state until the next update.
-
-Checking whether ns->ana_state is still 0 under ctrl->ana_lock in
-nvme_mpath_add_disk() and clearing NVME_NS_ANA_PENDING only in
-nvme_update_ana_state() avoids both races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217094709.2815=
-517-1-kanie@linux.alibaba.com?part=3D3
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
