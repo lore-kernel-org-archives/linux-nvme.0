@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FA7606A339
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 17:12:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D35606A339
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 17:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p/i9HRMc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAySOM/d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QbERny43;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CshkFUnL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
 	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8D7QKjFMbkpx2ua+tVspjxhX+gfyILh2NTpDk7r1J40=; b=p/i9HRMc3/rmvq
-	w10wqNSuInCUc3cJAeS/XKorPHydJ/nHbdO4rNaVrF4lt9r+JlSmYw+4HFdhTECZtXQwuPQP+t/eb
-	HqsYdYy5umgHxzs58eBEbtM0FLqFxX0LDlFVMk41QXJtsQV7L6FU+Hk7yGPHl4eGxuEo7O1vgw6s1
-	82QYcy7xPxIFOMyEfrJfMvJzaAIbUjKRXaRd302zz5z9vUb4fasborPVi1twm/yTL34XhSLY/835H
-	CSEbPFYxSC7rycx/OdWuy3A/wh5iY49VADH4xMQopXewz9phSMtBarr8Sp6o4xj6HmN67zfVj8Ayy
-	Ru2zy/2ICIH8n77eU4OA==;
+	List-Owner; bh=dYuNdjQgOLyugPM9egUBmQ265B05Yu7QP04NRTRCP2s=; b=QbERny435u6QU2
+	I+Yeukb4kV6Yyxlu5jLEyRUNbRljPeODjOyhL4AClPaWMvU4sNG1+InTxQdkN7rOBXA8MlZ0/viiK
+	km1ITsL7DncYaUt0XA+aqpgi6yPRXMAs+/6wvU0uve8KoBiovmUdb6IZzbq8eGJuez6iYUeWa4V9L
+	Pvt9zSFi8iUMxAdDbD1JB+l64OrVLSYh4ha/HX8xWIIQMgbjhq6IvTHYw6r9jok/UY671P/phBFF5
+	psoHWrJnJ05bIXC17ZUF8ad0WV08nYBHanx+JoYkcmg+Kug9hTaUNYPEYizkUskAxuUwyf53bficM
+	twvf04Y8lpZmv8HT241w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeF2B-0000000HWC5-3gdQ;
-	Thu, 17 Dec 2026 17:12:51 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeF2G-0000000HWDg-49fc;
+	Thu, 17 Dec 2026 17:12:56 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeF28-0000000HWBb-2qtZ
+	id 1xeF2E-0000000HWCs-1OPa
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 17:12:48 +0000
+	Thu, 17 Dec 2026 17:12:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7125545C5D;
-	Thu, 17 Dec 2026 17:12:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4509F1F000D9;
-	Thu, 17 Dec 2026 17:12:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0AF824246F;
+	Thu, 17 Dec 2026 17:12:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCBA1F000DC;
+	Thu, 17 Dec 2026 17:12:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527568;
-	bh=8D7QKjFMbkpx2ua+tVspjxhX+gfyILh2NTpDk7r1J40=;
+	s=k20260515; t=1797527573;
+	bh=dYuNdjQgOLyugPM9egUBmQ265B05Yu7QP04NRTRCP2s=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YAySOM/d+I9fdQkwuMqwZeicJvSmSvBRa++JxvPm/GN9Kd+mDc8DyayuWtfsDcvRB
-	 4eCjO/lvIY9gOnfGMZiSH9wV+talYTlzfDDuypxxBMHN2J1lIMk5hZ+7zHHQY4t4dc
-	 TE1jBqwp1mkFSVW+db5xyj4iGwn3kkdbkzb9D4e0tT1HJjsToLNbcTJgMtmbJY+YuW
-	 iKCEhajvklmL496x0yLwnbvuMy+TzB6zD9A5+Rztt71T4u3dlGwFYoepsML+LrhoiR
-	 LhYqj68WNklUVcsC9mWvrEAYIgxnqic51ev1xgQg/a0w19NNg0u55mmOdIpm3rpjbS
-	 xI6kNUIcaIzmw==
-Message-ID: <sashiko-outbox-275740@kernel.org>
+	b=CshkFUnLFIMIRyPOcFl5jFuuBw+UvHuUt/FmWQSFm3qkqKMe60VA1v8cyn3JXa1R2
+	 teyAtL02+sCApFMojiDUsJ6HNdMRHIz9G6QUsLS8oXyC0uqfHbWgAXURSD56RKGsqR
+	 awHsbjMhh728DEOWJoTVZLL7Fad1JCesGLP+f2nbeEae0Ve5vzvME4PdqpPGn8Czcx
+	 C+IgjPet9CDb8tQCnX98jlHzaVFfblNYZJKcnXu5ojcc/xztpVPsH0XaA8ok/LMv+g
+	 k2Nwlh8+BH+CcoaDSyTkWGkxDPvGdUHe/FnlE9llDnVs6E9H9ZW2WI5aR01sMkk+0f
+	 9GRFAtg/OqnMQ==
+Message-ID: <sashiko-outbox-275741@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/11] blk-mq-dma: coalesce aligned integrity
- mappings
+Subject: Re: [PATCH v2 09/11] block: cap direct I/O bios to the mappable
+ integrity size
 To: "Keith Busch" <kbusch@meta.com>, linux-nvme@lists.infradead.org
-In-Reply-To: <20261217162413.3308252-12-kbusch@meta.com>
+In-Reply-To: <20261217162413.3308252-10-kbusch@meta.com>
 References: <20261217162413.3308252-1-kbusch@meta.com>
- <20261217162413.3308252-12-kbusch@meta.com>
+ <20261217162413.3308252-10-kbusch@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:12:47 +0000
+Date: Thu, 17 Dec 2026 17:12:53 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,170 +74,119 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Critical] blk-mq-dma: IOVA total_len mismatch for passthrough
-  integrity mappings
-- [Medium] blk-mq-dma: unconditional bio walk in
-  blk_rq_integrity_gap_mask()
-- [Medium] blk-mq-dma: single-segment integrity mappings take
-  synchronous IOVA path
-- [Medium] blk-mq-dma: blk_rq_integrity_gap_mask() misses
-  biovec_phys_mergeable()
+- [Medium] block: unchecked zero length after round_down() in
+  __blkdev_direct_IO()
+- [Medium] block: unlocked torn read of integrity limits in
+  bio_integrity_max_map_bytes()
 --
 
-commit 38761cf98fbc61699113e7488b4d885da062e61a
+commit e5d3894a2d07719a35243997a1db35b366c08ad2
 Author: Keith Busch <kbusch@kernel.org>
 
-blk-mq-dma: coalesce aligned integrity mappings
+block: cap direct I/O bios to the mappable integrity size
 
-This commit computes a gap mask for a request's integrity payload from the
-cached per-bio gaps and bio boundaries, and removes the exclusion that
-prevented integrity mappings from using IOVA coalescing.
+This commit caps direct I/O bios in __blkdev_direct_IO() to the maximum
+data length whose user integrity metadata fits in bio_integrity_map_user(),
+and terminates the submission loop when the iterator is empty.
 
-> diff --git a/block/blk-mq-dma.c b/block/blk-mq-dma.c
-> index d14ef449396ff..064305b9070c1 100644
-> --- a/block/blk-mq-dma.c
-> +++ b/block/blk-mq-dma.c
-
-[ ... ]
-
-> @@ -199,8 +199,7 @@ static bool blk_dma_map_iter_start(struct request *re=
-q, struct device *dma_dev,
->  		return false;
->  	}
+> diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+> index 7722431825de2..fb23245d9beb0 100644
+> --- a/block/bio-integrity.c
+> +++ b/block/bio-integrity.c
+> @@ -560,6 +560,26 @@ static void bio_uio_meta_to_bip(struct bio *bio, str=
+uct uio_meta *meta)
+>  	bip->app_tag =3D meta->app_tag;
+>  }
 > =20
-> -	/* the request's gap mask describes the data, not the integrity */
-> -	if (!iter->iter.is_integrity && blk_can_dma_map_iova(req, dma_dev) &&
-> +	if (blk_can_dma_map_iova(gap_mask, dma_dev) &&
->  	    dma_iova_try_alloc(dma_dev, state, vec.paddr, total_len))
->  		return blk_rq_dma_map_iova(req, dma_dev, state, iter, &vec);
->  	memset(state, 0, sizeof(*state));
-
-[Severity: Critical]
-Can enabling the IOVA path for integrity mappings cause out-of-bounds IOMMU
-mappings or DMA past the metadata buffer on NVMe passthrough requests?
-
-blk_rq_integrity_dma_map_iter_start() computes total_len via
-bio_integrity_bytes(&req->q->limits.integrity, blk_rq_sectors(req)), while
-nvme_map_user_request() maps an arbitrary meta_len via
-blk_rq_integrity_map_user() (reachable without CAP_SYS_ADMIN).
-
-When meta_len exceeds total_len, blk_rq_dma_map_iova() links all bytes in
-bip->bip_iter past the allocated IOVA range, and nvme_unmap_metadata() only
-unlinks iter.len (total_len), leaking those PTEs after the user pages are
-unpinned.
-
-When meta_len is smaller than total_len, nvme_pci_setup_meta_iter() programs
-an SGL of length total_len, which can DMA past a bounce-copied kmalloc
-buffer from bio_integrity_copy_user() into adjacent slab memory and trigger
-WARN_ON(unmapped !=3D size) in dma_iova_unlink().
-
-If total_len is zero with a non-zero meta_len (for example when data_len is
-smaller than one integrity interval), dma_iova_try_alloc() hits
-WARN_ON_ONCE(!size).
-
-Summing bip->bip_iter.bi_size across the request's integrity bios instead of
-calling bio_integrity_bytes() would match the length actually linked.
-
-[Severity: Medium]
-Should single-segment integrity mappings skip the IOVA path here?
-
-For a single-segment integrity payload, bip_gap_bit is 0 so gap_mask is 0
-and blk_can_dma_map_iova() returns true.  Single-segment NVME_REQ_USERCMD
-requests (via nvme_pci_metadata_use_sgls()) and multi-bvec contiguous
-fallbacks from nvme_pci_setup_meta_mptr() now take dma_iova_try_alloc().
-
-On IOMMU domains with deferred IOTLB flushing (IOMMU_DOMAIN_DMA_FQ),
-dma_iova_unlink() forces a synchronous iommu_iotlb_sync() on every
-completion instead of using __iommu_dma_unmap()'s deferred fq_domain path,
-with no coalescing benefit.
-
-Checking whether any segments remain after the initial blk_map_iter_next()
-before entering the IOVA path would preserve direct mapping for
-single-segment payloads.
-
-[ ... ]
-
-> @@ -321,6 +321,38 @@ int __blk_rq_map_sg(struct request *rq, struct scatt=
-erlist *sglist,
->  EXPORT_SYMBOL(__blk_rq_map_sg);
-> =20
->  #ifdef CONFIG_BLK_DEV_INTEGRITY
 > +/*
-> + * Gap mask of the integrity payload from the gaps cached within each bi=
-o's
-> + * payload and the boundaries between them.
+> + * Largest data length whose metadata fits in what bio_integrity_map_use=
+r()
+> + * can map from the current position of @meta.
 > + */
-> +static unsigned long blk_rq_integrity_gap_mask(struct request *req)
+> +unsigned int bio_integrity_max_map_bytes(struct block_device *bdev,
+> +		struct uio_meta *meta)
 > +{
-> +	struct bio_integrity_payload *prev =3D NULL;
-> +	unsigned int gap_bit =3D 0;
-> +	struct bio *bio;
+> +	struct blk_integrity *bi =3D blk_get_integrity(bdev->bd_disk);
+> +	unsigned int ms =3D bi ? READ_ONCE(bi->metadata_size) : 0;
+> +	size_t bytes;
 > +
-> +	__rq_for_each_bio(bio, req) {
-> +		struct bio_integrity_payload *bip =3D bio_integrity(bio);
-> +		struct bio_vec bv;
+> +	if (!ms || !iter_is_ubuf(&meta->iter))
+> +		return BIO_MAX_SIZE;
 > +
-> +		if (!bip)
-> +			break;
-> +		/* gaps are only cached along with the segment count */
-> +		if (WARN_ON_ONCE(!bip->bip_nr_segs))
-> +			return ~0UL;
-> +		gap_bit =3D min_not_zero(gap_bit, (unsigned int)bip->bip_gap_bit);
-> +		if (prev) {
-> +			bv =3D mp_bvec_iter_bvec(bip->bip_vec, bip->bip_iter);
-> +			gap_bit =3D min_not_zero(gap_bit,
-> +					(unsigned int)prev->bip_tail_bit);
-> +			gap_bit =3D min_not_zero(gap_bit,
-> +					(unsigned int)ffs(bv.bv_offset));
-> +		}
-> +		prev =3D bip;
-> +	}
-> +	return ~(((1UL << gap_bit) >> 1) - 1);
+> +	bytes =3D min_t(size_t, BIO_MAX_VECS * PAGE_SIZE -
+> +			offset_in_page(meta->iter.ubuf + meta->iter.iov_offset),
+> +		      BLK_INTEGRITY_MAX_SIZE);
+> +	return min_t(u64, (u64)(bytes / ms) << bi->interval_exp, BIO_MAX_SIZE);
 > +}
 
 [Severity: Medium]
-Does folding prev->bip_tail_bit and ffs(bv.bv_offset) unconditionally here
-defeat IOVA coalescing when adjacent integrity bios are physically
-contiguous?
+Can bio_integrity_max_map_bytes() observe a torn read between
+bi->metadata_size and bi->interval_exp?
 
-blk_map_iter_next() merges physically contiguous integrity vectors across
-bio boundaries via biovec_phys_mergeable(), just as bio_seg_gap() guards
-data boundary gaps with !biovec_phys_mergeable().
+__blkdev_direct_IO() calls bio_integrity_max_map_bytes() before
+submit_bio() enters the queue and without holding q->limits_lock.  A
+concurrent disk revalidation or format change can freeze the queue and
+update q->limits via non-atomic struct assignment between the two loads:
 
-When adjacent bios in a merged request share physically contiguous integrity
-pages at a sub-page offset (such as user metadata spanning multiple extents=
-),
-this reports a sub-page gap that gets merged away, forcing
-nvme_pci_setup_meta_iter() onto a descriptor-pool SGL and separate mappings.
+CPU0                                 CPU1
+__blkdev_direct_IO()                 nvme_update_ns_info_block()
+  bio_integrity_max_map_bytes()        queue_limits_commit_update()
+    ms =3D READ_ONCE(bi->metadata_size)
+                                         q->limits =3D *lim
+    ... << bi->interval_exp  <-- torn read against ms
+
+If integrity is cleared between the loads, interval_exp is read as 0 and
+the cap can round down to 0 in __blkdev_direct_IO().  If the format grows
+metadata_size and interval_exp, pairing the old ms with the new
+interval_exp defeats the cap and fails the I/O with -E2BIG.
+
+> diff --git a/block/fops.c b/block/fops.c
+> index 0a5b6922b5eeb..b13b252c96ee8 100644
+> --- a/block/fops.c
+> +++ b/block/fops.c
 
 [ ... ]
 
-> @@ -358,7 +390,8 @@ bool blk_rq_integrity_dma_map_iter_start(struct reque=
-st *req,
->  		.bvecs =3D bio_integrity(bio)->bip_vec,
->  		.is_integrity =3D true,
->  	};
-> -	return blk_dma_map_iter_start(req, dma_dev, state, iter, len);
-> +	return blk_dma_map_iter_start(req, dma_dev, state, iter, len,
-> +				      blk_rq_integrity_gap_mask(req));
->  }
+> @@ -233,7 +235,20 @@ static ssize_t __blkdev_direct_IO(struct kiocb *iocb=
+, struct iov_iter *iter,
+>  		bio->bi_end_io =3D blkdev_bio_end_io;
+>  		bio->bi_ioprio =3D iocb->ki_ioprio;
+> =20
+> +		/* Cap the bio so its metadata can be mapped */
+> +		if (iocb->ki_flags & IOCB_HAS_METADATA) {
+> +			unsigned int align =3D max(bdev_dma_alignment(bdev) + 1,
+> +				bio_split_alignment(bio, bdev_limits(bdev)));
+> +			size_t len =3D round_down(bio_integrity_max_map_bytes(
+> +					bdev, iocb->private), align);
+> +
+> +			if (iov_iter_count(iter) > len) {
+> +				shorted =3D iov_iter_count(iter) - len;
+> +				iov_iter_truncate(iter, len);
+> +			}
+> +		}
+>  		ret =3D blkdev_iov_iter_get_pages(bio, iter, bdev);
+> +		iov_iter_reexpand(iter, iov_iter_count(iter) + shorted);
 
 [Severity: Medium]
-Can calling blk_rq_integrity_gap_mask() unconditionally here add an
-unnecessary bio walk on the submission hot path?
+Can len become 0 after round_down(), causing __blkdev_direct_IO() to loop
+forever?
 
-On non-IOMMU or iommu.passthrough=3D1 hosts, dma_get_merge_boundary(dma_dev)
-returns 0 and the IOVA path is skipped, so the O(nr_bios) walk is wasted.
-Even with an IOMMU enabled, the loop keeps scanning after an unaligned
-boundary has already disqualified coalescing.
+On a zoned device with integrity enabled, sd_zbc_read_zones() sets
+zone_write_granularity to physical_block_size (up to 128 MiB), so align
+can exceed bio_integrity_max_map_bytes() and round len down to 0.
 
-Computing the integrity gap mask only after verifying
-dma_get_merge_boundary(dma_dev) is non-zero, and breaking early once a gap
-collides with that boundary, would avoid the wasted traversal.
+With iter truncated to 0 on ITER_BVEC or ITER_DMABUF_MAP,
+bio_iov_iter_get_pages() succeeds with a 0-byte bio and
+iov_iter_reexpand() restores the original non-zero count.  The loop then
+allocates and submits empty bios forever, exhausting memory.
+
+On ITER_UBUF or ITER_IOVEC iterators, this returns -EFAULT instead of
+-EINVAL.  Checking for !len and failing with -EINVAL, as bio_split_io_at()
+does, would avoid zero-progress iterations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217162413.3308=
-252-1-kbusch@meta.com?part=3D11
+252-1-kbusch@meta.com?part=3D9
 
