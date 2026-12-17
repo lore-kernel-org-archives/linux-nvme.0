@@ -2,142 +2,147 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35E2606A329
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 09:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD2A606A33D
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 09:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2jiWRMdR;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t/OpiqcT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1ZN16SZZ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qtZLK43n;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qESP8Kt8;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=qtZLK43n;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qESP8Kt8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=PzPrsfNxEmlp+pFjhojHsIFjE41cqszacCPzWfkplrM=; b=2jiWRMdRGkny36UiXYbkE9ryuz
-	nS2GPiA/LJpRuBLP8OmGQVecOI1+odvoKXnfR0Y/TG8Sm6a8s7kC9ZRv/2SG3iVig70jmjnTZnzyA
-	dWV9QG8OfvpzfmnFZl5jrN8CzSm/7/SYbnAv57q3QDcCVzfr2fwP0pJpHptxR5sM6hEf9eHDYmYrm
-	LyglsZ8uEXQqe4M/DjNAhFP5AgyVtTzNcqyFwButxKygZo2yLXJLGnVI9LUNdRDOaxoK95C7DWkL4
-	kGOEbo02k5E5+JRu0gVqvdOeuhTcjH/hUkKohnAfUGWCKe1wp+BqgNp/nXyLxEU8vGPKdQtIGzOCk
-	hBe18g4Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=CxZxWVTiBIvxRwi0NAmX2VPdeMYIb9cWp2EVjAHGoiQ=; b=1ZN16SZZ2JrWjr
+	dEiQRTFCcCU4eB1UGKE62A6JPtq/OWi1jGJNC5/bPJFHfG3TBuEVGp/en/GAXC8Ywq5DBptTdeEmP
+	ZH1cxwbev2x2JE01TbEYgHxekyUo8524Q5yQNfZnfcXFbutMK6DILCG++2FLOle+XzvyBHzVnJS7n
+	HIdqrJR01XR8kPtbTv21CmYfYDMQJei7S14i9OHIVpwxG8RT4R5YH8/YwrjvRFLJu1T1HI0YUXo4a
+	G5+aW8qCqZtCIxJg38kNnuKGxSG99GL62sn2ja513HRBJY4ZXixS5YG5qPAj8UCfprIyYPOHNOneV
+	4zEflGLEIlKLCCkP2zWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7le-0000000GD3Q-3nLg;
-	Thu, 17 Dec 2026 09:27:18 +0000
-Received: from mail-eastusazlp17011000f.outbound.protection.outlook.com ([2a01:111:f403:c100::f] helo=BL2PR02CU003.outbound.protection.outlook.com)
+	id 1xe7zF-0000000GFzv-3msW;
+	Thu, 17 Dec 2026 09:41:21 +0000
+Received: from smtp-out1.suse.de ([195.135.223.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdObt-0000000A0oh-3uWo;
-	Tue, 15 Dec 2026 09:14:20 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oT5GpreuXgS5GLRWZk4WwE6N2Iph5LK3UpNxSRv2ET5ym6rQjJZWHV6cn4TSlH3TEaD8ZuWiipq+KaCdKC9QQtLWLGfkIutRwMzcZek8YNBcYQfB4tds9CD8IimA7+rXv4fYqHna1nVgfxxlz1pVT+hbpWpG36t5nRfbaQ5jBPkb1ub06I5itlJU8bzjGWARxfIqZMB+Tt/SLPLbIzu5rUg7K2zyvOFaskUb7zhfHpsM6rAyr66xOMsOIIQHjZuw58RTy4fwjnI1gC/Hm0cjqslUzHYmYZb071f9wK3LSkAP+O4vCWgSMwkPs/bBOAzZxN3kFAleG8bnIwhIr7pSsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PzPrsfNxEmlp+pFjhojHsIFjE41cqszacCPzWfkplrM=;
- b=sZg5tM87XbJl8uH6c7eoKemf3IlgVGAl/OhpwHDIaCdXpVYVmQ+pmbwlr7+QvAb1gWhqthRs3NbW3maRN1/7uCWeS4aHR1F3bz5tD0TKR+sWz7wIfU7h97ZbqE5OZm8BbgrxX6+dDr7zNdP37cKppCic5xdWEAgUPCUwf5UNp5iQ7Qxkaec/SsUWI10o8bLg2QXgNUQrgjvjro0O7RQg2I4+sWSoa+Y1WfdQn6VMTh/0wxeS9E4swKYuu1/uSkdmvMgSRUC97xegLque1CvJl1QE5dxuCvRmpFRaHOr8GE7uB4cyGpYE7q9Dcb2JsD+bemkR5NESIF8JlenPBEZWYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PzPrsfNxEmlp+pFjhojHsIFjE41cqszacCPzWfkplrM=;
- b=t/OpiqcTPn+Li5j3e6iuP1vs+WiAdQaWHc4Dv0YFzwHZb/HEoLay6/nYa8p60dg2h57KNzk2vV1wdjoz3u9btRjwrmEZplY+oNhXx3KPyyMaj7srdNanso8sAcqR94Zs96o4gnQQMzr180jbbfyGE8bmRdmKpEs39kkHlo9EA/UjDPQkJE1ZBjSEpe0yFLRu9KKH1z89LA1K9NpRFwqw2QE2LB/NbC1YoDuGVWl9dISWPeRAlEIZ1vLiQfZyJeDt+m7Q9lafOphO+xuv6jBc0Riob+nmbB11ZlcEjVG7Anzq8Jxm00kJFEZDV6t8FERxjd5UHxTC9HYamSegbzeJyg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15) by IA1PR12MB8335.namprd12.prod.outlook.com
- (2603:10b6:208:3fa::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
- 2026 09:14:01 +0000
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 09:14:01 +0000
-Message-ID: <66b14453-4ff6-4f7d-9a71-44829e428501@nvidia.com>
-Date: Tue, 15 Dec 2026 11:13:43 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>, Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com, Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, Arend van Spriel <arend.vanspriel@broadcom.com>, Miri Korenblit <miriam.rachel.korenblit@intel.com>, Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>, "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen" <mkp@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>, Marek Lindner <marek.lindner@mailbox.org>, Simon Wunderlich <sw@simonwunderlich.de>, Antonio Quartulli <antonio@mandelbit.com>, Sven Eckelmann <sven@narfation.org>, Nikolay Aleksandrov <razor@blackwall.org>, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>, Jamal Hadi Salim <jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen <tung.quang.nguyen@est.tech>, Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Krzysztof Kozlowski <krzk@kernel.org>, Qingfang Deng <qingfang.deng@linux.dev>, Julian Braha <julianbraha@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>, Martin KaFai Lau <martin.lau@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
- linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-Content-Language: en-US
-From: Tariq Toukan <tariqt@nvidia.com>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TL2P290CA0026.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::13) To IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15)
+	id 1xe7zD-0000000GFzG-2KaW
+	for linux-nvme@lists.infradead.org;
+	Thu, 17 Dec 2026 09:41:21 +0000
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 3004D22932;
+	Thu, 17 Dec 2026 09:41:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797500477; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CxZxWVTiBIvxRwi0NAmX2VPdeMYIb9cWp2EVjAHGoiQ=;
+	b=qtZLK43nhXejQj2sZ0a/eGiH0OXrsyOCAqFuRlnWnXvc8/EZCi4XiveGog35DDHdwdt1Sm
+	RI1qb1S8bNUGjD4OWmLY/u7ixqMckQ3vz0ghrOHSPS6JaRKnojEvzwgs4NUOeR2RP4ggd9
+	5rnFQSSxcxUMur8rr0eGNk/2pwUf8hs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797500477;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CxZxWVTiBIvxRwi0NAmX2VPdeMYIb9cWp2EVjAHGoiQ=;
+	b=qESP8Kt8zgnPJTDYm37Kh52hbrJAq5B1V9J1Psw1qX0eGlAtn4fbNQ7SL4xs/fDwPzDo+3
+	WhU/FwpoDeEcEpCg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=qtZLK43n;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=qESP8Kt8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797500477; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CxZxWVTiBIvxRwi0NAmX2VPdeMYIb9cWp2EVjAHGoiQ=;
+	b=qtZLK43nhXejQj2sZ0a/eGiH0OXrsyOCAqFuRlnWnXvc8/EZCi4XiveGog35DDHdwdt1Sm
+	RI1qb1S8bNUGjD4OWmLY/u7ixqMckQ3vz0ghrOHSPS6JaRKnojEvzwgs4NUOeR2RP4ggd9
+	5rnFQSSxcxUMur8rr0eGNk/2pwUf8hs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797500477;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CxZxWVTiBIvxRwi0NAmX2VPdeMYIb9cWp2EVjAHGoiQ=;
+	b=qESP8Kt8zgnPJTDYm37Kh52hbrJAq5B1V9J1Psw1qX0eGlAtn4fbNQ7SL4xs/fDwPzDo+3
+	WhU/FwpoDeEcEpCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5E48B1348F;
+	Thu, 17 Dec 2026 09:41:16 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id jtjKDDyuI2veagAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 17 Dec 2026 09:41:16 +0000
+Message-ID: <68e33805-ed4b-44bf-9e44-05b9de0e23c1@suse.de>
+Date: Thu, 17 Dec 2026 10:41:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|IA1PR12MB8335:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7f9ba212-ffd5-48fb-8686-08df5a8bc223
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|261022075727099003|261026121527099003|3023799007|18002099003|22082099003|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info: /t9fDc76DRg85v8X+EWz4hGx5Ae0bwLkGAgwkxgREBRw5nVj0KSDyBgT+CdzdddS9udZsXiKY2BGUqbapxSNjU4TK1b1Xe0bftnpKfc07tYuyH7bxQy0rAerZEML8uUBk8DwOIPuC5V2SFnCyKYbZK2psw1S6goXOqMOaVuFYtkeIdHbDzASqkADfsP/Qf6ErUfKa9EzAgyw0cHIlx5bK1Qv5Yk4Bg/oCAoM7PLVL/R1tvxOiPjvQJVOPdXupjqreU6mKleFD84bHOvXW3xEwq33wreXhLwYMlRW/skB7FA+qqlzJTP7LC8U1cUGFjfZLxTa49Z8OdATQpJn1hXSlFxtEr7wLrrYmctNV0nwcb9AkszRlB6r3gfTWmC4VudZV05jTBjIbgx/WO0xt+f+MoQO84Rf4nMBnPzLxRnsqSaoRwerx2vCUwidnHPI5j011C1xEi1hX99uHNTmcY//fQLmiRnnDthCZxnC9Att6aueHMGAlJZaU0ekgKlyQnc/HCZIHKcDOtYuG7D/HjzqbRuIseHsASxd9G5MpMzIJC5jj0QD3ihxb38kJasdngugKgs6iYGrJqu2csAODaLQRSzfFOYNP6d+HYZlT3SJa3spqZ7Sn2f7nCW5DwRnEn1K/fpuZEpTvynhYHSNfYhEVj9d6oV6fP03h5Jq2A4NUCo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261022075727099003)(261026121527099003)(3023799007)(18002099003)(22082099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RkFXaG5FMGFNMGl1ZjRZZ0tldGg2ZTRYWWJEYmFpMkY2RC9nVndBMnVhZVlM?=
- =?utf-8?B?RUVzZXd4a01GV1MvMTRrYVR2M3EzbDRGb1JpNWU3UmZPSmNXS3lxaWV2UEQw?=
- =?utf-8?B?NVU0OXgwRWJ0dHdFQkxCZmNhbnE4T2hURThPWHkrVG5TZzFwMk53OUcvcm1I?=
- =?utf-8?B?TnF4Tzh2UGh6Zjd3SmVLOVNzeExKS3M3UVRDVi96ZklRbS82UDdRS1k3WHBw?=
- =?utf-8?B?aTJzd2JaeVdIUXFYb0JFbnhBL2tVMU9iOTVOZzRFWHpwUjJrRitkSG80TDNu?=
- =?utf-8?B?aWlqOWVRcDZWNG45VE9QeFJyZnBRdEtwREhiWjhFTWpXQnJBZDU3SG1Fb2h1?=
- =?utf-8?B?VVNlR2wxSWVQMUtYQ1ZvdUlqdjA5WU5BOURuRHpJbVZJM2plM2p6RzB0ODJr?=
- =?utf-8?B?K1hwZFZaay8yTlJJNmFDSmNPTjhmQjRYdndWckQwSGdvU2EwUDdIWFp1UWtY?=
- =?utf-8?B?Uy95U043eVQ5UHNzR1JwNGlGNFJjSnUxck5FN1hEYWI4R3lTVlVoc29oQ3Az?=
- =?utf-8?B?RTh3NFFDdDBVQlJxa1lTdHVCeXIxYmJQRzUxZm1ONXN4N3czOUpsSmw5ejNt?=
- =?utf-8?B?cnRVbUFhQ0Zkc0wyVmNmNjE5QnA2WU9CSHF5b1ZqdGpSWXNwQWppWXRjYTJQ?=
- =?utf-8?B?amlzSnlhMW14VURubWgxd3l5OG5pL1M5a1o3aWJEWndDZ0ovWTVBQ2ZHK2FL?=
- =?utf-8?B?MDdjcHZtSjZadXhDWmw0bHplQ2NSR01PM3lVOVBwcnRPK21obzNxVEpiRzZh?=
- =?utf-8?B?LzRNblA1VGxGbkZLRFBFenVVNmJEU2ltUHNGcGkzSmxJandFdTZEZWVlM3JJ?=
- =?utf-8?B?UUZEY3piYUVtRTUzZGpFdWZqWmcvTlhWUGFXWm0rOGRYMU9MaE83RnZhOEM2?=
- =?utf-8?B?ZzFudDdYdkRxOWtjS3o3ZEVHOEcxcE4vVnZ5S2EwSnBpOTlzMGNjYjc5MHJk?=
- =?utf-8?B?a0c0dHNwLy8wWUxKRWdXZEZjOWJRaTNiS0c4b2FwaEw0YXVtYUNmMitnNlE4?=
- =?utf-8?B?cnBUK1dtQkpnaGpML1Jud3dFMWVFWlNVSkdobWNXem85dFVrWGRMaDl0YTNF?=
- =?utf-8?B?cElOQ1lPNi9lem5FU0ZwZmZsNXRreXpsQzRGUjNzQ294Q1VZTUo4TGlleWc1?=
- =?utf-8?B?RE9IUytpMXNnZnN6Mm5GME13ZlN5dFZ6SVB6MHZTZnpibUh1T3BPTC9lRm5I?=
- =?utf-8?B?cVlyQWVIRFZSSkx3QW80YUFpRHREQXNzR0VYNU9HNmI3cytrZmsvbkZzdlpP?=
- =?utf-8?B?d0VvcksrMFcxbldWak9uY0l2NHNqNmpsZWtmWTl1S1liWjZSazFGemFkaWEx?=
- =?utf-8?B?alFIeWZnYWR2NzNzSTBGd3lJRVBuRVR2R3YyUW52TUE0a053ZmMrTmtIbHBT?=
- =?utf-8?B?ckF1dHZ1SXUzdHUrTzh5SUNqaDZiVFA1K1RKRE9KcFEyVFZQNkJxVGx4empQ?=
- =?utf-8?B?YUY5akttSFhyaDFrQTNvU05RSmU5S0NjRjRma2FnNWJVTUxUdndLQkoycEdu?=
- =?utf-8?B?YzhNNXlORU1Ga2dOSXpvUUxBUE5TNzB3YWRhOGk0R0RnOVVPMkE2MUJhUzZz?=
- =?utf-8?B?RlNnNGRLN3R3ZW1CN3MzSUxsaHZCNzZNZ2lvd2c1VFhyY1N4NS9ObjVhTkxN?=
- =?utf-8?B?YnR5Zy94bU9YdVV4REdtdUxndkRlMnBMRkNGbWZJTFc4R01KS2VmdnY3ZTly?=
- =?utf-8?B?SFp4RjV6eXFYMnIvSVl4cmxpYVJLSHRwMGpRVlZEK0l2cVBkcWJ5b2xMc2Nn?=
- =?utf-8?B?amZPdG0zZGNiMFVxS1NBY1l2R2ZZOE1GRHlIaWcrZ21Cbi9RNHJSc3BNbTBw?=
- =?utf-8?B?MGhyM3hhemhkeVZTZlhOTU5XcXdPVzhKWnZIcUxrMjFvQzE4ZmNlejRPMTdu?=
- =?utf-8?B?dkZ1b3hTbjVYYzJyblVtNjNCWFFtblQyUFB0MDJNdHJHWm9SbVkxcVVndjBy?=
- =?utf-8?B?RnhQbWJYeGl2Q2VDTTZzSDg1d1NCUmd5bXVWcmUrTHd4WW1uMDdwSDAwcWN6?=
- =?utf-8?B?a1NqWUxTekdOdFBwZjRpYkVIUmErMzlRdUFPd3dQaU9uandoTWxPaU5xeThs?=
- =?utf-8?B?QkYzODVRMHhTcmo5ZWtjOEZ4RzJTVU53S1VRcXVhQ29lc2hHZU5RRHo1TGdJ?=
- =?utf-8?B?QmEvN2t3QUxRNzNkRlNEdmJoSFc1M0haL1RzL3VEUG16cmdtY3VHZVV2M3E4?=
- =?utf-8?B?MkxDOFJtUjdnMDhwWmVQTlhYanVEdXJidTBKTU5vSWVWYnd2ZzZUVkJnRXhz?=
- =?utf-8?B?Vk5leU5WcVBUdXErRC9ZQ2dzdlN4alVyOXpReVFncDZ3ZVlQZE5qTlJiazl6?=
- =?utf-8?B?dWJGcFBDWUZGdUkrMDhmV0hEVXprSVFMN0lHaEZ0WTJ6TnZiZHpjUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7f9ba212-ffd5-48fb-8686-08df5a8bc223
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:14:01.4717
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UtUcxlSjSEgzpGYM571MufQ4ypCmB+j10uSzQZlqsKwSps772L+1T8ZN2b7pEmZ+IRFm4X50lHMcEih99dYDnA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8335
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 07/11] nvme-keyring: add 'dhchap' key type
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
+ <20261216-dhchap-keyring-v4-v10-7-2aa8028e00fa@kernel.org>
+ <sashiko-outbox-273531@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-273531@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim,suse.de:email];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.50
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 3004D22932
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_011414_139834_6EBAADE4 
-X-CRM114-Status: GOOD (  13.97  )
-X-Spam-Score: -3.7 (---)
-X-Mailman-Approved-At: Thu, 17 Dec 2026 01:27:17 -0800
+X-CRM114-CacheID: sfid-20261217_014119_897864_24FF6B6A 
+X-CRM114-Status: GOOD (  29.20  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,40 +155,128 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 13/12/2026 16:24, Fernando Fernandez Mancera wrote:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
+On 12/16/26 5:48 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] nvme-keyring: quota and datalen mismatch in
+>    nvme_dhchap_psk_update()
+> - [Low] nvme-keyring: sscanf() accepts whitespace in dhchap key header
+> - [Low] nvme-keyring: memchr() and strlen() truncate dhchap keys at NUL
+> --
 > 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
+> commit bfef6c90c59e8225e240b33f444450e4daef7185
+> Author: Hannes Reinecke <hare@kernel.org>
 > 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
+> nvme-keyring: add 'dhchap' key type
 > 
+> This commit adds the 'dhchap' key type in a separate module to store
+> DH-HMAC-CHAP secret keys using a user-type compatible payload, with
+> base64 decoding on preparse and encoding on read.
+> 
+>> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/keytype-dhchap.c
+>> new file mode 100644
+>> index 0000000000000..6f775908a039a
+>> --- /dev/null
+>> +++ b/drivers/nvme/common/keytype-dhchap.c
+>> @@ -0,0 +1,279 @@
+> 
+> [ ... ]
+> 
+>> +static int nvme_dhchap_psk_preparse(struct key_preparsed_payload *prep)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	if (sscanf(data, "DHHC-%01hhu:%02hhu:%n",
+>> +		   &version, &hmac, &offset) != 2 || offset != 10) {
+>> +		pr_debug("%s: invalid key header\n", __func__);
+>> +		goto out_free_data;
+>> +	}
+> 
+> [Severity: Low]
+> Can sscanf() accept malformed headers with embedded whitespace here?
+> 
+> vsscanf() skips leading whitespace before parsing integer conversions, so
+> 10-byte prefixes like "DHHC- 1:1:" or "DHHC-1: 1:" parse version and hmac
+> with offset == 10 and are accepted instead of returning -EINVAL.
+> 
+I don't think that matters. %n should be set to the correct offset, so 
+whitespaces can be accepted. But the check for 'offset = 10' is wrong,
+so removed that from the next version.
 
-[..]
+> [ ... ]
+> 
+>> +	datalen = prep->datalen - offset;
+>> +	p = memchr(data + offset, ':', datalen);
+>> +	if (p) {
+>> +		*p = '\0';
+>> +		datalen = strlen(data);
+>> +		datalen -= offset;
+>> +	}
+> 
+> [Severity: Low]
+> Does mixing memchr() with strlen() silently truncate payloads at embedded
+> NUL bytes?
+> 
+> Because memchr() scans past NUL bytes while strlen() stops at the first
+> one, an input like "DHHC-1:01:<valid-base64>\0garbage:" is accepted
+> instead of returning -EINVAL.  Any trailing bytes after the ':' delimiter
+> are also ignored rather than rejected.
+> 
+It is safe here as the string is expected to be an base64-encoded 
+string. So any embedded NULL character will mark the end of the string
+(and base64 decoding will stop there), irrespective of the 'datalen'
+setting; that is only used to size the 'upayload' data structure.
+So a false positive.
 
->   config MLX5_CORE_EN
->   	bool "Mellanox 5th generation network adapters (ConnectX series) Ethernet support"
-> -	depends on NETDEVICES && ETHERNET && INET && PCI && MLX5_CORE
-> +	depends on NETDEVICES && ETHERNET && INET && PCI && MLX5_CORE && IPV4
+> [ ... ]
+> 
+>> +	upayload->datalen = ret;
+>> +	prep->quotalen = ret + 6;
+> 
+> [ ... ]
+> 
+>> +static int nvme_dhchap_psk_update(struct key *key, struct key_preparsed_payload *prep)
+>> +{
+>> +	struct user_key_payload *upayload = NULL;
+>> +	int ret;
+>> +
+>> +	/*
+>> +	 * Check the quota against the length of the key data,
+>> +	 * excluding the 4 bytes of CRC and version and hmac bytes.
+>> +	 */
+>> +	ret = key_payload_reserve(key, prep->quotalen - 6);
+>> +	if (ret < 0)
+>> +		return ret;
+> 
+> [Severity: Medium]
+> Should nvme_dhchap_psk_update() reserve the same quota length as
+> generic_key_instantiate()?
+> 
+> generic_key_instantiate() reserves prep->quotalen (ret + 6), so updating a
+> key with the same payload drops its quota charge and key->datalen (shown
+> by user_describe() via KEYCTL_DESCRIBE and /proc/keys) by 6 bytes.  Near
+> the quota limit, add_key() can also fail with -EDQUOT where update works.
+> 
+> Both paths should reserve the same length, either by passing
+> prep->quotalen here or by setting prep->quotalen = ret in
+> nvme_dhchap_psk_preparse().
+> 
+Hmm. Reverted to use 'user_update()' and set both prep->quotalen and
+prep->datalen to the same value.
 
-For the mlx5 part:
-Acked-by: Tariq Toukan <tariqt@nvidia.com>
+Cheers,
 
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
