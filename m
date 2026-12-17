@@ -2,96 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E69606A31D
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 16:24:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F932606A31D
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 16:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3971UtNK;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=l7qG0ims
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mrnWfIDd;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PvPfOQfC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:To:From:
+	Subject:Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mNS9lu6kHDuJTpyEnv7CtWAVnh8eckw+CB6IoPNvWlE=; b=3971UtNK3d5XoOCNzIbijwZ+i8
-	+1vfJWvdlToE4JMMaRVQ3p680l+gy1NB8oJVPiCzbhHUX0pvl4ChzMDo7rI3YXVfFjASq8B0McQ7s
-	ZGnhB19Z0kP1A0dTjsFydwtk1bGtM0m2Be8TzV5mjDSNR1KM59KUTT+cOJt0wi6DLoagz9TuoAfev
-	zIWZyn5uUtxWNO68xcmeQfMVSlMICYPUvN6VriuxQft809PtfwnL7xDmGkAmzmd/7Nb0VrbZasJy4
-	Pcb/MjRXWaf/D94cTZpsOqEFv0vTe0nRucZ2LGBu7EfU1oU0tw7AL7a3w/KWTnCCU3LrwTD0+CjlO
-	axQGxVxA==;
+	bh=QdJbOB4xX/ZVKAZJmmPIwkpxynG+rYSNinEPOHadoC4=; b=mrnWfIDdSscv57EPmAY50b6TvS
+	UGMRR3hfnQNy7OGY0HnEJmI4XFRl+TLeaMidOSQtFeD9f5G95HpRTjTy94n/UqEJkqbzvs68Wrxfp
+	/sB67gIGBFkNHvdfb6iQMy8TOCtv+nk8zpSrsDCnVz96o5+E3GJs9clvkYtDi1c52do4IeetTzzNM
+	SPf/bUf1kEXgS4u8o8OxNHjL75GoSqqUZHk/py4a1pbKvIMofsTILJFCvobBhgFax68owwxLRq661
+	egZ2FeePC8YI3Vskt3efxVwBbAJ0dtPhGWqgPpwlOporiYXHc/E/sZ2aYG9iN8B0eEQJKKwE80ITr
+	HXlJeSgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEHf-0000000HMJe-44jU;
-	Thu, 17 Dec 2026 16:24:47 +0000
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42])
+	id 1xeES8-0000000HOba-38lk;
+	Thu, 17 Dec 2026 16:35:36 +0000
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEHM-0000000HLyH-0LqE
+	id 1xeERz-0000000HOZ6-2wWT
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 16:24:42 +0000
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHG1cbF513214
-	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 08:24:27 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=mNS9lu6kHDuJTpyEnv7CtWAVnh8eckw+CB6Io
-	PNvWlE=; b=l7qG0imsdO++nKuFpNJL4gY4qZbDTQuXl/Fh4DrX+pOsiON2syLsc
-	KWxE3Tg8gI5i+yO19afOHcNZdkrihMufgc0vZB43/BqeNplMOvNbbtA/nXy1u9rv
-	7ydaiL1hC31DN66Llqw9lNqtSipoXT8oHjOKcRhnVZs6M/KxT/MKtYBkCvOfk0rW
-	YHd1yUP0SyGfK2wfmTUciGUkjy8NgG812OTgRM+AoslF+HnjeC6KTbRyl8nZZmAS
-	QaxFH5t/uBCqek06AyZkUjEXrkmMh5kqynfuQSbQRmCp6ql1Q358iSydeTWSjFRP
-	EGQTC1m+3CSlC8Jb5CdOf8+8t87iQs6dQ==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm57uv8rj-17
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 08:24:27 -0800 (PST)
-Received: from twshared20028.01.snb2.facebook.com (2620:10d:c0a9:76::9274) by
- mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Thu, 17 Dec 2026 16:24:19 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
-	id 19EF730D72FE6; Thu, 17 Dec 2026 08:24:16 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <linux-block@vger.kernel.org>, <linux-nvme@lists.infradead.org>,
-        <axboe@kernel.dk>, <hch@lst.de>, <mkp@kernel.org>
-CC: <anuj20.g@samsung.com>, <cachen@purestorage.com>, <joshi.k@samsung.com>,
-        Keith Busch <kbusch@kernel.org>
-Subject: [PATCH v2 10/11] block: cache the integrity segment gaps
-Date: Thu, 17 Dec 2026 08:24:12 -0800
-Message-ID: <20261217162413.3308252-11-kbusch@meta.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261217162413.3308252-1-kbusch@meta.com>
-References: <20261217162413.3308252-1-kbusch@meta.com>
+	Thu, 17 Dec 2026 16:35:29 +0000
+Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so939105a91.0
+        for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 08:35:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797525326; x=1798130126; darn=lists.infradead.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QdJbOB4xX/ZVKAZJmmPIwkpxynG+rYSNinEPOHadoC4=;
+        b=PvPfOQfCaiqHpaJmT+xHLHTyid9pSg5LbT3faQvsObTwTCzHkMXgG28rFOuWly/y5B
+         jsm9jIwjGFRwrf0aEK1k0JJLy6bXkqh3CXZ2IBPA7fn68bGFpm/ynx4JOuH5ldCATc4Y
+         WAi02g2UHT0CmTkHITQ2CJk///7RArzkL01ch2hGWCtOQp2BtCq0k1IbeOWcRtNQ9f5X
+         qzul80JRicgNxzWncDkX4a24b5Q2O7mO+NJYK0UKcZPInPRcFsnLZGZ227hhx8lMIWwG
+         lPmFUx6SRTbSXfxJnzBCbui9TTdiXjmauYDvNvrQkPBai0SVCXVCRhX56jZuRGA3jXgN
+         OLzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797525326; x=1798130126;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QdJbOB4xX/ZVKAZJmmPIwkpxynG+rYSNinEPOHadoC4=;
+        b=mSzVmPM9NK6jmHCKFiFHhj6lO0tRDa8syOu8PbC9VbinXcR4lKFTdnAIXsa9lXxT3k
+         5d43GN2WxHWsfNgpcqEWojPDLd+nJvg6NGvaKsNNg6c96wAMYErhr3Wc8huWhVA2fBd5
+         jUcGJvjVMhkl2usH9EgaMrYiXT6KVxsU9rsgapv/3pwmL34Q9KbfS8/norM9RTR58jHz
+         uDevrQaXZ6zRFpGcUts97CMrT5OwooLCCN+dFPza1keOlKMXtPCCGVJMTgqML99dHV/s
+         GAdYKAmh4nc+uInPPvYp4OBIXoO8COYmAW8kPoSlpKdi5O0n14TFKML1Y3ojAwWrcaSu
+         C/Pg==
+X-Forwarded-Encrypted: i=1; AL+hErGkS2r5RJyXaxWHV4IAvFQ49+Rkse5V6TP4QZ1cgUXueOFdFv3yDTj3QSessU2it8yLaNLVUyGFxO0S@lists.infradead.org
+X-Gm-Message-State: AB4q+uEYRuis3vu3EX/M+jA3cZA2rjXfxInteiJ3zsAxP4fHPF6TP+qc
+	pQCjiAsIj58AiqVvLNKa1VTKPYZNCs6vB0JUxuDicPbv4Un9V0XZldBO2yb1KIzCpEo=
+X-Gm-Gg: AZFdTZd0cuITgbBK3LsR6Q5Qw0Va2MDR0PDHbbigOofSu5McozwA9IBxewOqJcUZZ4L
+	lF/glImMJLq4SyfOi06X98zUaYYzTBtZ/vwJmpF8cmY1hdcm1aWnrPa5hMSvTBvFFlE2yMqADFD
+	xpNCWScLdll8rCkC+V73EsSzjAEALLpL55ZKvZmBHM2DRcpdp7HpG3n3pXmT3sxbw6p8Y8OWBx5
+	m7HhZTOtIbBu6izGTF0vY6i3FovazdsEgBStjocXuUeiVsXam7PG15EYcAzGWDYT8MfbV5537XU
+	nwjFkzV2I74AHYBPR0hxYGeKgmcAOI/hVp06B0bCIuF6A8IFDr7yFnggmDHAPec/cbRJNmMhn+w
+	NvAPsLKk/8BjbHFM5FNw6z5Y5CLy/wktU4C/ZjyycyDaoav0W0Po/RvAdDFdYkrF0tRNoAq3hrw
+	zJEir937zkK75W3qXrHsZA0H5yWlWa/bSzXqnH1VGUQvz+LD30qtjZd6Rtr6gGJxARJ5kS4SPH3
+	DZj8t9PAl3O7F9bpZ2S4VfvSdJpzqk4KXAXTnUSanvBvG3SgRcAeNyvF3H9pxQ0/rKi519liQd4
+	TkKyc0IDZShveF9YBPCsJWM8bCHvvzaPByyrhbGM2bw588Wi9WUw2FcPUVXT0454OXo=
+X-Received: by 2002:a17:90b:3886:b0:3b0:9a0d:b825 with SMTP id 98e67ed59e1d1-3b96ffa9695mr2061311a91.45.1797525326350;
+        Thu, 17 Dec 2026 08:35:26 -0800 (PST)
+Received: from [10.0.2.15] ([167.103.88.81])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b951712b8esm11061609a91.1.2026.12.17.08.35.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:35:25 -0800 (PST)
+Message-ID: <3007703085dff759e988a4568fcd5301c017408a.camel@gmail.com>
+Subject: Re: [PATCH 1/2] nvme-fabrics: bound ctrl_loss_tmo
+From: Martin George <martinus.gpy@gmail.com>
+To: sashiko-reviews@lists.linux.dev, linux-nvme@lists.infradead.org
+Date: Thu, 17 Dec 2026 22:05:22 +0530
+In-Reply-To: <sashiko-outbox-274819@kernel.org>
+References: <20261217083822.8174-1-martinus.gpy@gmail.com>
+	 <20261217083822.8174-2-martinus.gpy@gmail.com>
+	 <sashiko-outbox-274819@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfX1VxGtwR4aSy0
- UDM1808RdeuJ1i0Dwvj5onhZWhFPR8t59o0oLWLaFo7IAiv1tcx/Iyz03FaA59SIgwHXtL4f/zg
- iQOPrb+N/WytsbXNQkMi45SJqS9tIhI=
-X-Proofpoint-GUID: yjw24JBXa6LAxh7VrUJH7t6Z1wG2UE96
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfX1fSu2xFgxfh5
- 7JQgOyDkR5PWOablhmBD1dv8WRjs2D3L2IC/m/veXSS9pydYUZGndS1L/EuRw+0ZmjbbE8qv/Oz
- a6pypXsAHktAyHNTDh0q3alzvVb39nIMHcW8sKhU8cgvtTpcJ+jMSXbsP5X52Bjln5dG397NQfr
- D3Dv1V0gb87eYSKtu5z1TRmmFAIiazfP1/XXittdvu1All3GsE+/+wpilw2n1xXE22jpp83TvKt
- QTGWQkG0/yB4eHTdAkE5Q4sH8gYOa7KICzJKupru7ra17g1u8MNjh8JUkBcyfc56UC1J201muEc
- PKMxUSd19zXMVkJawiKP0pER5nK52eHdstylutH3Vwd4uSW2V1R8zAnh/B6tz/NLXU2MGYlXR7D
- TPh4odruzVltTTdZ/QtZ4zy2BR2yG7+KrFuL2Ie1gV/ITHIc18WdW3cGwbwwztTCIv0B4dBEh9X
- 0J0QFd5NG4i5O1asqwQ==
-X-Authority-Analysis: v=2.4 cv=Zox4uN7G c=1 sm=1 tr=0 ts=6b240cbb cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=_1IyUuN4QrATX339ibzo:22 a=VwQbUJbxAAAA:8 a=RMRcVc0WXLOpq1XzU1cA:9
-X-Proofpoint-ORIG-GUID: yjw24JBXa6LAxh7VrUJH7t6Z1wG2UE96
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_082428_764882_12C06F8A 
-X-CRM114-Status: GOOD (  17.01  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261217_083527_750632_6435DE69 
+X-CRM114-Status: GOOD (  28.25  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,146 +102,181 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Keith Busch <kbusch@kernel.org>
+On Thu, 2026-12-17 at 08:49 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Is this description accurate for the current tree?
+> nvme_ctrl_reconnect_delay_store() returns the error from kstrtou32()
+> (such as -ERANGE) rather than -EINVAL and applies no lower or upper
+> bounds, accepting 0 and values up to UINT_MAX.=C2=A0 fast_io_fail_tmo als=
+o
+> has
+> no upper bound beyond signed int parsing in either
+> nvmf_parse_options()
+> or nvme_ctrl_fast_io_fail_tmo_store().
+>=20
 
-Record the lowest set bit of the gaps between integrity segments, and of
-the payload's end offset, while counting the segments. DMA mapping can
-use these to decide if the integrity payload may be coalesced without
-walking it again.
-
-The new fields fill the rest of the hole in bio_integrity_payload, so
-the struct size doesn't change.
-
-Signed-off-by: Keith Busch <kbusch@kernel.org>
----
- block/bio-integrity.c         | 11 ++++++++---
- block/blk-merge.c             |  6 ------
- block/blk.h                   | 18 +++++++++++++++++-
- include/linux/bio-integrity.h |  2 ++
- 4 files changed, 27 insertions(+), 10 deletions(-)
-
-diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index 25f9db9f884d4..5a2640da10520 100644
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -373,16 +373,16 @@ static unsigned int bvec_from_pages(struct bio_vec =
-*bvec, struct page **pages,
-=20
- /*
-  * Count the integrity segments of @bip, stopping once @max_segs is exce=
-eded
-- * or @max_len bytes are covered.
-+ * or @max_len bytes are covered, and cache the gaps between them.
-  * @bytes returns the payload length covered by the first @max_segs segm=
-ents.
-  */
- static unsigned int bip_count_segs(struct request_queue *q,
- 		struct bio_integrity_payload *bip, unsigned int max_segs,
- 		unsigned int max_len, unsigned int *bytes)
- {
--	unsigned int segs =3D 0, len =3D 0, max_size;
-+	unsigned int segs =3D 0, len =3D 0, gaps =3D 0, max_size;
- 	struct bvec_iter iter =3D bip->bip_iter;
--	struct bio_vec seg, next;
-+	struct bio_vec seg, next, prv;
-=20
- 	/* build the segments the same way blk_map_iter_next() maps them */
- 	while (iter.bi_size && len < max_len) {
-@@ -404,8 +404,13 @@ static unsigned int bip_count_segs(struct request_qu=
-eue *q,
-=20
- 		if (++segs > max_segs)
- 			break;
-+		if (segs > 1)
-+			gaps |=3D bvec_seg_gap(&prv, &seg);
- 		len +=3D seg.bv_len;
-+		prv =3D seg;
- 	}
-+	bip->bip_gap_bit =3D ffs(gaps);
-+	bip->bip_tail_bit =3D segs ? ffs(prv.bv_offset + prv.bv_len) : 0;
- 	if (bytes)
- 		*bytes =3D len;
- 	return segs;
-diff --git a/block/blk-merge.c b/block/blk-merge.c
-index 15c8931fa5e57..f34b93f0938c1 100644
---- a/block/blk-merge.c
-+++ b/block/blk-merge.c
-@@ -306,12 +306,6 @@ static bool bvec_split_segs(const struct queue_limit=
-s *lim,
- 	return len > 0 || bv->bv_len > max_len;
- }
-=20
--static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
--					struct bio_vec *bv)
--{
--	return bv->bv_offset | (bvprv->bv_offset + bvprv->bv_len);
--}
--
- static inline int bio_split_io_at_dmabuf(struct bio *bio,
- 		const struct queue_limits *lim, unsigned *segs,
- 		unsigned max_bytes, unsigned len_align_mask,
-diff --git a/block/blk.h b/block/blk.h
-index 7a72eacc63cff..3b7d39e075c23 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -254,6 +254,22 @@ static inline unsigned int bio_split_alignment(struc=
-t bio *bio,
- 	return lim->logical_block_size;
- }
-=20
-+static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
-+					struct bio_vec *bv)
-+{
-+	return bv->bv_offset | (bvprv->bv_offset + bvprv->bv_len);
-+}
-+
-+/* Integrity payloads in a single vector have one segment and no gaps */
-+static inline void bip_set_single_seg(struct bio_integrity_payload *bip)
-+{
-+	struct bio_vec bv =3D mp_bvec_iter_bvec(bip->bip_vec, bip->bip_iter);
-+
-+	bip->bip_nr_segs =3D 1;
-+	bip->bip_gap_bit =3D 0;
-+	bip->bip_tail_bit =3D ffs(bv.bv_offset + bv.bv_len);
-+}
-+
- #ifdef CONFIG_BLK_DEV_INTEGRITY
- void blk_flush_integrity(void);
- void bio_integrity_free(struct bio *bio);
-@@ -490,7 +506,7 @@ static inline struct bio *__bio_split_to_limits(struc=
-t bio *bio,
- 			return bio_split_rw(bio, lim, nr_segs);
- 		*nr_segs =3D 1;
- 		if (bio_integrity(bio))
--			bio_integrity(bio)->bip_nr_segs =3D 1;
-+			bip_set_single_seg(bio_integrity(bio));
- 		return bio;
- 	case REQ_OP_ZONE_APPEND:
- 		return bio_split_zone_append(bio, lim, nr_segs);
-diff --git a/include/linux/bio-integrity.h b/include/linux/bio-integrity.=
-h
-index 3e3c3eef8c07b..97f9fac7ba23a 100644
---- a/include/linux/bio-integrity.h
-+++ b/include/linux/bio-integrity.h
-@@ -28,6 +28,8 @@ struct bio_integrity_payload {
- 	unsigned short		bip_flags;	/* control flags */
- 	u16			app_tag;	/* application tag value */
- 	unsigned short		bip_nr_segs;	/* cached segment count or 0 */
-+	u8			bip_gap_bit;	/* lowest bit of segment gaps */
-+	u8			bip_tail_bit;	/* lowest bit of end offset */
-=20
- 	struct bio_vec		*bip_vec;
- };
---=20
-2.52.1
+Both bound their values and return -EINVAL in the nvme-7.4 tree (not
+yet merged in the current nvme-7.5 tree): reconnect_delay rejects !v ||
+v > INT_MAX / HZ (via commit af904d3b2c6d), and fast_io_fail_tmo
+rejects > INT_MAX / HZ (via commit ed666c3cbdce). The commit message
+follows exactly that precedent, so the description is accurate IMO.
 
 
+> > diff --git a/drivers/nvme/host/fabrics.c
+> > b/drivers/nvme/host/fabrics.c
+> > index c1a23757f642c..d89db7302ab09 100644
+> > --- a/drivers/nvme/host/fabrics.c
+> > +++ b/drivers/nvme/host/fabrics.c
+> > @@ -1097,6 +1097,11 @@ static int nvmf_parse_options(struct
+> > nvmf_ctrl_options *opts,
+> > =C2=A0	} else {
+> > =C2=A0		opts->max_reconnects =3D DIV_ROUND_UP(ctrl_loss_tmo,
+> > =C2=A0						opts-
+> > >reconnect_delay);
+> > +		if (opts->max_reconnects > INT_MAX / opts-
+> > >reconnect_delay) {
+> > +			pr_err("Invalid ctrl_loss_tmo %d\n",
+> > ctrl_loss_tmo);
+> > +			ret =3D -EINVAL;
+> > +			goto out;
+> > +		}
+>=20
+> [Severity: Medium]
+> Does rejecting INT_MAX here and in nvme_ctrl_loss_tmo_store() cause a
+> userspace regression and break sysfs round-tripping?
+>=20
+> Because INT_MAX (2147483647) is prime, DIV_ROUND_UP(INT_MAX, delay)
+> exceeds INT_MAX / delay for every reconnect_delay from 2 through
+> INT_MAX - 1, including the default of 10.=C2=A0 Callers passing INT_MAX t=
+o
+> the connect parser or sysfs now get -EINVAL, and the clamped INT_MAX
+> value emitted by nvme_ctrl_loss_tmo_show() (added in 437e412b9130
+> ("nvme-sysfs: avoid overflow in ctrl_loss_tmo_show()")) can no longer
+> be
+> written back to nvme_ctrl_loss_tmo_store().
+>=20
+
+This is the intended trade-off. ctrl_loss_tmo =3D INT_MAX with the
+default reconnect_delay =3D 10 is a ~68-year timeout whose max_reconnects
+* reconnect_delay product isn't representable in the int that _show()
+reports. It was previously accepted and read back clamped/garbage;
+-EINVAL is the honest outcome, matching how reconnect_delay,
+fast_io_fail_tmo and keep_alive_tmo already reject out-of-range input.
+The lossy INT_MAX clamp in _show() doesn't make that value legitimately
+round-trippable.
+
+
+> > diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> > index 65850d38337a3..34ce2e55341d6 100644
+> > --- a/drivers/nvme/host/sysfs.c
+> > +++ b/drivers/nvme/host/sysfs.c
+> > @@ -612,9 +612,19 @@ static ssize_t nvme_ctrl_loss_tmo_store(struct
+> > device *dev,
+> > =C2=A0
+> > =C2=A0	if (ctrl_loss_tmo < 0)
+> > =C2=A0		opts->max_reconnects =3D -1;
+> > -	else
+> > -		opts->max_reconnects =3D DIV_ROUND_UP(ctrl_loss_tmo,
+> > -						opts-
+> > >reconnect_delay);
+> > +	else {
+> > +		int max_reconnects =3D DIV_ROUND_UP(ctrl_loss_tmo,
+> > +						=C2=A0 opts-
+> > >reconnect_delay);
+> > +
+> > +		/*
+> > +		 * nvme_ctrl_loss_tmo_show() returns ctrl_loss_tmo
+> > as the
+> > +		 * product of max_reconnects and reconnect_delay
+> > in an int.
+> > +		 * Reject values that would cause this product to
+> > overflow.
+> > +		 */
+> > +		if (max_reconnects > INT_MAX / opts-
+> > >reconnect_delay)
+> > +			return -EINVAL;
+> > +		opts->max_reconnects =3D max_reconnects;
+> > +	}
+>=20
+> [Severity: Medium]
+> Can 32-bit unsigned wraparound in DIV_ROUND_UP() bypass the new
+> overflow
+> check?
+>=20
+> opts->reconnect_delay is an unsigned int that
+> nvme_ctrl_reconnect_delay_store() allows setting up to UINT_MAX.=C2=A0
+> When
+> opts->reconnect_delay is UINT_MAX and ctrl_loss_tmo is 600,
+> ctrl_loss_tmo + opts->reconnect_delay - 1 wraps modulo 2^32 to 598,
+> so
+> DIV_ROUND_UP() evaluates to 0.=C2=A0 The guard then tests 0 > 0, passes,
+> and
+> stores opts->max_reconnects =3D 0, causing nvmf_should_reconnect() to
+> give
+> up immediately on disconnect instead of returning -EINVAL.
+>=20
+> Bounding reconnect_delay to INT_MAX or computing the division in 64-
+> bit
+> arithmetic avoids this wraparound.
+>=20
+
+This isn't reachable: reconnect_delay is bounded to INT_MAX / HZ in
+nvme_ctrl_reconnect_delay_store() (via commit af904d3b2c6d), so the sum
+can't wrap a 32-bit unsigned for any HZ >=3D 1. The same check rejects 0,
+so there's no divide-by-zero either.
+
+
+> [Severity: Medium]
+> Can concurrent writes to reconnect_delay race with the three unlocked
+> reads of opts->reconnect_delay in nvme_ctrl_loss_tmo_store()?
+>=20
+> DIV_ROUND_UP() evaluates opts->reconnect_delay twice and the new
+> check
+> reads it a third time, while nvme_ctrl_reconnect_delay_store()
+> updates it
+> without locking or WRITE_ONCE():
+>=20
+> CPU0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 CP=
+U1
+> nvme_ctrl_loss_tmo_store() /* 0 */
+> =C2=A0 numerator: read reconnect_delay (1000)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0
+> nvme_ctrl_reconnect_delay_store()
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 opts->reconnect_delay =3D 1
+> =C2=A0 divisor: read reconnect_delay (1)
+> =C2=A0 max_reconnects =3D (0 + 1000 - 1) / 1
+> =C2=A0 opts->max_reconnects =3D 999=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <-- bogus value for input 0
+>=20
+> A concurrent store between DIV_ROUND_UP() and the bounds check can
+> also
+> spuriously return -EINVAL if reconnect_delay increases, or divide by
+> zero
+> if 0 is written.=C2=A0 Snapshotting opts->reconnect_delay once with
+> READ_ONCE() (or serializing the timeout stores with a lock) prevents
+> the
+> inconsistent reads.
+
+Well, the existing DIV_ROUND_UP() already reads reconnect_delay twice,
+so this race isn't new. reconnect_delay is always >=3D 1 (0 rejected on
+store), so no divide-by-zero; worst case is a slightly off
+max_reconnects, which _show() anyways clamps.
+
+-Martin
 
