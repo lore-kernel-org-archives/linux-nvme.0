@@ -2,115 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48812606A329
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 13:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CFB606A323
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 14:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yKgfUAHY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9V/qrIl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4TEexxoH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CXhTLST
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
-	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kpoWzX8zJf3shLNYrmJOa/43DRrnBntThvJ8n/ehYxc=; b=yKgfUAHY/kI9v0
-	qWTi38KWPtAoDR3kfcKS+nOX48ZAovnskO1LIuttjJEMSq3MsQ3Et+hj7eCzM/lE0asWLILx/hGhN
-	rTsIxb1CcyuIMkR+RWkDSPXiz6Wpi1EFCO0zvaThFfEP/AcIVAZBHpbdnnYA3iN5wvT9NDSQFSJk5
-	/Gsi3KMN7ZMmxcj6DznnHD+HFagVMjHRmGJ30lbe04Cb0Qjy/GI8VvrueaRNppQvjx/s29bVYWY4/
-	rwCoTpUj46Rx0xkWIURhPMP+wxQgU5lUDvVmwmfSnpG4K5TV97Ywt8Sua96SaEl6wRtQ+85fH/p5b
-	HCVPjUexqLEpizVPXgTQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=g8xi4qCp8xpnA04QWS13WYd1v0ZJJ0YCpz3nTfihO3o=; b=4TEexxoHIFDWd/XZrzhD+N0MBP
+	VNVi8EMexrUdlmZZM/mVJ7E948bTvFLvTr19Zf7+XWWE12qypXsHj6EsQcNUSBnbQbkYr7eYNCqkd
+	PecoDiuCya0lu++dsPHruXDn4whPrWdsSBOX5/7bA4dOD9w3LoJay1z9NDTUGD36jg+2YfXUT4uqO
+	Z5DwtxT3Lvt6ANhvvjfzZVQ8sWsYubQGIqkYFHUerKKgKP2uP/U7SdDQjypWBufLGujU6GhqGsiPC
+	QpFqrk5t9cNFLUgzXGM0H+svlghGlZSO6LnNO+RXblxSL24ES97BnRbuxlFZwfrrv230SuXhPyf3z
+	do2fAvQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBXX-0000000GsOX-0B0H;
-	Thu, 17 Dec 2026 13:28:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeCZy-0000000H5JQ-2Ivh;
+	Thu, 17 Dec 2026 14:35:34 +0000
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBXV-0000000GsLF-0oQd
+	id 1xeCZv-0000000H5Il-0lwh
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 13:28:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B78E94670F;
-	Thu, 17 Dec 2026 13:28:56 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514136;
-	b=Jskmf3jw9cNB1pEqbJcEtf8+UPhmsTMrH97Sz5pyZk5ujrpjHHqUrqvBtFyGuLuMhszX
-	 +d6w1XtYLGMNLmIm819WW2DU/Kii4rraFwY4Lkkd/xCc7GBk7O1gsstdhpwj0KJRPIadL
-	 jgfRssc83FN1wn6K91m1fG4/kRyLqvuTekKbTZmbPK+jw22kVB+DtvY3YroWczKpSVoYG
-	 gLXcknbUvvEfZPJjWtMIZZQBDJPOtDCGW5iD5inM9hqVoTr4XOJPIbm6SX3bC0IrevUGy
-	 zjxF6+WAs2u3pjJnkEcnJjvGM2i3mqypHvczkOx09jB+3vbMSGZ5h7nKtBJq10W9Oew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514136;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=kpoWzX8zJf3shLNYrmJOa/43DRrnBntThvJ8n/ehYxc=;
-	b=27urQsHGbiaE5n7Aq2qff8gjiHLddoh8PucKJ7LJDhT+GFVRQd6zMiq53m5WkzTCVR53
-	 n16Y+7mOXuatQzvsx9jJB9YmaJik2IQ83EdyMO0Jc7rsyWRk78DunJ9f22RbviPg/0wlU
-	 N3meG/yzHkchRweCvh0LzPLbUfNttbK+ZQBKuVnTtKJMok1SvLqNJwFqmxhrvIzDQK+GP
-	 gM6hSOnvOpqs1P+mTlOA2cBvtNCmoh1syFOAxCLsPlPDc/h58hsSrd+Gp6tL1ZysPBdMf
-	 ChO94NbiKkwk9I9yXd3Ptc1fQHWCu2jVSVaMNF64MUcxSx9zDo4X5eNxWCl4nBn1QHA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 096391F0156C;
-	Thu, 17 Dec 2026 13:28:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514136;
-	bh=kpoWzX8zJf3shLNYrmJOa/43DRrnBntThvJ8n/ehYxc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=m9V/qrIluEb3S+zSDrsWhespZ9WPFbnfBAa9hVS0e7saoEP/Z+voYnNMcF9wKhhxE
-	 Nhl0xsBGV+5rlQysI1oTPdLSb76Yev3NxPj7ybjrdjHBmDMzJBhKb1DAs+g1ng+Fms
-	 qryHnO7rwGjxwVLV1ePjVcYF2NaIviv+vFuAmLwqrHIi1jMcyCG2G+brHxNUQvZH0Z
-	 MvdF0mahJh/AB/WbSux2r3qGleFrsUvith7I9iK3Fhf/AdZaXfSyepXEU1W4Ypy8Fq
-	 SYMOocYQg8ADfo1Od1lr7rvrSjcz+Klb2WF60afLlVXBNHyHpvwtFBgxOCKZt/UC28
-	 lcWBHYC4ilv1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8D8D754CB3;
-	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
-From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 08:28:28 -0500
-Subject: [PATCH RFC net-next v3 4/4] handshake: perform TLS 1.3 KeyUpdate
+	Thu, 17 Dec 2026 14:35:32 +0000
+Received: by mail-pf1-x42d.google.com with SMTP id d2e1a72fcca58-8f058e2520fso31220b3a.1
+        for <linux-nvme@lists.infradead.org>; Thu, 17 Dec 2026 06:35:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797518130; x=1798122930; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g8xi4qCp8xpnA04QWS13WYd1v0ZJJ0YCpz3nTfihO3o=;
+        b=0CXhTLSTgxgpHBTzX7qV1AoEeWBHSza3DEKglI45YDkEO524DZffwzQnIoDYcviL4g
+         hn0jam7Oq7v4sGEgqh8fJW8JU6i7am1qhwYMaOKCyvZztbh34vucDk71K92oJuVhMEEL
+         6tLLRF9+WZ+7DBOmnHFRxmDV1mNqoyE6IDszxvKAa6KRj34fztDxbRQB5i1j4kpEnYuZ
+         kK/2HWVCgVIs0ickgH7ogD7lyqRfKzNhcAzIEcTrs8vf5VQCrYYYMQRWnSqhOi23MiV6
+         V0eCiKqO4vBwOqHMtAKL5qnrTfqj3f+KRVeQZwEdiUTxeiD2bnp+mIT41/gGEUPnPHEh
+         SdcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797518130; x=1798122930;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g8xi4qCp8xpnA04QWS13WYd1v0ZJJ0YCpz3nTfihO3o=;
+        b=nJ6oETTcfnKXgLdVVtX3DsuAzVpeUtF8PAJOFT76euXAEdWnyrzLE66B2yVCXQErUC
+         oheeUzS6thAqwHcBtbsThHTVt12XlUL1LcL4uSR2byINi9PH8uTZA3xEvMcp9cR2/Mgk
+         iL5YE6+slVBuVp4P0E1b3hV08458SJCgcA4Oiwaqf/AbNP2stYsBKriGqYwOEzF1PJz2
+         +vU+MUk1tgmT1UBQrYskrYhEAYhQ/LlmiMyDp59tuqdlAqXDORhBVxXk5RUkB6//zzrG
+         lFAiU1GbZjORMvqIUfLqQ7PCMLznRmI5wQQO1oalG9mxJGq6kFy6XodqqIgVFCW5iS/x
+         7m2Q==
+X-Forwarded-Encrypted: i=1; AL+hErHDCYLOnhDe9Rnbp9Q1NEViQNTAcdVkrXSg+OSuncoFeZB1wzKgk66D5HyO1RFfZWM9g5Xk01LqSuJQ@lists.infradead.org
+X-Gm-Message-State: AB4q+uHgudNez+bPyNxS6JxEXuA1UeLq0RXsanMw990SNYTIOnK/wR4s
+	DJZCio+WbeQ7GkFEXonZGbKJWmPiTtzNPlWLV/88HmUpENFMC/bejmxF
+X-Gm-Gg: AZFdTZcCb4beXW/6XRW9nWkQOf5huG+ykax5mHB7jOwmpq8fKlsmVwf9Dvsta1usBGZ
+	LM4qwk+67XhRFD8UrMRCek6kyGIrv4Z4FUxgqcUvZ7sq7GxZilJ9dFndkWE1CVvSJz7YpdGUXS/
+	N57SXRYuVHfyuaYaWGUniML1n6v7TiEv/PMmTk5JielDKLHRhRn9EZlNkN3cJmV5MyOnZfrKGKG
+	cIkY6JeII9XeqYl/ODBcVzZZDvRJZmIr7Jj/z1AK8/DxAsw1ruGIt2hb1QnSVEuOV4W9kU1qm0m
+	NY6hPU+GGlSz+3zWhxs2C9/KhmClIOC6fgp/Mvv38VQJ0UDA2WG+YNOu4Gydd8OYOJ6J9aUoUcN
+	GjucUwcaXyw7CpId7mzL0FsO7MjH0vLq9RVTjO2uUDGKgj1G3nlPyDZ80uYNxdEhr+/AoFlzgaO
+	7GH8hFNpOVqU2/qHNYWNxqB3KnJXLoKjUMgbyPhTRYnoTuJX87NGJ8iu7RKjFVNVGH73wjhOEiy
+	ZJEijFtLl015XR+rRkQr/u9mQPLicDEk7QkASZq0RbF2ddaEKG7DsVtZ0VbNC93G7hX9NAKnhnQ
+	Ceqtqv3Ds2n122HccsFOJ6Jmejpq4YoA+Kmk6hJWVx5HExJF3cJTr+t7EV6u9uDmdWTdBM1s2Lm
+	tMjA9RCO09hSQk1hCFa3BH+wLmWeilf2Y8Xae9U5exJ7VBLhBSSHVJhufBA==
+X-Received: by 2002:a05:6a00:c2c2:10b0:8f1:a677:decf with SMTP id d2e1a72fcca58-8f20bd0c28dmr2143686b3a.0.1797518129291;
+        Thu, 17 Dec 2026 06:35:29 -0800 (PST)
+Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8337sm8798512b3a.21.2026.12.17.06.35.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:35:28 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	linux-nvme@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] nvme-loop: set dma_alignment from the namespace backend
+Date: Thu, 17 Dec 2026 22:35:04 +0800
+Message-ID: <20261217143505.401025-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-keyupdate-handshake-rfc-v3-4-e45efc101fde@gmail.com>
-References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
-In-Reply-To: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
-To: Sabrina Dubroca <sd@queasysnail.net>, 
- John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>, 
- Donald Hunter <donald.hunter@gmail.com>, 
- =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
- Hannes Reinecke <hare@kernel.org>, 
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- David Laight <david.laight.linux@gmail.com>, 
- Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
- linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Martin Belanger <martin.belanger@dell.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514132; l=18455;
- i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
- bh=iziRWVtaNZd50mVejr7ccHtC8VvCtukqO/pAY2Mx4X4=;
- b=8fATX2r2qDQaU8j3aPvfmofZyC96N7/XuolaFjFyHTo+jFHoBEqFpfvOjMkFhy8ykfiSVYY4i
- ZrXuJ/JN1jRBeQH+GZwC2xxq7jK2jQ6QYt3x0SfJRkWxWCRmDxsSUb/
-X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
- pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
-X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
- with auth_id=1176
-X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_063531_238421_A53ECA4B 
+X-CRM114-Status: GOOD (  34.42  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,560 +101,283 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: martin.nvme.dev@gmail.com
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin Belanger <martin.belanger@dell.com>
+nvme-loop passes the pages of a request to the backend of the target
+namespace as they are: nvmet builds the bios for a block device, and
+the bvecs for a file, from them. Since commit 3b2a1ebceba3 ("nvme: set
+dma alignment to qword") the host advertises the DMA alignment of an
+NVMe controller, now 3, and not the block layer default of 511, and
+since commit b1a000d3b8ec ("block: relax direct io memory alignment")
+direct I/O only has to meet it. The backend can need more. Direct I/O
+from a buffer that starts 4 bytes into a page then fails on a file on
+ext4 with an I/O error, and on brd the write succeeds but stores the
+wrong data.
 
-When the agent passed the traffic secrets, attach a KeyUpdate handler to
-the socket. It sends a KeyUpdate when the TX key reaches its record
-limit, answers a KeyUpdate with update_requested, and derives the next
-keys with HKDF-Expand-Label.
+Drivers that pass pages on to another device advertise its alignment:
+dm and md stack the queue limits, and loop sets dma_alignment from the
+backing file since commit 6c8dec275ccc ("loop: set dma_alignment from
+the backing file for direct I/O").
 
-The handler attaches only to TLS 1.3 sockets with software crypto in
-both directions. The key and IV derived from each secret must match the
-installed key. Otherwise a wrong secret would only show at the first
-KeyUpdate, possibly hours later. The SM4 ciphers are not supported: they
-need HKDF with SM3.
+Do the same for nvme-loop. When a namespace is enabled, record the DMA
+alignment its backend needs: the dma_alignment of a block device, and
+for a file the dio_mem_align of the file system, or else the
+dma_alignment of its block device, as loop does. A file with
+buffered_io needs none. Add a transport method that raises the
+dma_alignment of a namespace, and have nvme-loop return the one of the
+target namespace. Such direct I/O now fails with EINVAL on the host,
+as it does on the backend.
 
-The record limit is 2^24 for AES-GCM (RFC 9846 section 5.5 allows
-2^24.5) and 2^23 - 1 for AES-128-CCM. RFC 9846 has no limit for AES-CCM;
-RFC 9147 section 4.5.3 allows 2^23 records. ChaCha20-Poly1305 has no
-limit, so the kernel only answers the KeyUpdates of the peer. The module
-parameter keyupdate_records lowers the limit for tests.
-
-End the connection on a malformed KeyUpdate, on a zero-length handshake
-record (RFC 9846 section 5.1 does not allow it), and when the peer sends
-more than 8 KeyUpdates in one second, the limit GnuTLS uses.
-
-Install keys with memalloc_noio_save(). Setting a key can allocate
-memory with GFP_KERNEL, and the socket can carry the I/O that memory
-reclaim waits for.
-
-Signed-off-by: Martin Belanger <martin.belanger@dell.com>
+Fixes: 3b2a1ebceba3 ("nvme: set dma alignment to qword")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
- Documentation/admin-guide/kernel-parameters.txt |   9 +
- net/Kconfig                                     |   3 +
- net/handshake/Makefile                          |   2 +-
- net/handshake/handshake.h                       |   2 +
- net/handshake/keyupdate.c                       | 391 ++++++++++++++++++++++++
- net/handshake/tlshd.c                           |  29 +-
- 6 files changed, 434 insertions(+), 2 deletions(-)
+Found with dd from uutils, the default dd of Ubuntu 26.04, which does
+O_DIRECT from a malloc()ed buffer that is not page aligned: dd
+oflag=direct to an nvme-loop namespace backed by a file on ext4 failed
+with I/O errors.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c746143..b0e645b77da7 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1910,6 +1910,15 @@ Kernel parameters
- 			Format: <unsigned int> such that (rxsize & ~0x1fffc0) == 0.
- 			Default: 1024
+Tested on arm64 in a virtme-ng guest with CONFIG_NVME_MULTIPATH, on
+nvme-7.5, with "zram: set dma alignment to page size without partial
+I/O" [1] applied for the zram namespace. One nvme-loop subsystem with
+seven namespaces: a file on tmpfs, a file on ext4, a loop device with
+direct I/O, memory backed null_blk, brd, zram, and a file on ext4
+with buffered_io. For each, O_DIRECT writes of 4 KiB and 1 MiB from
+buffers 0, 4, 16, 512, 0x4a0 and 2048 bytes into a page, read back and
+compared, and the same on the backends themselves.
+
+- Before (without this patch): all namespaces report a dma_alignment
+  of 3. The file on ext4 and the loop device fail the writes from 4,
+  16 and 0x4a0 with I/O errors, brd stores wrong data for them, and
+  zram for all but 0.
+- After: the namespaces report 3, 511, 511, 3, 511, 4095 and 3, and
+  each write reads back the same or fails with EINVAL. For the loop
+  device, null_blk, brd and zram that is what direct I/O to the device
+  itself does. The multipath head and its path report the same.
+
+blktests 3b78362, before and after, on nvme-7.5 at ea6873f4f014 with
+KASAN and lockdep, and with GNU dd:
+
+- The nvme group on nvme-loop, with block device and file backends:
+  each test has the same result before and after, and dmesg has no
+  warnings. The only failure is nvme/052, the race Shin'ichiro
+  reported [3]. With Nilay's fix for it [4], which nvme-7.5 doesn't
+  have yet, nvme/052 passes.
+- block/042 on nvme-loop namespaces backed by a file on tmpfs, a file
+  on ext4, a loop device with direct I/O, null_blk and brd. Before,
+  the file on ext4 and the loop device fail with I/O errors, and brd
+  with "data corruption at offset 3584". After, all pass except one
+  check on brd and the loop device: test_max_vector_limits expects its
+  write of 320 vectors to fail when they are smaller than the
+  virt_boundary. With a logical block size of 512 and a dma_alignment
+  of 511, each vector is one whole logical block, so the write is
+  valid. It reads back the same, and the same write to brd itself
+  succeeds. With that check fixed, block/042 passes on all five, and
+  on the loop device, null_blk and brd themselves.
+
+With uutils dd, nvme/082 on a block device can fail before and after,
+depending on where dd's buffer lands: before with EIO from the loop
+device behind the namespace, after with EINVAL.
+
+Unlike loop, a file system that reports no dio_mem_align and is not on
+a block device adds nothing here, where loop uses 511: nvme-loop
+advertised 3 for such files before, and tmpfs takes any alignment.
+
+nvme-loop could instead copy misaligned data to pages of its own, as
+the other transports always do. This patch follows loop, so that such
+I/O fails at the top with EINVAL, like on the backend.
+
+io_uring with registered buffers can still pass misaligned bvecs, as
+__blkdev_direct_IO_async() doesn't check them. "block: check dma
+alignment of bvec iters in async dio" [2] fixes that.
+
+W=1 builds of drivers/nvme/host/core.o and the target's core.o,
+loop.o, io-cmd-bdev.o and io-cmd-file.o with gcc for arm64 and with
+clang for x86_64 have no warnings. The patch also applies to Linus'
+master.
+
+Claude Code (Claude Opus 5.5, an AI coding assistant) found this,
+wrote this patch and this changelog, and ran the tests above, after I
+asked it to look into misaligned direct I/O on nvme-loop. I reviewed
+them.
+
+[1] https://lore.kernel.org/r/20261216135548.226368-1-zwwe1f@gmail.com
+[2] https://lore.kernel.org/r/20261028164415.1262013-12-axboe@kernel.dk
+[3] https://lore.kernel.org/r/ar30Q5H1fuyFtDwM@shinmob
+[4] https://lore.kernel.org/r/20261002070249.338225-1-nilay@linux.ibm.com
+
+ drivers/nvme/host/core.c          | 10 ++++++++++
+ drivers/nvme/host/nvme.h          |  1 +
+ drivers/nvme/target/io-cmd-bdev.c |  1 +
+ drivers/nvme/target/io-cmd-file.c | 21 +++++++++++++++++++++
+ drivers/nvme/target/loop.c        | 25 +++++++++++++++++++++++++
+ drivers/nvme/target/nvmet.h       |  2 ++
+ 6 files changed, 60 insertions(+)
+
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 487f9544b049..31f8b183fc4b 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2266,6 +2266,14 @@ static void nvme_set_chunk_sectors(struct nvme_ns *ns, struct nvme_id_ns *id,
+ 	lim->chunk_sectors = iob;
+ }
  
-+	handshake.keyupdate_records=
-+			[NET] Send a TLS 1.3 KeyUpdate after this many records
-+			per transmit key, on sockets of kernel TLS consumers.
-+			A value above the limit of the cipher has no effect:
-+			2^24 for AES-GCM, 2^23 - 1 for AES-128-CCM. A change
-+			applies to new connections. ChaCha20-Poly1305 has no
-+			limit and ignores this parameter.
-+			Default: 0 (use the limit of the cipher)
++static void nvme_set_ns_dma_alignment(struct nvme_ns *ns,
++		struct queue_limits *lim)
++{
++	if (ns->ctrl->ops->get_dma_alignment)
++		lim->dma_alignment = max(lim->dma_alignment,
++				ns->ctrl->ops->get_dma_alignment(ns));
++}
 +
- 	hardened_usercopy=
- 			[KNL] Under CONFIG_HARDENED_USERCOPY, whether
- 			hardening is enabled for this boot. Hardened
-diff --git a/net/Kconfig b/net/Kconfig
-index 102c7daeb9fc..576f3f831607 100644
---- a/net/Kconfig
-+++ b/net/Kconfig
-@@ -93,6 +93,9 @@ source "net/xdp/Kconfig"
- config NET_HANDSHAKE
- 	bool
- 	depends on SUNRPC || NVME_TARGET_TCP || NVME_TCP
-+	select CRYPTO_LIB_SHA256
-+	select CRYPTO_LIB_SHA512
-+	select CRYPTO_LIB_UTILS
- 	default y
+ static int nvme_update_ns_info_generic(struct nvme_ns *ns,
+ 		struct nvme_ns_info *info)
+ {
+@@ -2275,6 +2283,7 @@ static int nvme_update_ns_info_generic(struct nvme_ns *ns,
  
- config NET_HANDSHAKE_KUNIT_TEST
-diff --git a/net/handshake/Makefile b/net/handshake/Makefile
-index ef4d9a2112bd..4ca4d843b329 100644
---- a/net/handshake/Makefile
-+++ b/net/handshake/Makefile
-@@ -8,6 +8,6 @@
- #
+ 	lim = queue_limits_start_update(ns->disk->queue);
+ 	nvme_set_ctrl_limits(ns->ctrl, &lim, false);
++	nvme_set_ns_dma_alignment(ns, &lim);
  
- obj-y += handshake.o
--handshake-y := alert.o genl.o netlink.o request.o tlshd.o trace.o
-+handshake-y := alert.o genl.o keyupdate.o netlink.o request.o tlshd.o trace.o
+ 	memflags = blk_mq_freeze_queue(ns->disk->queue);
+ 	ret = queue_limits_commit_update(ns->disk->queue, &lim);
+@@ -2485,6 +2494,7 @@ static int nvme_update_ns_info_block(struct nvme_ns *ns,
+ 	ns->head->lba_shift = id->lbaf[lbaf].ds;
+ 	ns->head->nuse = le64_to_cpu(id->nuse);
+ 	nvme_set_ctrl_limits(ns->ctrl, &lim, false);
++	nvme_set_ns_dma_alignment(ns, &lim);
+ 	nvme_configure_metadata(ns->ctrl, ns->head, id, nvm, info);
+ 	nvme_set_chunk_sectors(ns, id, &lim);
+ 	if (!nvme_update_disk_info(ns, id, nvm, &lim))
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 6fb169f9178f..90d433b1b3ef 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -713,6 +713,7 @@ struct nvme_ctrl_ops {
+ 	int (*init_dma_buf_io_ctx)(struct nvme_ctrl *ctrl,
+ 				   struct dma_buf_io_ctx *ctx);
+ 	unsigned long (*get_virt_boundary)(struct nvme_ctrl *ctrl, bool is_admin);
++	unsigned int (*get_dma_alignment)(struct nvme_ns *ns);
+ };
  
- obj-$(CONFIG_NET_HANDSHAKE_KUNIT_TEST) += handshake-test.o
-diff --git a/net/handshake/handshake.h b/net/handshake/handshake.h
-index da61cadd1ad3..cbf24e89c70c 100644
---- a/net/handshake/handshake.h
-+++ b/net/handshake/handshake.h
-@@ -82,6 +82,8 @@ struct handshake_net *handshake_pernet(struct net *net);
- struct handshake_req *handshake_req_alloc(const struct handshake_proto *proto,
- 					  gfp_t flags);
- int handshake_req_hash_init(void);
-+int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *rx,
-+			       unsigned int len);
- void handshake_req_hash_destroy(void);
- void *handshake_req_private(struct handshake_req *req);
- struct handshake_req *handshake_req_hash_lookup(struct sock *sk);
-diff --git a/net/handshake/keyupdate.c b/net/handshake/keyupdate.c
-new file mode 100644
-index 000000000000..4bdd658fce40
---- /dev/null
-+++ b/net/handshake/keyupdate.c
-@@ -0,0 +1,391 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Copyright (c) 2026 Dell Technologies Inc. or its subsidiaries.
-+ *
-+ * TLS 1.3 KeyUpdate for kTLS sockets whose handshake ran through
-+ * net/handshake, RFC 9846 sections 4.7.3, 5.5 and 7.
-+ *
-+ * The handshake agent passes the application traffic secrets in the
-+ * DONE command. This file keeps them and handles KeyUpdate: it parses a
-+ * received KeyUpdate, derives the next keys, and sends a KeyUpdate. kTLS
-+ * calls it at the correct place in the record stream, with its locks held.
-+ */
-+
-+#include <crypto/sha2.h>
-+#include <crypto/utils.h>
-+#include <linux/jiffies.h>
-+#include <linux/moduleparam.h>
-+#include <linux/sched/mm.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/unaligned.h>
-+#include <net/inet_connection_sock.h>
-+#include <net/sock.h>
-+#include <net/strparser.h>
-+#include <net/tls.h>
-+#include <net/tls_prot.h>
-+
-+#include "handshake.h"
-+
-+/* KeyUpdate: msg_type, 24-bit length, request_update */
-+#define HS_KU_MSG_SIZE		5
-+#define HS_KU_NOT_REQUESTED	0
-+#define HS_KU_REQUESTED		1
-+
-+#define HS_KU_MAX_SECRET	SHA384_DIGEST_SIZE
-+
-+/* A peer that sends more KeyUpdates than this in one second ends the
-+ * connection.
-+ */
-+#define HS_KU_RX_MAX_PER_SEC	8
-+
-+/* Section 5.5 allows 2^24.5 full-size records per AES-GCM key */
-+#define HS_KU_GCM_RECORDS	BIT_ULL(24)
-+
-+/* RFC 9846 has no limit for AES-CCM. RFC 9147 section 4.5.3 allows 2^23
-+ * records per AEAD_AES_128_CCM key. Keep one for the KeyUpdate.
-+ */
-+#define HS_KU_CCM_RECORDS	(BIT_ULL(23) - 1)
-+
-+static unsigned long long keyupdate_records;
-+module_param(keyupdate_records, ullong, 0644);
-+MODULE_PARM_DESC(keyupdate_records,
-+		 "Records per TX key before a KeyUpdate (default 0: limit of the cipher)");
-+
-+/* The secret has the length of the hash of the cipher suite. SM4 uses
-+ * SM3, which is not supported here.
-+ */
-+static const struct hs_ku_cipher {
-+	u16 type;
-+	u8 secret_len;
-+	u8 key_len, salt_len, iv_len;
-+	u8 key, salt, iv;	/* offsets in the crypto_info */
-+	u64 limit;		/* records per key */
-+} hs_ku_ciphers[] = {
-+#define HS_KU_CIPHER(_type, _struct, _hash, _limit) {			\
-+	.type		= _type,					\
-+	.secret_len	= _hash,					\
-+	.key_len	= sizeof_field(struct _struct, key),		\
-+	.salt_len	= sizeof_field(struct _struct, salt),		\
-+	.iv_len		= sizeof_field(struct _struct, iv),		\
-+	.key		= offsetof(struct _struct, key),		\
-+	.salt		= offsetof(struct _struct, salt),		\
-+	.iv		= offsetof(struct _struct, iv),			\
-+	.limit		= _limit,					\
-+}
-+	HS_KU_CIPHER(TLS_CIPHER_AES_GCM_128, tls12_crypto_info_aes_gcm_128,
-+		     SHA256_DIGEST_SIZE, HS_KU_GCM_RECORDS),
-+	HS_KU_CIPHER(TLS_CIPHER_AES_GCM_256, tls12_crypto_info_aes_gcm_256,
-+		     SHA384_DIGEST_SIZE, HS_KU_GCM_RECORDS),
-+	HS_KU_CIPHER(TLS_CIPHER_AES_CCM_128, tls12_crypto_info_aes_ccm_128,
-+		     SHA256_DIGEST_SIZE, HS_KU_CCM_RECORDS),
-+	HS_KU_CIPHER(TLS_CIPHER_CHACHA20_POLY1305,
-+		     tls12_crypto_info_chacha20_poly1305,
-+		     SHA256_DIGEST_SIZE, U64_MAX),
-+#undef HS_KU_CIPHER
-+};
-+
-+struct hs_keyupdate {
-+	const struct hs_ku_cipher *cipher;
-+	u8 tx[HS_KU_MAX_SECRET];
-+	u8 rx[HS_KU_MAX_SECRET];
-+	u64 limit;		/* records per TX key */
-+	bool reply;		/* peer set update_requested */
-+	u8 rx_count;
-+	u64 rx_window;		/* jiffies64 */
-+};
-+
-+#define HS_HKDF_LABEL_PREFIX		"tls13 "
-+#define HS_HKDF_LABEL_PREFIX_LEN	(sizeof(HS_HKDF_LABEL_PREFIX) - 1)
-+#define HS_HKDF_LABEL_MAX		32
-+
-+/* HKDF-Expand-Label with an empty context, section 7.1. The secret is a
-+ * traffic secret of the hash length, and no output is longer than the
-+ * hash, so HKDF-Expand is a single HMAC.
-+ */
-+static void hs_hkdf_expand_label(const u8 *secret, size_t secret_len,
-+				 const char *label, u8 *out, size_t out_len)
-+{
-+	u8 info[2 + 1 + HS_HKDF_LABEL_PREFIX_LEN + HS_HKDF_LABEL_MAX + 1 + 1];
-+	size_t label_len = strlen(label);
-+	u8 tmp[SHA384_DIGEST_SIZE];
-+	size_t pos = 0;
-+
-+	put_unaligned_be16(out_len, info);
-+	pos += 2;
-+	info[pos++] = HS_HKDF_LABEL_PREFIX_LEN + label_len;
-+	memcpy(info + pos, HS_HKDF_LABEL_PREFIX, HS_HKDF_LABEL_PREFIX_LEN);
-+	pos += HS_HKDF_LABEL_PREFIX_LEN;
-+	memcpy(info + pos, label, label_len);
-+	pos += label_len;
-+	info[pos++] = 0;	/* empty context */
-+	info[pos++] = 1;	/* HKDF-Expand counter */
-+
-+	if (secret_len == SHA256_DIGEST_SIZE)
-+		hmac_sha256_usingrawkey(secret, secret_len, info, pos, tmp);
-+	else
-+		hmac_sha384_usingrawkey(secret, secret_len, info, pos, tmp);
-+
-+	memcpy(out, tmp, out_len);
-+	memzero_explicit(tmp, sizeof(tmp));
-+}
-+
-+/* Derive the key and IV of a traffic secret, section 7.3. The record
-+ * sequence number is zero.
-+ */
-+static void hs_ku_derive_key(const struct hs_ku_cipher *c, const u8 *secret,
-+			     union tls_crypto_context *info)
-+{
-+	u8 iv[TLS_MAX_SALT_SIZE + TLS_MAX_IV_SIZE];
-+	u8 *p = (u8 *)info;
-+
-+	memset(info, 0, sizeof(*info));
-+	info->info.version = TLS_1_3_VERSION;
-+	info->info.cipher_type = c->type;
-+
-+	hs_hkdf_expand_label(secret, c->secret_len, "key", p + c->key,
-+			     c->key_len);
-+	hs_hkdf_expand_label(secret, c->secret_len, "iv", iv,
-+			     c->salt_len + c->iv_len);
-+	memcpy(p + c->salt, iv, c->salt_len);
-+	memcpy(p + c->iv, iv + c->salt_len, c->iv_len);
-+	memzero_explicit(iv, sizeof(iv));
-+}
-+
-+/* Derive the next secret, section 7.2, and its key and IV */
-+static void hs_ku_derive_next(const struct hs_ku_cipher *c, const u8 *secret,
-+			      u8 *next, union tls_crypto_context *info)
-+{
-+	hs_hkdf_expand_label(secret, c->secret_len, "traffic upd", next,
-+			     c->secret_len);
-+	hs_ku_derive_key(c, next, info);
-+}
-+
-+/* Is @secret the secret of the installed key @cur? */
-+static bool hs_ku_secret_matches(const struct hs_ku_cipher *c,
-+				 const u8 *secret,
-+				 const union tls_crypto_context *cur)
-+{
-+	union tls_crypto_context info;
-+	const u8 *a = (const u8 *)&info;
-+	const u8 *b = (const u8 *)cur;
-+	bool match;
-+
-+	hs_ku_derive_key(c, secret, &info);
-+	match = !crypto_memneq(a + c->key, b + c->key, c->key_len) &&
-+		!crypto_memneq(a + c->salt, b + c->salt, c->salt_len) &&
-+		!crypto_memneq(a + c->iv, b + c->iv, c->iv_len);
-+	memzero_explicit(&info, sizeof(info));
-+
-+	return match;
-+}
-+
-+static int hs_ku_rx_record(struct sock *sk, void *priv, struct sk_buff *skb,
-+			   const struct tls_rekey_ops *rekey)
-+{
-+	const struct strp_msg *rxm = strp_msg(skb);
-+	struct hs_keyupdate *ku = priv;
-+	union tls_crypto_context info;
-+	u8 next[HS_KU_MAX_SECRET] = {};
-+	u64 now = get_jiffies_64();
-+	u8 data[HS_KU_MSG_SIZE];
-+	unsigned int noio;
-+	int rc;
-+
-+	/* Section 5.1 does not allow an empty handshake record */
-+	if (!rxm->full_len || skb_copy_bits(skb, rxm->offset, data, 1))
-+		return -EBADMSG;
-+	if (data[0] != TLS_HANDSHAKE_KEYUPDATE)
-+		return 0;
-+
-+	/* A KeyUpdate must end its record (section 5.1) */
-+	if (rxm->full_len != sizeof(data) ||
-+	    skb_copy_bits(skb, rxm->offset, data, sizeof(data)))
-+		return -EBADMSG;
-+	if (data[1] || data[2] || data[3] != 1)
-+		return -EBADMSG;
-+	if (data[4] != HS_KU_NOT_REQUESTED && data[4] != HS_KU_REQUESTED)
-+		return -EBADMSG;
-+
-+	if (!ku->rx_count || time_after64(now, ku->rx_window + HZ)) {
-+		ku->rx_window = now;
-+		ku->rx_count = 0;
-+	}
-+	if (++ku->rx_count > HS_KU_RX_MAX_PER_SEC) {
-+		net_warn_ratelimited("handshake: peer sent more than %d KeyUpdates in one second\n",
-+				     HS_KU_RX_MAX_PER_SEC);
-+		return -EBADMSG;
-+	}
-+
-+	hs_ku_derive_next(ku->cipher, ku->rx, next, &info);
-+	/* Setting a key can allocate memory. The socket can carry the I/O
-+	 * that memory reclaim waits for.
-+	 */
-+	noio = memalloc_noio_save();
-+	rc = rekey->install_rx_key(sk, &info.info);
-+	memalloc_noio_restore(noio);
-+	if (!rc)
-+		memcpy(ku->rx, next, ku->cipher->secret_len);
-+	memzero_explicit(next, sizeof(next));
-+	memzero_explicit(&info, sizeof(info));
-+	if (rc)
-+		return rc;
-+
-+	if (data[4] == HS_KU_REQUESTED) {
-+		/* Answer before the next data record */
-+		ku->reply = true;
-+		tls_get_ctx(sk)->handshake.tx_limit = 0;
-+	}
-+	pr_debug("handshake: KeyUpdate received, update_requested=%u\n",
-+		 data[4]);
-+
-+	return 1;
-+}
-+
-+static int hs_ku_tx_record(struct sock *sk, void *priv, int flags,
-+			   const struct tls_rekey_ops *rekey)
-+{
-+	struct tls_context *ctx = tls_get_ctx(sk);
-+	struct hs_keyupdate *ku = priv;
-+	u8 data[HS_KU_MSG_SIZE] = { TLS_HANDSHAKE_KEYUPDATE, 0, 0, 1,
-+				    HS_KU_NOT_REQUESTED };
-+	struct kvec iov = { .iov_base = data, .iov_len = sizeof(data) };
-+	u8 record_type = TLS_RECORD_TYPE_HANDSHAKE;
-+	u8 next[HS_KU_MAX_SECRET] = {};
-+	union tls_crypto_context info;
-+	bool reply = ku->reply;
-+	struct msghdr msg = {};
-+	struct cmsghdr *cmsg;
-+	unsigned int noio;
-+	union {
-+		struct cmsghdr cmsg;
-+		u8 buf[CMSG_SPACE(sizeof(record_type))];
-+	} ctrl = {};
-+	int rc;
-+
-+	msg.msg_control = &ctrl;
-+	msg.msg_controllen = sizeof(ctrl);
-+	msg.msg_flags = flags & (MSG_DONTWAIT | MSG_NOSIGNAL);
-+	cmsg = CMSG_FIRSTHDR(&msg);
-+	cmsg->cmsg_level = SOL_TLS;
-+	cmsg->cmsg_type = TLS_SET_RECORD_TYPE;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(record_type));
-+	memcpy(CMSG_DATA(cmsg), &record_type, sizeof(record_type));
-+	iov_iter_kvec(&msg.msg_iter, ITER_SOURCE, &iov, 1, sizeof(data));
-+
-+	hs_ku_derive_next(ku->cipher, ku->tx, next, &info);
-+
-+	/* The send can sleep and release the socket lock. Clear the flag
-+	 * before, to keep a request that arrives in the meantime.
-+	 */
-+	ku->reply = false;
-+	noio = memalloc_noio_save();
-+	rc = rekey->send_key_update(sk, &msg, sizeof(data), &info.info);
-+	memalloc_noio_restore(noio);
-+	if (rc) {
-+		ku->reply |= reply;
-+	} else {
-+		memcpy(ku->tx, next, ku->cipher->secret_len);
-+		ctx->handshake.tx_limit = ku->reply ? 0 : ku->limit;
-+		pr_debug("handshake: KeyUpdate sent, reply=%d\n", reply);
-+	}
-+	memzero_explicit(next, sizeof(next));
-+	memzero_explicit(&info, sizeof(info));
-+
-+	return rc;
-+}
-+
-+static void hs_ku_release(void *priv)
-+{
-+	kfree_sensitive(priv);
-+}
-+
-+static const struct tls_handshake_ops hs_ku_ops = {
-+	.rx_record	= hs_ku_rx_record,
-+	.tx_record	= hs_ku_tx_record,
-+	.release	= hs_ku_release,
-+};
-+
-+/* The TLS context of a kTLS socket that uses TLS 1.3 in software in
-+ * both directions, or NULL. Called with the socket locked.
-+ */
-+static struct tls_context *hs_ku_tls_ctx(struct sock *sk)
-+{
-+	const struct inet_connection_sock *icsk;
-+	struct tls_context *ctx;
-+
-+	if (!sk_is_inet(sk) || !inet_test_bit(IS_ICSK, sk))
-+		return NULL;
-+	icsk = inet_csk(sk);
-+	if (!icsk->icsk_ulp_ops || strcmp(icsk->icsk_ulp_ops->name, "tls"))
-+		return NULL;
-+	ctx = tls_get_ctx(sk);
-+	if (!ctx || ctx->tx_conf != TLS_SW || ctx->rx_conf != TLS_SW ||
-+	    ctx->prot_info.version != TLS_1_3_VERSION)
-+		return NULL;
-+
-+	return ctx;
-+}
-+
-+/**
-+ * handshake_keyupdate_attach - handle KeyUpdate on a kTLS socket
-+ * @sk: socket with both kTLS keys installed
-+ * @tx: TX application traffic secret
-+ * @rx: RX application traffic secret
-+ * @len: length of each secret
-+ *
-+ * The secrets must be the ones of the installed keys.
-+ *
-+ * Return: 0 on success, or a negative errno. On error the socket works
-+ * as before, without KeyUpdate.
-+ */
-+int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *rx,
-+			       unsigned int len)
-+{
-+	const struct hs_ku_cipher *c = NULL;
-+	struct tls_context *ctx;
-+	struct hs_keyupdate *ku;
-+	int i, rc = -EOPNOTSUPP;
-+
-+	ku = kzalloc_obj(*ku);
-+	if (!ku)
-+		return -ENOMEM;
-+
-+	lock_sock(sk);
-+	ctx = hs_ku_tls_ctx(sk);
-+	if (!ctx)
-+		goto out;
-+	for (i = 0; i < ARRAY_SIZE(hs_ku_ciphers); i++)
-+		if (hs_ku_ciphers[i].type == ctx->prot_info.cipher_type)
-+			c = &hs_ku_ciphers[i];
-+	if (!c)
-+		goto out;
-+	rc = -EINVAL;
-+	if (len != c->secret_len)
-+		goto out;
-+	rc = -EBUSY;
-+	if (ctx->handshake.ops)
-+		goto out;
-+	rc = -EKEYREJECTED;
-+	if (!hs_ku_secret_matches(c, tx, &ctx->crypto_send) ||
-+	    !hs_ku_secret_matches(c, rx, &ctx->crypto_recv))
-+		goto out;
-+
-+	ku->cipher = c;
-+	ku->limit = c->limit;
-+	if (c->limit != U64_MAX)
-+		ku->limit = min_not_zero(READ_ONCE(keyupdate_records),
-+					 c->limit);
-+	memcpy(ku->tx, tx, len);
-+	memcpy(ku->rx, rx, len);
-+
-+	ctx->handshake.tx_limit = ku->limit;
-+	ctx->handshake.priv = ku;
-+	ctx->handshake.ops = &hs_ku_ops;
-+	rc = 0;
-+out:
-+	release_sock(sk);
-+	if (rc)
-+		kfree_sensitive(ku);
-+
-+	return rc;
-+}
-diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
-index 7567150c2a4f..dcc45731b708 100644
---- a/net/handshake/tlshd.c
-+++ b/net/handshake/tlshd.c
-@@ -85,6 +85,30 @@ static void tls_handshake_remote_peerids(struct tls_handshake_req *treq,
+ /*
+diff --git a/drivers/nvme/target/io-cmd-bdev.c b/drivers/nvme/target/io-cmd-bdev.c
+index 7722f715fec3..7444daaa4411 100644
+--- a/drivers/nvme/target/io-cmd-bdev.c
++++ b/drivers/nvme/target/io-cmd-bdev.c
+@@ -116,6 +116,7 @@ int nvmet_bdev_ns_enable(struct nvmet_ns *ns)
+ 	ns->bdev = file_bdev(ns->bdev_file);
+ 	ns->size = bdev_nr_bytes(ns->bdev);
+ 	ns->blksize_shift = blksize_bits(bdev_logical_block_size(ns->bdev));
++	ns->dma_alignment = bdev_dma_alignment(ns->bdev);
+ 
+ 	ns->pi_type = 0;
+ 	ns->metadata_size = 0;
+diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
+index 695963dd932e..e0cc2c3878ef 100644
+--- a/drivers/nvme/target/io-cmd-file.c
++++ b/drivers/nvme/target/io-cmd-file.c
+@@ -30,6 +30,26 @@ void nvmet_file_ns_disable(struct nvmet_ns *ns)
  	}
  }
  
-+/* The handshake agent passed the TLS 1.3 traffic secrets: let
-+ * net/handshake perform KeyUpdate. Without them, or on error, the
-+ * session works as before.
++/*
++ * Direct I/O hands the pages of a command to the file system, so the memory
++ * alignment it needs for direct I/O applies to them.  For a file system that
++ * doesn't report it, use the one of its block device, if it has one.
 + */
-+static void tls_handshake_keyupdate(struct sock *sk, struct genl_info *info)
++static unsigned int nvmet_file_dma_alignment(struct nvmet_ns *ns)
 +{
-+	struct nlattr *tx = info->attrs[HANDSHAKE_A_DONE_TX_SECRET];
-+	struct nlattr *rx = info->attrs[HANDSHAKE_A_DONE_RX_SECRET];
-+	int rc;
++	struct block_device *sb_bdev = ns->file->f_mapping->host->i_sb->s_bdev;
++	struct kstat st;
 +
-+	if (!tx || !rx)
-+		return;
-+	if (nla_len(tx) != nla_len(rx)) {
-+		pr_warn_ratelimited("handshake: TX and RX secret lengths differ\n");
-+		return;
-+	}
-+
-+	rc = handshake_keyupdate_attach(sk, nla_data(tx), nla_data(rx),
-+					nla_len(tx));
-+	if (rc)
-+		pr_warn_ratelimited("handshake: KeyUpdate not available (%d)\n",
-+				    rc);
++	if (ns->buffered_io)
++		return 0;
++	if (!vfs_getattr(&ns->file->f_path, &st, STATX_DIOALIGN, 0) &&
++	    (st.result_mask & STATX_DIOALIGN) && st.dio_mem_align)
++		return min(st.dio_mem_align - 1, PAGE_SIZE - 1);
++	if (sb_bdev)
++		return bdev_dma_alignment(sb_bdev);
++	return 0;
 +}
 +
- /**
-  * tls_handshake_done - callback to handle a CMD_DONE request
-  * @req: socket on which the handshake was performed
-@@ -101,8 +125,11 @@ static void tls_handshake_done(struct handshake_req *req,
- 	if (info)
- 		tls_handshake_remote_peerids(treq, info);
+ int nvmet_file_ns_enable(struct nvmet_ns *ns)
+ {
+ 	int flags = O_RDWR | O_LARGEFILE;
+@@ -64,6 +84,7 @@ int nvmet_file_ns_enable(struct nvmet_ns *ns)
+ 		goto err;
+ 	}
  
--	if (!status)
-+	if (!status) {
- 		set_bit(HANDSHAKE_F_REQ_SESSION, &req->hr_flags);
-+		if (info)
-+			tls_handshake_keyupdate(req->hr_sk, info);
++	ns->dma_alignment = nvmet_file_dma_alignment(ns);
+ 	return ret;
+ err:
+ 	fput(ns->file);
+diff --git a/drivers/nvme/target/loop.c b/drivers/nvme/target/loop.c
+index 80b67608eb15..01800c21b99b 100644
+--- a/drivers/nvme/target/loop.c
++++ b/drivers/nvme/target/loop.c
+@@ -489,6 +489,30 @@ static void nvme_loop_reset_ctrl_work(struct work_struct *work)
+ 	nvme_delete_ctrl(&ctrl->ctrl);
+ }
+ 
++/*
++ * The pages of a request go to the backend of the namespace as they are, so
++ * the DMA alignment the backend needs applies to them.
++ */
++static unsigned int nvme_loop_get_dma_alignment(struct nvme_ns *ns)
++{
++	struct nvmet_sq *sq = &to_loop_ctrl(ns->ctrl)->queues[0].nvme_sq;
++	unsigned int dma_alignment = 0;
++	struct nvmet_ns *tns;
++
++	/* the admin queue keeps the target controller around */
++	if (!percpu_ref_tryget_live(&sq->ref))
++		return 0;
++	if (sq->ctrl) {
++		rcu_read_lock();
++		tns = xa_load(&sq->ctrl->subsys->namespaces, ns->head->ns_id);
++		if (tns)
++			dma_alignment = tns->dma_alignment;
++		rcu_read_unlock();
 +	}
++	percpu_ref_put(&sq->ref);
++	return dma_alignment;
++}
++
+ static const struct nvme_ctrl_ops nvme_loop_ctrl_ops = {
+ 	.name			= "loop",
+ 	.module			= THIS_MODULE,
+@@ -501,6 +525,7 @@ static const struct nvme_ctrl_ops nvme_loop_ctrl_ops = {
+ 	.delete_ctrl		= nvme_loop_delete_ctrl_host,
+ 	.get_address		= nvmf_get_address,
+ 	.get_virt_boundary	= nvme_get_virt_boundary,
++	.get_dma_alignment	= nvme_loop_get_dma_alignment,
+ };
  
- 	treq->th_consumer_done(treq->th_consumer_data, status,
- 			       treq->th_peerid[0]);
+ static int nvme_loop_create_io_queues(struct nvme_loop_ctrl *ctrl)
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index d3bbf3d3a357..6484aad79976 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -106,6 +106,8 @@ struct nvmet_ns {
+ 	bool			readonly;
+ 	u32			nsid;
+ 	u32			blksize_shift;
++	/* the DMA alignment the backend needs for the data of a command */
++	unsigned int		dma_alignment;
+ 	loff_t			size;
+ 	u8			nguid[16];
+ 	uuid_t			uuid;
 
+base-commit: c39d0347ad6ecd2c4047b5112f322fcf134f17be
 -- 
-2.55.0
-
+2.53.0
 
 
