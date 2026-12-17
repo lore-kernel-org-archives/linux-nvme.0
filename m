@@ -2,85 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312A5606A690
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 13:28:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48812606A329
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 13:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uvbno0TJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5HPEN0Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yKgfUAHY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9V/qrIl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
 	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
 	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=; b=Uvbno0TJgISxMM
-	1VVQiM8a5WKIts4NMeTFG0A4EATt92UFQHO+ct3XNY4h4N6Tlfs9r7uTZwa9DuDwpRHtv+ypkvnqg
-	j6aRgVfxS7QtGLTuMO8gq179EfT4laGBiuoxzydWGrliVSFExv3qZl2uXg0vpF+rPn6kNn0PYS61n
-	vRY1ns41LgSjmUsJgZczm3eFbJGdbQuwFIQEgnui8UzqgbVy3se8mdP8dSJdVhqmnCLkRbiTiX7Mg
-	OpX0qXcydXQ0dIyj19f1ir5AEP6bzNWgd8FFCqwXk0Oo2T/q1X58uZTEmA9dHLD3uRZc9AuYQq9xM
-	yjcYH0WPJhvdffYBwh+Q==;
+	List-Owner; bh=kpoWzX8zJf3shLNYrmJOa/43DRrnBntThvJ8n/ehYxc=; b=yKgfUAHY/kI9v0
+	qWTi38KWPtAoDR3kfcKS+nOX48ZAovnskO1LIuttjJEMSq3MsQ3Et+hj7eCzM/lE0asWLILx/hGhN
+	rTsIxb1CcyuIMkR+RWkDSPXiz6Wpi1EFCO0zvaThFfEP/AcIVAZBHpbdnnYA3iN5wvT9NDSQFSJk5
+	/Gsi3KMN7ZMmxcj6DznnHD+HFagVMjHRmGJ30lbe04Cb0Qjy/GI8VvrueaRNppQvjx/s29bVYWY4/
+	rwCoTpUj46Rx0xkWIURhPMP+wxQgU5lUDvVmwmfSnpG4K5TV97Ywt8Sua96SaEl6wRtQ+85fH/p5b
+	HCVPjUexqLEpizVPXgTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBXW-0000000GsNT-2qL4;
-	Thu, 17 Dec 2026 13:28:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeBXX-0000000GsOX-0B0H;
+	Thu, 17 Dec 2026 13:28:59 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBXU-0000000GsKc-0vnQ
+	id 1xeBXV-0000000GsLF-0oQd
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 13:28:56 +0000
+	Thu, 17 Dec 2026 13:28:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F35F74368E;
-	Thu, 17 Dec 2026 13:28:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B78E94670F;
+	Thu, 17 Dec 2026 13:28:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514135;
-	b=pMiCBisfa2aaG6iVLeYEAlHM9AUvYk9884FbByHYguZIaP2W5cePByaxG9dgFRu+zh1h
-	 eLkq5uh8ZjoLPwDBxkJeJtr8lZgNVgzEut63z0dXNY83X+omIgy8PtsaaUDQ+9bkCOQvE
-	 +Q9x3JtKdvzHJlsjB0L8xGt9ORIQ815lJttGKlYhcfeIRg+6qebAnvKAYXqE4LeAm4cZU
-	 8wBYbKjrP9xS1XMPJmpj4nu4SEsbY3B8yyDOxxWZcZzh0qF4iQRJKzJjPDQuyhq1u1Be+
-	 XcCs5c+5weLzRItlCfLpdtaq6TRKEvvQkH7MSuB8JmdtEsyFYaH1P1dTUgpB1Ifw4IA==
+	t=1797514136;
+	b=Jskmf3jw9cNB1pEqbJcEtf8+UPhmsTMrH97Sz5pyZk5ujrpjHHqUrqvBtFyGuLuMhszX
+	 +d6w1XtYLGMNLmIm819WW2DU/Kii4rraFwY4Lkkd/xCc7GBk7O1gsstdhpwj0KJRPIadL
+	 jgfRssc83FN1wn6K91m1fG4/kRyLqvuTekKbTZmbPK+jw22kVB+DtvY3YroWczKpSVoYG
+	 gLXcknbUvvEfZPJjWtMIZZQBDJPOtDCGW5iD5inM9hqVoTr4XOJPIbm6SX3bC0IrevUGy
+	 zjxF6+WAs2u3pjJnkEcnJjvGM2i3mqypHvczkOx09jB+3vbMSGZ5h7nKtBJq10W9Oew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514135;
+	c=relaxed/relaxed; t=1797514136;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=;
-	b=EIAePXE1bBNzk0bIdMCcKdcDPIQDW3F9Xf8uz445AOXR4o3vb9W7eFu/CWhsfzFAYakn
-	 BslWTuaYGLrv3zZrPIun8gqt2jES9oQBd/KzftLitAp4WVklMXQjmEi62H9etU0l2JVOR
-	 6vDR7d+ntT91rMbSvEpg8AQmLxjjaO3t0biR/pIBN8bm+LRP3gidPojtBfD9eXBxAJwas
-	 YbnTJmQR0IIVomLEdRAAOWusG3OJyDn7xe4CLSmM9y/k7KxpFZi6UnD+BNjIt6BrfnyU7
-	 4sQ827bJFzRCwwsTdpZYXfsTxnmgA8P8imLan8bXkTumWsT/gcC1KPqKMoGxC8HO3SA==
+	bh=kpoWzX8zJf3shLNYrmJOa/43DRrnBntThvJ8n/ehYxc=;
+	b=27urQsHGbiaE5n7Aq2qff8gjiHLddoh8PucKJ7LJDhT+GFVRQd6zMiq53m5WkzTCVR53
+	 n16Y+7mOXuatQzvsx9jJB9YmaJik2IQ83EdyMO0Jc7rsyWRk78DunJ9f22RbviPg/0wlU
+	 N3meG/yzHkchRweCvh0LzPLbUfNttbK+ZQBKuVnTtKJMok1SvLqNJwFqmxhrvIzDQK+GP
+	 gM6hSOnvOpqs1P+mTlOA2cBvtNCmoh1syFOAxCLsPlPDc/h58hsSrd+Gp6tL1ZysPBdMf
+	 ChO94NbiKkwk9I9yXd3Ptc1fQHWCu2jVSVaMNF64MUcxSx9zDo4X5eNxWCl4nBn1QHA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D17901F01567;
-	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 096391F0156C;
+	Thu, 17 Dec 2026 13:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514135;
-	bh=hopHB2wDqN5tZ5dahTCGPykJqYvqS7EJUWxHSK8HAdY=;
+	s=k20260515; t=1797514136;
+	bh=kpoWzX8zJf3shLNYrmJOa/43DRrnBntThvJ8n/ehYxc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=f5HPEN0Q3/+21l4oglMiVZqSrkP3yWjWzML5FnG33kzgRKL+g6UQGBQavEKtLbwsp
-	 Z/7d0q9DsIWFCNxomkNOrZAPKJYbHGZJ6bKeBO9/IYtw7lU+1i+gAoKn0Ul93NTeVb
-	 yNmndogAip8sLlKGx1Anv//1MvT3WqadawBVy95XQzNas0fLpRXcDNSTpQFclq4hVF
-	 D3E//GNSuvxqvjfHY3xFsfMKI4LAmFAxDcAwuxobt6qFk1hLjGBoo75zaM6XEYX1xu
-	 Th5tBGwo96Tzjl7lxuHIL/tkJpDWNtFdgJHWCwbyvnEQzZrC+Z1utdDT5BWCcd7rB6
-	 lQVurdfrKDrQw==
+	b=m9V/qrIluEb3S+zSDrsWhespZ9WPFbnfBAa9hVS0e7saoEP/Z+voYnNMcF9wKhhxE
+	 Nhl0xsBGV+5rlQysI1oTPdLSb76Yev3NxPj7ybjrdjHBmDMzJBhKb1DAs+g1ng+Fms
+	 qryHnO7rwGjxwVLV1ePjVcYF2NaIviv+vFuAmLwqrHIi1jMcyCG2G+brHxNUQvZH0Z
+	 MvdF0mahJh/AB/WbSux2r3qGleFrsUvith7I9iK3Fhf/AdZaXfSyepXEU1W4Ypy8Fq
+	 SYMOocYQg8ADfo1Od1lr7rvrSjcz+Klb2WF60afLlVXBNHyHpvwtFBgxOCKZt/UC28
+	 lcWBHYC4ilv1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5DF9954CAF;
+	by lkml.kernel.org (Postfix) with ESMTP id 8D8D754CB3;
 	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
 From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 08:28:27 -0500
-Subject: [PATCH RFC net-next v3 3/4] handshake: pass the traffic secrets in
- the DONE command
+Date: Thu, 17 Dec 2026 08:28:28 -0500
+Subject: [PATCH RFC net-next v3 4/4] handshake: perform TLS 1.3 KeyUpdate
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-keyupdate-handshake-rfc-v3-3-e45efc101fde@gmail.com>
+Message-Id: <20261217-keyupdate-handshake-rfc-v3-4-e45efc101fde@gmail.com>
 References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
 In-Reply-To: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
 To: Sabrina Dubroca <sd@queasysnail.net>, 
@@ -102,11 +101,11 @@ Cc: Willem de Bruijn <willemb@google.com>,
  linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Martin Belanger <martin.belanger@dell.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514132; l=5115;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514132; l=18455;
  i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
- bh=1fsMTf4rGVVNT8VWQ86XaqjJ/5f03uYOxXCSZW/dIT8=;
- b=0nn+YqIWlm1E217c0xc69utVg02c0dGmEN0huI2vZ+OXsPJWupsStXx+E9OFt23qNaoPEuWqa
- h4my0/547YxDkA/FTdVCzE3VBh3A8bUPiaDwa+PzqBVWTNRQ5jSXc0U
+ bh=iziRWVtaNZd50mVejr7ccHtC8VvCtukqO/pAY2Mx4X4=;
+ b=8fATX2r2qDQaU8j3aPvfmofZyC96N7/XuolaFjFyHTo+jFHoBEqFpfvOjMkFhy8ykfiSVYY4i
+ ZrXuJ/JN1jRBeQH+GZwC2xxq7jK2jQ6QYt3x0SfJRkWxWCRmDxsSUb/
 X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
  pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
 X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
@@ -133,158 +132,545 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Martin Belanger <martin.belanger@dell.com>
 
-Add the tx-secret and rx-secret attributes, so that the handshake agent
-can pass the TLS 1.3 application traffic secrets to the kernel. An agent
-that does not send them gets the current behavior. An agent detects
-support from the policy of the DONE command.
+When the agent passed the traffic secrets, attach a KeyUpdate handler to
+the socket. It sends a KeyUpdate when the TX key reaches its record
+limit, answers a KeyUpdate with update_requested, and derives the next
+keys with HKDF-Expand-Label.
 
-Clear both attributes in the netlink message before the DONE command
-returns.
+The handler attaches only to TLS 1.3 sockets with software crypto in
+both directions. The key and IV derived from each secret must match the
+installed key. Otherwise a wrong secret would only show at the first
+KeyUpdate, possibly hours later. The SM4 ciphers are not supported: they
+need HKDF with SM3.
 
-The new attributes start at 5. Attribute 4 is reserved for the session
-tag of the "TLS session tags" series.
+The record limit is 2^24 for AES-GCM (RFC 9846 section 5.5 allows
+2^24.5) and 2^23 - 1 for AES-128-CCM. RFC 9846 has no limit for AES-CCM;
+RFC 9147 section 4.5.3 allows 2^23 records. ChaCha20-Poly1305 has no
+limit, so the kernel only answers the KeyUpdates of the peer. The module
+parameter keyupdate_records lowers the limit for tests.
 
-Link: https://lore.kernel.org/r/20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+End the connection on a malformed KeyUpdate, on a zero-length handshake
+record (RFC 9846 section 5.1 does not allow it), and when the peer sends
+more than 8 KeyUpdates in one second, the limit GnuTLS uses.
+
+Install keys with memalloc_noio_save(). Setting a key can allocate
+memory with GFP_KERNEL, and the socket can carry the I/O that memory
+reclaim waits for.
+
 Signed-off-by: Martin Belanger <martin.belanger@dell.com>
 ---
- Documentation/netlink/specs/handshake.yaml | 13 +++++++++++++
- include/uapi/linux/handshake.h             |  2 ++
- net/handshake/genl.c                       |  6 ++++--
- net/handshake/netlink.c                    | 25 +++++++++++++++++++------
- 4 files changed, 38 insertions(+), 8 deletions(-)
+ Documentation/admin-guide/kernel-parameters.txt |   9 +
+ net/Kconfig                                     |   3 +
+ net/handshake/Makefile                          |   2 +-
+ net/handshake/handshake.h                       |   2 +
+ net/handshake/keyupdate.c                       | 391 ++++++++++++++++++++++++
+ net/handshake/tlshd.c                           |  29 +-
+ 6 files changed, 434 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/netlink/specs/handshake.yaml
-index 0498ada2dd97..35953d0af7c7 100644
---- a/Documentation/netlink/specs/handshake.yaml
-+++ b/Documentation/netlink/specs/handshake.yaml
-@@ -96,6 +96,17 @@ attribute-sets:
-         name: remote-auth
-         type: s32
-         multi-attr: true
-+      -
-+        name: tx-secret
-+        type: binary
-+        value: 5
-+        checks:
-+          max-len: 48
-+      -
-+        name: rx-secret
-+        type: binary
-+        checks:
-+          max-len: 48
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 62868c746143..b0e645b77da7 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1910,6 +1910,15 @@ Kernel parameters
+ 			Format: <unsigned int> such that (rxsize & ~0x1fffc0) == 0.
+ 			Default: 1024
  
- operations:
-   list:
-@@ -133,6 +144,8 @@ operations:
-             - status
-             - sockfd
-             - remote-auth
-+            - tx-secret
-+            - rx-secret
++	handshake.keyupdate_records=
++			[NET] Send a TLS 1.3 KeyUpdate after this many records
++			per transmit key, on sockets of kernel TLS consumers.
++			A value above the limit of the cipher has no effect:
++			2^24 for AES-GCM, 2^23 - 1 for AES-128-CCM. A change
++			applies to new connections. ChaCha20-Poly1305 has no
++			limit and ignores this parameter.
++			Default: 0 (use the limit of the cipher)
++
+ 	hardened_usercopy=
+ 			[KNL] Under CONFIG_HARDENED_USERCOPY, whether
+ 			hardening is enabled for this boot. Hardened
+diff --git a/net/Kconfig b/net/Kconfig
+index 102c7daeb9fc..576f3f831607 100644
+--- a/net/Kconfig
++++ b/net/Kconfig
+@@ -93,6 +93,9 @@ source "net/xdp/Kconfig"
+ config NET_HANDSHAKE
+ 	bool
+ 	depends on SUNRPC || NVME_TARGET_TCP || NVME_TCP
++	select CRYPTO_LIB_SHA256
++	select CRYPTO_LIB_SHA512
++	select CRYPTO_LIB_UTILS
+ 	default y
  
- mcast-groups:
-   list:
-diff --git a/include/uapi/linux/handshake.h b/include/uapi/linux/handshake.h
-index f907aa082520..896a5c92ce89 100644
---- a/include/uapi/linux/handshake.h
-+++ b/include/uapi/linux/handshake.h
-@@ -59,6 +59,8 @@ enum {
- 	HANDSHAKE_A_DONE_STATUS = 1,
- 	HANDSHAKE_A_DONE_SOCKFD,
- 	HANDSHAKE_A_DONE_REMOTE_AUTH,
-+	HANDSHAKE_A_DONE_TX_SECRET = 5,
-+	HANDSHAKE_A_DONE_RX_SECRET,
+ config NET_HANDSHAKE_KUNIT_TEST
+diff --git a/net/handshake/Makefile b/net/handshake/Makefile
+index ef4d9a2112bd..4ca4d843b329 100644
+--- a/net/handshake/Makefile
++++ b/net/handshake/Makefile
+@@ -8,6 +8,6 @@
+ #
  
- 	__HANDSHAKE_A_DONE_MAX,
- 	HANDSHAKE_A_DONE_MAX = (__HANDSHAKE_A_DONE_MAX - 1)
-diff --git a/net/handshake/genl.c b/net/handshake/genl.c
-index 26e3efec64ca..245cf0875de8 100644
---- a/net/handshake/genl.c
-+++ b/net/handshake/genl.c
-@@ -18,10 +18,12 @@ static const struct nla_policy handshake_accept_nl_policy[HANDSHAKE_A_ACCEPT_HAN
- };
+ obj-y += handshake.o
+-handshake-y := alert.o genl.o netlink.o request.o tlshd.o trace.o
++handshake-y := alert.o genl.o keyupdate.o netlink.o request.o tlshd.o trace.o
  
- /* HANDSHAKE_CMD_DONE - do */
--static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_REMOTE_AUTH + 1] = {
-+static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_RX_SECRET + 1] = {
- 	[HANDSHAKE_A_DONE_STATUS] = NLA_POLICY_MAX(NLA_U32, MAX_ERRNO),
- 	[HANDSHAKE_A_DONE_SOCKFD] = { .type = NLA_S32, },
- 	[HANDSHAKE_A_DONE_REMOTE_AUTH] = { .type = NLA_S32, },
-+	[HANDSHAKE_A_DONE_TX_SECRET] = NLA_POLICY_MAX_LEN(48),
-+	[HANDSHAKE_A_DONE_RX_SECRET] = NLA_POLICY_MAX_LEN(48),
- };
- 
- /* Ops table for handshake */
-@@ -37,7 +39,7 @@ static const struct genl_split_ops handshake_nl_ops[] = {
- 		.cmd		= HANDSHAKE_CMD_DONE,
- 		.doit		= handshake_nl_done_doit,
- 		.policy		= handshake_done_nl_policy,
--		.maxattr	= HANDSHAKE_A_DONE_REMOTE_AUTH,
-+		.maxattr	= HANDSHAKE_A_DONE_RX_SECRET,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
- };
-diff --git a/net/handshake/netlink.c b/net/handshake/netlink.c
-index 73b8314d9010..fc4ce822cbf7 100644
---- a/net/handshake/netlink.c
-+++ b/net/handshake/netlink.c
-@@ -130,6 +130,12 @@ int handshake_nl_accept_doit(struct sk_buff *skb, struct genl_info *info)
- 	return err;
- }
- 
-+static void handshake_wipe_attr(struct nlattr *attr)
+ obj-$(CONFIG_NET_HANDSHAKE_KUNIT_TEST) += handshake-test.o
+diff --git a/net/handshake/handshake.h b/net/handshake/handshake.h
+index da61cadd1ad3..cbf24e89c70c 100644
+--- a/net/handshake/handshake.h
++++ b/net/handshake/handshake.h
+@@ -82,6 +82,8 @@ struct handshake_net *handshake_pernet(struct net *net);
+ struct handshake_req *handshake_req_alloc(const struct handshake_proto *proto,
+ 					  gfp_t flags);
+ int handshake_req_hash_init(void);
++int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *rx,
++			       unsigned int len);
+ void handshake_req_hash_destroy(void);
+ void *handshake_req_private(struct handshake_req *req);
+ struct handshake_req *handshake_req_hash_lookup(struct sock *sk);
+diff --git a/net/handshake/keyupdate.c b/net/handshake/keyupdate.c
+new file mode 100644
+index 000000000000..4bdd658fce40
+--- /dev/null
++++ b/net/handshake/keyupdate.c
+@@ -0,0 +1,391 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Copyright (c) 2026 Dell Technologies Inc. or its subsidiaries.
++ *
++ * TLS 1.3 KeyUpdate for kTLS sockets whose handshake ran through
++ * net/handshake, RFC 9846 sections 4.7.3, 5.5 and 7.
++ *
++ * The handshake agent passes the application traffic secrets in the
++ * DONE command. This file keeps them and handles KeyUpdate: it parses a
++ * received KeyUpdate, derives the next keys, and sends a KeyUpdate. kTLS
++ * calls it at the correct place in the record stream, with its locks held.
++ */
++
++#include <crypto/sha2.h>
++#include <crypto/utils.h>
++#include <linux/jiffies.h>
++#include <linux/moduleparam.h>
++#include <linux/sched/mm.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/unaligned.h>
++#include <net/inet_connection_sock.h>
++#include <net/sock.h>
++#include <net/strparser.h>
++#include <net/tls.h>
++#include <net/tls_prot.h>
++
++#include "handshake.h"
++
++/* KeyUpdate: msg_type, 24-bit length, request_update */
++#define HS_KU_MSG_SIZE		5
++#define HS_KU_NOT_REQUESTED	0
++#define HS_KU_REQUESTED		1
++
++#define HS_KU_MAX_SECRET	SHA384_DIGEST_SIZE
++
++/* A peer that sends more KeyUpdates than this in one second ends the
++ * connection.
++ */
++#define HS_KU_RX_MAX_PER_SEC	8
++
++/* Section 5.5 allows 2^24.5 full-size records per AES-GCM key */
++#define HS_KU_GCM_RECORDS	BIT_ULL(24)
++
++/* RFC 9846 has no limit for AES-CCM. RFC 9147 section 4.5.3 allows 2^23
++ * records per AEAD_AES_128_CCM key. Keep one for the KeyUpdate.
++ */
++#define HS_KU_CCM_RECORDS	(BIT_ULL(23) - 1)
++
++static unsigned long long keyupdate_records;
++module_param(keyupdate_records, ullong, 0644);
++MODULE_PARM_DESC(keyupdate_records,
++		 "Records per TX key before a KeyUpdate (default 0: limit of the cipher)");
++
++/* The secret has the length of the hash of the cipher suite. SM4 uses
++ * SM3, which is not supported here.
++ */
++static const struct hs_ku_cipher {
++	u16 type;
++	u8 secret_len;
++	u8 key_len, salt_len, iv_len;
++	u8 key, salt, iv;	/* offsets in the crypto_info */
++	u64 limit;		/* records per key */
++} hs_ku_ciphers[] = {
++#define HS_KU_CIPHER(_type, _struct, _hash, _limit) {			\
++	.type		= _type,					\
++	.secret_len	= _hash,					\
++	.key_len	= sizeof_field(struct _struct, key),		\
++	.salt_len	= sizeof_field(struct _struct, salt),		\
++	.iv_len		= sizeof_field(struct _struct, iv),		\
++	.key		= offsetof(struct _struct, key),		\
++	.salt		= offsetof(struct _struct, salt),		\
++	.iv		= offsetof(struct _struct, iv),			\
++	.limit		= _limit,					\
++}
++	HS_KU_CIPHER(TLS_CIPHER_AES_GCM_128, tls12_crypto_info_aes_gcm_128,
++		     SHA256_DIGEST_SIZE, HS_KU_GCM_RECORDS),
++	HS_KU_CIPHER(TLS_CIPHER_AES_GCM_256, tls12_crypto_info_aes_gcm_256,
++		     SHA384_DIGEST_SIZE, HS_KU_GCM_RECORDS),
++	HS_KU_CIPHER(TLS_CIPHER_AES_CCM_128, tls12_crypto_info_aes_ccm_128,
++		     SHA256_DIGEST_SIZE, HS_KU_CCM_RECORDS),
++	HS_KU_CIPHER(TLS_CIPHER_CHACHA20_POLY1305,
++		     tls12_crypto_info_chacha20_poly1305,
++		     SHA256_DIGEST_SIZE, U64_MAX),
++#undef HS_KU_CIPHER
++};
++
++struct hs_keyupdate {
++	const struct hs_ku_cipher *cipher;
++	u8 tx[HS_KU_MAX_SECRET];
++	u8 rx[HS_KU_MAX_SECRET];
++	u64 limit;		/* records per TX key */
++	bool reply;		/* peer set update_requested */
++	u8 rx_count;
++	u64 rx_window;		/* jiffies64 */
++};
++
++#define HS_HKDF_LABEL_PREFIX		"tls13 "
++#define HS_HKDF_LABEL_PREFIX_LEN	(sizeof(HS_HKDF_LABEL_PREFIX) - 1)
++#define HS_HKDF_LABEL_MAX		32
++
++/* HKDF-Expand-Label with an empty context, section 7.1. The secret is a
++ * traffic secret of the hash length, and no output is longer than the
++ * hash, so HKDF-Expand is a single HMAC.
++ */
++static void hs_hkdf_expand_label(const u8 *secret, size_t secret_len,
++				 const char *label, u8 *out, size_t out_len)
 +{
-+	if (attr)
-+		memzero_explicit(nla_data(attr), nla_len(attr));
++	u8 info[2 + 1 + HS_HKDF_LABEL_PREFIX_LEN + HS_HKDF_LABEL_MAX + 1 + 1];
++	size_t label_len = strlen(label);
++	u8 tmp[SHA384_DIGEST_SIZE];
++	size_t pos = 0;
++
++	put_unaligned_be16(out_len, info);
++	pos += 2;
++	info[pos++] = HS_HKDF_LABEL_PREFIX_LEN + label_len;
++	memcpy(info + pos, HS_HKDF_LABEL_PREFIX, HS_HKDF_LABEL_PREFIX_LEN);
++	pos += HS_HKDF_LABEL_PREFIX_LEN;
++	memcpy(info + pos, label, label_len);
++	pos += label_len;
++	info[pos++] = 0;	/* empty context */
++	info[pos++] = 1;	/* HKDF-Expand counter */
++
++	if (secret_len == SHA256_DIGEST_SIZE)
++		hmac_sha256_usingrawkey(secret, secret_len, info, pos, tmp);
++	else
++		hmac_sha384_usingrawkey(secret, secret_len, info, pos, tmp);
++
++	memcpy(out, tmp, out_len);
++	memzero_explicit(tmp, sizeof(tmp));
 +}
 +
- int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
- {
- 	struct net *net = sock_net(skb->sk);
-@@ -137,20 +143,21 @@ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
- 	struct socket *sock;
- 	int fd, status, err;
- 
--	if (GENL_REQ_ATTR_CHECK(info, HANDSHAKE_A_DONE_SOCKFD))
--		return -EINVAL;
-+	if (GENL_REQ_ATTR_CHECK(info, HANDSHAKE_A_DONE_SOCKFD)) {
-+		err = -EINVAL;
-+		goto out;
-+	}
- 	fd = nla_get_s32(info->attrs[HANDSHAKE_A_DONE_SOCKFD]);
- 
- 	sock = sockfd_lookup(fd, &err);
- 	if (!sock)
--		return err;
-+		goto out;
- 
- 	req = handshake_req_hash_lookup(sock->sk);
- 	if (!req) {
- 		err = -EBUSY;
- 		trace_handshake_cmd_done_err(net, req, sock->sk, err);
--		sockfd_put(sock);
--		return err;
-+		goto out_put;
- 	}
- 
- 	trace_handshake_cmd_done(net, req, sock->sk, fd);
-@@ -160,8 +167,14 @@ int handshake_nl_done_doit(struct sk_buff *skb, struct genl_info *info)
- 		status = -(int)nla_get_u32(info->attrs[HANDSHAKE_A_DONE_STATUS]);
- 
- 	handshake_complete(req, status, info);
-+	err = 0;
++/* Derive the key and IV of a traffic secret, section 7.3. The record
++ * sequence number is zero.
++ */
++static void hs_ku_derive_key(const struct hs_ku_cipher *c, const u8 *secret,
++			     union tls_crypto_context *info)
++{
++	u8 iv[TLS_MAX_SALT_SIZE + TLS_MAX_IV_SIZE];
++	u8 *p = (u8 *)info;
 +
-+out_put:
- 	sockfd_put(sock);
--	return 0;
++	memset(info, 0, sizeof(*info));
++	info->info.version = TLS_1_3_VERSION;
++	info->info.cipher_type = c->type;
++
++	hs_hkdf_expand_label(secret, c->secret_len, "key", p + c->key,
++			     c->key_len);
++	hs_hkdf_expand_label(secret, c->secret_len, "iv", iv,
++			     c->salt_len + c->iv_len);
++	memcpy(p + c->salt, iv, c->salt_len);
++	memcpy(p + c->iv, iv + c->salt_len, c->iv_len);
++	memzero_explicit(iv, sizeof(iv));
++}
++
++/* Derive the next secret, section 7.2, and its key and IV */
++static void hs_ku_derive_next(const struct hs_ku_cipher *c, const u8 *secret,
++			      u8 *next, union tls_crypto_context *info)
++{
++	hs_hkdf_expand_label(secret, c->secret_len, "traffic upd", next,
++			     c->secret_len);
++	hs_ku_derive_key(c, next, info);
++}
++
++/* Is @secret the secret of the installed key @cur? */
++static bool hs_ku_secret_matches(const struct hs_ku_cipher *c,
++				 const u8 *secret,
++				 const union tls_crypto_context *cur)
++{
++	union tls_crypto_context info;
++	const u8 *a = (const u8 *)&info;
++	const u8 *b = (const u8 *)cur;
++	bool match;
++
++	hs_ku_derive_key(c, secret, &info);
++	match = !crypto_memneq(a + c->key, b + c->key, c->key_len) &&
++		!crypto_memneq(a + c->salt, b + c->salt, c->salt_len) &&
++		!crypto_memneq(a + c->iv, b + c->iv, c->iv_len);
++	memzero_explicit(&info, sizeof(info));
++
++	return match;
++}
++
++static int hs_ku_rx_record(struct sock *sk, void *priv, struct sk_buff *skb,
++			   const struct tls_rekey_ops *rekey)
++{
++	const struct strp_msg *rxm = strp_msg(skb);
++	struct hs_keyupdate *ku = priv;
++	union tls_crypto_context info;
++	u8 next[HS_KU_MAX_SECRET] = {};
++	u64 now = get_jiffies_64();
++	u8 data[HS_KU_MSG_SIZE];
++	unsigned int noio;
++	int rc;
++
++	/* Section 5.1 does not allow an empty handshake record */
++	if (!rxm->full_len || skb_copy_bits(skb, rxm->offset, data, 1))
++		return -EBADMSG;
++	if (data[0] != TLS_HANDSHAKE_KEYUPDATE)
++		return 0;
++
++	/* A KeyUpdate must end its record (section 5.1) */
++	if (rxm->full_len != sizeof(data) ||
++	    skb_copy_bits(skb, rxm->offset, data, sizeof(data)))
++		return -EBADMSG;
++	if (data[1] || data[2] || data[3] != 1)
++		return -EBADMSG;
++	if (data[4] != HS_KU_NOT_REQUESTED && data[4] != HS_KU_REQUESTED)
++		return -EBADMSG;
++
++	if (!ku->rx_count || time_after64(now, ku->rx_window + HZ)) {
++		ku->rx_window = now;
++		ku->rx_count = 0;
++	}
++	if (++ku->rx_count > HS_KU_RX_MAX_PER_SEC) {
++		net_warn_ratelimited("handshake: peer sent more than %d KeyUpdates in one second\n",
++				     HS_KU_RX_MAX_PER_SEC);
++		return -EBADMSG;
++	}
++
++	hs_ku_derive_next(ku->cipher, ku->rx, next, &info);
++	/* Setting a key can allocate memory. The socket can carry the I/O
++	 * that memory reclaim waits for.
++	 */
++	noio = memalloc_noio_save();
++	rc = rekey->install_rx_key(sk, &info.info);
++	memalloc_noio_restore(noio);
++	if (!rc)
++		memcpy(ku->rx, next, ku->cipher->secret_len);
++	memzero_explicit(next, sizeof(next));
++	memzero_explicit(&info, sizeof(info));
++	if (rc)
++		return rc;
++
++	if (data[4] == HS_KU_REQUESTED) {
++		/* Answer before the next data record */
++		ku->reply = true;
++		tls_get_ctx(sk)->handshake.tx_limit = 0;
++	}
++	pr_debug("handshake: KeyUpdate received, update_requested=%u\n",
++		 data[4]);
++
++	return 1;
++}
++
++static int hs_ku_tx_record(struct sock *sk, void *priv, int flags,
++			   const struct tls_rekey_ops *rekey)
++{
++	struct tls_context *ctx = tls_get_ctx(sk);
++	struct hs_keyupdate *ku = priv;
++	u8 data[HS_KU_MSG_SIZE] = { TLS_HANDSHAKE_KEYUPDATE, 0, 0, 1,
++				    HS_KU_NOT_REQUESTED };
++	struct kvec iov = { .iov_base = data, .iov_len = sizeof(data) };
++	u8 record_type = TLS_RECORD_TYPE_HANDSHAKE;
++	u8 next[HS_KU_MAX_SECRET] = {};
++	union tls_crypto_context info;
++	bool reply = ku->reply;
++	struct msghdr msg = {};
++	struct cmsghdr *cmsg;
++	unsigned int noio;
++	union {
++		struct cmsghdr cmsg;
++		u8 buf[CMSG_SPACE(sizeof(record_type))];
++	} ctrl = {};
++	int rc;
++
++	msg.msg_control = &ctrl;
++	msg.msg_controllen = sizeof(ctrl);
++	msg.msg_flags = flags & (MSG_DONTWAIT | MSG_NOSIGNAL);
++	cmsg = CMSG_FIRSTHDR(&msg);
++	cmsg->cmsg_level = SOL_TLS;
++	cmsg->cmsg_type = TLS_SET_RECORD_TYPE;
++	cmsg->cmsg_len = CMSG_LEN(sizeof(record_type));
++	memcpy(CMSG_DATA(cmsg), &record_type, sizeof(record_type));
++	iov_iter_kvec(&msg.msg_iter, ITER_SOURCE, &iov, 1, sizeof(data));
++
++	hs_ku_derive_next(ku->cipher, ku->tx, next, &info);
++
++	/* The send can sleep and release the socket lock. Clear the flag
++	 * before, to keep a request that arrives in the meantime.
++	 */
++	ku->reply = false;
++	noio = memalloc_noio_save();
++	rc = rekey->send_key_update(sk, &msg, sizeof(data), &info.info);
++	memalloc_noio_restore(noio);
++	if (rc) {
++		ku->reply |= reply;
++	} else {
++		memcpy(ku->tx, next, ku->cipher->secret_len);
++		ctx->handshake.tx_limit = ku->reply ? 0 : ku->limit;
++		pr_debug("handshake: KeyUpdate sent, reply=%d\n", reply);
++	}
++	memzero_explicit(next, sizeof(next));
++	memzero_explicit(&info, sizeof(info));
++
++	return rc;
++}
++
++static void hs_ku_release(void *priv)
++{
++	kfree_sensitive(priv);
++}
++
++static const struct tls_handshake_ops hs_ku_ops = {
++	.rx_record	= hs_ku_rx_record,
++	.tx_record	= hs_ku_tx_record,
++	.release	= hs_ku_release,
++};
++
++/* The TLS context of a kTLS socket that uses TLS 1.3 in software in
++ * both directions, or NULL. Called with the socket locked.
++ */
++static struct tls_context *hs_ku_tls_ctx(struct sock *sk)
++{
++	const struct inet_connection_sock *icsk;
++	struct tls_context *ctx;
++
++	if (!sk_is_inet(sk) || !inet_test_bit(IS_ICSK, sk))
++		return NULL;
++	icsk = inet_csk(sk);
++	if (!icsk->icsk_ulp_ops || strcmp(icsk->icsk_ulp_ops->name, "tls"))
++		return NULL;
++	ctx = tls_get_ctx(sk);
++	if (!ctx || ctx->tx_conf != TLS_SW || ctx->rx_conf != TLS_SW ||
++	    ctx->prot_info.version != TLS_1_3_VERSION)
++		return NULL;
++
++	return ctx;
++}
++
++/**
++ * handshake_keyupdate_attach - handle KeyUpdate on a kTLS socket
++ * @sk: socket with both kTLS keys installed
++ * @tx: TX application traffic secret
++ * @rx: RX application traffic secret
++ * @len: length of each secret
++ *
++ * The secrets must be the ones of the installed keys.
++ *
++ * Return: 0 on success, or a negative errno. On error the socket works
++ * as before, without KeyUpdate.
++ */
++int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *rx,
++			       unsigned int len)
++{
++	const struct hs_ku_cipher *c = NULL;
++	struct tls_context *ctx;
++	struct hs_keyupdate *ku;
++	int i, rc = -EOPNOTSUPP;
++
++	ku = kzalloc_obj(*ku);
++	if (!ku)
++		return -ENOMEM;
++
++	lock_sock(sk);
++	ctx = hs_ku_tls_ctx(sk);
++	if (!ctx)
++		goto out;
++	for (i = 0; i < ARRAY_SIZE(hs_ku_ciphers); i++)
++		if (hs_ku_ciphers[i].type == ctx->prot_info.cipher_type)
++			c = &hs_ku_ciphers[i];
++	if (!c)
++		goto out;
++	rc = -EINVAL;
++	if (len != c->secret_len)
++		goto out;
++	rc = -EBUSY;
++	if (ctx->handshake.ops)
++		goto out;
++	rc = -EKEYREJECTED;
++	if (!hs_ku_secret_matches(c, tx, &ctx->crypto_send) ||
++	    !hs_ku_secret_matches(c, rx, &ctx->crypto_recv))
++		goto out;
++
++	ku->cipher = c;
++	ku->limit = c->limit;
++	if (c->limit != U64_MAX)
++		ku->limit = min_not_zero(READ_ONCE(keyupdate_records),
++					 c->limit);
++	memcpy(ku->tx, tx, len);
++	memcpy(ku->rx, rx, len);
++
++	ctx->handshake.tx_limit = ku->limit;
++	ctx->handshake.priv = ku;
++	ctx->handshake.ops = &hs_ku_ops;
++	rc = 0;
 +out:
-+	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_TX_SECRET]);
-+	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_RX_SECRET]);
-+	return err;
++	release_sock(sk);
++	if (rc)
++		kfree_sensitive(ku);
++
++	return rc;
++}
+diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
+index 7567150c2a4f..dcc45731b708 100644
+--- a/net/handshake/tlshd.c
++++ b/net/handshake/tlshd.c
+@@ -85,6 +85,30 @@ static void tls_handshake_remote_peerids(struct tls_handshake_req *treq,
+ 	}
  }
  
- static unsigned int handshake_net_id;
++/* The handshake agent passed the TLS 1.3 traffic secrets: let
++ * net/handshake perform KeyUpdate. Without them, or on error, the
++ * session works as before.
++ */
++static void tls_handshake_keyupdate(struct sock *sk, struct genl_info *info)
++{
++	struct nlattr *tx = info->attrs[HANDSHAKE_A_DONE_TX_SECRET];
++	struct nlattr *rx = info->attrs[HANDSHAKE_A_DONE_RX_SECRET];
++	int rc;
++
++	if (!tx || !rx)
++		return;
++	if (nla_len(tx) != nla_len(rx)) {
++		pr_warn_ratelimited("handshake: TX and RX secret lengths differ\n");
++		return;
++	}
++
++	rc = handshake_keyupdate_attach(sk, nla_data(tx), nla_data(rx),
++					nla_len(tx));
++	if (rc)
++		pr_warn_ratelimited("handshake: KeyUpdate not available (%d)\n",
++				    rc);
++}
++
+ /**
+  * tls_handshake_done - callback to handle a CMD_DONE request
+  * @req: socket on which the handshake was performed
+@@ -101,8 +125,11 @@ static void tls_handshake_done(struct handshake_req *req,
+ 	if (info)
+ 		tls_handshake_remote_peerids(treq, info);
+ 
+-	if (!status)
++	if (!status) {
+ 		set_bit(HANDSHAKE_F_REQ_SESSION, &req->hr_flags);
++		if (info)
++			tls_handshake_keyupdate(req->hr_sk, info);
++	}
+ 
+ 	treq->th_consumer_done(treq->th_consumer_data, status,
+ 			       treq->th_peerid[0]);
 
 -- 
 2.55.0
