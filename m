@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02B0606A332
-	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 13:23:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF790606A323
+	for <linux-nvme@archiver.kernel.org>; Thu, 17 Dec 2026 13:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Er27L7/c;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXy2gUDJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wIm57B1l;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKJXs6G6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gvdFgJIynChF8rVTSFGqvetws1ffzFt+OLLXaskPaGY=; b=Er27L7/cSb4Dxz
-	IRLeksAoC1C5H0/ApHmFi0+YTOWeBXRok5zJvi3HVV/6AHIETSr8P9PK4wqvahNw8NIRO5q/nNjm2
-	3hotOsOHN+ESVYTiTOMczauFkPxcU/rNz+6cF49CwdAGPhO6CErdYKTXFr6aPMb7oHutlEM3rFS6V
-	5eHiUa3El6Um/3ndI4AU2xXjuyyMZuXFlGgMr4YwR6klF24urEW4dUbAWBvlj+4ohm+k/fDtw2VFN
-	r8brQ4bCcVhM1vzGCS8uiVVDJD6ZPFY2VnIKPgxquloRkUJCszjguFuuKxhrOKvjD30BMSBul66oS
-	K5lzeoGLk7lYkJXWueHw==;
+	List-Owner; bh=nYySqObPu2adZhPVVY5yjCGR3pS/trlmqg03sxRTtHM=; b=wIm57B1lbQl29i
+	VwALDMXpWHz2ukJWOCCUDu4zWeNNYHvOpIyRlDpe1WaBfGpvwakVpplNY4mr03TQQGAtL3JazzwF8
+	h0WdwbU5NflN8RaHpPNuKQ5ws8CzQbZsOQ58w1xVXo+4C8PG+6BWbhaPRqqoSPkoHPN+u9pobZvDw
+	/L5EgFVJxVp4qW1D9EQc+8+Arfq1+fFyXfvnSr+vFe8BGQZ/Mg/hXvok7yOsWikXDVnQTg6lpvmmO
+	+RM+lOW47WioI2Gc3ZAXysvAPLhaBQZ2hsFQe0OMdzVllg5aqz56pkCxRQEfsLVtqM9Y05gZS+gxU
+	A+XwhkvbKQ5bP1FhF0Ow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBSG-0000000GrRu-0GXa;
-	Thu, 17 Dec 2026 13:23:32 +0000
+	id 1xeBSI-0000000GrSp-0p27;
+	Thu, 17 Dec 2026 13:23:34 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBSE-0000000GrRU-1C0U
+	id 1xeBSF-0000000GrRl-2t6W
 	for linux-nvme@lists.infradead.org;
-	Thu, 17 Dec 2026 13:23:30 +0000
+	Thu, 17 Dec 2026 13:23:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A019360D70;
+	by tor.source.kernel.org (Postfix) with ESMTP id 25BF161DF2;
+	Thu, 17 Dec 2026 13:23:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD471F01565;
 	Thu, 17 Dec 2026 13:23:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690AF1F00936;
-	Thu, 17 Dec 2026 13:23:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513809;
-	bh=gvdFgJIynChF8rVTSFGqvetws1ffzFt+OLLXaskPaGY=;
+	s=k20260515; t=1797513810;
+	bh=nYySqObPu2adZhPVVY5yjCGR3pS/trlmqg03sxRTtHM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NXy2gUDJWwyjpemq13xG3C0DpLNfQtpaREQ/o/iHiw3ElXw6BXJKHdC0cxJTuwIiI
-	 6Bphk45KUeijVfFDljcyrmKNSQ7LlnSMHwiRFOea2NT3QD+dD4DierdnMgCBqPNXB3
-	 ktu/gHz8E+6GBPUitWot+yMrPxpdSHH01oY/Yin01g9Z7k4DNElcmU+EI/UClrW3i6
-	 JifnvF4fBjax45K2pkYl5Msu+Z3KB0opceiOpyXpDUNeQyA+qWUt1rVyxlUPy2JP/h
-	 kWAEij6TqnvWZYWrDwoyEMNesl9qpjLJKTh6qZRSGQAVA2lxXf6jRGyTNOd5nBlZD8
-	 c4ax1RuvS4I2g==
-Message-ID: <sashiko-outbox-275345@kernel.org>
+	b=aKJXs6G6W9DUPyyMQT5wEs/9gFvp9uU7BOQhU83RKOoGlx4hdpyJT8Fp6Fk++QHmg
+	 BxS7diY/kjVXxyGLJBtV7+5be/4UpWbHLJcLebjnVfawmZ+FYfK3Hvtp+lHytnyyjn
+	 SxShWFONm2EQkK/DJOlOxnqfGgDvN8v6HH1mH+BIucn+TXMTY52eXcVhP2PaRHLFx5
+	 02rN8hk0WCScVvL9A5oeIHdvwBcZJa0D/bpYhJpkWv7GR5zOBYCpIGMlF9+IdSlJ2t
+	 ovwvzrC0oUrvYfXhuC3Q9rn390LkFy3GrBFRRj2aD6/3Ab57YUATjWOMu++0aMPAZZ
+	 od/v9WL/mPIUA==
+Message-ID: <sashiko-outbox-275346@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v2 2/4] tls: let an in-kernel handler
- process post-handshake messages
+Subject: Re: [PATCH RFC net-next v2 3/4] handshake: pass the traffic secrets
+ in the DONE command
 To: "Martin Belanger" <martin.nvme.dev@gmail.com>, "Sabrina Dubroca" <sd@queasysnail.net>, "John
  Fastabend" <john.fastabend@gmail.com>, "Jakub Kicinski" <kuba@kernel.org>, "Chuck
  Lever" <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
@@ -59,14 +59,14 @@ Cc: "Willem de Bruijn" <willemb@google.com>, "Donald Hunter" <donald.hunter@gmai
  Biesheuvel" <ardb@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Alistair
  Francis" <alistair.francis@wdc.com>, "David Laight" <david.laight.linux@gmail.com>, linux-nvme@lists.infradead.org, linux-crypto@vger.kernel.org, "Martin
  Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261216-keyupdate-handshake-rfc-v2-2-02e4ea588eca@gmail.com>
+In-Reply-To: <20261216-keyupdate-handshake-rfc-v2-3-02e4ea588eca@gmail.com>
 References: <20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com>
- <20261216-keyupdate-handshake-rfc-v2-2-02e4ea588eca@gmail.com>
+ <20261216-keyupdate-handshake-rfc-v2-3-02e4ea588eca@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:23:28 +0000
+Date: Thu, 17 Dec 2026 13:23:29 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,112 +87,151 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] tls: key_update_pending can permanently wedge RX when hs_ops
-  is attached
-- [Medium] tls: abort in tls_check_pending_rekey() leaves strp msg_ready
-  set
-- [Low] tls: incorrect RFC 9846 citation instead of RFC 8446
+- [Medium] handshake: handshake_wipe_attr() mutates cloned skb data
+  without checking
+- [Medium] handshake: plaintext traffic secrets exposed to nlmon taps
+  before wiping
+- [Low] handshake: incomplete secret wiping in handshake_nl_done_doit()
 --
 
-commit 3bae096a24ab950b52eae601f0f254b3e2a33dd6
+commit 25aa738fec46f6b2d96369b9b4e7f842d50d6ca5
 Author: Martin Belanger <martin.belanger@dell.com>
 
-tls: let an in-kernel handler process post-handshake messages
+handshake: pass the traffic secrets in the DONE command
 
-This commit adds struct tls_handshake_ops and tls_set_handshake_ops() so
-an in-kernel handler can process received post-handshake records, send
-KeyUpdate records, and install derived keys on software TLS 1.3 sockets.
+This commit adds tx-secret and rx-secret binary attributes to the
+HANDSHAKE_CMD_DONE generic netlink command so the userspace handshake agent
+can pass TLS 1.3 application traffic secrets to the kernel, and wipes both
+attributes before handshake_nl_done_doit() returns.
 
-> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-> index bb384409b631f..54e7f70575e3b 100644
-> --- a/net/tls/tls_sw.c
-> +++ b/net/tls/tls_sw.c
-
-[ ... ]
-
-> @@ -1562,8 +1758,13 @@ static int tls_check_pending_rekey(struct sock *sk=
-, struct tls_context *ctx,
->  	if (likely(tlm->control !=3D TLS_RECORD_TYPE_HANDSHAKE))
->  		return 0;
-> =20
-> -	if (rxm->full_len < 1)
-> -		return 0;
-> +	if (rxm->full_len < 1) {
-> +		if (!ctx->hs_ops)
-> +			return 0;
-> +		/* RFC 9846 section 5.1 does not allow such a record */
-> +		err =3D -EBADMSG;
-> +		goto abort;
-> +	}
-
-[Severity: Low]
-This isn't a bug, but both this comment and the commit message cite RFC 9846
-section 5.1 instead of RFC 8446 section 5.1.
+Link: https://lore.kernel.org/r/20261211-tls-session-tags-v4-0-849356f6c73c=
+@kernel.org
 
 [ ... ]
 
-> @@ -1571,18 +1772,36 @@ static int tls_check_pending_rekey(struct sock *s=
-k, struct tls_context *ctx,
->  		return err;
->  	}
+> diff --git a/net/handshake/genl.c b/net/handshake/genl.c
+> index 26e3efec64ca7..245cf0875de8d 100644
+> --- a/net/handshake/genl.c
+> +++ b/net/handshake/genl.c
+> @@ -18,10 +18,12 @@ static const struct nla_policy handshake_accept_nl_po=
+licy[HANDSHAKE_A_ACCEPT_HAN
+>  };
 > =20
-> +	if (hs_type =3D=3D TLS_HANDSHAKE_KEYUPDATE)
-> +		TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYRECEIVED);
-> +
-> +	if (ctx->hs_ops) {
-> +		err =3D tls_rx_handshake(sk, ctx, skb);
-> +		if (err < 0)
-> +			goto abort;
-> +		if (err)
-> +			return 1;
-> +	}
-> +
->  	if (hs_type =3D=3D TLS_HANDSHAKE_KEYUPDATE) {
->  		struct tls_sw_context_rx *rx_ctx =3D ctx->priv_ctx_rx;
+>  /* HANDSHAKE_CMD_DONE - do */
+> -static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE=
+_REMOTE_AUTH + 1] =3D {
+> +static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE=
+_RX_SECRET + 1] =3D {
+>  	[HANDSHAKE_A_DONE_STATUS] =3D NLA_POLICY_MAX(NLA_U32, MAX_ERRNO),
+>  	[HANDSHAKE_A_DONE_SOCKFD] =3D { .type =3D NLA_S32, },
+>  	[HANDSHAKE_A_DONE_REMOTE_AUTH] =3D { .type =3D NLA_S32, },
+> +	[HANDSHAKE_A_DONE_TX_SECRET] =3D NLA_POLICY_MAX_LEN(48),
+> +	[HANDSHAKE_A_DONE_RX_SECRET] =3D NLA_POLICY_MAX_LEN(48),
+>  };
 > =20
->  		WRITE_ONCE(rx_ctx->key_update_pending, true);
-> -		TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYRECEIVED);
->  	}
+>  /* Ops table for handshake */
+> @@ -37,7 +39,7 @@ static const struct genl_split_ops handshake_nl_ops[] =
+=3D {
+>  		.cmd		=3D HANDSHAKE_CMD_DONE,
+>  		.doit		=3D handshake_nl_done_doit,
+>  		.policy		=3D handshake_done_nl_policy,
+> -		.maxattr	=3D HANDSHAKE_A_DONE_REMOTE_AUTH,
+> +		.maxattr	=3D HANDSHAKE_A_DONE_RX_SECRET,
+>  		.flags		=3D GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
+>  	},
+>  };
 
 [Severity: Medium]
-Can rx_ctx->key_update_pending permanently wedge RX when ctx->hs_ops is
-attached?
+Can an nlmon tap capture plaintext tx-secret and rx-secret attributes before
+handshake_nl_done_doit() wipes them?
 
-If tls_rx_handshake() returns 0 (such as an rx_record() handler omitting
-TLS_HS_CONSUMED), execution falls through and sets key_update_pending.
-tls_rx_rec_wait() then fails with -EKEYEXPIRED, while do_tls_setsockopt_con=
-f()
-rejects TLS_RX with -EBUSY, leaving no path to clear key_update_pending.
+netlink_unicast_kernel() calls netlink_deliver_tap_kernel() before
+nlk->netlink_rcv() dispatches handshake_nl_done_doit(), and
+netlink_filter_tap() allows NETLINK_GENERIC.  A synchronous listener such as
+tpacket_rcv() copies the unwiped payload before handshake_wipe_attr() runs.
 
-Similarly, tls_set_handshake_ops() does not reject a socket that already has
-key_update_pending set.  Returning err directly in the if (ctx->hs_ops)
-branch and checking key_update_pending in tls_set_handshake_ops() would
-avoid both paths.
+handshake_nl_family sets netnsok =3D true while HANDSHAKE_CMD_DONE requires
+GENL_ADMIN_PERM (CAP_NET_ADMIN in init_user_ns), but rtnetlink_rcv_msg()
+only checks netlink_net_capable(skb, CAP_NET_ADMIN) to create an nlmon link.
 
->  	return 0;
+An unprivileged user owning a user-namespace netns can therefore attach an
+nlmon tap and capture traffic secrets sent by a host-privileged handshake
+daemon servicing that netns, allowing decryption of the kTLS session.
+
+> diff --git a/net/handshake/netlink.c b/net/handshake/netlink.c
+> index 73b8314d9010c..fc4ce822cbf7b 100644
+> --- a/net/handshake/netlink.c
+> +++ b/net/handshake/netlink.c
+> @@ -130,6 +130,12 @@ int handshake_nl_accept_doit(struct sk_buff *skb, st=
+ruct genl_info *info)
+>  	return err;
+>  }
+> =20
+> +static void handshake_wipe_attr(struct nlattr *attr)
+> +{
+> +	if (attr)
+> +		memzero_explicit(nla_data(attr), nla_len(attr));
+> +}
+
+[Severity: Medium]
+Does handshake_wipe_attr() race with concurrent readers when skb is cloned?
+
+netlink_unicast_kernel() calls netlink_deliver_tap_kernel() before
+nlk->netlink_rcv() invokes handshake_nl_done_doit().  For an active nlmon
+tap, __netlink_deliver_tap_skb() clones skb with skb_clone() so an AF_PACKET
+listener shares skb->data while handshake_wipe_attr() zeroes it in place:
+
+CPU0                                  CPU1
+netlink_unicast_kernel()
+  netlink_deliver_tap_kernel()
+    __netlink_deliver_tap_skb()
+      skb_clone(skb, ...)
+      dev_queue_xmit(nskb)
+        packet_rcv()
+  genl_rcv()
+    ...
+      handshake_nl_done_doit()        packet_recvmsg()
+        handshake_wipe_attr()           skb_copy_datagram_msg()
+          memzero_explicit(...)           <-- data race on shared data
+
+Mutating skb->data in place without checking !skb_cloned(skb) violates the
+sk_buff ownership contract and causes a data race with torn payload bytes
+for concurrent tap readers.
+
+[ ... ]
+
+> @@ -160,8 +167,14 @@ int handshake_nl_done_doit(struct sk_buff *skb, stru=
+ct genl_info *info)
+>  		status =3D -(int)nla_get_u32(info->attrs[HANDSHAKE_A_DONE_STATUS]);
+> =20
+>  	handshake_complete(req, status, info);
+> +	err =3D 0;
 > +
-> +abort:
-> +	tls_err_abort(sk, err);
-> +	/* callers free the record only on success */
-> +	consume_skb(skb);
-> +
+> +out_put:
+>  	sockfd_put(sock);
+> -	return 0;
+> +out:
+> +	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_TX_SECRET]);
+> +	handshake_wipe_attr(info->attrs[HANDSHAKE_A_DONE_RX_SECRET]);
 > +	return err;
 >  }
 
-[Severity: Medium]
-Does this abort path leave ctx->strp.msg_ready set after tls_rx_one_record()
-has already advanced tls_ctx->rx.rec_seq?
+[Severity: Low]
+Can traffic secrets still remain unwiped in freed slab memory on error or
+when attributes are repeated?
 
-Callers like tls_sw_recvmsg() return on err < 0 without calling
-tls_rx_rec_done(ctx), so tls_rx_rec_wait() skips its sk->sk_err check on the
-next read.  The same record is decrypted again with the incremented rec_seq,
-bumping LINUX_MIB_TLSDECRYPTERROR and overwriting sk->sk_err with EBADMSG.
+genl_family_rcv_msg_doit() runs attribute parsing before doit().  If
+validation fails (for example, HANDSHAKE_A_DONE_STATUS exceeds MAX_ERRNO),
+handshake_nl_done_doit() never runs, leaving the request skb unwiped, and
+netlink_ack() copies the secrets into an error skb without NETLINK_F_CAP_AC=
+K.
 
-When earlier data was already copied in the same recvmsg() call, the reader
-never observes the original handler or rekey error, and
-tls_rx_reader_release() can also trigger a spurious data_ready wakeup.
+Separately, __nla_validate_parse() overwrites tb[type] when an attribute
+appears more than once, so wiping only info->attrs[...] leaves any earlier
+duplicate tx-secret or rx-secret attribute unwiped unless the message is
+walked with nla_for_each_attr().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-keyupdate-=
-handshake-rfc-v2-0-02e4ea588eca@gmail.com?part=3D2
+handshake-rfc-v2-0-02e4ea588eca@gmail.com?part=3D3
 
