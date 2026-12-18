@@ -2,74 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3079606A332
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 13:22:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B579606A32D
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 13:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KeIQShX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0uugiYG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tQn5W9uO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4IU5esR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=vntPv2nV3vs6UIXZnk9pScF8HMdgPsOc6E9wB+l6vkc=; b=0KeIQShXiXOLv9NaWMef86ZcVs
-	W7o+JS7pDthsshm4oSi7g5IseYismKDl7mwkj6v3xeqapGXJfg2z3kB+2lLA6/JNNnULKMkPWhJon
-	L1v+XykZeTF2pjbjhCRl+qmEO5MnAj0uCBOLrZXX6V4/v2JQFVllotcxeZ5IpIHz1ehj5akUEA+ov
-	+Hw8dDRGqt59F9lXkbkPL9m5ZXCKkvUzInacVX0O7WpU2qfZvMUPL+jonXSq4ygYm1uPUy/HVzdHG
-	xuqwrVbb7HAuLWQ+zFLfKxEv+RNBtSCBnmZiIXoYSyMUQHmM7kM+yTqJ+G8HBQuAroMwUc0L1GNWx
-	VBmdkj+A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=dt5e946Y6mgQ2NruXRed8/yandjnM+vLIueNWJH4Myk=; b=tQn5W9uOhKGYhE
+	MXHwcy6MPeaShJZe6gbXqaodoohf+LYQNTi0qeK36BlkrkpY+UQ6pPF832wvni/EVnpiYdMOioDPE
+	iPhW2tyo2xEygkUWGyZkZ2fBrFASFxjHyxzeLXsImiE6Zzkmhocvo25kdAnEF8d3xNJarO2WBZQQe
+	FX79IAfuQhG83md7D6AhWZ7Q+zfFWwWNuaS79329+WfpWGnOJFHqEYp9imiDdS5bTf0SPqH07FRkm
+	WXWImivrCW0SMYP+EkYG8QhC+Umy1fixNn7Ulij5i2xHqbHHilbItODGkNvetlwz4SikZvDZ4uXpB
+	dZDhN5qcmT3xhJvecANg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXuy-00000002Z5J-1KnA;
-	Fri, 18 Dec 2026 13:22:40 +0000
+	id 1xeXxa-00000002aFN-4B2d;
+	Fri, 18 Dec 2026 13:25:22 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXuw-00000002Z2p-41Wy
+	id 1xeXxZ-00000002aEz-1X8L
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 13:22:39 +0000
+	Fri, 18 Dec 2026 13:25:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 65A7160E23;
-	Fri, 18 Dec 2026 13:22:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9952D1F000DB;
-	Fri, 18 Dec 2026 13:22:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AE83B627D8;
+	Fri, 18 Dec 2026 13:25:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A881E1F000DE;
+	Fri, 18 Dec 2026 13:25:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600158;
-	bh=vntPv2nV3vs6UIXZnk9pScF8HMdgPsOc6E9wB+l6vkc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G0uugiYGEbKzHszfjAACvWcQQZMlLdHDXeyNEI630lYHi0Qp5SVYRwi7FUjWbcjPx
-	 tqYaKHLN0ICWfmR4RNNHd1kEjx/ufnYuEvW1JyOa29p+KeAUet5vUYbtSVsSw3Cs2D
-	 1fKZOsFzccoHumL0PNTzo/lzMJzrakflyLTLrd2bD4nXrZSVSv1wbtQAUJLaz5zatw
-	 /r7k6WVbe/QbHrBmRjdJJcdhbPL5LU/FvpB5SuDiVGwcW/2+uHhT14o3/Wo5QFMB3n
-	 eFu7SZgynVAJknWq1baPc3vsQGl7kzv3N9pr16hiyNyiyJX8ZCavBbkHO0Mrk1qAfJ
-	 092TRJDqWvBcQ==
-Date: Fri, 18 Dec 2026 15:22:34 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Martin Belanger <martin.belanger@dell.com>
-Subject: Re: [PATCH v11 05/11] nvme-auth: wait for authentication to finish
- when changing keys
-Message-ID: <ayUzmm5dfy0j-XUp@kernel.org>
+	s=k20260515; t=1797600320;
+	bh=dt5e946Y6mgQ2NruXRed8/yandjnM+vLIueNWJH4Myk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O4IU5esRJfXOkVZjs4g8H3qmf+6eKEnQzlZ6fmg/OGp4hVgJTLB+rj3cuC98zsf14
+	 7GC4+yJGlwjC3Gr+TaXT4Pc8/xmokhc7WT0DtIt0Z7Sm7qwSvsbQ5Tvv+T7n7+hhuh
+	 dGQgqth1BCHKp+xth4sJ/hufgEB/bNE9ax4WZs5DcbknFEDGtZw/hqLb2n/TDAGoAG
+	 WCeppkmITQ0VNw1/DatCeVx7CTJghZz+tYAHPBX1VasR7wxuYU1xeFDma45UQhtOFS
+	 VWFI1N+QbVKxfmuCeQK43rvnPOahRkvBF0Ck5OASatqpo5YUi/eVwkc3FEB3zFPgel
+	 +GMRxBJU0+61Q==
+Message-ID: <sashiko-outbox-277770@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 07/11] nvme-keyring: add 'dhchap' key type
+To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
+ Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
+ Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
+ Belanger" <martin.belanger@dell.com>
+In-Reply-To: <20261218-dhchap-keyring-v4-v11-7-4f55c49de35a@kernel.org>
 References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-5-4f55c49de35a@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-7-4f55c49de35a@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-dhchap-keyring-v4-v11-5-4f55c49de35a@kernel.org>
+Date: Fri, 18 Dec 2026 13:25:19 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,102 +72,89 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 01:58:34PM +0100, Hannes Reinecke wrote:
-> When changing DH-HMAC-CHAP keys in sysfs we need to wait for authentication
-> to complete on all queues. Otherwise the user might change the keys while
-> authentication is in progress, causing the authentication to fail and
-> I/O to be interrupted.
-> 
-> Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
-> Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
-> Tested-by: Martin Belanger <martin.belanger@dell.com>
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> ---
->  drivers/nvme/host/sysfs.c | 14 ++++++++++----
->  1 file changed, 10 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 35f871e3e0c0ae49b390f0fb64c538796207a98f..13f3229b36a5319f5cd66cbe662a3234df06f9a4 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  	if (!dhchap_secret)
->  		return -ENOMEM;
->  	memcpy(dhchap_secret, buf, count);
-> -	nvme_auth_stop(ctrl);
->  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
->  		struct nvme_dhchap_key *key, *host_key;
->  		int ret;
-> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  			return ret;
->  		}
->  		kfree_sensitive(opts->dhchap_secret);
-> +		nvme_auth_stop(ctrl);
->  		opts->dhchap_secret = dhchap_secret;
->  		host_key = ctrl->host_key;
->  		mutex_lock(&ctrl->dhchap_auth_mutex);
->  		ctrl->host_key = key;
->  		mutex_unlock(&ctrl->dhchap_auth_mutex);
->  		nvme_auth_free_key(host_key);
-> -	} else
-> +	} else {
->  		kfree_sensitive(dhchap_secret);
-> +		nvme_auth_stop(ctrl);
-> +	}
->  	/* Start re-authentication */
->  	dev_info(ctrl->device, "re-authenticating controller\n");
->  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +	flush_work(&ctrl->dhchap_auth_work);
->  
->  	return count;
->  }
-> @@ -900,7 +903,6 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
->  	if (!dhchap_secret)
->  		return -ENOMEM;
->  	memcpy(dhchap_secret, buf, count);
-> -	nvme_auth_stop(ctrl);
->  	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
->  		struct nvme_dhchap_key *key, *ctrl_key;
->  		int ret;
-> @@ -911,17 +913,21 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
->  			return ret;
->  		}
->  		kfree_sensitive(opts->dhchap_ctrl_secret);
-> +		nvme_auth_stop(ctrl);
->  		opts->dhchap_ctrl_secret = dhchap_secret;
->  		ctrl_key = ctrl->ctrl_key;
->  		mutex_lock(&ctrl->dhchap_auth_mutex);
->  		ctrl->ctrl_key = key;
->  		mutex_unlock(&ctrl->dhchap_auth_mutex);
->  		nvme_auth_free_key(ctrl_key);
-> -	} else
-> +	} else {
->  		kfree_sensitive(dhchap_secret);
-> +		nvme_auth_stop(ctrl);
-> +	}
->  	/* Start re-authentication */
->  	dev_info(ctrl->device, "re-authenticating controller\n");
->  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +	flush_work(&ctrl->dhchap_auth_work);
->  
->  	return count;
->  }
-> 
-> -- 
-> 2.51.0
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] nvme-keyring: wrong NVMe spec cited in nvme_dhchap_psk_read()
+  doc comment
+- [Low] nvme-keyring: nvme_dhchap_psk_preparse() truncates keys at
+  embedded NUL
+--
 
-This I could review but don't have the right focus ATM. A later round
-unless this lands on this ;-)
+commit 764a1946ec757c552053a6977d3e442d6772b834
+Author: Hannes Reinecke <hare@kernel.org>
 
-Br, Jarkko
+nvme-keyring: add 'dhchap' key type
+
+This commit adds a 'dhchap' key type in a separate module to store
+DH-HMAC-CHAP secret keys using a user-type compatible payload, with a
+read callback that formats the key in base64-encoded form.
+
+> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/k=
+eytype-dhchap.c
+> new file mode 100644
+> index 0000000000000..92a988e483c39
+> --- /dev/null
+> +++ b/drivers/nvme/common/keytype-dhchap.c
+> @@ -0,0 +1,236 @@
+
+[ ... ]
+
+> +static int nvme_dhchap_psk_preparse(struct key_preparsed_payload *prep)
+> +{
+
+[ ... ]
+
+> +	datalen =3D prep->datalen - offset;
+> +	p =3D memchr(data + offset, ':', datalen);
+> +	if (p) {
+> +		*p =3D '\0';
+> +		datalen =3D strlen(data);
+> +		datalen -=3D offset;
+> +	}
+
+[Severity: Low]
+Can nvme_dhchap_psk_preparse() accept malformed keys containing an embedded
+NUL byte before a colon?
+
+memchr() scans past NUL bytes in the binary payload, while strlen(data)
+stops at the first embedded NUL.  A payload such as
+"DHHC-1:01:<valid-base64>\0garbage:" is truncated before the NUL, so
+base64_decode() never sees and rejects the 0x00 byte.
+
+Trailing bytes after the closing colon are also silently ignored rather
+than rejected.  Computing datalen as p - (data + offset) and checking that
+no unexpected bytes follow the colon would catch both.
+
+[ ... ]
+
+> +/**
+> + * nvme_dhchap_psk_read - read callback for dhchap key types
+> + * @key: key to read from
+> + * @buffer: buffer for the key contents
+> + * @buflen: length of @buffer
+> + *
+> + * Formats the DH-HMAC-CHAP key in base64-encoded form as
+> + * defined in the NVM Express TCP Transport Specification Rev 1.1,
+> + * Section 3.6.1.5 'PSK Interchange Format'. The payload of @key
+
+[Severity: Low]
+Does this kernel-doc comment cite the wrong NVMe specification?
+
+Section 3.6.1.5 'PSK Interchange Format' of the NVMe-TCP Transport
+Specification defines the TLS PSK format (NVMeTLSkey-1:...), whereas
+nvme_dhchap_psk_read() outputs the DHHC-1: DH-HMAC-CHAP Secret
+Representation defined in the NVM Express Base Specification.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
+ring-v4-v11-0-4f55c49de35a@kernel.org?part=3D7
 
