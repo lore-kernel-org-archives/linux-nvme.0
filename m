@@ -2,94 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE1C606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 09:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2A7606A32E
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 09:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lTG/U8F9;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVjJ7feV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HVHotep4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvw89F7W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=SkKoUqO0nadCb3YnWs0rJLUtnemaXFvAdn09O9tsgnA=; b=lTG/U8F9LG6BonaGcK0Di5v7R5
-	4Aj7cQWOMmz0OFl8l9dZpB0wSAkuh+SCQpW1Sy62G6I7C7WFfPxayhPyPLO045wXoO5SbhOCS1e+q
-	Gdh85vY4sVLGGteSUndAgScFgSQOlQqkZY3j1fFN0jY56iVYv9H21cciprsfJqfTNDEhWap13aXQW
-	e2e0yq2PIeUPIOZdyrbaSjyY9JCCJJkwYyoI0I+2m5TOKv4DLwm61pC14Jf+RBkyFBEajFOUA8Hq7
-	irjWqRsnNvDrVTUZLxC7NUUqgK7QAXQl+lnxjFTcQbJNi0+Ot8ZUo8MkwaLkVXJedUlKY/aBrqVas
-	s8uQJqxQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7pjapET59r+eVViH7pv76CC5c9yfZXv8HtE1PnAYswM=; b=HVHotep4HPMQIW
+	qCJgbnqpQnn01nzuyMn6bEQz0CrAtnmB2zQrXKdln9y179Nu9p1ZT4nnhTYlJolQpd5S5KQGVJWMX
+	//ENXLmSukM2CbOEfXJNFi/Rd8jQT3dQlk09JNbP5IfuRlkSM3GVr7OToitP8GUfSYQHafs7hwsUi
+	ed7nwrm1oSTfM4mwIM0W70rh+Kl9cSgVCeZLe3CEOmmi5WjCEZ8haMnWlBY6kPeuok5Wy28Nq9fNj
+	pI2uIQSmre/fl0a3er8xCWnXZnyqjvSZuqoSAaVYhFo4MtCkPnNTgFNcVvRixi8PtM+fBmwXqjUQJ
+	0cVqSjjiDGVPTwBfIbiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeURy-00000001s6W-1hPi;
-	Fri, 18 Dec 2026 09:40:30 +0000
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+	id 1xeUUg-00000001sS4-1ZoH;
+	Fri, 18 Dec 2026 09:43:18 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeURu-00000001s4t-3ses
+	id 1xeUUW-00000001sRI-2jNU
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 09:40:28 +0000
-Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f53ed6a424so11619695ad.2
-        for <linux-nvme@lists.infradead.org>; Fri, 18 Dec 2026 01:40:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797586824; x=1798191624; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SkKoUqO0nadCb3YnWs0rJLUtnemaXFvAdn09O9tsgnA=;
-        b=TVjJ7feVNasNFqoRH7eG2k7ScTwWrkfgA0G5CsIHfnMm+uSVct2o/epW54Ets322Pp
-         XRjoRt9T2PZ3dEuig4WwVLYeCNleddvgpHSxksQq5AwSoigS9GE6GlkNHy4+5gJyIDWw
-         xyDk8Zam8hRWZhTrdBMQZSbnRi35H0DzxvvrtLRB0eRKY4gH6AVYGJ0BbWA+dvotVB0r
-         a7Z//U7oxTeB2b397mFcMMrw/N58doHv5IZ6OGLTCls8kSHzo+UQbGpd2LInN8UIyj7k
-         k4FsFz+Yy5KhfFHnC8Ex2iRCS1fpPKN3xu/e4jOKG/YGRqoLgiZ/o1df17uw7M7rnlYY
-         lKMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586824; x=1798191624;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SkKoUqO0nadCb3YnWs0rJLUtnemaXFvAdn09O9tsgnA=;
-        b=lNZx9VkbAn5EteFaG7oI8G7CuiQxwQboAzHoudPoIlIk6JBfRJjigDoUSJL4yEeg7P
-         0OjLw+57meqxn3BofbgxfDbnygKgsZkcZu2MdYC529dmSa8nHA0dw7KI7YhiLFSc6an9
-         jzjb03Kne5/Lvr6bY9AU1nJ50jcS3vAitXrAx7LDEHBl5Xg1kG8mYu6DnJSWzYWmpTeR
-         mDSWanH4kTP6WIE80TmywJqSsnBBgqEDY3n93Nmb7jsOYIzVjthHDt1V7V7un8Ml8RR5
-         YutVuge9hcOdb4q2BVB0o1HaUpgmv6sas6dUGf83dPZrd4HVpUrXCJFCJf0ysTq8y6n7
-         ayXQ==
-X-Gm-Message-State: AB4q+uG+NO59PStdlDNAzmEorWefP84Q3XH5xJhxBTPvN7enFYEUFL72
-	lhJwPERIFrtD5RFrTZNOoC2krXqACRzMp7/S+BPciBHzzweqqda7Xwv8PawOtWDZ
-X-Gm-Gg: AZFdTZfSj5dncVw1YlMaVx6mawMPO7+imzTinhdV3pXKpIr9ZQ3MU+3jZ6kmHRBDlbM
-	eDtx1y9rpNsSzqYsQHxZo4XbFKrFpiB7mleaZub0KKoe9HvCUwXOtnTKY0CkWJuS1z7AL5bakxl
-	oeamKZkLTeIdbevJpmmSmJJ6BUyKlPs9zyXhL9yrDwjkx9XvM3mRB7br6lN/98SwbuM1csTk5ko
-	IDk4Q1J/22RxDs4KXyN+2Vcr3MrryLVVVRdkx2KmNZeLYntjIfU5geJy41OO9FtlFzT85ypxmRQ
-	FGJi0qscvG0lXGr9lb9baWw0JQT0hDah8+mu/cMjIYeMH6iqY3TCp6rs5v3stuezxzHo2+I3/uc
-	PE7UYC9swWe96V98gGLuChBRiHdvIdjW+fjYIRbkNxFJoscgau1zd7J8BytGLsCX+cCUcSyUuIj
-	PntInAYOaflUp/Ox/1XV8P/DWf7A7gR4NwiVG1jW5GtQ7bW9M6YzA2euLlnZohIBsgXW2KnBkw+
-	kUyaJkKC2Gx2fDtSSNrXy3ZwjIiB2YICawCcu0DrxSwzw2WNcPSGRrSM02iBYyDopJrpfVauKhZ
-	kN20z+MyRV2nnlBiFkyAZtO0/7V6WDzWGQYB/BQQfj6FCPp1jI6+j9k4vqGLoEYIunVL6ZpBGff
-	+vP07a94MeY5Gc7mbst6fjiI6GxTlH2WGP3HNaKDZuNw/a7dC3M4=
-X-Received: by 2002:a17:903:1aeb:b0:2df:9556:6848 with SMTP id d9443c01a7336-2f5488dc4a0mr42639375ad.4.1797586823580;
-        Fri, 18 Dec 2026 01:40:23 -0800 (PST)
-Received: from greatness.localdomain ([59.93.82.203])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cbd88fsm92226655ad.55.2026.12.18.01.40.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:40:22 -0800 (PST)
-From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
-To: hch@lst.de,
-	sagi@grimberg.me,
-	kch@nvidia.com
-Cc: linux-nvme@lists.infradead.org,
-	brauner@kernel.org,
-	Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Subject: [PATCH] nvmet: don't export a zero lba_shift for file-backed namespaces
-Date: Fri, 18 Dec 2026 09:39:59 +0000
-Message-ID: <20261218093959.48196-1-soumyadipsaha1990@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Fri, 18 Dec 2026 09:43:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A087260F7B;
+	Fri, 18 Dec 2026 09:43:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81FD1F000DB;
+	Fri, 18 Dec 2026 09:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586987;
+	bh=7pjapET59r+eVViH7pv76CC5c9yfZXv8HtE1PnAYswM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lvw89F7Wh307x3ULn84+xgyRmuMj5UOa/HMAlCythEC8dgN0d/hwhvepX7NxnmWhD
+	 HI5bSWrZGrL++EGUu5UJi/UfGcNtm7SoJVj51lm2oJB0e5ph+ll5ycRB5Dg7K+6s42
+	 E7nSSd+HBakP+gjJ3cqedlTKxnmV25JfMYt0a1Aep9Uw8t8PrltJKeOutHHpbguqiy
+	 DQ3+jmKYHkhp0z8bKyBex/g0imOEAo3sl7icPfFIo2U05gAyoQXHyOSGvvV1nC2Snq
+	 jPeHofnff0+4NbS39Kjcl3aCie10lFp0uA+4rvHpYOv/dSoh+/WctIQexHu4Bb8b4q
+	 IOYnBDf8oaYCQ==
+Message-ID: <sashiko-outbox-277221@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
+ when changing keys
+To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
+ Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
+ Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+In-Reply-To: <20261218-dhchap-keyring-v4-v10-5-12bb3090bc9a@kernel.org>
+References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-5-12bb3090bc9a@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_014026_997137_F055A240 
-X-CRM114-Status: GOOD (  14.86  )
-X-Spam-Score: -1.9 (-)
+Date: Fri, 18 Dec 2026 09:43:06 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,86 +72,132 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The file backend derives the namespace LBA size from i_blkbits of the
-backing file and only caps it at 4096 bytes. Overlayfs leaves
-i_blkbits at zero, so a namespace backed by a file on overlayfs is
-exported with an LBA data size of 0, and the host rejects it with
-"invalid LBA data size 0, skipping namespace".
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] nvme-auth: UAF and double-free of dhchap secret across
+  nvme_auth_stop()
+- [Medium] nvme-auth: unsynchronized stop, key swap, and flush_work() in
+  sysfs stores
+--
 
-If i_blkbits is below SECTOR_SHIFT, fall back to the direct I/O
-alignment of the backing file the way loop does: use STATX_DIOALIGN
-if the file system reports it, else the logical block size of the
-file system's block device, else 512 bytes, and clamp the result to
-the 512 to 4096 byte range. Files with a valid i_blkbits keep their
-current LBA size, so existing namespaces do not change format.
+commit 7b673db256fe1133db2269fd05a4a3c248936fbf
+Author: Hannes Reinecke <hare@kernel.org>
 
-Tested with nvmet-tcp in QEMU: a namespace backed by a file on
-overlayfs is now exported with 512-byte LBAs and passes fio with 512
-and 4096 byte direct I/O; a tmpfs-backed namespace still exports
-4096-byte LBAs.
+nvme-auth: wait for authentication to finish when changing keys
 
-Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
-Signed-off-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
----
- drivers/nvme/target/io-cmd-file.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+This commit moves nvme_auth_stop() after parsing the new secret and adds
+flush_work() after queuing dhchap_auth_work in dhchap_secret_store() and
+dhchap_ctrl_secret_store().
 
-diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
-index f3bec4073e1..9307cd0b5bf 100644
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -30,6 +30,25 @@ void nvmet_file_ns_disable(struct nvmet_ns *ns)
- 	}
- }
- 
-+/*
-+ * Some file systems, e.g. overlayfs, leave i_blkbits at zero.  Fall back to
-+ * the direct I/O alignment of the backing file like loop does.
-+ */
-+static u8 nvmet_file_fallback_blksize_shift(struct file *file)
-+{
-+	struct block_device *sb_bdev = file->f_mapping->host->i_sb->s_bdev;
-+	unsigned int size = SECTOR_SIZE;
-+	struct kstat st;
-+
-+	if (!vfs_getattr(&file->f_path, &st, STATX_DIOALIGN, 0) &&
-+	    (st.result_mask & STATX_DIOALIGN) && st.dio_mem_align)
-+		size = st.dio_offset_align;
-+	else if (sb_bdev)
-+		size = bdev_logical_block_size(sb_bdev);
-+
-+	return ilog2(clamp(size, SECTOR_SIZE, 4096U));
-+}
-+
- int nvmet_file_ns_enable(struct nvmet_ns *ns)
- {
- 	int flags = O_RDWR | O_LARGEFILE;
-@@ -57,8 +76,11 @@ int nvmet_file_ns_enable(struct nvmet_ns *ns)
- 	 * i_blkbits can be greater than the universally accepted upper bound,
- 	 * so make sure we export a sane namespace lba_shift.
- 	 */
--	ns->blksize_shift = min_t(u8,
--			file_inode(ns->file)->i_blkbits, 12);
-+	if (file_inode(ns->file)->i_blkbits >= SECTOR_SHIFT)
-+		ns->blksize_shift = min_t(u8,
-+				file_inode(ns->file)->i_blkbits, 12);
-+	else
-+		ns->blksize_shift = nvmet_file_fallback_blksize_shift(ns->file);
- 
- 	ns->bvec_pool = mempool_create(NVMET_MIN_MPOOL_OBJ, mempool_alloc_slab,
- 			mempool_free_slab, nvmet_bvec_cache);
+> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> index 35f871e3e0c0a..13f3229b36a53 100644
+> --- a/drivers/nvme/host/sysfs.c
+> +++ b/drivers/nvme/host/sysfs.c
+> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
+>  	if (!dhchap_secret)
+>  		return -ENOMEM;
+>  	memcpy(dhchap_secret, buf, count);
+> -	nvme_auth_stop(ctrl);
+>  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
+>  		struct nvme_dhchap_key *key, *host_key;
+>  		int ret;
+> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *d=
+ev,
+>  			return ret;
+>  		}
+>  		kfree_sensitive(opts->dhchap_secret);
+> +		nvme_auth_stop(ctrl);
+>  		opts->dhchap_secret =3D dhchap_secret;
 
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
--- 
-2.53.0
+[Severity: High]
+Can calling nvme_auth_stop() between kfree_sensitive(opts->dhchap_secret) a=
+nd
+the reassignment of opts->dhchap_secret cause a use-after-free?
 
+nvme_auth_stop() sleeps in cancel_work_sync(&ctrl->dhchap_auth_work) while
+in-flight authentication completes across queues.  No lock protects
+opts->dhchap_secret, so a concurrent sysfs read or write sees the freed
+pointer for that entire window:
+
+CPU0                               CPU1
+dhchap_secret_store()
+  kfree_sensitive(opts->dhchap_secret)
+  nvme_auth_stop(ctrl)
+    cancel_work_sync(...)  [sleeps]
+                                   dhchap_secret_show()
+                                     sysfs_emit(..., opts->dhchap_secret)
+                                       <-- use-after-free
+  opts->dhchap_secret =3D dhchap_secret
+
+A concurrent writer in dhchap_secret_store() can also pass the freed pointer
+to strcmp() and double free it with kfree_sensitive().  The same regression
+exists for opts->dhchap_ctrl_secret in dhchap_ctrl_secret_store().
+
+Moving nvme_auth_stop() before kfree_sensitive() and synchronizing pointer
+replacement before freeing avoids this.  Later commit "nvme: parse dhchap
+keys during option parsing" removes these fields, but this patch breaks
+bisectability and carries a Fixes tag for stable backports.
+
+>  		host_key =3D ctrl->host_key;
+>  		mutex_lock(&ctrl->dhchap_auth_mutex);
+>  		ctrl->host_key =3D key;
+>  		mutex_unlock(&ctrl->dhchap_auth_mutex);
+>  		nvme_auth_free_key(host_key);
+> -	} else
+> +	} else {
+>  		kfree_sensitive(dhchap_secret);
+> +		nvme_auth_stop(ctrl);
+> +	}
+>  	/* Start re-authentication */
+>  	dev_info(ctrl->device, "re-authenticating controller\n");
+>  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+> +	flush_work(&ctrl->dhchap_auth_work);
+
+[Severity: Medium]
+Does flush_work(&ctrl->dhchap_auth_work) guarantee that re-authentication h=
+as
+finished when key stores or other authentication paths run concurrently?
+
+kernfs only serializes writes per open file descriptor, and no outer lock
+covers nvme_auth_stop(), key replacement, queue_work(), and flush_work()
+across dhchap_secret_store() and dhchap_ctrl_secret_store():
+
+CPU0                               CPU1
+dhchap_secret_store()
+  queue_work(nvme_wq, ...)
+                                   dhchap_ctrl_secret_store()
+                                     nvme_auth_stop(ctrl)
+                                       cancel_work_sync(...)
+  flush_work(&ctrl->dhchap_auth_work)
+    <-- returns without authenticating
+
+Because cancel_work_sync() cancels pending work without running it, CPU0 can
+return to userspace before authentication runs on any queue.
+
+Two other races can mutate ctrl->host_key or ctrl->ctrl_key during an active
+handshake.  An NVME_SC_AUTH_REQUIRED completion in __nvme_complete_rq() can
+re-queue dhchap_auth_work between nvme_auth_stop() and the key swap.
+
+Reconnect and TLS paths (nvmf_connect_admin_queue(), nvmf_connect_io_queue(=
+),
+and tls_configured_key_store()) also queue per-queue chap->auth_work direct=
+ly
+via nvme_auth_negotiate(), which bypasses nvme_auth_stop() altogether.
+
+Serializing the stop, key swap, queue_work(), and flush_work() sequence with
+a dedicated outer mutex and coordinating with direct nvme_auth_negotiate()
+callers would enforce the wait guarantee.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
+ring-v4-v10-0-12bb3090bc9a@kernel.org?part=3D5
 
