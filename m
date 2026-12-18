@@ -2,97 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667E7606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 14:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6BB606A339
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 14:26:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gbMyJE4r;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=aa+2YLnD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qZqSC1N+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=aa+2YLnD;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qZqSC1N+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kR+LRUv7;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zlHDcJpJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fhuaXbqJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zlHDcJpJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fhuaXbqJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9TIDmlAN0tTsF+29K2AEdBXpYAlmRJXLYOStKCvV8Uo=; b=gbMyJE4raiXP2K
-	UnxUcoexxHTC2oALHW5b/Vu7PC1bavu19A5ZirU/iDOcVXhEvQX9L9HNFTKR6ykAMVJwQV5v4+Jlq
-	l3JX+VNsJ0A5GC1La1kDkCF5tM/qBTmSdayivzZUAdr7nfrCGckpZklyMNm53Ozw5qqgRIbM7Z/6Y
-	qfJ7a3ZFBNUga+IFQwQJLXKJBFlJ6zcKloUX7om+ZoEiWL9iMyTTrvnRpK3O2j+vMBTFyQny+U6Jt
-	A5qS+yrAcL79sq9HexNzjEVTc9Nk0vlDQXKbdHUBiWyXOMMSklpEt/AkRkLp5A5GwKnzzTiPiVsN2
-	LYt+XSaG0b9bHxcgTfuA==;
+	List-Owner; bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=; b=kR+LRUv7H8U8fY
+	aLqlKcMPM+BZFkAMIkYCXKJryRMeLXPcJpOnPfYfOo97mOiTI/ynWUJJvOm6O1OM7HZcybGEGgTa8
+	pgQTVTM78Wh1DGnLGCKZ0wJ+LmGnSvVjQGteFOnav0BkK0kQ+VEJzH1kT0JaxTRyQKpCioT39FIBi
+	XOwPi1yScgFt8ZMUJ2X43SmD8iqZqRgz3YYkzwVL9j+OAjTItD9ESoYjLGrjdMnFPvmW9FaV97nwJ
+	lLOPguo42r3OpsPhlfEp0twcIbVSPDoDZfkhF5Xzbp5F2i14Q91XLPdnupHGWIIiUYvIbf4TXUglV
+	UZW23V9ytoFxqU2+Zong==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYjY-00000002kyO-3AOt;
-	Fri, 18 Dec 2026 14:14:56 +0000
+	id 1xeYup-00000002mA8-0VMs;
+	Fri, 18 Dec 2026 14:26:35 +0000
 Received: from smtp-out1.suse.de ([195.135.223.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYjT-00000002kve-2ptQ
+	id 1xeYum-00000002m9I-1JHm
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 14:14:55 +0000
+	Fri, 18 Dec 2026 14:26:33 +0000
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9C6E222440;
-	Fri, 18 Dec 2026 14:14:47 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 7CDDD2236E;
+	Fri, 18 Dec 2026 14:26:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797603287; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797603988; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9TIDmlAN0tTsF+29K2AEdBXpYAlmRJXLYOStKCvV8Uo=;
-	b=aa+2YLnDm66XnjBBSQn7AiFChGTk3B0DCxqzzUQxmNOH1kP/E1C1Xv7ZygivyeRk+qrvzn
-	oaLZZ7wowoO4J0EBQCjKM9VQVP0gc9zPM/QMAMsabTdIkRKD+jbIxqw5OZA7bHo1a1W6/j
-	4FslJ+YZKZYVssAmtD02nx8Ub/kH43g=
+	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
+	b=zlHDcJpJQGS/fp8CDJYKmC+Ged9/QHKPDGOvYg6E4jJYVcG9H2iK4oQDQKFcYOeQeid3ud
+	tU8zZPVXefcFWnV82E3Ns95i21flgaPbXnGFyIBbVX31AKkY36Syi3ITWhl19D0SR2kIAd
+	duE8dpMdpO0OxkaNSWpLdiFKPwjFNgk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797603287;
+	s=susede2_ed25519; t=1797603988;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9TIDmlAN0tTsF+29K2AEdBXpYAlmRJXLYOStKCvV8Uo=;
-	b=qZqSC1N+304/fXjJqar8AyAFNstlqE5395Q11vX+gxOi50ajrnG+4hQ+Ug8bN6LB7iZ2Jg
-	OMh9d3nwmrPrrODA==
+	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
+	b=fhuaXbqJXs3Q21YtjAmkCeOs00inKfCkrwnMWFM1LxRlv29oxvJntxyWht1t2nrHNmVpMn
+	OCY+2u+isGbI2hBQ==
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=aa+2YLnD;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=qZqSC1N+
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=zlHDcJpJ;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=fhuaXbqJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797603287; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797603988; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9TIDmlAN0tTsF+29K2AEdBXpYAlmRJXLYOStKCvV8Uo=;
-	b=aa+2YLnDm66XnjBBSQn7AiFChGTk3B0DCxqzzUQxmNOH1kP/E1C1Xv7ZygivyeRk+qrvzn
-	oaLZZ7wowoO4J0EBQCjKM9VQVP0gc9zPM/QMAMsabTdIkRKD+jbIxqw5OZA7bHo1a1W6/j
-	4FslJ+YZKZYVssAmtD02nx8Ub/kH43g=
+	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
+	b=zlHDcJpJQGS/fp8CDJYKmC+Ged9/QHKPDGOvYg6E4jJYVcG9H2iK4oQDQKFcYOeQeid3ud
+	tU8zZPVXefcFWnV82E3Ns95i21flgaPbXnGFyIBbVX31AKkY36Syi3ITWhl19D0SR2kIAd
+	duE8dpMdpO0OxkaNSWpLdiFKPwjFNgk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797603287;
+	s=susede2_ed25519; t=1797603988;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9TIDmlAN0tTsF+29K2AEdBXpYAlmRJXLYOStKCvV8Uo=;
-	b=qZqSC1N+304/fXjJqar8AyAFNstlqE5395Q11vX+gxOi50ajrnG+4hQ+Ug8bN6LB7iZ2Jg
-	OMh9d3nwmrPrrODA==
+	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
+	b=fhuaXbqJXs3Q21YtjAmkCeOs00inKfCkrwnMWFM1LxRlv29oxvJntxyWht1t2nrHNmVpMn
+	OCY+2u+isGbI2hBQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1D3321348F;
-	Fri, 18 Dec 2026 14:14:47 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9FCE9134F4;
+	Fri, 18 Dec 2026 14:26:25 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ZRB6Bdc/JWsfbQAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 14:14:47 +0000
-Message-ID: <bd570a3a-5caf-48e8-b96d-483bd4b65691@suse.de>
-Date: Fri, 18 Dec 2026 15:14:46 +0100
+	id uTgKJJFCJWt9eAAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 14:26:25 +0000
+Message-ID: <42788c19-cf95-4c43-949c-be46753a80d9@suse.de>
+Date: Fri, 18 Dec 2026 15:26:25 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 05/11] nvme-auth: wait for authentication to finish
- when changing keys
+Subject: Re: [PATCH v11 07/11] nvme-keyring: add 'dhchap' key type
 To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
  Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
  Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
@@ -104,14 +103,14 @@ To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org,
  Martin Belanger <martin.belanger@dell.com>
 References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-5-4f55c49de35a@kernel.org>
- <sashiko-outbox-277774@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-7-4f55c49de35a@kernel.org>
+ <sashiko-outbox-277770@kernel.org>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-277774@kernel.org>
+In-Reply-To: <sashiko-outbox-277770@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 9C6E222440
+X-Rspamd-Queue-Id: 7CDDD2236E
 X-Rspamd-Action: no action
 X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
 X-Spamd-Result: default: False [-13.50 / 50.00];
@@ -143,8 +142,8 @@ X-Spamd-Result: default: False [-13.50 / 50.00];
 X-Spam-Level: 
 X-Spam-Score: -13.50
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_061451_885359_79ADC8D5 
-X-CRM114-Status: GOOD (  25.86  )
+X-CRM114-CacheID: sfid-20261218_062632_496291_8FBA2CB0 
+X-CRM114-Status: GOOD (  22.90  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -167,135 +166,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/18/26 2:25 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] nvme-auth: UAF and double-free of dhchap secret across
->    nvme_auth_stop()
-> - [Medium] nvme-auth: missing outer serialization in dhchap secret sysfs
->    stores
+> - [Low] nvme-keyring: wrong NVMe spec cited in nvme_dhchap_psk_read()
+>    doc comment
+> - [Low] nvme-keyring: nvme_dhchap_psk_preparse() truncates keys at
+>    embedded NUL
 > --
 > 
-> commit 4cbef95a7358efccc52db48533a18a01c15c67d8
+> commit 764a1946ec757c552053a6977d3e442d6772b834
 > Author: Hannes Reinecke <hare@kernel.org>
 > 
-> nvme-auth: wait for authentication to finish when changing keys
+> nvme-keyring: add 'dhchap' key type
 > 
-> This commit moves nvme_auth_stop() after key validation in
-> dhchap_secret_store() and dhchap_ctrl_secret_store(), and adds
-> flush_work(&ctrl->dhchap_auth_work) after queuing re-authentication so
-> the sysfs store waits for authentication to complete.
+> This commit adds a 'dhchap' key type in a separate module to store
+> DH-HMAC-CHAP secret keys using a user-type compatible payload, with a
+> read callback that formats the key in base64-encoded form.
 > 
->> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
->> index 35f871e3e0c0a..13f3229b36a53 100644
->> --- a/drivers/nvme/host/sysfs.c
->> +++ b/drivers/nvme/host/sysfs.c
->> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
->>   	if (!dhchap_secret)
->>   		return -ENOMEM;
->>   	memcpy(dhchap_secret, buf, count);
->> -	nvme_auth_stop(ctrl);
->>   	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
->>   		struct nvme_dhchap_key *key, *host_key;
->>   		int ret;
->> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *dev,
->>   			return ret;
->>   		}
->>   		kfree_sensitive(opts->dhchap_secret);
->> +		nvme_auth_stop(ctrl);
->>   		opts->dhchap_secret = dhchap_secret;
+>> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/keytype-dhchap.c
+>> new file mode 100644
+>> index 0000000000000..92a988e483c39
+>> --- /dev/null
+>> +++ b/drivers/nvme/common/keytype-dhchap.c
+>> @@ -0,0 +1,236 @@
 > 
-> [Severity: High]
-> Can moving nvme_auth_stop() after kfree_sensitive(opts->dhchap_secret)
-> cause a use-after-free or double free of opts->dhchap_secret?
+> [ ... ]
 > 
-> nvme_auth_stop() calls cancel_work_sync(&ctrl->dhchap_auth_work), which
-> blocks until active authentication finishes across all queues.  Because
-> nothing locks opts->dhchap_secret across sysfs callbacks, the freed
-> pointer stays exposed during that wait:
+>> +static int nvme_dhchap_psk_preparse(struct key_preparsed_payload *prep)
+>> +{
 > 
-I've moved the call to kfree() after nvme_auth_stop().
-That should be sufficient here.
-
-> CPU0                              CPU1
-> dhchap_secret_store()
->    kfree_sensitive(opts->dhchap_secret)
->    nvme_auth_stop(ctrl)
->      cancel_work_sync(...)
->                                    dhchap_secret_show()
->                                      sysfs_emit(..., opts->dhchap_secret)
->                                        <-- use-after-free
->    opts->dhchap_secret = dhchap_secret
+> [ ... ]
 > 
-> A concurrent writer in dhchap_secret_store() similarly reads the freed
-> string in strcmp() and passes the same pointer to kfree_sensitive() a
-> second time, causing a double free.  dhchap_ctrl_secret_store() has the
-> same regression for opts->dhchap_ctrl_secret.
-> 
-> Calling nvme_auth_stop(ctrl) before freeing the old secret avoids
-> widening this window, and synchronizing pointer replacement with readers
-> avoids the race.
-> 
-> Later patches in the series (commit "nvme-auth: switch to use 'struct
-> key'" and commit "nvme: parse dhchap keys during option parsing") remove
-> these option string frees, but this commit breaks bisectability and
-> carries a Fixes tag for standalone stable backports.
-> 
->>   		host_key = ctrl->host_key;
->>   		mutex_lock(&ctrl->dhchap_auth_mutex);
->>   		ctrl->host_key = key;
->>   		mutex_unlock(&ctrl->dhchap_auth_mutex);
->>   		nvme_auth_free_key(host_key);
->> -	} else
->> +	} else {
->>   		kfree_sensitive(dhchap_secret);
->> +		nvme_auth_stop(ctrl);
+>> +	datalen = prep->datalen - offset;
+>> +	p = memchr(data + offset, ':', datalen);
+>> +	if (p) {
+>> +		*p = '\0';
+>> +		datalen = strlen(data);
+>> +		datalen -= offset;
 >> +	}
->>   	/* Start re-authentication */
->>   	dev_info(ctrl->device, "re-authenticating controller\n");
->>   	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
->> +	flush_work(&ctrl->dhchap_auth_work);
->>   
->>   	return count;
->>   }
 > 
-> [Severity: Medium]
-> Without an outer lock spanning nvme_auth_stop(), the key swap,
-> queue_work(), and flush_work(), can flush_work(&ctrl->dhchap_auth_work)
-> return before authentication runs?
+> [Severity: Low]
+> Can nvme_dhchap_psk_preparse() accept malformed keys containing an embedded
+> NUL byte before a colon?
 > 
-> kernfs only serializes writes per open file descriptor, so concurrent
-> writes to dhchap_secret and dhchap_ctrl_secret can interleave:
+> memchr() scans past NUL bytes in the binary payload, while strlen(data)
+> stops at the first embedded NUL.  A payload such as
+> "DHHC-1:01:<valid-base64>\0garbage:" is truncated before the NUL, so
+> base64_decode() never sees and rejects the 0x00 byte.
 > 
-> CPU0                              CPU1
-> dhchap_secret_store()
->    ctrl->host_key = key1
->    queue_work(nvme_wq, &ctrl->dhchap_auth_work)
->                                    dhchap_ctrl_secret_store()
->                                      nvme_auth_stop(ctrl)
->                                        cancel_work_sync(...)
->    flush_work(&ctrl->dhchap_auth_work)  <-- returns without running
+That is fine; strings without a trailing ':' should be accepted, too,
+as long a base64 decodes them and the CRC check is valid.
+
+> Trailing bytes after the closing colon are also silently ignored rather
+> than rejected.  Computing datalen as p - (data + offset) and checking that
+> no unexpected bytes follow the colon would catch both.
 > 
-> Because cancel_work_sync() cancels CPU0's pending work before it starts,
-> CPU0 returns to userspace before authentication runs on any queue.
+Fixed with the next version.
+
+> [ ... ]
 > 
-> Concurrent sysfs stores, or __nvme_complete_rq() queuing
-> ctrl->dhchap_auth_work after nvme_auth_stop(), can also swap keys
-> mid-handshake because ctrl->dhchap_auth_mutex is dropped between steps
-> in nvme_queue_auth_work(), causing authentication failures.
+>> +/**
+>> + * nvme_dhchap_psk_read - read callback for dhchap key types
+>> + * @key: key to read from
+>> + * @buffer: buffer for the key contents
+>> + * @buflen: length of @buffer
+>> + *
+>> + * Formats the DH-HMAC-CHAP key in base64-encoded form as
+>> + * defined in the NVM Express TCP Transport Specification Rev 1.1,
+>> + * Section 3.6.1.5 'PSK Interchange Format'. The payload of @key
 > 
-> Direct callers of nvme_auth_negotiate() (nvmf_connect_admin_queue(),
-> nvmf_connect_io_queue(), and tls_configured_key_store()) also bypass
-> ctrl->dhchap_auth_work, so nvme_auth_stop() does not wait for them, and
-> nvme_ctrl_auth_work() exits early during reconnect.
+> [Severity: Low]
+> Does this kernel-doc comment cite the wrong NVMe specification?
 > 
-> Finally, nvme_auth_set_dhchap_reply_data() and nvme_auth_negotiate()
-> read ctrl->ctrl_key and ctrl->host_key without ctrl->dhchap_auth_mutex.
-> dhchap_ctrl_secret_store() has the same serialization gaps.
+> Section 3.6.1.5 'PSK Interchange Format' of the NVMe-TCP Transport
+> Specification defines the TLS PSK format (NVMeTLSkey-1:...), whereas
+> nvme_dhchap_psk_read() outputs the DHHC-1: DH-HMAC-CHAP Secret
+> Representation defined in the NVM Express Base Specification.
 > 
-As already outlined, this is a false positive.
-Yes, the sysfs store might return before the authentication has run,
-but that is precisely the same behaviour which we have now.
-This patch is primarily there to throttle multiple writes to the
-same attribute, which otherwise would cause a series of 
-re-authentication runs and and a possible DoS attack vector.
+Ah, Right. Fixed with the next version.
 
 Cheers,
 
