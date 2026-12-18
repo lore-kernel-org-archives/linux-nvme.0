@@ -2,68 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A243A606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 16:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B80606A32D
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 16:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sag47L+F;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViZ31jwJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=avFWZ4pZ;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CgixIiyl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/pU1ACRiFx5V4m0iFi9Jyl0OPUyChPesOj2g3aX/1Fk=; b=sag47L+Fss9R3a
-	52INNVsowujdWEriIp2kEsc+YdVgrLbK89AYETuX1IaUF311eHf2HYVHiLwTQKd5NcTkRr50fZ2ng
-	qFusrOiPN3ZgJQXRtMwILqwyFfC10yJJLONaTgGoOvhPSK7tpBU/snMI9+wL5RI96Lufs6b2WMvdq
-	kOpVtla2aIhgRs8KkLS0EJVfJcOVo4xfK7wwY9jIMUFt1Rmx9aQAr3di+qfuur38J1oCgsODVzcyS
-	uewvfcZOVxA/A02yRVwO7x334HjaRNzCROTEHZSt5+aT8cQU784W+X765nuVdIG95APGnifYBPd03
-	yE7iiB5fs6ZBbRoLormA==;
+	List-Owner; bh=32G8Q9gwVfdgNLtKRC3HnAxiZ8SZaQ/phSKuPL1OkG4=; b=avFWZ4pZO6MNI6
+	ubpGhSsXqstPSqkf01b2CfY4UfgGFY5IaZlnFs2cnUa8hP4FF+N78mdWnk2BdGAkQwogTjBxkSHuX
+	ygFwSyAdigVXKXR6gh6Md4imS/axwlWPs8fBLbaZZ+D80PMJSprDl/81XnUpkBHbGweP0T+YvTzW/
+	Q2U3JWxui1BWxYJDJtzT3gJL84xWnA3dKXDI6DpBSxKJmQ5RwVkHXOxAGXSG3n/ssAueUtMOYVciF
+	eZ1Kn7OQLzV0sIjVqs2xdxs1YKxmyRipfXW/MTM08InJjX6louxAiafszydLtKT23Jfhtq+LDb2fp
+	gU3mbH8kTsnatMG8ZT7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeart-000000038gr-2JtU;
-	Fri, 18 Dec 2026 16:31:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeati-0000000396n-1f90;
+	Fri, 18 Dec 2026 16:33:34 +0000
+Received: from mail-oa1-x2a.google.com ([2001:4860:4864:20::2a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeapZ-0000000372I-3VS5
+	id 1xeatg-0000000396G-0hIE
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 16:29:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 67BD6419D2;
-	Fri, 18 Dec 2026 16:29:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8549F1F000DB;
-	Fri, 18 Dec 2026 16:29:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797611357;
-	bh=/pU1ACRiFx5V4m0iFi9Jyl0OPUyChPesOj2g3aX/1Fk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ViZ31jwJOdZ0IXcxj12b/Of3VreKiqTSlg4Z2p+3dmJjd0f/oD9QYNhZJ6RohRKuO
-	 OIw31ZoaGE5Eszw7SUmcYJWFk4LPv+tEImkk+QRnWL+cm/0nowpw1mAuit8cAHnRtd
-	 ZYB5I6bIOGOz2ZVuq7HUfMay4lORZOE5ThXCdhUpCQvdgkQ9Lp7YZBdHWqJwhftCWN
-	 jqrAYAGWFNXshvBhEsOH5rcQGmD5OO6ub6SWDlmY+AHe8GoYyoffyd2H/RTdGwamgh
-	 b3mjqoTeLzguPmWYEQslRU92MVPTMDIZ73RziweAZx5A6eVwN5kPisYLaHVsOhOkJ6
-	 Bo1EcOpRQ/Y3Q==
-Message-ID: <sashiko-outbox-278174@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 11/11] nvme-auth: distinguish between generated and
- pre-provisioned keys
-To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
- Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
- Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
- Belanger" <martin.nvme.dev@gmail.com>, "Martin Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v12-11-e6c531595986@kernel.org>
-References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
- <20261218-dhchap-keyring-v4-v12-11-e6c531595986@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Fri, 18 Dec 2026 16:33:33 +0000
+Received: by mail-oa1-x2a.google.com with SMTP id 586e51a60fabf-48e2d5a69c4so1232398fac.3
+        for <linux-nvme@lists.infradead.org>; Fri, 18 Dec 2026 08:33:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797611611; x=1798216411; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=32G8Q9gwVfdgNLtKRC3HnAxiZ8SZaQ/phSKuPL1OkG4=;
+        b=CgixIiylyUhqpiBgoTkLLQmcV0JFyWJzTbCly3n851qj0baZAT9ICmIrZcuBVEo3tE
+         dPDGT+E/Pfxe6PUSUW2QSPwY18VBeMNlV6wEcbCARcObYNtULdgP17W9xGDbdX8iN5vv
+         FoNx40btabKgkgD0/TRcsEpdH670ZLUykNmJTk6c7ovDqIuVuNnGFBU+aHcVx8ldSua7
+         NRFDPhaQ3rhAHmTj08Hiyo1k+TL3QgFe+IUtkH5mxTl/nO4JrKgrWRxpQPqX3DLgbhwp
+         OiU1BYQlBURUEMETUPqPWP7bq4FLl+bFdZPUsvdgEJ8H7S+qkaqtaZe6dPGf7a7G0wCu
+         umJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797611611; x=1798216411;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=32G8Q9gwVfdgNLtKRC3HnAxiZ8SZaQ/phSKuPL1OkG4=;
+        b=k3YdcnJja29Nq5gBpqWkNhir+zKyd7dMyoBJ0YoA6pS5XgqTx977qbYLo+p98S5KP+
+         DHnWD+a+bFn2g9AaXx7PnLwtKoHOjvj/f84g7/3kTyeZiExgQmiLt0bHCvZyLn5qM7uW
+         Z3tTDm49aLqu1c4nOuH9CKwmT+9ZA6FuBVEb3tOtpgDuV64BJoTEZeiqnHALF2SnBYYn
+         aIeXKq5w/xDDzxuG/5/T5NAri+sWBZO8LTaPJCENNtm3ZpoQrt2vhjhxHuxOgaU44d/W
+         p5oewkBOxxWjaHr/y63VjHZnr+dQOlvVhiw5/71oXFLIJoiLmSJZP3UcJRdfSMQ7OZRg
+         855Q==
+X-Forwarded-Encrypted: i=1; AL+hErGQb+22ssfwNcaz/Uoj5+BxlIKiT1Dy5ddUjjLS9dWE51rcHXjst766hsr09O/WgFRFPdIXlizgfaq+@lists.infradead.org
+X-Gm-Message-State: AB4q+uE59gvFyv16M40oraGiNjwBWjBhm2bu67iumreLPD3/ZnTU5vwn
+	iVKPTvMzqo2nWJCMH6ztyhVvZgjzts4c8pDEbJ6o7KswC/W11uh45FhgRkKyjWMRcZi6TlLcmDa
+	HYngEU4Y=
+X-Gm-Gg: AZFdTZf7sZ3XDN/Mi27z+RK011iLwiIhGoHEteEg6sI/8ghUonPKOsmOqmWvSX3/G6z
+	wJGxFHxfUD+xjRRymvR7FR9aEFTqFtIKG7ZOePW95BFUH8G3/WpCEobst+Yr3kh7VP0iAMuZdhC
+	cAx4n5zEsgaV37lzqpelzQtdCfrdyWBhs1PRQxthhu+yjH3RxOY6hU9fUnBvxIp7chkLRcCopre
+	RERgqEyrFsWEuDyxLjgy1/010WjoxwYfG8sW679e7204ws51flLjLqY2iuYdGviAFvofLafNK6b
+	GJJ9cVgfLO9ro+MEs+YD8xwZSUvrIvO7SPnnEKBmyIvPLEj/1dINHMsSPMwml/znnDgLsRrr31m
+	OFHUjDFoZyBLEXXFc18lKO92/d+TveWswdVVvWKx2sBVoDvZydQJk2k2Nz7Ach/ujnvkyvHCsfW
+	cgk6FUl5nAQLxWZs5md8y64PAi3WYJRJt5ao0k2+79FE5j1utKlL2U/YLMG8scN6FObhSmgoXar
+	66Hytq7xmJNc1jcNjWOIdmOgqa+xFqmWqAsf1I3q0Fxt8TlWGnhT8F/SwMNYYi5xLz0ZDr8t2en
+	55PNL/Vc/ghfhJZfvvb+cIpk2qbk6hOHlAofDSKu+2Fa7bkZkt8Dk4qSXmf7ROMGtUWFxPfZzWE
+	FknoKki2aykINtsOiy47RdnoKyJwMIQT22LxwgjfKanF7R1FTeApYlulwdh/+hACpHamC
+X-Received: by 2002:a05:6870:7990:b0:4d0:db26:a34f with SMTP id 586e51a60fabf-50c9016e1dbmr4685743fac.59.1797611610988;
+        Fri, 18 Dec 2026 08:33:30 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1810asm10654980fac.5.2026.12.18.08.33.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:33:30 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Keith Busch <kbusch@kernel.org>
+Cc: hch@lst.de, linux-nvme@lists.infradead.org
+In-Reply-To: <ayVcM_zmTtAZA6iN@kbusch-mbp>
+References: <ayVcM_zmTtAZA6iN@kbusch-mbp>
+Subject: Re: [GIT PULL] nvme updates for Linux 7.5 (part 2)
+Message-Id: <179761161013.43476.14907683756640064981.b4-ty@b4>
+Date: Fri, 18 Dec 2026 09:33:30 -0700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:29:16 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_083332_293027_4CB11B13 
+X-CRM114-Status: UNSURE (   9.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,191 +102,30 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] nvmet-auth: unsynchronized ctrl key release in
-  nvmet_setup_auth() causes UAF
-- [Medium] nvme-auth: generated keys never invalidated and host opts
-  pins old key
-- [Low] nvme-auth: undocumented target configfs key serial ABI and
-  format mismatch
-- [Low] nvmet-auth: nvmet_setup_auth() returns 0 after clearing keys on
-  re-auth
---
+On Fri, 18 Dec 2026 09:15:47 -0700, Keith Busch wrote:
+> I'm taking some time off for the holidays starting next week so just
+> wanted to get the current batch sent out early. There will be at least
+> one more pull request during the merge window to pick up some staged
+> patches that need to wait on a rebase for dependencies in 7.4 upstream.
+> 
+> The following changes since commit 107866d58005cc114a17d67e10131c1ca3461479:
 
-commit 843aa95f2a16a831665ad1ebe5842809bb7dec74
-Author: Hannes Reinecke <hare@kernel.org>
+Merged into for-7.5/block, thanks!
 
-nvme-auth: distinguish between generated and pre-provisioned keys
+merge commit: 1147c483c1157c512365e1c9c4b6fe248589a29e
 
-This commit adds tracking for whether DH-HMAC-CHAP host and controller keys
-were auto-generated or pre-provisioned, adds fabrics connect options and
-sysfs/configfs support for pre-provisioned key serials, and restricts
-re-authentication updates to the corresponding attribute on the host side.
+Best regards,
+-- 
+Jens Axboe
 
-[ ... ]
 
-> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-> index ba1408d951a13..643fa0a778bad 100644
-> --- a/drivers/nvme/host/auth.c
-> +++ b/drivers/nvme/host/auth.c
-> @@ -1028,12 +1028,16 @@ static void nvme_auth_clear_key(struct nvme_ctrl =
-*ctrl, bool is_ctrl)
->  {
->  	struct key *key;
-> =20
-> +	if (!ctrl->opts)
-> +		return;
->  	if (is_ctrl) {
->  		key =3D ctrl->ctrl_key;
->  		ctrl->ctrl_key =3D NULL;
-> +		ctrl->ctrl_key_generated =3D false;
->  	} else {
->  		key =3D ctrl->host_key;
->  		ctrl->host_key =3D NULL;
-> +		ctrl->host_key_generated =3D false;
->  	}
->  	if (key) {
->  		dev_dbg(ctrl->device, "%s: drop dhchap%s key %08x\n",
 
-[Severity: Medium]
-Should generated keys actually be invalidated when dropped, and should
-rotation release the old key from ctrl->opts?
-
-The commit message says the generated flag marks keys to be invalidated
-after use and when replaced on the target, but key_invalidate() is never
-called in drivers/nvme/.  nvme_auth_clear_key() and
-nvmet_auth_update_key() only drop old keys with key_put().
-
-On the host side, dhchap_secret_store() and dhchap_ctrl_secret_store()
-replace ctrl->host_key or ctrl->ctrl_key without updating
-ctrl->opts->dhchap_key or ctrl->opts->dhchap_ctrl_key, so the superseded
-initial generated key stays pinned in memory until nvmf_free_options().
-
-Note that on the target side, calling key_invalidate() directly in
-nvmet_auth_update_key() would make nvme_dhchap_validate_key() fail for any
-in-flight authentication using old_key, contrary to the commit message.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index 02467180fabc1..0b2aad63c8c97 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-
-[ ... ]
-
-> @@ -193,6 +205,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct =
-nvmet_sq *sq, bool reset)
-> =20
->  	if (!host->dhchap_key) {
->  		pr_debug("No authentication provided\n");
-> +		key_put(ctrl->host_key);
-> +		ctrl->host_key =3D NULL;
-> +		key_put(ctrl->ctrl_key);
-> +		ctrl->ctrl_key =3D NULL;
->  		goto out_unlock;
->  	}
-
-[Severity: High]
-Can dropping ctrl->host_key and ctrl->ctrl_key here cause a use-after-free
-on a concurrent I/O queue authentication?
-
-On qid 0, nvmet_execute_auth_send() holds only sq0->auth_lock and
-nvmet_setup_auth() takes only shared nvmet_config_sem.  An I/O queue in
-nvmet_auth_reply() or nvmet_auth_success1() holds only its own
-sqN->auth_lock and passes ctrl->host_key without a key_get() pin:
-
-CPU0 (qid 0)                        CPU1 (qid >=3D 1)
-nvmet_execute_auth_send()           nvmet_execute_auth_send()
-  mutex_lock(&sq0->auth_lock)         mutex_lock(&sqN->auth_lock)
-  nvmet_setup_auth(ctrl, sq0, true)   nvmet_auth_reply()
-    down_read(&nvmet_config_sem)        if (!ctrl->host_key) ...
-    key_put(ctrl->host_key)             nvmet_auth_host_hash()
-      /* last ref dropped */              nvme_auth_transform_key(
-    ctrl->host_key =3D NULL                   ctrl->host_key, ...)
-                                            down_read(&key->sem)
-                                              <-- use-after-free
-
-Once an admin clears or replaces a generated key in configfs,
-ctrl->host_key holds the final reference, so key_put() on qid 0 frees it
-while CPU1 locks key->sem in nvme_auth_transform_key().  The key
-replacement path later in nvmet_setup_auth() has the same race.
-
-Serializing updates and reads of ctrl->host_key and ctrl->ctrl_key with a
-controller-wide lock, pinning with key_get() around
-nvme_auth_transform_key(), and updating the pointer before key_put()
-would close this race.
-
-[Severity: Low]
-When reset is true, should this !host->dhchap_key branch return a non-zero
-failure status instead of 0?
-
-During qid 0 re-authentication, nvmet_execute_auth_send() expects a
-non-zero return to abort with NVME_AUTH_DHCHAP_MESSAGE_FAILURE1.
-Returning 0 after clearing ctrl->host_key sends a challenge before failing
-in nvmet_auth_reply(), and makes nvmet_check_auth_status() return true for
-qid 0.
-
-Returning a failure status such as NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE
-when reset is true would abort immediately at negotiate.
-
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
-s.c
-> index dc99478f8c0d1..3137d701420ea 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct =
-config_item *item,
->  	down_read(&key->sem);
->  	ret =3D nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret =3D key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] =3D '\n';
-> -			ret++;
-> -		}
-> +		if (host->dhchap_key_generated) {
-> +			ret =3D key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] =3D '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret =3D scnprintf(page, PAGE_SIZE,
-> +					"%d\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	key_put(key);
-
-[Severity: Low]
-Should nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show()
-format key serials as 0x%08x to match the host sysfs attributes, and
-should Documentation/ABI/stable/configfs-nvmet be updated?
-
-All four host sysfs attributes (dhchap_secret, dhchap_ctrl_secret,
-kxchap_host_key, kxchap_ctrl_key) emit 0x%08x, whereas target configfs
-emits decimal %d.
-
-Documentation/ABI/stable/configfs-nvmet still states that dhchap_key and
-dhchap_ctrl_key accept only "DHHC-1:" strings, without documenting the
-numeric key serial input in nvmet_auth_set_key() or serial read-back.
-
-The commit message also omits these target configfs ABI changes, the new
-kxchap_host_key=3D and kxchap_ctrl_key=3D fabrics connect options, and the =
-hex
-serial read-back on host dhchap_secret and dhchap_ctrl_secret.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
-ring-v4-v12-0-e6c531595986@kernel.org?part=3D11
 
