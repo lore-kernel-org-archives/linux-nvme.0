@@ -2,68 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EBA606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 16:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F92B606A32D
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 16:15:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XltsGh6F;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQFHnbt3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LXS0rrhB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZWCrI4y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HKZm3tjxjtfMNDeq18o3O/eQDiqTtN9UCR+cpIAfvKs=; b=XltsGh6FoAiCjg
-	VTkBnf+WOhgqxiYSyDcx2s8rFHD4JXykKzVbA3iSJ6PBaQok2fVYP4Q6wKGJR8NmaqooJRFhxmZi8
-	QLkzvSRTto2q+g37SkA1KUe/3ElUyEphZ59h5pcmxFyLigQMxDlUUqVmZJzF4pQFPidyvm+xB8hSS
-	QSuW5rB+IclmGYIp+QU07zstmAFsm1IR0s1keuENOKkCKpH1p3nMFTb1DoHQ/MRIotVzj9tHYY6n0
-	NuaxzrusWRHaWqCwXFmT8y5zxR5KVwxdmwgHde394K5UCsRjBsQN+Wv+Dk1WHBGphJD7hScL/EMA9
-	TgXByTYlN6h73tCa19dQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WVHP2VqVLszL8cd/joC0N1HvGSg6sgTkoTpNZz12CM4=; b=LXS0rrhBivV+2FKxmaMuXk6wXW
+	hpAGupPJyxT6wA+0VpLmus/7q0MBq4YiLw6Ev8ePg1bbn1059DaVBU8RO5N1F6Z5v7XwHFtKoqiWZ
+	GIbIofbo9burD/vmnnLMty5SHyZMQlWj8rOnp+hg/rZAc6KxCgPkZOZ/EEUEn3H2qLZYQ9hBR4STI
+	WXaKbXR4FYV6xN+3hO8ql76Xc6JtTsX7BAbW5LSizh4a3l8PWwbUFnf56EeP2XEwqm3zsA9juWH1H
+	PWSdjyav3Bvz73OVJeUk1xjr6bYSOscFVo/m5iem9itXd6n1hXZWwDiB1TCiL+hMCbw4eYUmNaZ2f
+	kqYU8grw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaWQ-000000032Qp-2PTu;
-	Fri, 18 Dec 2026 16:09:30 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeacZ-000000033Qw-19Fr;
+	Fri, 18 Dec 2026 16:15:51 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaWP-000000032QY-0QH5
+	id 1xeacX-000000033Qm-34bz
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 16:09:29 +0000
+	Fri, 18 Dec 2026 16:15:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2FE3944D95;
-	Fri, 18 Dec 2026 16:09:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DD3D1F000DB;
-	Fri, 18 Dec 2026 16:09:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D048E61FFE;
+	Fri, 18 Dec 2026 16:15:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A03A1F000DB;
+	Fri, 18 Dec 2026 16:15:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610168;
-	bh=HKZm3tjxjtfMNDeq18o3O/eQDiqTtN9UCR+cpIAfvKs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TQFHnbt3gD9lYbjDp9q13gmv4SpvMf5lUoR44KI2RGVal7n4lSFNWIXdXJqRIFPCc
-	 ClJa965VWTJWrkeb1oBOC3A5d/167wU2mcCWy5KghzvR0L5Z7Tw1TEepppd4xr5/dA
-	 p6Vsgd9gRmTM6qaIiD3bJNKsM9SpapDwrcGrhqAJ/4xfrBu8Jyb3vdKfq0AjYRiMvM
-	 BC2s4uydxU3IuifgC6lKq+DThsuX9EL20K6vRphwn6vHum7TTxVrKcdiK/T/MG7fOI
-	 ZcaJfx6VsLSaINvKjKCrdZzG9yl9BKjtLNuZ9K0AMmwJA5pGBe8G+V3ys+ukyrKLe9
-	 xGNh5u+UUIHrg==
-Message-ID: <sashiko-outbox-278144@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 05/11] nvme-auth: wait for authentication to finish
- when changing keys
-To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
- Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
- Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
- Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v12-5-e6c531595986@kernel.org>
-References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
- <20261218-dhchap-keyring-v4-v12-5-e6c531595986@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797610548;
+	bh=WVHP2VqVLszL8cd/joC0N1HvGSg6sgTkoTpNZz12CM4=;
+	h=Date:From:To:Cc:Subject;
+	b=hZWCrI4yrF20wcK8MN1Cn7PlwgxiNo2lFGxG8VYKdgx5SRaEPHhDyu1fsMPCwl9Vl
+	 4Bhcrgot29+0yGnZAsWVSSAA5yWQGoHihF/vs3dhoe1qjVKxdmgKFNzHeMIP03yFj0
+	 TGasX0101IGxaBFlge+qXJvJmCW9jPPhUpoW5GBdKFi2EqK9l0SIm7DmD9in2ADzYs
+	 yVOiFJf0MaZSw2M96+c1mZQuA9NG/jj44jGgiPxdn0Jvb6gszKAIBd4i00Il0vEnHw
+	 oOMe6GIkR9EnkW4s49fBI7ZIH6PR77Oy7aHwANx0/DYsCrYAYgB2Fg5FSyu46A84us
+	 b3qVjW3ixh9cQ==
+Date: Fri, 18 Dec 2026 09:15:47 -0700
+From: Keith Busch <kbusch@kernel.org>
+To: axboe@kernel.dk
+Cc: hch@lst.de, linux-nvme@lists.infradead.org
+Subject: [GIT PULL] nvme updates for Linux 7.5 (part 2)
+Message-ID: <ayVcM_zmTtAZA6iN@kbusch-mbp>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:09:26 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,81 +63,127 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] nvme-auth: UAF and double-free of dhchap secret across
-  nvme_auth_stop()
---
+I'm taking some time off for the holidays starting next week so just
+wanted to get the current batch sent out early. There will be at least
+one more pull request during the merge window to pick up some staged
+patches that need to wait on a rebase for dependencies in 7.4 upstream.
 
-commit aca69ea9d978674b7e7a26b6818431a1d51217e2
-Author: Hannes Reinecke <hare@kernel.org>
+The following changes since commit 107866d58005cc114a17d67e10131c1ca3461479:
 
-nvme-auth: wait for authentication to finish when changing keys
+  Merge tag 'nvme-7.5-2026-12-10' of git://git.infradead.org/nvme into for-7.5/block (2026-12-10 09:22:27 -0700)
 
-This commit moves nvme_auth_stop() in dhchap_secret_store() and
-dhchap_ctrl_secret_store() after parsing the new key, and adds flush_work()
-to wait for re-authentication to complete.
+are available in the Git repository at:
 
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 35f871e3e0c0a..13f3229b36a53 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  	if (!dhchap_secret)
->  		return -ENOMEM;
->  	memcpy(dhchap_secret, buf, count);
-> -	nvme_auth_stop(ctrl);
->  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
->  		struct nvme_dhchap_key *key, *host_key;
->  		int ret;
-> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *d=
-ev,
->  			return ret;
->  		}
->  		kfree_sensitive(opts->dhchap_secret);
-> +		nvme_auth_stop(ctrl);
->  		opts->dhchap_secret =3D dhchap_secret;
+  git://git.infradead.org/nvme.git tags/nvme-7.5-2026-12-18
 
-[Severity: High]
-Can calling nvme_auth_stop() between kfree_sensitive(opts->dhchap_secret)
-and reassigning opts->dhchap_secret cause a use-after-free or double free?
+for you to fetch changes up to aa83af9da4f65d3b75e0c7c1012d1423918c45ce:
 
-CPU0                              CPU1
-dhchap_secret_store()
-  kfree_sensitive(opts->dhchap_secret)
-  nvme_auth_stop(ctrl)
-    cancel_work_sync(...)
-    [sleeps on active auth]
-                                  dhchap_secret_show()
-                                    sysfs_emit(..., opts->dhchap_secret)
-                                      <-- use-after-free
-  opts->dhchap_secret =3D dhchap_secret
+  nvmet: add cgroup_id to charge namespace I/O to a cgroup (2026-12-17 09:01:50 -0800)
 
-nvme_auth_stop() sleeps in cancel_work_sync() while authentication finishes,
-leaving opts->dhchap_secret pointing to freed memory with no lock protecting
-sysfs readers or writers.  A concurrent dhchap_secret_store() also reads the
-freed pointer in strcmp() and frees it again, causing a double free.
+----------------------------------------------------------------
+nvme updates for Linux 7.5
 
-dhchap_ctrl_secret_store() has the same regression for
-opts->dhchap_ctrl_secret.  Calling nvme_auth_stop(ctrl) before
-kfree_sensitive() and synchronizing updates to the secret pointer avoids
-exposing the freed buffer across cancel_work_sync().
+ - nvme-tcp: copy data when splicing fails, and stop sending after a
+   truncated PDU
+ - Target lifetime and use-after-free fixes in passthru, configfs,
+   rdma and pci-epf
+ - Target authentication hardening: reject a reflected challenge,
+   require authentication before Property Get, reject TCP ports that
+   require TLS without enabling it, and no inline data on rdma admin
+   queues
+ - Charge target namespace I/O to a configurable cgroup
+ - Host fixes for an auth transaction data race, retry queue deletion
+   during shutdown, the ZNS zone append limit and FDP feature decoding
+ - Faster nvme-loop I/O queue teardown
+ - Ignore StorageD3Enable on Dell XPS 13 7390
+ - Misc fixes and cleanups
 
-Later commits "nvme-auth: switch to use 'struct key'" and "nvme: parse
-dhchap keys during option parsing" remove these string fields, but this
-regression still affects bisection and standalone stable backports via the
-Fixes tag.
+----------------------------------------------------------------
+Andrew Stellman (6):
+      nvmet: pci-epf: cap queue IDs to the allocated queues
+      nvmet: check Flush data length before skipping write-through flush
+      nvmet-auth: reject a reply whose C2 equals C1
+      nvmet: require authentication before property get
+      nvmet: reject TCP ports with TREQ required and no TLS
+      nvmet-rdma: reject inline data on admin queues
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
-ring-v4-v12-0-e6c531595986@kernel.org?part=3D5
+Bin Luo (1):
+      nvmet: fix passthru reference lifecycle and locking races
+
+Chris Mason (3):
+      nvme-tcp: copy data if splicing it fails
+      nvme-tcp: don't splice the header of a PDU with data
+      nvme-tcp: stop sending after a truncated PDU
+
+Christoph Hellwig (1):
+      nvme-pci: remove an outdated comment
+
+Chung-Wei Lan (2):
+      nvme: log ignored AWUPF once per controller
+      nvmet-tcp: use an aligned buffer for the TLS record type
+
+Diangang Li (1):
+      nvme-pci: serialize retry queue deletion with shutdown_lock
+
+Guixin Liu (1):
+      nvme-auth: fix data race on ctrl->transaction
+
+Jiahao Luo (1):
+      nvme-sysfs: avoid overflow in ctrl_loss_tmo_show()
+
+Moncef Mechri (1):
+      nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
+
+Peng Yu (1):
+      nvmet: add cgroup_id to charge namespace I/O to a cgroup
+
+Qiliang Yuan (1):
+      nvme-loop: overlap the grace periods of the I/O queue teardown
+
+Ruozhu Li (1):
+      nvmet-rdma: avoid reading the command buffer after reposting it
+
+Shao Mingyin (2):
+      nvme: zns: reject an out-of-range zone append size limit
+      nvme: decode the FDP Get Features result as a dword
+
+Weidong Wang (1):
+      nvmet: read the subsystem pointer before dropping nvmet_config_sem
+
+jingtao.liang (1):
+      nvmet-rdma: avoid use-after-free in discovery address lookup
+
+ Documentation/ABI/stable/configfs-nvmet |  24 +++-
+ drivers/nvme/host/auth.c                |   3 +-
+ drivers/nvme/host/core.c                |  13 +-
+ drivers/nvme/host/nvme.h                |   2 +-
+ drivers/nvme/host/pci.c                 |  34 ++++--
+ drivers/nvme/host/sysfs.c               |  11 +-
+ drivers/nvme/host/tcp.c                 |  47 +++++++-
+ drivers/nvme/host/zns.c                 |   4 +-
+ drivers/nvme/target/configfs.c          |  49 +++++++-
+ drivers/nvme/target/core.c              | 207 ++++++++++++++++++++++++++++++--
+ drivers/nvme/target/fabrics-cmd-auth.c  |   4 +
+ drivers/nvme/target/fabrics-cmd.c       |   4 +
+ drivers/nvme/target/io-cmd-bdev.c       |   6 +-
+ drivers/nvme/target/io-cmd-file.c       |  10 +-
+ drivers/nvme/target/loop.c              |   5 +-
+ drivers/nvme/target/nvmet.h             | 117 +++++++++++++++---
+ drivers/nvme/target/passthru.c          |  68 +++++------
+ drivers/nvme/target/pci-epf.c           |   1 +
+ drivers/nvme/target/rdma.c              |  29 +++--
+ drivers/nvme/target/tcp.c               |  41 ++++---
+ drivers/nvme/target/zns.c               |   8 +-
+ include/linux/nvme.h                    |   6 +-
+ 22 files changed, 554 insertions(+), 139 deletions(-)
+
 
