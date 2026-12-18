@@ -2,71 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3AA606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 08:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FD1606A32E
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 09:31:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OgFfE6K7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Zy3gYWOJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vk1H7jfk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2geqtyv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=OgFfE6K7NR0hOBsT8hR+7HbUZV
-	+uzAxvfJ8ZGgdTApzP87osETL9c0pr4A9rrasM5w+zugkfOtky0NIaJRrRcUCUTNt+lNHbv1cTxyD
-	LKi3wnBOzDEH7BBcQrRW6KRR+LMkyufrLsUe7aU1iN60m3ZFBzWuLyVQilGOoISkSIa4W5YfmVk8M
-	VhiBmL+LcdQytl//GCb/GSOBf1udczP18GQvHz1EtrbhQJO4518AWZ0irX7Eb8a2exJCgLOPu3fHt
-	srQg6xVqNKfquwIfmwIjuoApyRypQGbz3wY1WY2UFY9CYuc1yFOyiRVQijLPGeKUhTuFcXl0TKrDf
-	6mSe8XiA==;
+	bh=mR/6DFIxhnyR8jjcAzVec0TyeDd2tQ64k2ZgPblDGuY=; b=vk1H7jfkrLQH9oftgJOmW20rLF
+	RO+jmCF1Iq6K/VCU2wPY99m2r06kQlcP4M0xl6qjtW67BmnY8CgmDu46rUtjslKUpCu9eO+SfiEoM
+	WxwR3dpDhnX2ToMJJsMc/8uTUey4aTovUsaPqlvynyAAyyydoem8eT7coJkrGAn87hf3GLvQyoe3F
+	cE1yfUB8zZwQwcYqI+AnkSMMzxhd9OhXOuh0s/DYIdM6F+KEcn/gXU0wGCNuHZZRNgDeGy2c9WGkB
+	UMDKDxksWPreLZ6W/Jgd5O392za9kop6aSqWTbzuq89DM2hIhelDhCTL53ArCGqYlVHi5M9bK7e41
+	oRZ1xKdQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTlp-00000001hsJ-0Wft;
-	Fri, 18 Dec 2026 08:56:57 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xeUIv-00000001pAv-0jwI;
+	Fri, 18 Dec 2026 09:31:09 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTlQ-00000001hpf-14dP
-	for linux-nvme@bombadil.infradead.org;
-	Fri, 18 Dec 2026 08:56:54 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=Zy3gYWOJ+cHKdR03lb0mqOL1MC
-	qMYjEuWOD95GmFq9chD0qeyrFV9tS8g3k7t/+CdbNFUZoVjuY/wGpEylndehT5iZAd5nHMURArr2d
-	AC/GNuY40aNnb0T0qenAJmN8iKd5zM94x/68b/1JkOyzKHOyU4IKNFLvutzHo01G4SnSDf7GKIgLW
-	EQH/tN+/AYjro6VwqBt6okvOvhzgJLtKUR5mMBBXzSuozidXZ34c4MziUNZCZv79mfSukZI+xXn+4
-	hAOI0KVGF9paKILBWHvtNx1d9F0AqzRvDtkEy2nO7Ci42iliJPn1NfQIk1iROUriv71aCRCkMO4Xb
-	4ey93r0g==;
-Received: from verein.lst.de ([213.95.11.211])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTlN-00000008MO8-1Vsi
+	id 1xeUIt-00000001pAT-36Js
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 08:56:31 +0000
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 7E2A968D4F; Fri, 18 Dec 2026 09:56:26 +0100 (CET)
-Date: Fri, 18 Dec 2026 09:56:26 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Andrew Stellman <bugs@stellman-greene.com>
-Cc: Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nvmet: pci-epf: complete commands on the SQ's bound CQ
-Message-ID: <20261218085626.GD13020@lst.de>
-References: <20261216151916.84147-1-bugs@stellman-greene.com>
+	Fri, 18 Dec 2026 09:31:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 65ACA44323;
+	Fri, 18 Dec 2026 09:31:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72D51F000D9;
+	Fri, 18 Dec 2026 09:31:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586267;
+	bh=mR/6DFIxhnyR8jjcAzVec0TyeDd2tQ64k2ZgPblDGuY=;
+	h=From:Subject:Date:To:Cc;
+	b=O2geqtyv/9li7+nbVICC2Khz2VF3UUiVGlLfeqA6HWmA0lQ0rWCrPM4g2fxNAvtnE
+	 6l4TIrWeYnUBRFTK8S4qeqvuSItaataPu1gHupmmEpm/PCYU7pug4rRL9qFWQTNlQj
+	 v3KPLmH9dhzwRlkL8dOeDmR/o/ozWTiScyL4bH978kwNfvOK3+Zk5ab07JUxB18BHe
+	 ZuiCU6fLlYOzWmRSfpy5eGmGVnxjERZY3Hcf4aIKzNk4I+EzzhSMCasP15xtVZUghX
+	 e0UUPW+5ol8NiCelQaB4c4UB+AgQoUSbFmXdXynHKtWgwSMew7fLHkiWYB+LFU+A1X
+	 DDemee3OekpNQ==
+From: Hannes Reinecke <hare@kernel.org>
+Subject: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
+Date: Fri, 18 Dec 2026 10:30:35 +0100
+Message-Id: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216151916.84147-1-bugs@stellman-greene.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_085629_259229_F34A51AE 
-X-CRM114-Status: UNSURE (   9.74  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.0 (/)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADz9JGsC/4XOTWrDMBAF4KsErasykjX66ar3KFnI0sgWKXaQi
+ 0kIvnvlbOpi0y7fg/nmPdhEJdPE3k4PVmjOUx6HGgS8nFjo/dARz7EWTILUQkjgsa/9lV/oXvL
+ Q8VlxcAlaH0S0AVm9uxZK+fZEP84193n6Gsv9+WNWa/uXtoIckw0mOic10fuFykCfr2Pp2MrNu
+ CWaIwIrYQVRalUAI9WO0P8Sel0BVnrljEDf7gizJfQRYSpBpBqbEnmUZkfYH0KCPSJsJYxtEZ0
+ EE9WecBtCHK5wldDJK4sIojHxF7EsyzfRL0jaAwIAAA==
+X-Change-ID: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
+ Martin Belanger <martin.belanger@dell.com>, 
+ Ben Boeckel <mathstuf@gmail.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797586261; l=5409;
+ i=hare@kernel.org; s=20260619; h=from:subject:message-id;
+ bh=DzED+u7SBHpTNOtwV1ptSjKhnKRWnSYHjBofmOxYm8I=;
+ b=lnvIMitR7aQzyI3YXb/Je0E3TbwvP5US7lw8GbTHB6oNmbkZ+DsjhNlzt8Cz5J7lABWqiY8H2
+ UcCd8EfLlszABZe7g/XRh30v4h/8Kee6MRhlxy9ish2jBPOPflHk5Jr
+X-Developer-Key: i=hare@kernel.org; a=ed25519;
+ pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,14 +90,129 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-25.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Looks good:
+Hey all,
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+the current NVMe authentication code is using a hand-crafted key
+structure; idea was to have the initial implementation with a minimal
+set of dependencies.
+(And me not having a good grasp on how to use the kernel keyring :-)
+That had the drawback that keys always had to be specified on the
+nvme-cli commandline, so the use of pre-populated keys (eg from an
+external key store) is not possible.
+
+So this patchset switches the authentication code over to use
+'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
+(namely argument to 'nvme connect') remain the same, but the key data
+is converted into keys which are stored as a new key type 'dhchap' with
+a random UUID as description. These 'generated' keys are ephemeral and
+not linked to any keyring to avoid interactions from userspace.
+Pre-populated keys on the host side can be specified by using the new
+settings 'kxchap_host_key' and 'kxchap_ctrl_key', which accepts a key
+serial as argument. The keys have to be reachable from the session
+keyring; other keyrings can be linked into that to make them available
+for authentication. Once pre-populated keys are used the keys themselves
+cannot be exchanged; if a key rotation is requested the keys themselves
+need to be updated via 'keyctl update', and the key serial needs to
+be written into the 'kxchap_host_key' or 'kxchap_ctrl_key' sysfs attribute
+to start re-authentication.
+For the target side the configuration interface stays the same, only the
+'dhchap_key' and 'dhchap_ctrl_key' configfs attributes now accept a
+key serial, too. Once a new key is written into the configfs attribute
+the old key gets invalidated so that any currently running authentication
+is not interrupted.
+
+The entire patchset can be found at
+git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
+branch dhchap-keyring.v11
+
+As usual, comments and reviews are welcome.
+
+Signed-off-by: Hannes Reinecke <hare@kernel.org>
+---
+Changes in v10:
+- Another round of fixes from sashiko
+- Switch to ephemeral keys for generated dhchap keys
+- Link to v9: https://lore.kernel.org/r/20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org
+
+Changes in v9:
+- Rework to drop the key description argument.
+- Use 'lookup_user_key' as suggested by Eric Biggers
+- Use 'struct key' to pass key references
+- Reshuffle patches
+- Link to v8: https://lore.kernel.org/r/20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org
+
+Changes in v8:
+- Included fixes from sashiko
+- Separated out 'psk' and 'dhchap' keytype in separate files
+- Link to v7: https://lore.kernel.org/r/20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org
+
+Changes in v7:
+- Fixup next round of issues from sashiko
+- Modify to use key_serial_t instead of 'struct key' to pass key references
+- Include suggestions from Martin Belanger
+- Link to v6: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v6-0-5082a49715ab@kernel.org
+
+Changes in v6:
+- Fixup next round of issues from sashiko
+- Fixup kbuild robot issues
+- Link to v5: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v5-0-81eefb4c0724@kernel.org
+
+Changes in v5:
+- Fixup issues found by sashiko
+- Link to v4: https://lore.kernel.org/r/20261120-dhchap-keyring-v4-v4-0-5f8c7d9926ee@kernel.org
+
+---
+Hannes Reinecke (11):
+      nvme-auth: modify nvme_auth_transform_key() to return status
+      nvme-keyring: use user_describe()
+      nvme-keyring: drop nvme_tls_psk_revoked()
+      Documentation/security/keys: fixup function name
+      nvme-auth: wait for authentication to finish when changing keys
+      nvme-common: Separate out keytype 'psk'
+      nvme-keyring: add 'dhchap' key type
+      nvme-auth: switch to use 'struct key'
+      nvme: parse dhchap keys during option parsing
+      nvmet-auth: parse dhchap key from configfs attribute
+      nvme-auth: distinguish between generated and pre-provisioned keys
+
+ Documentation/ABI/stable/sysfs-nvme  |  33 +++-
+ Documentation/security/keys/core.rst |   2 +-
+ MAINTAINERS                          |   2 +
+ drivers/nvme/common/Kconfig          |  12 ++
+ drivers/nvme/common/Makefile         |   4 +
+ drivers/nvme/common/auth.c           | 220 +++++++++------------
+ drivers/nvme/common/keyring.c        | 155 ++++-----------
+ drivers/nvme/common/keytype-dhchap.c | 365 +++++++++++++++++++++++++++++++++++
+ drivers/nvme/common/keytype-psk.c    | 126 ++++++++++++
+ drivers/nvme/host/Kconfig            |   1 -
+ drivers/nvme/host/auth.c             | 166 +++++++++++-----
+ drivers/nvme/host/fabrics.c          | 196 ++++++++++++++++---
+ drivers/nvme/host/fabrics.h          |  14 +-
+ drivers/nvme/host/nvme.h             |   6 +-
+ drivers/nvme/host/sysfs.c            | 332 +++++++++++++++++++++++++------
+ drivers/nvme/host/tcp.c              |  23 ++-
+ drivers/nvme/target/Kconfig          |   1 -
+ drivers/nvme/target/auth.c           | 208 ++++++++++++--------
+ drivers/nvme/target/configfs.c       |  62 ++++--
+ drivers/nvme/target/nvmet.h          |  15 +-
+ drivers/nvme/target/tcp.c            |  13 +-
+ include/linux/nvme-auth.h            |  15 +-
+ include/linux/nvme-keyring.h         |  48 ++++-
+ 23 files changed, 1493 insertions(+), 526 deletions(-)
+---
+base-commit: 68099cf27253a8c89d703a282d3d811446d9453b
+change-id: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+
+Best regards,
+-- 
+Hannes Reinecke <hare@kernel.org>
+
 
