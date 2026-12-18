@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796EB606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 20:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E668606A332
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 23:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d6FidF4+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO0huJWR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qLKjoAKD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiP5Sx0+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,50 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YZOWa+Wv+ZtE6BAttC7DSf161jwBh6OsqAXrvHBeLLw=; b=d6FidF4+od6zBgLFSWKNiaFVEE
-	0APQs1ioMMvuXZhDnCV0RAt/IDH4I9vLm2oAWwsR53LasITgI0rrHTjVDiyn9aErlD0sDf7+c9mao
-	hBD03Nrh5NNHZ/LPDXa3QIVyZPIiZ3scsPXsuwJ0c8R4d9X8zn1AWU4LO5w5ANwEjH1BqrTXNb5iN
-	0E4h6a8AugXWXTu3JzDbeVqiVF17yWxl0haYLMj3JaPHoA4YzM1pjgw1Etsx1ELU2M7zOzJgJoIXZ
-	mokZGiFNNeeSEXfu6SeF7blCMKgYHeaDSF8t41iriPCJlqvapMFTIkDPCM8uXHebekPsoqcOvPJhI
-	+Z86cjZg==;
+	bh=qQmphiXxR+zyHmoGutq7XAek27j/cPfRk3X1SiBed3o=; b=qLKjoAKDdjXQLsiEExNsSl2tM2
+	SRWLl/xf0eH9/2/nb5WM4wtRhHv+Ha/KCRqHUeDT4enTyvLCtK6SFks9XHa1woX1msHXCzUyTVbex
+	qjv0ECl1J8pFW3mQoD53MXPlVz9lXZQbBHbSwk1mI0lneFJNqsoBhWYCJ5fKTiaITalOEpmSTUamH
+	NIq510ryNY2AdmyS72xLgETWVbXyHc6uDp+RxBO1/mON1hvsIjiDdSPyW/ZkQzv3P9kCKLWFOfrhm
+	QUfV3KLczKUw+xkEkBPEUZLTGhzWOT97yFYdJDeqifax5noT0k45RMI0Efrr638xaMzB4x9vC/Lia
+	7y4kFi6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeeID-00000003bIO-09Gy;
-	Fri, 18 Dec 2026 20:11:05 +0000
+	id 1xehOo-00000003mWn-3Ojx;
+	Fri, 18 Dec 2026 23:30:06 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeeIC-00000003bIG-06DH
+	id 1xehOm-00000003mWh-2upA
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 20:11:04 +0000
+	Fri, 18 Dec 2026 23:30:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 80F4843DBB;
-	Fri, 18 Dec 2026 20:11:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47BC11F000DD;
-	Fri, 18 Dec 2026 20:11:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AB4ED45316;
+	Fri, 18 Dec 2026 23:30:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8CC1F000DA;
+	Fri, 18 Dec 2026 23:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624663;
-	bh=YZOWa+Wv+ZtE6BAttC7DSf161jwBh6OsqAXrvHBeLLw=;
+	s=k20260515; t=1797636603;
+	bh=qQmphiXxR+zyHmoGutq7XAek27j/cPfRk3X1SiBed3o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TO0huJWRi1eq9g/Fp8KHO2sZ79IFsfjtCiujBvSvAkztPtrGbU8Ai3B+RjPSHssNj
-	 T5d/2EPuonwtYW3HKp0fdoUQykjUrOAM0v4TwnyV59Br+DPRvH2hLRlDjGF2voHrlq
-	 64yNeszAhKrY0J5N7NNUapYOUb46NV0cZTs5ft4Ud8r0nq70VWnFcfNdtPHYhjqEb+
-	 8npTONQsEX/liFBx6dCH4BMptZPUYs0LSFf3lcv80fAS2fTBqV7IackaAe+AwYmsMH
-	 Rh/nzgJz1EzaGLM0gcMnDoxViV16oS66UHf5znX4RvDCADywO2Zy04AM72YRT6Jll/
-	 WDsnBcWaBW64Q==
-Date: Fri, 18 Dec 2026 13:11:01 -0700
+	b=YiP5Sx0+78Vn40yrPBP/YTWGrgEuWrkSauGrZ7Ctuu78CPhhtHTQ50w6eMY4Qp35N
+	 sGajPf5k6NCLC3r02R/KBhEUkOsH7S0LjOeqpocF9H4icMs+BBT0IoqYBOe47NT0vQ
+	 06alX8qXSIYxBGIYD+biDfFtAQc6cly9gOzeuofcp4WU2T/lOD123T34O22rwOkY5Q
+	 MsBnXta1E7vl8Z+YeKkb4FPNpP9uXMCEpUxhqQ5J7muD4epyS3y9HqHZYCvp5H1Sg/
+	 Qw1TztZ4E4HrYXZUjRDZZvFQSx8lcnYzcD8YpkR1jqHdOafLKnCW8jFxnOazFq7ogI
+	 kPqOAzeC160LA==
+Date: Fri, 18 Dec 2026 16:30:01 -0700
 From: Keith Busch <kbusch@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: Keith Busch <kbusch@meta.com>, linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v2 06/11] block: remove blk_rq_count_integrity_sg
-Message-ID: <ayWTVXLnAnoLlcC7@kbusch-mbp>
+Subject: Re: [PATCH v2 04/11] block: split bios to the integrity segment limit
+Message-ID: <ayXB-W6RC2ILUdYN@kbusch-mbp>
 References: <20261217162413.3308252-1-kbusch@meta.com>
- <20261217162413.3308252-7-kbusch@meta.com>
- <sashiko-outbox-275707@kernel.org>
+ <20261217162413.3308252-5-kbusch@meta.com>
+ <sashiko-outbox-275738@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-275707@kernel.org>
+In-Reply-To: <sashiko-outbox-275738@kernel.org>
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,66 +68,43 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 04:55:15PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] block: blk_insert_cloned_request() drops cross-bio integrity
->   coalescing
-> --
-> 
-> commit ee75bdf3d8f22b9d59b9fa1266c902f6ba73528d
-> Author: Keith Busch <kbusch@kernel.org>
-> 
-> block: remove blk_rq_count_integrity_sg
-> 
-> This commit removes blk_rq_count_integrity_sg() and replaces its callers
-> in blk_rq_integrity_map_user() and blk_insert_cloned_request() with a
-> per-bio helper, bio_integrity_nr_segs(), backed by bip_count_segs().
-> 
-> > diff --git a/block/blk-mq.c b/block/blk-mq.c
-> > index 51eb684a1d176..1d31b52c21196 100644
-> > --- a/block/blk-mq.c
-> > +++ b/block/blk-mq.c
-> > @@ -3356,9 +3356,12 @@ blk_status_t blk_insert_cloned_request(struct request *rq)
-> >  	 */
-> >  	if (blk_integrity_rq(rq) && rq->bio) {
-> >  		unsigned short max_int_segs = queue_max_integrity_segments(q);
-> > +		struct bio *bio;
-> >  
-> > -		rq->nr_integrity_segments =
-> > -			blk_rq_count_integrity_sg(rq->q, rq->bio);
-> > +		rq->nr_integrity_segments = 0;
-> > +		__rq_for_each_bio(bio, rq)
-> > +			rq->nr_integrity_segments +=
-> > +				bio_integrity_nr_segs(rq->q, bio);
+> > +	if (segs <= max_segs)
+> > +		return UINT_MAX;
+> > +	return min_t(u64, (u64)(bytes / bi->metadata_size) << bi->interval_exp,
+> > +		     UINT_MAX);
+> > +}
 > 
 > [Severity: Medium]
-> Does summing bio_integrity_nr_segs() per bio regress multi-bio cloned
-> requests by dropping cross-bio integrity coalescing?
-> 
-> blk_rq_count_integrity_sg() coalesced physically contiguous integrity
-> vectors across adjacent bios, whereas summing per bio guarantees
-> rq->nr_integrity_segments >= 2 on every multi-bio cloned request even
-> when blk_map_iter_next() still merges them into one segment.
+> Can rounding bytes down by bi->metadata_size here cause a torn I/O when a
+> segment boundary falls mid-tuple?
 
-Everywhere else sums segment counts per bio: bio and request merges add
-each bio's segments without coalescing across bios, same as data
-segments since eded341c085b. The clone recount was the only place that
-coalesced, so the clone now gets the same treatment as the I/O issued
-directly.
+Segment boundaries are powers of two, so this needs a metadata size that
+isn't one. I don't think we can accomodate one that isn't for a lot
+reasons.
 
-> On dm-multipath requests with contiguous integrity buffers across bios
-> (such as slices of a split user metadata buffer), inflating the count
-> above 1 forces per-I/O allocations on drivers whose fast path checks for
-> 1 segment, such as nvme_pci_setup_meta_iter() and scsi_alloc_sgtables().
+> bip_count_segs() splits multi-page integrity bio_vecs at seg_boundary_mask
+> and max_segment_size boundaries, which bvec_from_pages() and
+> bio_integrity_alloc_buf() do not enforce.  On a queue such as ublk configured
+> with max_integrity_segments = 1, seg_boundary_mask = PAGE_SIZE - 1, and
+> metadata_size = 24, a multi-page metadata buffer splits at the first page
+> boundary: the first pass rounds 4096 down to 4080 bytes (170 sectors) and
+> bio_submit_split() submits that prefix to hardware.
 
-Per the reasoning in eded341c085b, coalescing adjacent bios' integrity
-isn't worth the extra tracking.
+That I/O can't be done correctly at all. In this example the tuple at
+4080 spans the page boundary, so it needs two segments no matter where
+we split, and the queue only allows one.
+
+Before this series the request went out anyway, over the driver's
+limit: drivers mapping through blk_rq_map_integrity_sg() hit its
+BUG_ON, and nvme-pci mapped only the first vector, so the device
+transferred metadata past the end of it. Failing the bio instead
+leaves the range undefined, like any multi-bio write that errors
+partway.
 
