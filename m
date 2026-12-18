@@ -2,129 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA45606A336
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 09:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4795D606A32E
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 10:00:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QN9ovddY;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TlLMwlBN;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XndAHJT0;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TlLMwlBN;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XndAHJT0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bbtj5FD/;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wtMqN+ZZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:From:Cc:To:MIME-Version:Date:Message-ID:Reply-To:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=; b=QN9ovddYZbmZmPBAP0eJToGl4g
-	OEU4ZLE6klxYp/mcQ7c9tHWKGBzArF+aFESsEr1zHWQtU1aIoEbwtocL8cBYLMbQDAyKe/yUs8FU5
-	Dk7qrpjBDHNQwPlCddIzOWJkLpafMeMukTQhYSoiZdYSu7H4sabFWFZXl+Lb/3sdkpVmpB+3Jb+HE
-	JhQVkOu9pYRmQy96oudx0B9N2w+A+m9lZXuCdaGl2xilBbZCzF0opLRl6rWxCc7fu1yPM/9KZQela
-	NiSEWzpJkJFiSDF0R86ABVgamxSB52bMCkN47PD6xN78yScA6/kLQuSAxe7MCJg/Aj+0gUohnpXLs
-	Gq03I8zQ==;
+	bh=0E/qmZsxr6NuQ6W5SKHXr4HLbWy9TqiiJc/nsDy3dsk=; b=bbtj5FD/t89bSgZb05qrJDsBmn
+	JUmzcAENJQEmQXjMdHk7ZzBANZovxw9p0upKqvVR8fipgDSlBHwUgd7kupZ6YzToe2UzB7tctyUZ8
+	pTXvq3MXM5Chb6Nr2SIwuiBIj2zSUo7EidqK5/qMESjti8ZKExB1G6SlWUQ/qsny5oj9GbAYYPVak
+	YDBJXUcnCOhH9CGH59MB2zeqf0l/c7lm2J+Wodo0f7xTdJ0OQ/SdwQHnnFs4Qfx7nv646/xENA3tf
+	9fyEZ5Wgl/ntAU40af/hNjshWW7KthJifdYNW/VuLO0y88w7qHsCmqLKjwYentM1VBBwYhjKeUIE8
+	AD3oZ9Lw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUi7-00000001uhV-3iWj;
-	Fri, 18 Dec 2026 09:57:11 +0000
-Received: from smtp-out1.suse.de ([2a07:de40:b251:101:10:150:64:1])
+	id 1xeUld-00000001wAH-3fjh;
+	Fri, 18 Dec 2026 10:00:49 +0000
+Received: from out30-97.freemail.mail.aliyun.com ([115.124.30.97])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUhg-00000001uTb-0WgX
+	id 1xeUlZ-00000001w6R-1GG2
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 09:56:50 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 11C4222379;
-	Fri, 18 Dec 2026 09:56:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797587802; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
-	b=TlLMwlBNr5qx5TxhOZBirSKj1R73gKdouPx+QQO6NiDs3CA7gr8ohRAPZAbtY9VEUa4g6z
-	jd6mZmNc2w2ApSvaxxWT5aO9FyJ7prkZmexOoAswdOylvNA5dKvGNCRXwv4qb+vMhLV1Ir
-	scxyZaMagcQesK7V9rbZiwi4FsGU//A=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797587802;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
-	b=XndAHJT0/q0Be7tJNKB/c+my/nBsadIIDVvZbA+tSECKPiEiKir88ESe0TKxs68HpfMI8x
-	BO4wvQbcyKvnMQAw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797587802; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
-	b=TlLMwlBNr5qx5TxhOZBirSKj1R73gKdouPx+QQO6NiDs3CA7gr8ohRAPZAbtY9VEUa4g6z
-	jd6mZmNc2w2ApSvaxxWT5aO9FyJ7prkZmexOoAswdOylvNA5dKvGNCRXwv4qb+vMhLV1Ir
-	scxyZaMagcQesK7V9rbZiwi4FsGU//A=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797587802;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=JfAfK6AexJBv0eMpOXUuLnRxy/vddTvaZTzc5a/VcvE=;
-	b=XndAHJT0/q0Be7tJNKB/c+my/nBsadIIDVvZbA+tSECKPiEiKir88ESe0TKxs68HpfMI8x
-	BO4wvQbcyKvnMQAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C6E041348F;
-	Fri, 18 Dec 2026 09:56:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xiXrLlkDJWsQbAAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 09:56:41 +0000
-Message-ID: <cfebe59c-0dee-4af0-8970-3f66e43ff135@suse.de>
-Date: Fri, 18 Dec 2026 10:56:41 +0100
+	Fri, 18 Dec 2026 10:00:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797588040; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=0E/qmZsxr6NuQ6W5SKHXr4HLbWy9TqiiJc/nsDy3dsk=;
+	b=wtMqN+ZZ4ElsRlm5YHL3/si6D5LMzwBVOVq4wZ1rFbNQ6Z/YvH2YUXH1jvw/n8+L1c9lvGTAnsuYAKLLovpnLvLSXDKT/wnCoP4h/ufoXqy7HLAlqAwSpASHtqgOBOGs8nMb+GugHOnILgNhN3axMxP9VQGq1fEuLfvGwxvu55M=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R321e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHeElI8_1797588039;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHeElI8_1797588039 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 18:00:39 +0800
+From: Guixin Liu <kanie@linux.alibaba.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Daniel Wagner <dwagner@suse.de>,
+	Hannes Reinecke <hare@suse.de>
+Cc: linux-nvme@lists.infradead.org
+Subject: [PATCH v1] nvme: multipath: serialize the ANA state update of a namespace path
+Date: Fri, 18 Dec 2026 18:00:34 +0800
+Message-ID: <20261218100034.1682986-1-kanie@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: "lsf-pc@lists.linux-foundation.org" <lsf-pc@lists.linux-foundation.org>,
- John Garry <john.g.garry@oracle.com>
-Cc: "linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>,
- "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>
-From: Hannes Reinecke <hare@suse.de>
-Subject: [LSF/MM/BPF TOPIC] How to move forward with the NVMe/SCSI
- multipathing integration
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -13.29
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.997];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	ARC_NA(0.00)[];
-	TO_DN_EQ_ADDR_SOME(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_015644_355879_08E0C37B 
-X-CRM114-Status: UNSURE (   4.76  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_020045_863330_5243D711 
+X-CRM114-Status: GOOD (  27.82  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,35 +68,185 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+The ANA state of a namespace path is written from two places: by the
+ANA log update, which runs with ctrl->ana_lock held, and by
+nvme_mpath_add_disk(), which looks the state up under the lock but
+applies it after releasing the lock.  A namespace is linked into its
+controller before nvme_mpath_add_disk() is reached, so an ANA log
+update can assign the state of the new path in between.
+nvme_mpath_add_disk() then overwrites that state with the one from its
+earlier lookup, which also relies on the group id from Identify and is
+stale once the namespace has moved to another group.  And it clears
+NVME_NS_ANA_PENDING, which nvme_failover_req() may have set in the
+meantime for I/O that already failed on the path.
 
-John Garry has put a lot of effort in implementing native SCSI multipathing:
-https://lore.kernel.org/linux-nvme/20261108204733.557995-1-john.garry@linux.dev/
+Until the next ANA log update I/O is sent to the path although it is
+inaccessible, and every command fails with an ANA status and has to be
+retried on another path.
 
-The overall idea was to implement native SCSI multipathing such
-that eventually SCSI and NVMe multipathing could be merged.
+Store the state under ctrl->ana_lock in nvme_mpath_add_disk() as well,
+and only if the path has no state yet.  A state assigned by the log
+update is kept together with the pending flag, which only the log
+update clears.  The part that can issue I/O to the path stays outside
+the lock: calling nvme_mpath_set_live() with ctrl->ana_lock held
+deadlocks scan_work against the ANA log update.
 
-But response to that patchset has been ... muted.
+Fixes: 489dd102a2c7 ("nvme-multipath: fix deadlock between ana_work and scan_work")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+---
+Split out of the nvme tracepoint series, where it was sent as [PATCH
+v4 3/5]:
 
-I would like to discuss if SCSI native multipathing is something
-we as a community would want to do, or whether the current dm-based
-approach is 'good enough'.
+Link: https://lore.kernel.org/all/20261217094709.2815517-1-kanie@linux.alibaba.com/
 
-Cheers,
+Differences from [PATCH v4 3/5]:
+- Pass struct nvme_ctrl *ctrl to the function that stores the state
+  and annotate it with __must_hold(&ctrl->ana_lock).  v4 required the
+  lock through ns->ctrl, and the thread safety analysis of Clang 23
+  cannot prove that this is the mutex nvme_update_ana_state() holds,
+  so the build failed there (Nilay Shroff, Sashiko)
+- Store the state in nvme_mpath_add_disk() only while the path has no
+  state yet.  v4 cleared NVME_NS_ANA_PENDING there, before the ANA log
+  was read again, and restored the group id from Identify after the
+  namespace had moved to another group.  Only the ANA log update
+  clears the pending flag now, and both cases are reproduced below
+  (Sashiko)
+- The __guarded_by annotations for the ANA fields are not added: the
+  path selection and the ana_state sysfs attribute read ns->ana_state
+  without ctrl->ana_lock (Nilay Shroff)
 
-Hannes
+Found by code inspection.  Keeping a state that the ANA log update
+has assigned, instead of updating it under the lock, was suggested by
+Sashiko.
+
+The window is too short to hit without help, so the reproduction adds
+test-only sleeps to nvme_mpath_add_disk() and to nvme_ana_work().
+
+Reproduced in a QEMU guest against an nvmet-tcp target with one
+subsystem exported on two TCP ports and connected twice (nvme0 through
+port 1, nvme1 through port 2).  With iopolicy set to round-robin and
+fio writing to the multipath device, namespace 3 was added to the
+subsystem and both controllers were rescanned; nvme_mpath_add_disk()
+on nvme0 slept for 3 s.  Three cases were run on the unfixed and on
+the fixed code:
+
+- Port 1 switched to inaccessible 0.5 s after the rescan.  The ANA
+  log update set the nvme0 path of nsid 3 to NVME_ANA_INACCESSIBLE,
+  nvme_mpath_add_disk() restored NVME_ANA_OPTIMIZED from its earlier
+  lookup: 10 failovers with status 0x2302 on nvme0c0n3 before the
+  next log update, none with the fix.
+- I/O on the nvme0 path of nsid 3 failed with 0x2302 and set
+  NVME_NS_ANA_PENDING while the ANA log update of nvme0 was delayed.
+  nvme_mpath_add_disk() then cleared the flag: one more failover on
+  nvme0c0n3, none with the fix.
+- Namespace 3 moved to ANA group 2, which is inaccessible through
+  port 1: nvme_mpath_add_disk() restored the group id and the
+  NVME_ANA_OPTIMIZED state from Identify: 8 failovers on nvme0c0n3,
+  none with the fix.
+
+fio completed without errors in the first and the third case on both
+versions.
+---
+ drivers/nvme/host/multipath.c | 48 +++++++++++++++++++++++++++--------
+ 1 file changed, 38 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index ae8059366b57..b72d2fbd91eb 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -902,12 +902,23 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl, void *data,
+ 	return 0;
+ }
+ 
+-static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
+-		struct nvme_ns *ns)
++/*
++ * Called with ctrl->ana_lock held: nvme_mpath_add_disk() takes the same
++ * lock to decide whether the state of the path has been assigned.
++ */
++static void nvme_set_ns_ana_state(struct nvme_ctrl *ctrl,
++				struct nvme_ana_group_desc *desc,
++				struct nvme_ns *ns)
++	__must_hold(&ctrl->ana_lock)
+ {
++	lockdep_assert_held(&ctrl->ana_lock);
++
+ 	ns->ana_grpid = le32_to_cpu(desc->grpid);
+ 	ns->ana_state = desc->state;
+-	clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
++}
++
++static void nvme_finish_ns_ana_state(struct nvme_ns *ns)
++{
+ 	/*
+ 	 * nvme_mpath_set_live() will trigger I/O to the multipath path device
+ 	 * and in turn to this path device.  However we cannot accept this I/O
+@@ -945,6 +956,7 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
+ 
+ static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
+ 		struct nvme_ana_group_desc *desc, void *data)
++	__must_hold(&ctrl->ana_lock)
+ {
+ 	u32 nr_nsids = le32_to_cpu(desc->nnsids), n = 0;
+ 	unsigned *nr_change_groups = data;
+@@ -969,8 +981,11 @@ static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
+ 		nsid = le32_to_cpu(desc->nsids[n]);
+ 		if (ns->head->ns_id < nsid)
+ 			continue;
+-		if (ns->head->ns_id == nsid)
+-			nvme_update_ns_ana_state(desc, ns);
++		if (ns->head->ns_id == nsid) {
++			nvme_set_ns_ana_state(ctrl, desc, ns);
++			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
++			nvme_finish_ns_ana_state(ns);
++		}
+ 		if (++n == nr_nsids)
+ 			break;
+ 		if (ns->head->ns_id > nsid)
+@@ -1477,14 +1492,27 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
+ 			.grpid = anagrpid,
+ 			.state = 0,
+ 		};
++		bool assigned;
+ 
+ 		mutex_lock(&ns->ctrl->ana_lock);
+-		ns->ana_grpid = le32_to_cpu(anagrpid);
+-		nvme_parse_ana_log(ns->ctrl, &desc, nvme_lookup_ana_group_desc);
++		/*
++		 * The path is linked into the controller before we get here,
++		 * so an ANA log update may have assigned its state already,
++		 * from a log newer than anagrpid.  Keep that state and the
++		 * NVME_NS_ANA_PENDING flag; only the log update clears it.
++		 */
++		if (!ns->ana_state) {
++			ns->ana_grpid = le32_to_cpu(anagrpid);
++			nvme_parse_ana_log(ns->ctrl, &desc,
++					   nvme_lookup_ana_group_desc);
++			if (desc.state)
++				nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
++		}
++		assigned = ns->ana_state != 0;
+ 		mutex_unlock(&ns->ctrl->ana_lock);
+-		if (desc.state) {
+-			/* found the group desc: update */
+-			nvme_update_ns_ana_state(&desc, ns);
++		if (assigned) {
++			/* state assigned: finish setting up the path */
++			nvme_finish_ns_ana_state(ns);
+ 		} else {
+ 			/* group desc not found: trigger a re-read */
+ 			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.43.7
 
 
