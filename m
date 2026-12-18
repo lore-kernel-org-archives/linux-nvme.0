@@ -2,60 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE12606A32F
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 10:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6530606A32E
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 11:01:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f1jrEOEe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1TaazNp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pMl12PKp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jiKb9JDl6fNSWksPgOo0DxZD+8S3qGKV4al+Vjvcjdc=; b=f1jrEOEemvRRYO
-	Nkttu3dbEhKM2DhTNwBDdAbTZpCd4M5+LA8JowHNi388AR2q6OG+5PflWLecKvOFUe6GbbtrOcBmy
-	XeNVibo+TDdvYtNFxcGtO+E3OF38t8vLIYypJstRvD5XCNcQI+rTjHhnDhU/kQ4I6vfGOJ4XbjLZ5
-	0SNEctdTI1kz/bjPfUGXvamSvEvHkoaHlDfT61stCi0KITbt7tNUKko67+fjDXbhtIiIVlp7i2uUo
-	FrSY9KKCn3nYQlAf/n2QHcQaIBmnZTxLy/FNnJo9mTLMdd+RU0mIrlmmmT0MVssUP9fAPy8v4w1vy
-	dSzBNG55RvcW6K/1tDDA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=jE94HGque3mrEbFuGNE55bTJ85F264o3KcUsrJpbi8g=; b=pMl12PKpzNmNXNcxtbCThOOtMH
+	dYn0indHywFF9Sr7FLL07v74xNj3SBGk3hT+kK7ZP+8YbTfThy16v8kkWBHVTS7orVcZxJ977Atv6
+	bFJza03zKY4UOiF5g0+2pYl+SBe7pYT1u+Uf+dN8ZdOvn2SAd0osUYZHl672/fRunoC8nGazsMkxe
+	ESP6eQb2rS5Qe+wI4avt9FMQCiUskRJrLNpMf0igdOC6padGGu42AxjBZ0oXwG96wcwV3nol8lc5/
+	nEOii//fRInn/zBu2vYoJRl7+oJBqXj03dKRYWWOCb1+EtiRIHq9rb/Yms6NQM4oy8aLWDX+puRxw
+	QmVeItbA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVTC-000000024fH-28fb;
-	Fri, 18 Dec 2026 10:45:50 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeVhx-000000026RK-3o1P;
+	Fri, 18 Dec 2026 11:01:05 +0000
+Received: from mail-lj1-f177.google.com ([209.85.208.177])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVT8-000000024ev-3ErU
+	id 1xeVhS-000000026L6-0BU7
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 10:45:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3E8B243837;
-	Fri, 18 Dec 2026 10:45:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D4F01F000E4;
-	Fri, 18 Dec 2026 10:45:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590746;
-	bh=jiKb9JDl6fNSWksPgOo0DxZD+8S3qGKV4al+Vjvcjdc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H1TaazNpIokxqYk5n2eK6DGAfzdjw+Vk8so8Eyta9zJ0Ffe27Gaw8g8gNZudiMwJ/
-	 Y8+yO9Ps4ot/KQcZfC9F6DnHnGOwS6+E30y1qAw4GF7sPIRHNNnB6BeRmqV34xqJs1
-	 JLk7hmKlQ1EJev/CfOWSdtzlid5MWEK+Y6V2Ti0Z9JsGrWmn1rLRFR+PB2pfwRdT6G
-	 XVxRwO0nLiJDkG2WXz+udQ54azcYyHMKODhdrmmH+aS+cewMGCcUMQQb232YEx6aoy
-	 V4qda9MHSYMM+rnak2s9KtYE6Slr1yAjcen0yiHhjm9ctF+doWWregs+vL8ul4AeDh
-	 unj9MTSKBZNUQ==
-Message-ID: <sashiko-outbox-277358@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvmet: tie I/O queues to the admin queue's
- authentication
-To: "Sihyeon Park" <me@7xz.dev>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261218-nvmet-io-connect-fix-v1-1-2aeb8316ec45@7xz.dev>
-References: <20261218-nvmet-io-connect-fix-v1-1-2aeb8316ec45@7xz.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Fri, 18 Dec 2026 11:00:49 +0000
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b4f6cc712fso16937841fa.0
+        for <linux-nvme@lists.infradead.org>; Fri, 18 Dec 2026 03:00:26 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797591625; x=1798196425;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jE94HGque3mrEbFuGNE55bTJ85F264o3KcUsrJpbi8g=;
+        b=iMCtihyBO4ARuLiF2rCImB6X42M2l23xKo/FhRjln8KujXixJo6OACqsyO9VIxJ8fX
+         KEIUMav2jbi7P5oEawXYz19IGr0xoevLDSY5e313ahrr1D0lGmA0YPF+oFE5tLweiv/e
+         Gom3c1sSYL5Y9cqs57fLNd2ve7TbM7VQmsPyiKdOadP2c1Ki8hDdHnGMpEQeBeqkcUp/
+         urbyn0Y0vWgPsxGnESSyy/Nrgv6dw2hole9lEL2Vy/5TTo5uXrd0bGjhnScppBjiO5UF
+         KtSTVF4+/sMA3avLEHOD8jtyDleX6XW9+ftxtgQ/vbeHMiQL40AhDtLc/iG/dU8gnyKL
+         5LEQ==
+X-Gm-Message-State: AB4q+uFdcuGLE+78V7W73+2IIE3m7UoZKAjBeL0+ihZ9WkwJRSA1YC0L
+	4b6nhkU8Umh0OIaHOMGRXUCvB0t5YTI/fkRvjfbv/s2ecMD+NaKnLHgJNhbpKv6sFBQ=
+X-Gm-Gg: AZFdTZd+Jar3LTcTx5v9/V8zwdp0QyoWSEJDoTxXEUO2tJotuGZA/EguZ0gXdBPBsz/
+	DlsgMlYVfk/nUJnA+0/1htTB4edu18Q1eRxoV4gjFSAZ1+MJEn1SFNBxZdWYJfaGDcZovITgg1V
+	jpj3kA5/8cU7h6XX8iAwCdeYoXQiZrGCUxTG+mYjy219HpiXCneO3fa306fOuGTdy3fQlsRBLZF
+	vJYY2MJBvJ0F4bPwvz6YFb4EhGYHgNJXH7Ur7INhjRocdHUi9DkIi1Zz1Ky6khN92egzM97WwbX
+	mQqRSrLTnxMCF6tL8wcxIZfDQyD708CtG9zAMC0I9y/VV9VM7wyOD6Kq5umGGqNWZqZf/cFk1/D
+	NkHSdx2dMz/Lu8ONzFVieADCp+sYJ6/J5DMclzm3+lliD77LcpW8H2922MWbNBgw7zVL4I+CTkf
+	DNRuFe2jFrPiuQf1ZxNZgB9zZvN8TmNIt6AY3IJ40C7cNnOhRcS2WF8m67pImK8Ar5c0MgKhBTK
+	PQ7ocYRDUIjnw7n91jX+xNaxyZXexv7NyD0vl+KEIgPRXSP22xV1pmpz5YEcc1bhpMH5mmU9ojS
+	tUZ5rsbO0qOZnUO32nVHn+ihQuq2lqqmB3MbWiUUKh08n6vLjLMtUZ9o+v7yEAcpNnrzNF1e/Be
+	lezNP834jX0O3N6+3zcfot863FfG0LU8=
+X-Received: by 2002:a05:6512:308c:b0:5c5:765e:ee3c with SMTP id 2adb3069b0e04-5c5765ef0f4mr201141e87.31.1797591624532;
+        Fri, 18 Dec 2026 03:00:24 -0800 (PST)
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com. [209.85.167.43])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de993271sm19357521fa.25.2026.12.18.03.00.24
+        for <linux-nvme@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:00:24 -0800 (PST)
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so1459487e87.2
+        for <linux-nvme@lists.infradead.org>; Fri, 18 Dec 2026 03:00:24 -0800 (PST)
+X-Received: by 2002:a05:6512:1393:b0:5c1:7da5:7171 with SMTP id
+ 2adb3069b0e04-5c55af1a6c2mr1434738e87.56.1797591623972; Fri, 18 Dec 2026
+ 03:00:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:45:45 +0000
+References: <20261218-nvmet-io-connect-fix-v1-1-2aeb8316ec45@7xz.dev> <sashiko-outbox-277358@kernel.org>
+In-Reply-To: <sashiko-outbox-277358@kernel.org>
+From: Sihyeon Park <me@7xz.dev>
+Date: Fri, 18 Dec 2026 20:00:10 +0900
+X-Gmail-Original-Message-ID: <CAD6jxUeYS9FfhPYG+NJy1i8zh1-vp2MjtNQmtPUAukypDJkUNQ@mail.gmail.com>
+X-Gm-Features: Aa3M54p197pRLwtUmvYS8NcGsdq-VYMI24O1C3EtEnhgu65qOoYBUOClB0Jd5DA
+Message-ID: <CAD6jxUeYS9FfhPYG+NJy1i8zh1-vp2MjtNQmtPUAukypDJkUNQ@mail.gmail.com>
+Subject: Re: [PATCH] nvmet: tie I/O queues to the admin queue's authentication
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_030036_128896_FAD1F38D 
+X-CRM114-Status: UNSURE (   7.65  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.6 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,77 +93,20 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] nvmet: ctrl->admin_tls_keyid set after publishing ctrl in
-  nvmet_alloc_ctrl()
---
+On Fri, Dec 18, 2026, sashiko-bot@kernel.org wrote:
+> Setting ctrl->admin_tls_keyid before list_add_tail(&ctrl->subsys_entry,
+> &subsys->ctrls) under subsys->lock avoids both the bypass window and the
+> data race.
 
-commit 18d9f217a3a74c79a64e396a0e05eaa36d31810e
-Author: Sihyeon Park <me@7xz.dev>
-
-nvmet: tie I/O queues to the admin queue's authentication
-
-This commit records the admin queue's TLS PSK key ID on the controller and
-requires I/O queue Connect commands to match it, while restoring
-DH-HMAC-CHAP authentication on non-TLS I/O queues.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-> index e31d65228c119..c384b334fa54c 100644
-> --- a/drivers/nvme/target/core.c
-> +++ b/drivers/nvme/target/core.c
-> @@ -1740,6 +1740,8 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_al=
-loc_ctrl_args *args)
-> =20
->  	nvmet_start_keep_alive_timer(ctrl);
-> =20
-> +	ctrl->admin_tls_keyid =3D nvmet_queue_tls_keyid(args->sq);
-> +
->  	dhchap_status =3D nvmet_setup_auth(ctrl, args->sq, false);
-
-[Severity: High]
-Can a concurrent plain-TCP I/O Connect bypass the TLS PSK check while
-ctrl->admin_tls_keyid is still zero?
-
-nvmet_alloc_ctrl() publishes ctrl on subsys->ctrls and drops subsys->lock
-before initializing ctrl->admin_tls_keyid.  In that window, a remote peer
-connecting over plain TCP can look up ctrl, see ctrl->admin_tls_keyid =3D=
-=3D 0
-matching its own non-TLS queue, and install an I/O queue:
-
-CPU0                               CPU1
-nvmet_alloc_ctrl()
-  list_add_tail(&ctrl->subsys_entry, ...)
-  mutex_unlock(&subsys->lock)
-                                   nvmet_execute_io_connect()
-                                     nvmet_ctrl_find_get()
-                                     ctrl->admin_tls_keyid =3D=3D 0
-                                       <-- matches plain TCP sq
-                                     nvmet_install_queue()
-  ctrl->admin_tls_keyid =3D
-    nvmet_queue_tls_keyid(args->sq)
-
-Because nvmet_setup_auth() skips setting ctrl->host_key on a TLS admin
-queue, nvmet_check_auth_status() permanently allows I/O commands on that
-plain-TCP queue once the controller is enabled.  There is also an unlocked
-data race on ctrl->admin_tls_keyid.
-
-Setting ctrl->admin_tls_keyid before list_add_tail(&ctrl->subsys_entry,
-&subsys->ctrls) under subsys->lock avoids both the bypass window and the
-data race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-nvmet-io-c=
-onnect-fix-v1-1-2aeb8316ec45@7xz.dev?part=3D1
+Right, thanks. admin_tls_keyid is set after the controller is added to
+subsys->ctrls, so an I/O queue Connect in that window sees it as 0.
+v2 sets it before the controller is published.
 
