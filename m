@@ -2,139 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDCE606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 11:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF053606A338
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 11:45:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SyS7tyi1;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=pKs9mAbp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2n4niGbh;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=pKs9mAbp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2n4niGbh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xZj6ERSW;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Pa/aJiB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=t6lH9wfjMQCTLAhpiJOLiHTl5/cGrnBwdJY0zYi3ZjA=; b=SyS7tyi1oTbavw
-	CgvP1nbC3auvh0IcoGmu7Ib/jvW6/417cRxx/9Wfg/Zraguavdl2dHYFomyrIL/BJYphA7Ioc5LyK
-	vaPTp7kRNdPKjGQeJmOMNCDufbtvYZd+8xxwttZmUX0Q90EBRvVRalbKQSln9vfusxxumihfa/R5p
-	HlzKJXcrx9njBIfJ4LXUfR73JK15GMASe5Zsulq7NKTe6ct157+P6hWIAg2JYrY+PsPIdgVK84AZl
-	WAl19OzhAFT2bZGQ54oG7sTx4gzKusT9JMAhLhFqMh3O8DoOUFdeIB0jyPCpyKyVRP0vBR3j5xOLE
-	l0G+9PX8i4tiOsFAU6Xg==;
+	List-Owner; bh=yWRxK9v/p3JlQ5vD0BnXt+g+HBeDryP6yjHBq0nBcUw=; b=xZj6ERSWAHv486
+	BzccMpprEvn0T7GxbDyZCIbtzpEAyhYggPOpedlXraMh69UkP4pyzxrqZMtH4/FKtLnkbw0dxelkc
+	Sd0wiKE2S2kfgIZTBOLP0S3/Jk9by4vLnw6Mps6g+y8BHz9xnVgU1y6/UIJESvQ2yMRkDhvHlLIeT
+	oQMtwUUa6mVdtnKMiKmrSZJVSWH/SLLlJt7ZBFpkLWO+qT8GWu6Dw4vbLBq6n+XvkcNk2SwmPufXX
+	WYVrvCQd2L9NMxlcJ54F0pNAvqBDl5XU9zfmQvjTtHU/IotPOPOCG5V5+27uJ+Qs8jX3VBvJFVBKh
+	CvRepm+scoM4gZxVKLEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeWMt-00000002EHZ-0Jut;
-	Fri, 18 Dec 2026 11:43:23 +0000
-Received: from smtp-out1.suse.de ([195.135.223.130])
+	id 1xeWP0-00000002El5-10kM;
+	Fri, 18 Dec 2026 11:45:34 +0000
+Received: from mail-yx2-x0b.google.com ([2607:f8b0:4864:41::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeWMj-00000002EGC-3PbV
+	id 1xeWOx-00000002EkE-2pGf
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 11:43:21 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id AE0802242F;
-	Fri, 18 Dec 2026 11:43:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797594191; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6lH9wfjMQCTLAhpiJOLiHTl5/cGrnBwdJY0zYi3ZjA=;
-	b=pKs9mAbp0lwVMfBs2pTfjL1+1Lq+wXotc/LsFpegLDe/zFbhn2+mQhc3Sfv3zqS4/8gKno
-	TS4tOgPu0ToyJekxMnU7han1GeR/rYYin7wafVuxNTJmAAgnH4BgVj90yOCMPgGrpAFfXl
-	lbtbYaqZZWvGd4taIdRCqpQ9uhxEmTc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797594191;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6lH9wfjMQCTLAhpiJOLiHTl5/cGrnBwdJY0zYi3ZjA=;
-	b=2n4niGbhAvmsUqlUOhn6EmZ5es5FvrMzv7wfijCZQGBOkb8Zpp4nou/SPOIBzMW+T1JoHf
-	3XG+53K4DyAkCDDg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797594191; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6lH9wfjMQCTLAhpiJOLiHTl5/cGrnBwdJY0zYi3ZjA=;
-	b=pKs9mAbp0lwVMfBs2pTfjL1+1Lq+wXotc/LsFpegLDe/zFbhn2+mQhc3Sfv3zqS4/8gKno
-	TS4tOgPu0ToyJekxMnU7han1GeR/rYYin7wafVuxNTJmAAgnH4BgVj90yOCMPgGrpAFfXl
-	lbtbYaqZZWvGd4taIdRCqpQ9uhxEmTc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797594191;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6lH9wfjMQCTLAhpiJOLiHTl5/cGrnBwdJY0zYi3ZjA=;
-	b=2n4niGbhAvmsUqlUOhn6EmZ5es5FvrMzv7wfijCZQGBOkb8Zpp4nou/SPOIBzMW+T1JoHf
-	3XG+53K4DyAkCDDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 438801348F;
-	Fri, 18 Dec 2026 11:43:11 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id pZHwDk8cJWuRVgAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 11:43:11 +0000
-Message-ID: <7c64c93b-86eb-4572-8744-db6c1a98c32a@suse.de>
-Date: Fri, 18 Dec 2026 12:43:11 +0100
+	Fri, 18 Dec 2026 11:45:33 +0000
+Received: by mail-yx2-x0b.google.com with SMTP id 00721157ae682-8b7aeda37d0so7054217b3.0
+        for <linux-nvme@lists.infradead.org>; Fri, 18 Dec 2026 03:45:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797594330; x=1798199130; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yWRxK9v/p3JlQ5vD0BnXt+g+HBeDryP6yjHBq0nBcUw=;
+        b=0Pa/aJiBL1F49xwvoZ7jQ+hLcTaD2LK/AEni5veJT6SitPK9V8TGIe5Cmt2dV8wUAZ
+         7ygyzTB02PrskBZnv9DsSJTS5pGOenUfO2VyFswD2cFlECCZMgT+7HrhoCiuR2QGbMnq
+         5T7HQFhiSNQU8b7pTBx6XEMx7uQg4bhxY+mgofI0ztj3dOUNwu4MuOHMaK9igOeoqsyD
+         vYUHrP5cldFjLsGuxrKUMICcsYP4U9B2Qu9SQfuODtkxdBPwEEMqL3PGQ0GpX9WH/k+3
+         3sdeKXBYVSVPkltievyO3lQNGDLYOQIqJyZ7K8C7Jz48noANOf91wAIW3/kHAdF9sYHl
+         xKyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797594330; x=1798199130;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yWRxK9v/p3JlQ5vD0BnXt+g+HBeDryP6yjHBq0nBcUw=;
+        b=0FHJ7mi53gv9C8db0aR8q3z65ykGKeaUnajtxXJq98bG2B82GclMNX38vo5BF3uDEI
+         VYrlZYydSVr34DEz0XIdzhRJOFVwY5ZXXtRAhbppYGz8jnfUBCIfYfLMgY/vvaZ7/hS/
+         K5NK5W2DSjT02ke1FrPm9s1UiLNouJqHK4ChSlSt+PglSrZkEjWa0IBcnqlyvQXSAmR1
+         uhzJUuVCIY5dnXL8XbOzCbMCOA9DEF/V9G0e47ff2AmU/WIu3lsQRBNtZtudiY17SYkd
+         fe3+g2fZusdWry7ORDEi0TLZtgN4z9v3jsyiJXFFJPRAWSklnQ46xDH25LZ1cfpXAltw
+         1Gfw==
+X-Gm-Message-State: AB4q+uFI60gtyePkZ5xnnIk9LIxkNrrlZIyteyfilOe2o5B897WlCB+B
+	mgPHsk0iq+2gQr1gsmOHq+a9ndNE3ACi2WEEx8cv7rfl7iEZTzRdY+r+
+X-Gm-Gg: AZFdTZc4EOW2qTnQuxufYsZdxTExWlJFpOSh9br0Z03DF/mQOTIZMU+n4SHtgt/PSh+
+	BXxIi7owmsNALDvL0dJDsvAbyT29JTe4UAEuxV4aqsU18FwEGzGmAD5BOYJu3OBP/tyGQkezabr
+	5TZGFNS5si6JqXPIhoczD38dxGFcyhZ1kxii+bbAPCZ2uXOtAX/vI/I5RTSE+mvkFaD0OjS7Bon
+	SySlpJGZVuoiEs7kqIvMqiknOXygvcFAicyWJrHSXU2BuoVuOC2T1nsqqRUPHCMnczkzOizCKUv
+	ln+FhhaSqy0xwkwerdtig0zbq9k/NpmFyLrXLXwAEkoXpGbuHxTZoItbQ92pvH/qtjqftjYpe5W
+	kknyjbmLLQz1vAzGTIxQR4a+639x+ry6q8sgrongGzB+CYCeG7zx3A5O2r69FiGTIng+hy6mkoz
+	bwKitrl219ZdD5lHtaJFMlUvAy2A6LNN3f8ecQ3BpVI61qb8YfnlLuZ1AlLjPVz/+nIfIx2hyuZ
+	dKjYUJ8qo9GtkCn18XFzrCNM9DC12FWiC87y4CBxW32YnGglzR/Ipp44vsiqQp8WPXxteN+wrxg
+	vMGB3mAKqoQtL/JkyE3SKVmN0hYOtuCmwM/Tdfa8zPg4YcslqVfDoj0k
+X-Received: by 2002:a05:690c:7007:b0:8b4:f326:c4e3 with SMTP id 00721157ae682-8b7d89f6af1mr21474207b3.39.1797594329931;
+        Fri, 18 Dec 2026 03:45:29 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8482551sm52708187b3.38.2026.12.18.03.45.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:45:29 -0800 (PST)
+Message-ID: <955ca69e-c994-43de-ba83-a1f2b23489fc@gmail.com>
+Date: Fri, 18 Dec 2026 06:45:28 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
- when changing keys
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+Subject: Re: [PATCH v10 01/11] nvme-auth: modify nvme_auth_transform_key() to
+ return status
+To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
  Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
  David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
  "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
 References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-5-12bb3090bc9a@kernel.org>
- <sashiko-outbox-277221@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-1-12bb3090bc9a@kernel.org>
 Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-277221@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <20261218-dhchap-keyring-v4-v10-1-12bb3090bc9a@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -13.29
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.998];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_034314_174837_FAD519A8 
-X-CRM114-Status: GOOD (  24.00  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261218_034531_788958_0DE9B552 
+X-CRM114-Status: GOOD (  28.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,145 +112,305 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 10:43 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] nvme-auth: UAF and double-free of dhchap secret across
->    nvme_auth_stop()
-> - [Medium] nvme-auth: unsynchronized stop, key swap, and flush_work() in
->    sysfs stores
-> --
-> 
-> commit 7b673db256fe1133db2269fd05a4a3c248936fbf
-> Author: Hannes Reinecke <hare@kernel.org>
-> 
-> nvme-auth: wait for authentication to finish when changing keys
-> 
-> This commit moves nvme_auth_stop() after parsing the new secret and adds
-> flush_work() after queuing dhchap_auth_work in dhchap_secret_store() and
-> dhchap_ctrl_secret_store().
-> 
->> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
->> index 35f871e3e0c0a..13f3229b36a53 100644
->> --- a/drivers/nvme/host/sysfs.c
->> +++ b/drivers/nvme/host/sysfs.c
->> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
->>   	if (!dhchap_secret)
->>   		return -ENOMEM;
->>   	memcpy(dhchap_secret, buf, count);
->> -	nvme_auth_stop(ctrl);
->>   	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
->>   		struct nvme_dhchap_key *key, *host_key;
->>   		int ret;
->> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *dev,
->>   			return ret;
->>   		}
->>   		kfree_sensitive(opts->dhchap_secret);
->> +		nvme_auth_stop(ctrl);
->>   		opts->dhchap_secret = dhchap_secret;
-> 
-> [Severity: High]
-> Can calling nvme_auth_stop() between kfree_sensitive(opts->dhchap_secret) and
-> the reassignment of opts->dhchap_secret cause a use-after-free?
-> 
-> nvme_auth_stop() sleeps in cancel_work_sync(&ctrl->dhchap_auth_work) while
-> in-flight authentication completes across queues.  No lock protects
-> opts->dhchap_secret, so a concurrent sysfs read or write sees the freed
-> pointer for that entire window:
-> 
-> CPU0                               CPU1
-> dhchap_secret_store()
->    kfree_sensitive(opts->dhchap_secret)
->    nvme_auth_stop(ctrl)
->      cancel_work_sync(...)  [sleeps]
->                                     dhchap_secret_show()
->                                       sysfs_emit(..., opts->dhchap_secret)
->                                         <-- use-after-free
->    opts->dhchap_secret = dhchap_secret
-> 
-> A concurrent writer in dhchap_secret_store() can also pass the freed pointer
-> to strcmp() and double free it with kfree_sensitive().  The same regression
-> exists for opts->dhchap_ctrl_secret in dhchap_ctrl_secret_store().
-> 
-> Moving nvme_auth_stop() before kfree_sensitive() and synchronizing pointer
-> replacement before freeing avoids this.  Later commit "nvme: parse dhchap
-> keys during option parsing" removes these fields, but this patch breaks
-> bisectability and carries a Fixes tag for stable backports.
-> 
-That's a bug; the line 'opts->dhchap_secret' should have been deleted.
-Fixed in the next version.
 
->>   		host_key = ctrl->host_key;
->>   		mutex_lock(&ctrl->dhchap_auth_mutex);
->>   		ctrl->host_key = key;
->>   		mutex_unlock(&ctrl->dhchap_auth_mutex);
->>   		nvme_auth_free_key(host_key);
->> -	} else
->> +	} else {
->>   		kfree_sensitive(dhchap_secret);
->> +		nvme_auth_stop(ctrl);
->> +	}
->>   	/* Start re-authentication */
->>   	dev_info(ctrl->device, "re-authenticating controller\n");
->>   	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
->> +	flush_work(&ctrl->dhchap_auth_work);
+
+On 12/18/26 04:30, Hannes Reinecke wrote:
+> In preparation for converting the DH-HMAC-CHAP code to use the
+> kernel keyring modify nvme_auth_transform_key() to return a status
+> and provide the transformed data as function argument as raw data.
 > 
-> [Severity: Medium]
-> Does flush_work(&ctrl->dhchap_auth_work) guarantee that re-authentication has
-> finished when key stores or other authentication paths run concurrently?
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> Reviewed-by: Martin Belanger <martin.belanger@dell.com>
+
+Tested-by: Martin Belanger <martin.belanger@dell.com>
+
+> ---
+>  drivers/nvme/common/auth.c | 60 +++++++++++++++++++++++++++++++++-------------
+>  drivers/nvme/host/auth.c   | 44 ++++++++++++++++++----------------
+>  drivers/nvme/target/auth.c | 37 +++++++++++++++-------------
+>  include/linux/nvme-auth.h  |  4 ++--
+>  4 files changed, 89 insertions(+), 56 deletions(-)
 > 
-> kernfs only serializes writes per open file descriptor, and no outer lock
-> covers nvme_auth_stop(), key replacement, queue_work(), and flush_work()
-> across dhchap_secret_store() and dhchap_ctrl_secret_store():
-> 
-> CPU0                               CPU1
-> dhchap_secret_store()
->    queue_work(nvme_wq, ...)
->                                     dhchap_ctrl_secret_store()
->                                       nvme_auth_stop(ctrl)
->                                         cancel_work_sync(...)
->    flush_work(&ctrl->dhchap_auth_work)
->      <-- returns without authenticating
-> 
-> Because cancel_work_sync() cancels pending work without running it, CPU0 can
-> return to userspace before authentication runs on any queue.
+> diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
+> index 1fdc4e4ed0b94d8a36aade033f19e17463f15632..02ce7b577ef6442bfe2babcf4a5b4de2d8bc9a1e 100644
+> --- a/drivers/nvme/common/auth.c
+> +++ b/drivers/nvme/common/auth.c
+> @@ -317,37 +317,63 @@ static int nvme_auth_hash(u8 hmac_id, const u8 *data, size_t data_len, u8 *out)
+>  	return -EINVAL;
+>  }
+>  
+> -struct nvme_dhchap_key *nvme_auth_transform_key(
+> -		const struct nvme_dhchap_key *key, const char *nqn)
+> +/**
+> + * nvme_auth_transform_key - Transform DH-HMAC-CHAP secret
+> + * @key: key holding the adminstratively configured secret
+> + * @nqn: NQN to be used for the transformation
+> + * @transformed_secret: transformed secret
+> + *
+> + * NVMe Base specification 8.3.4.5.7: The KX-HMAC-CHAP key is derived
+> + * from an administratively configured secret. Each host and NVM subsystem
+> + * shall support:
+> + * - transforming the provided secret into a key applying the HMAC function
+> + *   using the hash function specified in the secret representation with the
+> + *   secret as HMAC key to the concatenation of its own NQN not including the
+> + *   null terminator and the seventeen ASCII characters “NVMe-over-Fabrics”
+> + *   (i.e., key = HMAC(secret, NQN || ”NVMe-over-Fabrics”)). This transformation
+> + *   ensures the resulting key is uniquely associated with the entity identified
+> + *   by the NQN; and
+> + * - using the provided secret as a key.
+> + * This is intended for use with key management solutions able to ensure that
+> + * key is uniquely associated with the entity identified by the NQN.
+> + *
+> + * Returns: length of @transformed_secret on success, a negative error code
+> + * otherwise.
+> + */
+> +int nvme_auth_transform_key(const struct nvme_dhchap_key *key, const char *nqn,
+> +			    u8 **transformed_secret)
+>  {
+>  	struct nvme_auth_hmac_ctx hmac;
+> -	struct nvme_dhchap_key *transformed_key;
+> -	int ret, key_len;
+> +	u8 *key_data;
+> +	size_t transformed_len;
+> +	int ret;
+>  
+>  	if (!key) {
+>  		pr_warn("No key specified\n");
+> -		return ERR_PTR(-ENOKEY);
+> +		return -ENOKEY;
+>  	}
+>  	if (key->hash == 0) {
+> -		key_len = nvme_auth_key_struct_size(key->len);
+> -		transformed_key = kmemdup(key, key_len, GFP_KERNEL);
+> -		if (!transformed_key)
+> -			return ERR_PTR(-ENOMEM);
+> -		return transformed_key;
+> +		key_data = kzalloc(key->len, GFP_KERNEL);
+> +		if (!key_data)
+> +			return -ENOMEM;
+> +		memcpy(key_data, key->key, key->len);
+> +		*transformed_secret = key_data;
+> +		return key->len;
+>  	}
+>  	ret = nvme_auth_hmac_init(&hmac, key->hash, key->key, key->len);
+>  	if (ret)
+> -		return ERR_PTR(ret);
+> -	key_len = nvme_auth_hmac_hash_len(key->hash);
+> -	transformed_key = nvme_auth_alloc_key(key_len, key->hash);
+> -	if (!transformed_key) {
+> +		return ret;
+> +	transformed_len = nvme_auth_hmac_hash_len(key->hash);
+> +	key_data = kzalloc(transformed_len, GFP_KERNEL);
+> +	if (!key_data) {
+>  		memzero_explicit(&hmac, sizeof(hmac));
+> -		return ERR_PTR(-ENOMEM);
+> +		return -ENOMEM;
+>  	}
+>  	nvme_auth_hmac_update(&hmac, nqn, strlen(nqn));
+>  	nvme_auth_hmac_update(&hmac, "NVMe-over-Fabrics", 17);
+> -	nvme_auth_hmac_final(&hmac, transformed_key->key);
+> -	return transformed_key;
+> +	nvme_auth_hmac_final(&hmac, key_data);
+> +	*transformed_secret = key_data;
+> +	return transformed_len;
+>  }
+>  EXPORT_SYMBOL_GPL(nvme_auth_transform_key);
+>  
+> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+> index 9a3da74dec5aa818538dfbc36fd27f7f756cc059..295e0a9533c8995c32781324650d73b6bfedbf13 100644
+> --- a/drivers/nvme/host/auth.c
+> +++ b/drivers/nvme/host/auth.c
+> @@ -22,7 +22,8 @@ struct nvme_dhchap_queue_context {
+>  	struct work_struct auth_work;
+>  	struct nvme_ctrl *ctrl;
+>  	struct crypto_kpp *dh_tfm;
+> -	struct nvme_dhchap_key *transformed_key;
+> +	u8 *transformed_secret;
+> +	size_t transformed_len;
+>  	void *buf;
+>  	int qid;
+>  	int error;
+> @@ -436,22 +437,21 @@ static int nvme_auth_dhchap_setup_host_response(struct nvme_ctrl *ctrl,
+>  	dev_dbg(ctrl->device, "%s: qid %d host response seq %u transaction %d\n",
+>  		__func__, chap->qid, chap->s1, chap->transaction);
+>  
+> -	if (!chap->transformed_key) {
+> -		chap->transformed_key = nvme_auth_transform_key(ctrl->host_key,
+> -						ctrl->opts->host->nqn);
+> -		if (IS_ERR(chap->transformed_key)) {
+> -			ret = PTR_ERR(chap->transformed_key);
+> -			chap->transformed_key = NULL;
+> +	if (!chap->transformed_secret) {
+> +		ret = nvme_auth_transform_key(ctrl->host_key,
+> +					      ctrl->opts->host->nqn,
+> +					      &chap->transformed_secret);
+> +		if (ret < 0)
+>  			return ret;
+> -		}
+> +		chap->transformed_len = ret;
+>  	} else {
+>  		dev_dbg(ctrl->device, "%s: qid %d re-using host response\n",
+>  			__func__, chap->qid);
+>  	}
+>  
+>  	ret = nvme_auth_hmac_init(&hmac, chap->hash_id,
+> -				  chap->transformed_key->key,
+> -				  chap->transformed_key->len);
+> +				  chap->transformed_secret,
+> +				  chap->transformed_len);
+>  	if (ret)
+>  		goto out;
+>  
+> @@ -500,19 +500,20 @@ static int nvme_auth_dhchap_setup_ctrl_response(struct nvme_ctrl *ctrl,
+>  		struct nvme_dhchap_queue_context *chap)
+>  {
+>  	struct nvme_auth_hmac_ctx hmac;
+> -	struct nvme_dhchap_key *transformed_key;
+> +	u8 *transformed_secret;
+> +	size_t transformed_len;
+>  	u8 buf[4], *challenge = chap->c2;
+>  	int ret;
+>  
+> -	transformed_key = nvme_auth_transform_key(ctrl->ctrl_key,
+> -				ctrl->opts->subsysnqn);
+> -	if (IS_ERR(transformed_key)) {
+> -		ret = PTR_ERR(transformed_key);
+> +	ret = nvme_auth_transform_key(ctrl->ctrl_key,
+> +				      ctrl->opts->subsysnqn,
+> +				      &transformed_secret);
+> +	if (ret < 0)
+>  		return ret;
+> -	}
+> +	transformed_len = ret;
+>  
+> -	ret = nvme_auth_hmac_init(&hmac, chap->hash_id, transformed_key->key,
+> -				  transformed_key->len);
+> +	ret = nvme_auth_hmac_init(&hmac, chap->hash_id, transformed_secret,
+> +				  transformed_len);
+>  	if (ret) {
+>  		dev_warn(ctrl->device, "qid %d: failed to init hmac, error %d\n",
+>  			 chap->qid, ret);
+> @@ -565,7 +566,7 @@ static int nvme_auth_dhchap_setup_ctrl_response(struct nvme_ctrl *ctrl,
+>  	if (challenge != chap->c2)
+>  		kfree(challenge);
+>  	memzero_explicit(&hmac, sizeof(hmac));
+> -	nvme_auth_free_key(transformed_key);
+> +	kfree_sensitive(transformed_secret);
+>  	return ret;
+>  }
+>  
+> @@ -628,8 +629,9 @@ static int nvme_auth_dhchap_exponential(struct nvme_ctrl *ctrl,
+>  
+>  static void nvme_auth_reset_dhchap(struct nvme_dhchap_queue_context *chap)
+>  {
+> -	nvme_auth_free_key(chap->transformed_key);
+> -	chap->transformed_key = NULL;
+> +	kfree_sensitive(chap->transformed_secret);
+> +	chap->transformed_secret = NULL;
+> +	chap->transformed_len = 0;
+>  	kfree_sensitive(chap->host_key);
+>  	chap->host_key = NULL;
+>  	chap->host_key_len = 0;
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index a4a2a5cfd823f921a9e9503f41de51b846c43296..150818d7009d8c2fca96e12fd54fdc1cb6b68882 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
+> @@ -295,17 +295,19 @@ int nvmet_auth_host_hash(struct nvmet_req *req, u8 *response,
+>  	struct nvme_auth_hmac_ctx hmac;
+>  	struct nvmet_ctrl *ctrl = req->sq->ctrl;
+>  	u8 *challenge = req->sq->dhchap_c1;
+> -	struct nvme_dhchap_key *transformed_key;
+> +	u8 *transformed_secret;
+> +	size_t transformed_len;
+>  	u8 buf[4];
+>  	int ret;
+>  
+> -	transformed_key = nvme_auth_transform_key(ctrl->host_key,
+> -						  ctrl->hostnqn);
+> -	if (IS_ERR(transformed_key))
+> -		return PTR_ERR(transformed_key);
+> +	ret = nvme_auth_transform_key(ctrl->host_key, ctrl->hostnqn,
+> +				      &transformed_secret);
+> +	if (ret < 0)
+> +		return ret;
+> +	transformed_len = ret;
+>  
+> -	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_key->key,
+> -				  transformed_key->len);
+> +	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_secret,
+> +				  transformed_len);
+>  	if (ret)
+>  		goto out_free_response;
+>  
+> @@ -357,7 +359,7 @@ int nvmet_auth_host_hash(struct nvmet_req *req, u8 *response,
+>  		kfree(challenge);
+>  out_free_response:
+>  	memzero_explicit(&hmac, sizeof(hmac));
+> -	nvme_auth_free_key(transformed_key);
+> +	kfree_sensitive(transformed_secret);
+>  	return ret;
+>  }
+>  
+> @@ -367,17 +369,20 @@ int nvmet_auth_ctrl_hash(struct nvmet_req *req, u8 *response,
+>  	struct nvme_auth_hmac_ctx hmac;
+>  	struct nvmet_ctrl *ctrl = req->sq->ctrl;
+>  	u8 *challenge = req->sq->dhchap_c2;
+> -	struct nvme_dhchap_key *transformed_key;
+> +	u8 *transformed_secret;
+> +	size_t transformed_len;
+>  	u8 buf[4];
+>  	int ret;
+>  
+> -	transformed_key = nvme_auth_transform_key(ctrl->ctrl_key,
+> -						ctrl->subsys->subsysnqn);
+> -	if (IS_ERR(transformed_key))
+> -		return PTR_ERR(transformed_key);
+> +	ret = nvme_auth_transform_key(ctrl->ctrl_key,
+> +				      ctrl->subsys->subsysnqn,
+> +				      &transformed_secret);
+> +	if (ret < 0)
+> +		return ret;
+> +	transformed_len = ret;
+>  
+> -	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_key->key,
+> -				  transformed_key->len);
+> +	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_secret,
+> +				  transformed_len);
+>  	if (ret)
+>  		goto out_free_response;
+>  
+> @@ -426,7 +431,7 @@ int nvmet_auth_ctrl_hash(struct nvmet_req *req, u8 *response,
+>  		kfree(challenge);
+>  out_free_response:
+>  	memzero_explicit(&hmac, sizeof(hmac));
+> -	nvme_auth_free_key(transformed_key);
+> +	kfree_sensitive(transformed_secret);
+>  	return ret;
+>  }
+>  
+> diff --git a/include/linux/nvme-auth.h b/include/linux/nvme-auth.h
+> index d674d8ab26e6b3b4b297ebaefa3f33b8ec97bc0a..1c5ce635b169dd0747c1344e9adcc14839776cd1 100644
+> --- a/include/linux/nvme-auth.h
+> +++ b/include/linux/nvme-auth.h
+> @@ -41,8 +41,8 @@ u32 nvme_auth_key_struct_size(u32 key_len);
+>  struct nvme_dhchap_key *nvme_auth_extract_key(const char *secret, u8 key_hash);
+>  void nvme_auth_free_key(struct nvme_dhchap_key *key);
+>  struct nvme_dhchap_key *nvme_auth_alloc_key(u32 len, u8 hash);
+> -struct nvme_dhchap_key *nvme_auth_transform_key(
+> -		const struct nvme_dhchap_key *key, const char *nqn);
+> +int nvme_auth_transform_key(const struct nvme_dhchap_key *key,
+> +			    const char *nqn, u8 **transformed_secret);
+>  int nvme_auth_parse_key(const char *secret, struct nvme_dhchap_key **ret_key);
+>  int nvme_auth_augmented_challenge(u8 hmac_id, const u8 *skey, size_t skey_len,
+>  				  const u8 *challenge, u8 *aug, size_t hlen);
 > 
 
-While the above race is true, the control flow on CPU1 then continues to
-call 'queue_work()' and 'flush_work()'.
-So the authentication _does_ continue, and the only issue is that CPU0
-will return to userspace while authentication is still ongoing.
-But that was the default behaviour prior to this patch, so it's not
-a regression.
-So this issue is a false positive.
-
-> Two other races can mutate ctrl->host_key or ctrl->ctrl_key during an active
-> handshake.  An NVME_SC_AUTH_REQUIRED completion in __nvme_complete_rq() can
-> re-queue dhchap_auth_work between nvme_auth_stop() and the key swap.
-> 
-> Reconnect and TLS paths (nvmf_connect_admin_queue(), nvmf_connect_io_queue(),
-> and tls_configured_key_store()) also queue per-queue chap->auth_work directly
-> via nvme_auth_negotiate(), which bypasses nvme_auth_stop() altogether.
-> 
-But that is fine; it merely requeues the dhchap_ctrl_work.
-So if it's already pending we're good (as authentication will start
-shortly), and if we're requeueing that's fine, too, as the only 
-implication is that we'll be running authentication twice.
-
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
