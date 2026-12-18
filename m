@@ -2,71 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03864606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 13:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9DB606A32D
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 13:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HVHisrUN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7Fz5rMy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3G1RAkv1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Obn7esux
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Q4MHmSWCCmfAY7EtUoVeylpHqcYVBiEbhWRTCNyw0TQ=; b=HVHisrUNm+QdEp
-	Y4z3gycM/YLM1z5prbWxNXrgUlIS1SObsSBe5DC5/D1gaoosiQjQLN3z4SZ6qHQVZvBCwwls53trH
-	sitdhBDHtva0WZ4QG9rJ5Cjqbx/sQx4iUPhoJb6lC1Cm2OtcVIzz7BAgq35ZexKuVZK1r34nUvCGl
-	DpvBLkD5/Gv8uXrwnlIV1+yZNw9/JdV8Y6zdvesQ621sLqJr9injKNZu4MvzWOL34+Id2qx8dxbFe
-	cK+wKCBCReRSgQtrik8zXsfJl9ZfPAbLW2UMLmD5+uE52UM7qlkqA2Odo4O1RN+hQE6Yn6FCFr3Zu
-	9pl33yAa4aslfVMf+XrA==;
+	List-Owner; bh=pWZRzWi+7nYkrIHm+bRlOtFVDQZOcw0/V2Wol1ZzTL4=; b=3G1RAkv1EPRgbm
+	pm8rKd6JnK0YI3UVn78ceI53C3koCz6FqLh58EnXAzcuaYf9fjmke30vrhLZ1oAO+i7S9wUvt2nKf
+	cIYiApwrVHmPZ6XiNlDNFFyieIHYSH3LogMWRWSx7H4tr6ykDNrQJLU9A7ZQAidxdiN0DlLEW7Nnh
+	RdfDSr7EideufaIwNDmxU2onT997gb5tPu4Ql4h12T6rq0pYwWuSAkAtPvmweAwoQk6C3nhmx36OW
+	RUo6sK8JNDA1xbBscQvSPvmgB1feTa1dKZFCp9ngfSTDnSgBeJtfkNUfjtDGCEFZ3VkTuLRlWhlGO
+	VIhC7k48QnQW7gFvF+bQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeY1N-00000002b3O-2gzw;
-	Fri, 18 Dec 2026 13:29:17 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeY8f-00000002cF3-2wiP;
+	Fri, 18 Dec 2026 13:36:49 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeY1L-00000002b1U-2UYe
+	id 1xeY8e-00000002cEt-1f7a
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 13:29:15 +0000
+	Fri, 18 Dec 2026 13:36:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 110B840C01;
-	Fri, 18 Dec 2026 13:29:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF1C1F000DD;
-	Fri, 18 Dec 2026 13:29:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 968B760A4D;
+	Fri, 18 Dec 2026 13:36:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BAF91F000DB;
+	Fri, 18 Dec 2026 13:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600554;
-	bh=Q4MHmSWCCmfAY7EtUoVeylpHqcYVBiEbhWRTCNyw0TQ=;
+	s=k20260515; t=1797601007;
+	bh=pWZRzWi+7nYkrIHm+bRlOtFVDQZOcw0/V2Wol1ZzTL4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D7Fz5rMyWbIDuR60S9FAmBqN+YXFVcDhPN+l98EzpWJnFojH4QWZOy77Yrfk0DEih
-	 ZsaWSWhUL229iVQPSaCGuQKJkI+axqMtZA8njXtWgzU1VVbnXKo6hn4vytF8WzWVTW
-	 ygun/uVbJF8mLAuJqn+mi+ps2R7Q0FZQksHGQYhKs5F9bnziKfPL6UM/2D1+Ru5E2E
-	 FHY0vasIevknCHfOWk9JvPS5s2FxN6W7jAnzo3QRCCshnybnyysLxKiAZRwSE8u+QD
-	 rFaLYQxI4ahRZ2Q20U0rhCdtxr8E94PpaO5+PggP5N2kgK5NsWmJgZ56AZ/+HebY5P
-	 B6J8hdWsKphoA==
-Message-ID: <sashiko-outbox-277786@kernel.org>
+	b=Obn7esuxCcmTumYoFonXIuJBkmETyOkjZ8tSmq+v1ZErr0OvAxeHohn8GC+7jTPij
+	 u44wnPFLG4hIwWkUAkicNCxzSikieBeR11dRIsiWeWShooZyw9usdFR7PPm88BsOzj
+	 I18XmLreanU4iTv3vSFDdzpV0FxJQrQ6Yl9W6Yxo73+XoPyFMGygQleNs63BVvdiEZ
+	 lsKqeDuN7yIb2jWeituhb9pcDiFPFFmaIgkd8kJX/h85kK2eG5oPAZIFbmkwaoJtBT
+	 2kAnpLcDizgdeVbG1DhoSMvCNLJItaNRKgdPiJXPK/h0keqUQH3nq4T5000qL/Gt6Q
+	 POTBYbnuRVUVA==
+Message-ID: <sashiko-outbox-277799@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v3 4/4] handshake: perform TLS 1.3
- KeyUpdate
-To: "Martin Belanger" <martin.nvme.dev@gmail.com>, "Sabrina Dubroca" <sd@queasysnail.net>, "John
- Fastabend" <john.fastabend@gmail.com>, "Jakub Kicinski" <kuba@kernel.org>, "Chuck
- Lever" <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
- Horman" <horms@kernel.org>
-Cc: "Willem de Bruijn" <willemb@google.com>, "Donald Hunter" <donald.hunter@gmail.com>,
- =?utf-8?b?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>, "Hannes
- Reinecke" <hare@kernel.org>, =?utf-8?b?Q2hyaXN0b3BoIELDtmhtd2FsZGVy?= <christoph.boehmwalder@linbit.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, "Ard
- Biesheuvel" <ardb@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Alistair
- Francis" <alistair.francis@wdc.com>, "David Laight" <david.laight.linux@gmail.com>, linux-nvme@lists.infradead.org, linux-crypto@vger.kernel.org, "Martin
+Subject: Re: [PATCH v11 10/11] nvmet-auth: parse dhchap key from configfs
+ attribute
+To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
+ Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
+ Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
  Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261217-keyupdate-handshake-rfc-v3-4-e45efc101fde@gmail.com>
-References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
- <20261217-keyupdate-handshake-rfc-v3-4-e45efc101fde@gmail.com>
+In-Reply-To: <20261218-dhchap-keyring-v4-v11-10-4f55c49de35a@kernel.org>
+References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-10-4f55c49de35a@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 13:29:13 +0000
+Date: Fri, 18 Dec 2026 13:36:46 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,130 +84,157 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] handshake: hs_ku_rx_record() mishandles coalesced and
-  fragmented records
-- [Medium] handshake: handshake_keyupdate_attach() ignores pending RX
-  key_update_pending
-- [Low] handshake: unsynchronized 64-bit access to keyupdate_records
-  module parameter
+- [Low] nvmet-auth: commit message falsely claims old key is invalidated
+  on update
+- [Low] nvmet-auth: strcspn() breaks keys without trailing colon and
+  trailing space
+- [Low] nvmet: duplicated key show logic in nvmet_host_dhchap_key_show()
+  and ctrl_key
 --
 
-commit f3181fc3482766cd573fb8e6dc7304709e9f5149
-Author: Martin Belanger <martin.belanger@dell.com>
+commit 5cc7859bc5e2c4e5783729322c2733656e6eb602
+Author: Hannes Reinecke <hare@kernel.org>
 
-handshake: perform TLS 1.3 KeyUpdate
+nvmet-auth: parse dhchap key from configfs attribute
 
-This commit adds in-kernel TLS 1.3 KeyUpdate handling for kTLS sockets
-whose handshake ran through net/handshake, deriving next keys with HKDF
-and rotating keys on TX record limits or peer KeyUpdate messages.
+This commit parses DH-HMAC-CHAP keys into struct key when written via
+configfs instead of storing the raw secret strings on nvmet_host, and
+drops the now unused nvme_auth_extract_key() helper.
 
-> diff --git a/net/handshake/keyupdate.c b/net/handshake/keyupdate.c
-> new file mode 100644
-> index 0000000000000..4bdd658fce40e
-> --- /dev/null
-> +++ b/net/handshake/keyupdate.c
-> @@ -0,0 +1,391 @@
-
-[ ... ]
-
-> +static int hs_ku_rx_record(struct sock *sk, void *priv, struct sk_buff *=
-skb,
-> +			   const struct tls_rekey_ops *rekey)
-> +{
-> +	const struct strp_msg *rxm =3D strp_msg(skb);
-> +	struct hs_keyupdate *ku =3D priv;
-> +	union tls_crypto_context info;
-> +	u8 next[HS_KU_MAX_SECRET] =3D {};
-> +	u64 now =3D get_jiffies_64();
-> +	u8 data[HS_KU_MSG_SIZE];
-> +	unsigned int noio;
-> +	int rc;
-> +
-> +	/* Section 5.1 does not allow an empty handshake record */
-> +	if (!rxm->full_len || skb_copy_bits(skb, rxm->offset, data, 1))
-> +		return -EBADMSG;
-> +	if (data[0] !=3D TLS_HANDSHAKE_KEYUPDATE)
-> +		return 0;
-> +
-> +	/* A KeyUpdate must end its record (section 5.1) */
-> +	if (rxm->full_len !=3D sizeof(data) ||
-> +	    skb_copy_bits(skb, rxm->offset, data, sizeof(data)))
-> +		return -EBADMSG;
-
-[Severity: Medium]
-Does hs_ku_rx_record() handle coalesced or fragmented TLS 1.3 handshake
-records?
-
-RFC 8446 and RFC 9846 section 5.1 allow handshake messages to be coalesced
-in a single record or fragmented across records, requiring only that a
-KeyUpdate align with the end of a record boundary.  Because this function
-only inspects the first byte and enforces rxm->full_len =3D=3D 5, a record
-coalescing NewSessionTicket followed by KeyUpdate returns 0 without
-rotating the RX key, causing AEAD decryption failures on later records.
-
-A continuation fragment of a fragmented handshake message whose first
-payload byte happens to be 0x18 (TLS_HANDSHAKE_KEYUPDATE) is also
-misclassified as a KeyUpdate and aborts the connection via tls_err_abort().
-Likewise, a 5-byte KeyUpdate split across two records fails the length
-check and aborts the connection with -EBADMSG.
-
-[ ... ]
-
-> +int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *=
-rx,
-> +			       unsigned int len)
-> +{
-
-[ ... ]
-
-> +	rc =3D -EBUSY;
-> +	if (ctx->handshake.ops)
-> +		goto out;
-
-[Severity: Medium]
-Can handshake_keyupdate_attach() wedge RX if a peer KeyUpdate was already
-received before HANDSHAKE_CMD_DONE runs?
-
-If a receive runs on the socket after initial TLS_RX setsockopt and before
-handshake_keyupdate_attach() acquires lock_sock(sk),
-tls_check_pending_rekey() sees ctx->handshake.ops =3D=3D NULL and sets
-rx_ctx->key_update_pending =3D true without changing ctx->crypto_recv.
-handshake_keyupdate_attach() then matches the initial keys and installs
-ctx->handshake.ops without checking key_update_pending.
-
-Once both key_update_pending and ctx->handshake.ops are set,
-tls_rx_rec_wait() returns -EKEYEXPIRED, tls_sk_poll() suppresses EPOLLIN,
-and do_tls_setsockopt_conf() rejects userspace TLS_RX rekey with -EBUSY,
-leaving no path to clear key_update_pending.  Checking
-READ_ONCE(tls_sw_ctx_rx(ctx)->key_update_pending) under lock_sock(sk) and
-refusing to attach when set would avoid this.
-
-[ ... ]
-
-> +	ku->cipher =3D c;
-> +	ku->limit =3D c->limit;
-> +	if (c->limit !=3D U64_MAX)
-> +		ku->limit =3D min_not_zero(READ_ONCE(keyupdate_records),
-> +					 c->limit);
+> When a new key is written into the configfs interfaces the old
+> key gets invalidated such that it'll be cleared out by garbage collection
+> once the last reference is dropped.
 
 [Severity: Low]
-Can READ_ONCE(keyupdate_records) race with sysfs updates to the module
-parameter?
+Is this description accurate about invalidating the old key?
 
-keyupdate_records is an unsigned long long exposed with 0644 permissions
-via module_param(keyupdate_records, ullong, 0644).  Writes through sysfs
-hold kernel_param_lock() and update it with an unmarked 64-bit store in
-_kstrtoull(), while handshake_keyupdate_attach() reads it under
-lock_sock(sk) without kernel_param_lock().
+nvmet_auth_update_key() only drops the host's reference with
+key_put(old_key) and does not call key_invalidate().  Invalidating the
+key would cause nvme_dhchap_validate_key() to fail for existing
+controllers still using it, whereas nvmet_host_dhchap_key_store() keeps
+existing authentication valid until the host re-authenticates.
 
-This triggers a KCSAN data race on all architectures, and on 32-bit
-systems a concurrent update (for example between 0x100000001 and 0) can
-tear into 1 and force a KeyUpdate on every transmitted record.  Since
-every cipher honoring keyupdate_records has a limit of at most 2^24, using
-a 32-bit parameter or a custom kernel_param_ops setter with WRITE_ONCE()
-avoids both the data race and 32-bit tearing.
+[ ... ]
+
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index 669b2b4588c6b..02467180fabc1 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
+> @@ -19,53 +19,61 @@
+
+[ ... ]
+
+>  int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+>  		       bool set_ctrl)
+>  {
+
+[ ... ]
+
+> +	len =3D strcspn(secret, "\n");
+> +	key =3D nvme_dhchap_psk_create(secret, len);
+> +	if (IS_ERR(key)) {
+> +		pr_debug("%s: invalid key specification\n", __func__);
+> +		return PTR_ERR(key);
+>  	}
+
+[Severity: Low]
+Can replacing strim() with strcspn(secret, "\n") cause a regression for
+keys that have trailing spaces or CR before the newline?
+
+nvme_dhchap_psk_preparse() treats the trailing ':' delimiter as
+optional.  When it is omitted, any trailing whitespace left before '\n'
+stays in datalen and causes base64_decode() to fail with -EINVAL,
+rejecting inputs that strim() previously accepted.
+
+[ ... ]
+
+> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
+s.c
+> index ff3a8d74de599..dc99478f8c0d1 100644
+> --- a/drivers/nvme/target/configfs.c
+> +++ b/drivers/nvme/target/configfs.c
+
+[ ... ]
+
+> @@ -2234,15 +2235,28 @@ static struct config_group nvmet_ports_group;
+>  static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+>  		char *page)
+>  {
+> -	char *dhchap_secret;
+> +	struct nvmet_host *host =3D to_host(item);
+> +	struct key *key;
+>  	ssize_t ret;
+> =20
+>  	down_read(&nvmet_config_sem);
+> -	dhchap_secret =3D to_host(item)->dhchap_secret;
+> -	if (!dhchap_secret)
+> -		ret =3D sprintf(page, "\n");
+> -	else
+> -		ret =3D sprintf(page, "%s\n", dhchap_secret);
+> +	if (!host->dhchap_key) {
+> +		ret =3D snprintf(page, PAGE_SIZE, "\n");
+> +		goto out;
+> +	}
+> +	key =3D key_get(host->dhchap_key);
+> +	down_read(&key->sem);
+> +	ret =3D nvme_dhchap_validate_key(key);
+> +	if (!ret) {
+> +		ret =3D key->type->read(key, page, PAGE_SIZE);
+> +		if (ret > 0) {
+> +			page[ret] =3D '\n';
+> +			ret++;
+> +		}
+> +	}
+> +	up_read(&key->sem);
+> +	key_put(key);
+> +out:
+>  	up_read(&nvmet_config_sem);
+>  	return ret;
+>  }
+> @@ -2267,15 +2281,28 @@ CONFIGFS_ATTR(nvmet_host_, dhchap_key);
+>  static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+>  		char *page)
+>  {
+> -	char *dhchap_secret =3D to_host(item)->dhchap_ctrl_secret;
+> +	struct nvmet_host *host =3D to_host(item);
+> +	struct key *key;
+>  	ssize_t ret;
+> =20
+>  	down_read(&nvmet_config_sem);
+> -	dhchap_secret =3D to_host(item)->dhchap_ctrl_secret;
+> -	if (!dhchap_secret)
+> -		ret =3D sprintf(page, "\n");
+> -	else
+> -		ret =3D sprintf(page, "%s\n", dhchap_secret);
+> +	if (!host->dhchap_ctrl_key) {
+> +		ret =3D snprintf(page, PAGE_SIZE, "\n");
+> +		goto out;
+> +	}
+> +	key =3D key_get(host->dhchap_ctrl_key);
+> +	down_read(&key->sem);
+> +	ret =3D nvme_dhchap_validate_key(key);
+> +	if (!ret) {
+> +		ret =3D key->type->read(key, page, PAGE_SIZE);
+> +		if (ret > 0) {
+> +			page[ret] =3D '\n';
+> +			ret++;
+> +		}
+> +	}
+> +	up_read(&key->sem);
+> +	key_put(key);
+> +out:
+>  	up_read(&nvmet_config_sem);
+>  	return ret;
+>  }
+
+[Severity: Low]
+This isn't a bug, but nvmet_host_dhchap_key_show() and
+nvmet_host_dhchap_ctrl_key_show() now duplicate the same locking,
+validation, and read logic, differing only in host->dhchap_key versus
+host->dhchap_ctrl_key.  Could both callbacks share a helper, similar to
+how the store callbacks share nvmet_auth_set_key()?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-keyupdate-=
-handshake-rfc-v3-0-e45efc101fde@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
+ring-v4-v11-0-4f55c49de35a@kernel.org?part=3D10
 
