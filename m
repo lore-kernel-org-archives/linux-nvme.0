@@ -2,96 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73680606A32D
-	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 18:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F16606A682
+	for <linux-nvme@archiver.kernel.org>; Fri, 18 Dec 2026 19:08:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=31tmIrKe;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=j4AQf5Xg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GlVdzBCf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWJ0VYF5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:From:Cc:To:MIME-Version:Date:Message-ID:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=7l8k8+bs3hVcsY915oj9tG9FevVvMW/Apoh0pmz9nvk=; b=31tmIrKeMThVB4+/GNi4EmjZ8Q
-	i0wNF8tIsVmTKtgOuZWzOu7CTOzLqhT+ErYG9yr/OoKbKuBiBRYLbbuaUWj+zRL00dvIqVwGjMFlW
-	I9VKgoYID2mkBOcI3jHYCF0And+jh2aMtQQ14LPnXL4pKMEryTEKKQ061Tk0cH2Rtf6+ynUwJE4Kr
-	ehfoaGyeO8Df/nAZiJ7C1PdFzJYL/rya4bIg5fs11v18np30rqvjnFWogMeg+Gpoq5dB4uoUoFX4I
-	GpQAIM8s+5N/lusYUaQLcbfDIdNSgxfXOfiepuxyfGKXXj2Ws8Nzw1PJJIZR/BEIukxcdzDVlebPG
-	NURYytZA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
+	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=D+m8aQlRnmpbzD7hgtNOdvHSFaYmyMjJTJFQdusex/Y=; b=GlVdzBCf22kumj
+	EpVamTiGMRH+X4KQKEhzLRTX71OiZJ7FABEZx2OQIoXET1NQwws1B2ZLaY51pN+Fai8gCUY0l1Vew
+	BP5vmO5UMBz5OWagp1+K0KUnZL3XVNvgs9YuocCsTZL2+Z+E0skhsZ16rDU5YDP8LEwWKR9kSF35M
+	ljL0gYKHiKLRba5RpGb4OuZ5bGxgLGuPPWLCGpeaEYKNM6I47eRr8hmYGYpH3zG7LpD+44KL1u/1V
+	1zLy5sbGi9LcW91eZ6FpsUlB1sJZfY/gKq2Io9tqMd1u7ODQeYCWmHyM8LYehk5SphcF1aRvUspUb
+	7kw0QJLo45Cs6L7tC/Fg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecw6-00000003QFF-0a5G;
-	Fri, 18 Dec 2026 18:44:10 +0000
-Received: from mail-oa1-x36.google.com ([2001:4860:4864:20::36])
+	id 1xedJH-00000003Uvg-2Rb1;
+	Fri, 18 Dec 2026 19:08:07 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecw0-00000003QDT-0pAb
+	id 1xedIx-00000003Uqg-2wYu
 	for linux-nvme@lists.infradead.org;
-	Fri, 18 Dec 2026 18:44:06 +0000
-Received: by mail-oa1-x36.google.com with SMTP id 586e51a60fabf-483d290f398so1107645fac.2
-        for <linux-nvme@lists.infradead.org>; Fri, 18 Dec 2026 10:44:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797619443; x=1798224243; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7l8k8+bs3hVcsY915oj9tG9FevVvMW/Apoh0pmz9nvk=;
-        b=j4AQf5XgPbUoGVpDrqjjUr2/zL7kMJ18rKoJ07wBWT7ZTaU96hflTzRHeDEJ7mkdTQ
-         2qYrP5eRMZspyBKxZDIAEOcJFxPiQeJ7sTCy5gfTrCesQjvNeTd3B+ZljPb0yTYVjBfE
-         JhPBMNDyPFyNhef18fdcQATMWuOXm6FQG7FgOsqiN+7XK8/VmyD5LKprCm9Tnw2jnJhx
-         uVlZB/uwWu55Wuh7JWz/3xhFJTRIVBHdfhSClI2DVGwGqjBzZKytaW94ftux8geUTLvb
-         ImVyY9M6p4YCirAIO3xwmcZenSUCnYKjrKINqaIObxM3uU4ObFOBGDubRBJLtNMqbbQL
-         A3BQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619443; x=1798224243;
-        h=content-transfer-encoding:content-type:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7l8k8+bs3hVcsY915oj9tG9FevVvMW/Apoh0pmz9nvk=;
-        b=DAeeTZANwJJmjd7pWY5Oe+pcoM8uriti0oqUilV8IO5VQFvAi1c6YR7HZGXGIOrS34
-         Mry9hmfAJpVk5Rdv6KkqkcNXK+jFq/ziio2EevzZ3FhZkHiHuesJ9AZrzwsMtEcBdWBb
-         P4h4Pd1srr0IRPmBshDSJPoA8wOlhLupkYRIP45Xky8uR3HQEHMnemDS/+ZhTAlJE5Ec
-         unHLihM7tzRvhZAf5nYh8e4yx4l5CnUAYzYCVQj+UTZcErOzl201tGfyjruuaiD2jmNr
-         ldxflH7uU3WY/6zeiYPXvxhtlB+jtIah5oARSYT3XCIu4YyTFjvNld+MVU42AhOgBz33
-         x8Sw==
-X-Gm-Message-State: AB4q+uFpnfHgXjugCKX0Sc1qtZiGqxKK/g+VFubdo2BIGZVpDz9x+TDw
-	dJohMM6bNXLZ9i05M8e/NnQJ0sr/0cTMI5ajcJVoes3VWtS7VI11EUcz1jqS9H2uvgHM7YyZs8b
-	JxqKfFOM=
-X-Gm-Gg: AZFdTZfii99ZVgbzmMbMpN9sKgtVqXxyFEV474gzUkeVfw0Fb059Eb/hNvtklQTbsAm
-	zZ5z4sEL+tE/ysSY01dijan0vjB2hJH5eta6Sud9uOPAoapEvaX7mruofU6yrLdDCddaKKri6Wx
-	/kYq9ykfYsK18TQvfKkO07d95KTNmk8vXUbXJQA6Hs2ViF38gkNG6fFEEl/GGjVW7s/ketP9725
-	U3HXlsE+x20evben9WyEYQ7bgv6W/r8TGPziqnv+RL9XjSRxo+vrrrgiKpp1W/YE3lYfvReHvJp
-	ERSzaeQJT+zlGALn9L7Wtmd+/RTyBIE10MOpw08iWj0Wx5Gt5WasXfPIf2sTwFBvOFTVlA/uzFR
-	+2Pbl59Z5CY0OWV+w1xWV36jv7WJyobIw8upIKYpdBjNPygs0I9cV96Ummel2DviDjedGJ872Dv
-	sALiQvau4Qa7NKJHzhVo43/TKBvOjJ85a/Pr2elTDHxKmTpbcnL4nMsZCuBWP7HIk/TppRHWFnn
-	yGFy/2eF53HAgztPjBj4qRmJYJwVX8QwuVmHRxlrSoqGf1OBa39UPo9z7EuaIAhAE3lqf5f9mCI
-	EIKzH+rwql/qIFKhAJIVy7Py1DMLFEi6Lz2KOESES7EMPurePARA+6xF53zGX+/PuIpCWM9jXMk
-	O74IcPA2TWOI7G47eAsA5J0UvB/QFfEa0JoeP7yC8fODSZ5mLEwgRy/3J9Cq0VZ9YPD1L
-X-Received: by 2002:a05:6871:3846:b0:48f:e25e:e203 with SMTP id 586e51a60fabf-50f1d96a13amr2380294fac.52.1797619443038;
-        Fri, 18 Dec 2026 10:44:03 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06df5sm10950758fac.1.2026.12.18.10.44.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 10:44:02 -0800 (PST)
-Message-ID: <76957929-6a11-4cd2-8052-1f0e7acaac79@kernel.dk>
-Date: Fri, 18 Dec 2026 11:44:01 -0700
+	Fri, 18 Dec 2026 19:07:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B46CE61D4A;
+	Fri, 18 Dec 2026 19:07:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516B71F000D9;
+	Fri, 18 Dec 2026 19:07:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797620866;
+	bh=D+m8aQlRnmpbzD7hgtNOdvHSFaYmyMjJTJFQdusex/Y=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=EWJ0VYF5tz0XW/8gFLRGTOngPbMIV6lZE1ebM/7988USfm10BOt2F4omRkKmb8TzB
+	 5P+dmkg9576QCeRBHwo46WXkUW1CQ34+yiHCA6WuUo8sKiijPpEj/nWkiUx9mPvi7x
+	 eDhYtQ4PtsDW8t91yw0WuEivb17+2+gtnw3AWu20+1wot3cyjYz44s7OvXv6AcGiAt
+	 vjrmWRoaeJv60OQrbIIRUm6DkOiPC9Fn51nMe4r99xWDwSzCR+hkGhIBzzSdlX9GAJ
+	 vDwHtaNf/kmoB/7hedjqNZHo6/4dDY9plAVDzH2ShzJ7YjgihIWMz79WqY8u0jJ3h9
+	 p75IX7F54NJ3Q==
+Message-ID: <sashiko-outbox-278477@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] nvme-tcp: don't sleep in ->poll
+To: "Jens Axboe" <axboe@kernel.dk>, =?utf-8?b?bGludXgtbnZtZUBsaXN0cy5p?=
+ =?utf-8?b?bmZyYWRlYWQub3Jn?= <linux-nvme@lists.infradead.org>
+In-Reply-To: <76957929-6a11-4cd2-8052-1f0e7acaac79@kernel.dk>
+References: <76957929-6a11-4cd2-8052-1f0e7acaac79@kernel.dk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: "linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>
-Cc: Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-From: Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH] nvme-tcp: don't sleep in ->poll
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_104404_392148_88FDCDE4 
-X-CRM114-Status: GOOD (  17.89  )
-X-Spam-Score: -2.1 (--)
+Date: Fri, 18 Dec 2026 19:07:45 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,166 +64,229 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-iocb_bio_iopoll() calls into ->poll with the RCU read lock held, and
-nvme_tcp_poll() ends up in nvme_tcp_try_recv(), which takes the socket
-lock with lock_sock() and may sleep:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] nvme-tcp: returning 0 in nvme_tcp_poll() on TLS queues causes
+  busy-spin stall
+- [Medium] nvme-tcp: lost data_ready wakeup when nvme_tcp_poll_recv()
+  skips owned sock
+- [Medium] nvme-tcp: unbounded tcp_read_sock() under bh_lock_sock() in
+  poll_recv
+- [Medium] nvme-tcp: unordered tls_enabled check in nvme_tcp_poll()
+  races reconnect
+- [Low] nvme-tcp: dead NVME_TCP_Q_TLS_RECORD flag and stale comment
+--
 
-  BUG: sleeping function called from invalid context at net/core/sock.c:3910
-  in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 154, name: x1poll
-  RCU nest depth: 1, expected: 0
-  locks held by x1poll/154: 4
-   #1: (rcu_read_lock){....}-{1:3}, at: iocb_bio_iopoll+0x25/0x130
-   #3: (sk_lock-AF_INET-NVME){+.+.}-{0:0}, at: nvme_tcp_try_recv+0xcb/0x520
-  Call Trace:
-   __might_resched+0x31c/0x520
-   lock_sock_nested+0x47/0xd0
-   nvme_tcp_try_recv+0xcb/0x520
-   nvme_tcp_poll+0x141/0x3f0
-   blk_hctx_poll+0xf0/0x1f0
-   bio_poll+0x1a4/0x480
-   iocb_bio_iopoll+0x78/0x130
-   io_do_iopoll+0x4f0/0xd20
+commit 529d1d33f776476e8f49c0fdac8bca03b274a546
+Author: Jens Axboe <axboe@kernel.dk>
 
-With CONFIG_PREEMPT_RCU=n the RCU read lock disables preemption, and
-this turns into scheduling while atomic.
+nvme-tcp: don't sleep in ->poll
 
-No other ->poll handler sleeps, so fix it in nvme-tcp rather than in the
-block layer. Add nvme_tcp_poll_recv() for the poll side, which handles
-the socket like softirq context does: take the socket spinlock with
-bh_lock_sock(), and only receive if the socket isn't owned by a task. If
-it is owned, return 0 and let the caller poll again.
+This commit adds a non-sleeping nvme_tcp_poll_recv() helper using
+bh_lock_sock() for nvme_tcp_poll() and skips polling on kTLS queues so
+->poll does not sleep inside the RCU read-side critical section.
 
-The kTLS receive path sleeps as well, so don't receive from ->poll for a
-TLS queue. ->sk_data_ready() queues io_work as long as
-NVME_TCP_Q_POLLING is clear, so io_work does the receive for those.
+> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+> index 8bda8b3e7bd2c..b2fe2aa1dc62f 100644
+> --- a/drivers/nvme/host/tcp.c
+> +++ b/drivers/nvme/host/tcp.c
 
-Move the receive failure handling of nvme_tcp_try_recv() into a helper,
-so that both receive paths can use it.
+[ ... ]
 
-Fixes: 3e08773c3841 ("block: switch polling to be bio based")
-Cc: stable@vger.kernel.org
-Reported-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Closes: https://lore.kernel.org/r/20261213034847.723872-1-yhlee@isslab.korea.ac.kr
-Tested-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+> @@ -1538,23 +1553,41 @@ static int nvme_tcp_try_recv(struct nvme_tcp_queu=
+e *queue)
+>  			clear_bit(NVME_TCP_Q_TLS_RECORD, &queue->flags);
+>  		}
+>  	}
 
----
+[Severity: Low]
+Is NVME_TCP_Q_TLS_RECORD now dead code, along with the comment just above
+it in nvme_tcp_try_recv()?
 
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index 0a21860e9ada..270a4ef9aef7 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -1476,6 +1476,21 @@ static int nvme_tcp_try_send(struct nvme_tcp_queue *queue)
- 
- static int nvme_tcp_recv_tls_record(struct nvme_tcp_queue *queue);
- 
-+/*
-+ * nvme_tcp_recv_skb() handles its own errors, so a queue that is still
-+ * enabled failed inside read_sock() or while reading a TLS record.
-+ */
-+static void nvme_tcp_recv_failed(struct nvme_tcp_queue *queue, int consumed)
-+{
-+	if (likely(consumed >= 0 || consumed == -EAGAIN || !queue->rd_enabled))
-+		return;
-+
-+	dev_err(queue->ctrl->ctrl.device, "queue %d: receive failed: %d\n",
-+		nvme_tcp_queue_id(queue), consumed);
-+	queue->rd_enabled = false;
-+	nvme_tcp_error_recovery(&queue->ctrl->ctrl);
-+}
-+
- static int nvme_tcp_try_recv(struct nvme_tcp_queue *queue)
- {
- 	struct socket *sock = queue->sock;
-@@ -1509,23 +1524,41 @@ static int nvme_tcp_try_recv(struct nvme_tcp_queue *queue)
- 			clear_bit(NVME_TCP_Q_TLS_RECORD, &queue->flags);
- 		}
- 	}
--	/*
--	 * nvme_tcp_recv_skb() handles its own errors, so a queue that is
--	 * still enabled failed inside read_sock() or while reading a TLS
--	 * record. Handle it before release_sock() processes the backlog.
--	 */
--	if (unlikely(consumed < 0 && consumed != -EAGAIN &&
--		     queue->rd_enabled)) {
--		dev_err(queue->ctrl->ctrl.device,
--			"queue %d: receive failed: %d\n",
--			nvme_tcp_queue_id(queue), consumed);
--		queue->rd_enabled = false;
--		nvme_tcp_error_recovery(&queue->ctrl->ctrl);
--	}
-+	/* Handle a failure before release_sock() processes the backlog. */
-+	nvme_tcp_recv_failed(queue, consumed);
- 	release_sock(sk);
- 	return consumed == -EAGAIN ? 0 : consumed;
- }
- 
-+/*
-+ * Receive for ->poll, must not sleep. Called from iocb_bio_iopoll() inside an
-+ * RCU read side section. Handle it like softirq.
-+ */
-+static int nvme_tcp_poll_recv(struct nvme_tcp_queue *queue)
-+{
-+	struct socket *sock = queue->sock;
-+	struct sock *sk = sock->sk;
-+	read_descriptor_t rd_desc;
-+	int consumed, ret = 0;
-+
-+	rd_desc.arg.data = queue;
-+	rd_desc.count = 1;
-+	local_bh_disable();
-+	bh_lock_sock(sk);
-+	if (!sock_owned_by_user(sk)) {
-+		queue->nr_cqe = 0;
-+		consumed = sock->ops->read_sock(sk, &rd_desc,
-+						nvme_tcp_recv_skb);
-+		nvme_tcp_recv_failed(queue, consumed);
-+		ret = queue->nr_cqe;
-+		if (unlikely(consumed < 0 && consumed != -EAGAIN))
-+			ret = consumed;
-+	}
-+	bh_unlock_sock(sk);
-+	local_bh_enable();
-+	return ret;
-+}
-+
- static void nvme_tcp_io_work(struct work_struct *w)
- {
- 	struct nvme_tcp_queue *queue =
-@@ -3420,14 +3453,19 @@ static int nvme_tcp_poll(struct blk_mq_hw_ctx *hctx, struct io_comp_batch *iob)
- 	if (!test_bit(NVME_TCP_Q_LIVE, &queue->flags))
- 		goto out_unlock;
- 
-+	/*
-+	 * kTLS receive sleeps. io_work is queued from ->sk_data_ready() as
-+	 * long as NVME_TCP_Q_POLLING is clear, leave a TLS queue to it.
-+	 */
-+	if (nvme_tcp_queue_tls(queue))
-+		goto out_unlock;
-+
- 	sk = queue->sock->sk;
- 	set_bit(NVME_TCP_Q_POLLING, &queue->flags);
- 	if (sk_can_busy_loop(sk) && skb_queue_empty_lockless(&sk->sk_receive_queue))
- 		sk_busy_loop(sk, true);
--	ret = nvme_tcp_try_recv(queue);
-+	ret = nvme_tcp_poll_recv(queue);
- 	clear_bit(NVME_TCP_Q_POLLING, &queue->flags);
--	if (ret >= 0)
--		ret = queue->nr_cqe;
- out_unlock:
- 	mutex_unlock(&queue->queue_lock);
- 	return ret;
+Now that nvme_tcp_poll() no longer calls nvme_tcp_try_recv(),
+nvme_tcp_io_work() is its only caller, and queue->io_work cannot run
+concurrently with itself.  Both the flag and the test_and_set_bit() branch
+can be removed.
 
--- 
-Jens Axboe
+[ ... ]
 
+> +static int nvme_tcp_poll_recv(struct nvme_tcp_queue *queue)
+> +{
+> +	struct socket *sock =3D queue->sock;
+> +	struct sock *sk =3D sock->sk;
+> +	read_descriptor_t rd_desc;
+> +	int consumed, ret =3D 0;
+> +
+> +	rd_desc.arg.data =3D queue;
+> +	rd_desc.count =3D 1;
+> +	local_bh_disable();
+> +	bh_lock_sock(sk);
+> +	if (!sock_owned_by_user(sk)) {
+> +		queue->nr_cqe =3D 0;
+> +		consumed =3D sock->ops->read_sock(sk, &rd_desc,
+> +						nvme_tcp_recv_skb);
+> +		nvme_tcp_recv_failed(queue, consumed);
+> +		ret =3D queue->nr_cqe;
+> +		if (unlikely(consumed < 0 && consumed !=3D -EAGAIN))
+> +			ret =3D consumed;
+> +	}
+> +	bh_unlock_sock(sk);
+> +	local_bh_enable();
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can holding bh_lock_sock(sk) across sock->ops->read_sock() stall remote
+NET_RX_SOFTIRQ and concurrent senders?
+
+Because rd_desc.count is set to 1 and nvme_tcp_recv_skb() never decrements
+desc->count, __tcp_read_sock() drains the entire sk->sk_receive_queue in
+one pass.  That runs payload copies, optional CRC32C, inline
+nvme_complete_rq() completions, and tcp_cleanup_rbuf() with
+sk->sk_lock.slock held and bottom halves disabled.
+
+When NIC RX softirq runs on another CPU, tcp_v4_rcv() spins in
+bh_lock_sock_nested(sk) for the whole drain, stalling NAPI for all flows
+on that RX queue, and concurrent senders spin in lock_sock(sk).  Bounding
+work per bh_lock_sock() hold (for example by decrementing desc->count) or
+deferring completions via iob would limit spinlock hold time.
+
+[ ... ]
+
+> @@ -3459,14 +3492,19 @@ static int nvme_tcp_poll(struct blk_mq_hw_ctx *hc=
+tx, struct io_comp_batch *iob)
+>  	if (!test_bit(NVME_TCP_Q_LIVE, &queue->flags))
+>  		goto out_unlock;
+> =20
+> +	/*
+> +	 * kTLS receive sleeps. io_work is queued from ->sk_data_ready() as
+> +	 * long as NVME_TCP_Q_POLLING is clear, leave a TLS queue to it.
+> +	 */
+> +	if (nvme_tcp_queue_tls(queue))
+> +		goto out_unlock;
+
+[Severity: Medium]
+Can nvme_tcp_poll() observe NVME_TCP_Q_LIVE set while reading a stale
+queue->tls_enabled =3D=3D false during controller reconnect?
+
+On teardown, nvme_tcp_stop_queue_nowait() clears NVME_TCP_Q_LIVE and sets
+queue->tls_enabled =3D false under queue->queue_lock.  On reconnect,
+nvme_tcp_tls_done() sets queue->tls_enabled =3D true and
+nvme_tcp_start_queue() sets NVME_TCP_Q_LIVE without taking
+queue->queue_lock or issuing a memory barrier.
+
+CPU0 (reconnect)                  CPU1 (nvme_tcp_poll)
+nvme_tcp_tls_done()
+  queue->tls_enabled =3D true
+                                  mutex_trylock(&queue->queue_lock)
+                                  /* reordered or hoisted load */
+                                  read queue->tls_enabled =3D=3D false
+nvme_tcp_start_queue()
+  set_bit(NVME_TCP_Q_LIVE, ...)
+                                  test_bit(NVME_TCP_Q_LIVE, ...) =3D=3D true
+                                  nvme_tcp_poll_recv(queue)
+                                    bh_lock_sock(sk)
+                                    tls_sw_read_sock()  <-- deadlock
+
+Because test_bit() has no acquire barrier (and no compiler barrier on
+x86_64) and queue->tls_enabled is a plain load, CPU1 can bypass the TLS
+check and call tls_sw_read_sock() with sk->sk_lock.slock held and bottom
+halves disabled.  Inside tls_sw_read_sock(), sk_wait_event() or
+sk_flush_backlog() takes spin_lock_bh(&sk->sk_lock.slock), self-deadlocking
+on the socket spinlock, and tls_do_decryption() can sleep in atomic
+context.
+
+Setting NVME_TCP_Q_LIVE under queue->queue_lock in nvme_tcp_start_queue()
+(or pairing smp_mb__before_atomic() with test_bit_acquire()) would close
+this race.
+
+[Severity: High]
+Does returning 0 here trap blk_hctx_poll() in a busy-spin loop on TLS
+queues?
+
+With default single-queue io_uring IORING_SETUP_IOPOLL, io_do_iopoll()
+calls blk_hctx_poll() without BLK_POLL_ONESHOT:
+
+block/blk-mq.c:blk_hctx_poll() {
+	...
+	do {
+		ret =3D q->mq_ops->poll(hctx, iob);
+		if (ret > 0)
+			return ret;
+		if (task_sigpending(current))
+			return 1;
+		if (ret < 0 || (flags & BLK_POLL_ONESHOT))
+			break;
+		cpu_relax();
+	} while (!need_resched() && time_before(jiffies, timeout));
+
+	return 0;
+}
+
+When nvme_tcp_poll() returns 0, blk_hctx_poll() keeps spinning under
+rcu_read_lock() for up to 2 jiffies without checking whether queue->io_work
+already completed the request.  Worse, under CONFIG_PREEMPT_RCU=3Dn the
+spinning poller disables preemption on io_cpu and starves queue->io_work
+itself until need_resched() or the timeout expires.
+
+Returning a negative error (such as -EAGAIN or -EOPNOTSUPP) makes
+blk_hctx_poll() break immediately and return 0 so io_do_iopoll() can reap
+completions or yield.
+
+>  	sk =3D queue->sock->sk;
+>  	set_bit(NVME_TCP_Q_POLLING, &queue->flags);
+>  	if (sk_can_busy_loop(sk) && skb_queue_empty_lockless(&sk->sk_receive_qu=
+eue))
+>  		sk_busy_loop(sk, true);
+> -	ret =3D nvme_tcp_try_recv(queue);
+> +	ret =3D nvme_tcp_poll_recv(queue);
+>  	clear_bit(NVME_TCP_Q_POLLING, &queue->flags);
+
+[Severity: Medium]
+Can nvme_tcp_poll() lose a nvme_tcp_data_ready() wakeup when
+nvme_tcp_poll_recv() skips an owned socket?
+
+While NVME_TCP_Q_POLLING is set, nvme_tcp_data_ready() does not schedule
+queue->io_work.  If another task holds lock_sock(sk) in
+nvme_tcp_send_all() -> sock_sendmsg() while an RX packet lands in
+sk->sk_backlog, release_sock(sk) can drain that backlog inside the
+NVME_TCP_Q_POLLING window after nvme_tcp_poll_recv() has already bailed
+out:
+
+CPU0 (sender)                     CPU1 (nvme_tcp_poll)
+lock_sock(sk)
+  sock_sendmsg()
+  /* RX skb queued to backlog */
+                                  set_bit(NVME_TCP_Q_POLLING, ...)
+                                  nvme_tcp_poll_recv()
+                                    bh_lock_sock(sk)
+                                    sock_owned_by_user(sk) =3D=3D true
+                                    bh_unlock_sock(sk)
+release_sock(sk)
+  __release_sock(sk)
+    tcp_v4_do_rcv()
+      nvme_tcp_data_ready()
+        /* Q_POLLING set: skip */   <-- wakeup lost
+                                  clear_bit(NVME_TCP_Q_POLLING, ...)
+                                  return 0
+
+When CPU1 does not immediately poll again (for example under
+BLK_POLL_ONESHOT or io_uring_enter() with min_complete=3D0), the received
+CQE or R2T PDU stays unread in sk->sk_receive_queue until a later poll or
+request timeout.  Re-checking sk->sk_receive_queue after clearing
+NVME_TCP_Q_POLLING (or only setting NVME_TCP_Q_POLLING when the socket is
+not owned) would avoid dropping the wakeup.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/76957929-6a11-4cd2-=
+8052-1f0e7acaac79@kernel.dk?part=3D1
 
