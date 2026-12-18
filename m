@@ -2,63 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B4B606A32F
-	for <linux-nvme@archiver.kernel.org>; Sat, 19 Dec 2026 05:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDD3606A32D
+	for <linux-nvme@archiver.kernel.org>; Sat, 19 Dec 2026 05:04:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xiz8ZCY3;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vk8vXFXX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGfkDgLc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=; b=xiz8ZCY3Tpa/vNQZtR1ukGKXxq
-	lN5ZnKXDEJTV1smvXXOE2+p7lDDBEv33PiV64n/K++ZEz4bSjlfARvayaodOKT1V397YyOgu621zB
-	RU5zP29zkbTuCcPEctCgJ4PRvGI6tq1I74WqCfLSAPF+jfeUCRk6JcsyBV+v8VgRq4VTHn15EJJmb
-	vFg4KRk+SGo3dzwNgV8eTNCAgkAmS+lT5AR6KRRRV8sLPR0dIwCcdA0+GIDmc2jVOpsevEforGDQt
-	+JF7OaM5W9N2qaonVx0E15Nck8eoeSMzgdatceenrZtesH0wh9Y/s3dnEqx6I0B6TKdJ3U38WB15D
-	7IVHQVdA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=4AdODIvjPrQzlSLZIkbA6c/nWTSjDbclt1dNPmS5IbY=; b=Vk8vXFXXQC2JLJ
+	2Z6vySsZF+ZiN2EgyxtmHHSFzp7T0OeLvdt5abEAS1AGzx0OmdBhqnKGUfJtTPXucu7ErMrB/PqLN
+	6STH7oXjvSJsJ9Mhu2FxM4K2kLBH3Zs+wfjQGfUMBtVa8CRS7zu1p3oSEWxI4YMyo7u/keOsw2VXA
+	/RVb2BIh9llWpHPSnbRHfFVQPvFv5Bi70ZZAfysqFD3It320SEpHNDKRIPvtt8Jb0GHk8nZnbPnyx
+	AyXyruxH+AwM1puOa9dA1cbhrYiAM7/vwOeeLt390aPdYM4Zd3ARG/OzWb3hUiubEI9mvC+SpwQll
+	Lz6sLeez7hgos9hu++iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xemcX-000000044Pp-26HQ;
-	Sat, 19 Dec 2026 05:04:37 +0000
-Received: from dvalin.narfation.org ([213.160.73.56])
+	id 1xemcV-000000044Ni-2IDW;
+	Sat, 19 Dec 2026 05:04:35 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xed9P-00000003SJD-0OHS;
-	Fri, 18 Dec 2026 18:57:57 +0000
-Received: by dvalin.narfation.org (Postfix) id 234AB200C5;
-	Fri, 18 Dec 2026 18:57:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1797620268;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
-	b=RXHRquV7bhR+GQ7GUao4UdXSvapJsKDvBQwy56oGnB/lA5Sg9eRITSDucGNWXyuW5bunMm
-	sE5IzGSFSa8BQuk4ZZjcj3TsD5hZVvbFQYZh10JCmA+fuzV0z0K6/+XeD2MAKoQ1HyfubA
-	YnI6vaJqcG+3kkyQMbxe6OOh2nXuJeM=
-From: Sven Eckelmann <sven@narfation.org>
-To: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>, Chuck Lever <cel@kernel.org>, Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com, Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, Arend van Spriel <arend.vanspriel@broadcom.com>, Miri Korenblit <miriam.rachel.korenblit@intel.com>, Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, "Martin K. Petersen" <mkp@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>, Marek Lindner <marek.lindner@mailbox.org>, Simon Wunderlich <sw@simonwunderlich.de>, Antonio Quartulli <antonio@mandelbit.com>, Nikolay Aleksandrov <razor@blackwall.org>, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>, Jamal Hadi Salim <jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen <tung.quang.nguyen@est.tech>, Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Krzysztof Kozlowski <krzk@kernel.org>, Qingfang Deng <qingfang.deng@linux.dev>, Julian Braha <julianbraha@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>, Martin KaFai Lau <martin.lau@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
- linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the
- IPv4 stack
-Date: Fri, 18 Dec 2026 19:57:34 +0100
-Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
+	id 1xeUFc-00000001oAo-2iOk
+	for linux-nvme@lists.infradead.org;
+	Fri, 18 Dec 2026 09:27:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E57886241F;
+	Fri, 18 Dec 2026 09:27:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7251F000D9;
+	Fri, 18 Dec 2026 09:27:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586063;
+	bh=4AdODIvjPrQzlSLZIkbA6c/nWTSjDbclt1dNPmS5IbY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QGfkDgLcxGgGQ0xcl4gI5yNA6Y5xtDLJ8BD/ZcoGfiqa1jLEtpxQDvmh2b7u8oAzp
+	 N3Zs3EE+3+pDxQz/EF3DJjB1dJS2hxd+roHUf0Px/JFLFQIk8bjV0wFmWG9SluNHxN
+	 IdQYqtdCoc5RKcS/LIVDae3lgRu0ERqwcL2H6Y/aQgmmTgZLSWZBay1DAJyFO+AYd1
+	 Mrh37ELmlXo5PD8iZpJ+n200YIk8JzLsAtFbroiW3t/AABbon8DUr17O5ULEY9JmCG
+	 z5FOWj/coaDGmidneF1/lKepHh1TubgJBztcnvD/z5lRgc4k9PA22nxPH+EoyVvwDj
+	 ZwLJLLqQZ/7Cg==
+Message-ID: <sashiko-outbox-277174@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 7/7] accel/qaic: Skip MHI restart on PCI state
+ restoration failure
+To: "Richard Cheng" <icheng@nvidia.com>, bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com, djbw@kernel.org, karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org, yangxingui@huawei.com, James.Bottomley@HansenPartnership.com, mkp@kernel.org, jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org, ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org, linux-cxl@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-crypto@vger.kernel.org, qat-linux@intel.com, dmaengine@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org, kvm@vger.kernel.org, virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org, newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com, kobak@nvidia.com, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261217091617.24097-8-icheng@nvidia.com>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+ <20261217091617.24097-8-icheng@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart13802127.O9o76ZdvQC";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_105755_619198_331690E3 
-X-CRM114-Status: GOOD (  20.60  )
-X-Spam-Score: -4.4 (----)
-X-Mailman-Approved-At: Fri, 18 Dec 2026 21:04:32 -0800
+Date: Fri, 18 Dec 2026 09:27:41 +0000
+X-Mailman-Approved-At: Fri, 18 Dec 2026 21:04:33 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,96 +68,66 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---nextPart13802127.O9o76ZdvQC
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <sven@narfation.org>
-Date: Fri, 18 Dec 2026 19:57:34 +0100
-Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-MIME-Version: 1.0
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] accel/qaic: early return in qaic_pm_resume() unbalances
+  pcim_enable_device()
+--
 
-On Sunday, 13 December 2026 15:24:06 CET Fernando Fernandez Mancera wrote:
-> Historically the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-[...]
-> diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
-> index 58c408b7a7d9..5c66122c137c 100644
-> --- a/net/batman-adv/Kconfig
-> +++ b/net/batman-adv/Kconfig
-> @@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
->  
->  config BATMAN_ADV_BLA
->         bool "Bridge Loop Avoidance"
-> -       depends on BATMAN_ADV && INET
-> +       depends on BATMAN_ADV && INET && IPV4
->         select CRC16
->         select NET_CRC32C
->         default y
-> @@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
->  
->  config BATMAN_ADV_DAT
->         bool "Distributed ARP Table"
-> -       depends on BATMAN_ADV && INET
-> +       depends on BATMAN_ADV && INET && IPV4
->         default y
->         help
->           This option enables DAT (Distributed ARP Table), a DHT based
-> @@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
->  
->  config BATMAN_ADV_MCAST
->         bool "Multicast optimisation"
-> -       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
-> +       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
->         default y
->         help
->           This option enables the multicast optimisation which aims to
+commit a91b31748a238c50b63a8b76b0701c6c8ba9693d
+Author: Richard Cheng <icheng@nvidia.com>
 
+accel/qaic: Skip MHI restart on PCI state restoration failure
 
-For the batman-adv part:
+This commit skips restarting MHI in qaic_pci_reset_done() when PCI state
+restoration fails, and returns early from qaic_pm_resume() if
+pci_restore_state() fails.
 
-Acked-by: Sven Eckelmann <sven@narfation.org>
+> diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
+> index 52ac1b906171c..383f2b1d2eb31 100644
+> --- a/drivers/accel/qaic/qaic_drv.c
+> +++ b/drivers/accel/qaic/qaic_drv.c
 
----
-Regards,
-	Sven
---nextPart13802127.O9o76ZdvQC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
+[ ... ]
 
------BEGIN PGP SIGNATURE-----
+> @@ -754,18 +755,20 @@ static int qaic_pm_suspend(struct device *dev)
+>  static int qaic_pm_resume(struct device *dev)
+>  {
+>  	struct qaic_device *qdev =3D pci_get_drvdata(to_pci_dev(dev));
+> -	int ret, restore_status;
+> +	int ret;
+> =20
+>  	dev_dbg(dev, "Resuming..\n");
+>  	pci_set_power_state(qdev->pdev, PCI_D0);
+> -	restore_status =3D pci_restore_state(qdev->pdev);
+> +	ret =3D pci_restore_state(qdev->pdev);
+> +	if (ret)
+> +		return ret;
+>  	ret =3D pci_enable_device(qdev->pdev);
 
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayWCHgAKCRBND3cr0xT1
-y0bZAQDwNmZzQ0qYDyqd+BnfX4S2BopY2ueX81qkQ78+6PiCRAEAkyw3deU2nIeR
-EgnXtpflhFaps1ck+zvx+PxaBeIiBwI=
-=vfnj
------END PGP SIGNATURE-----
+[Severity: Medium]
+Does this early return leave pdev->enable_cnt unbalanced?
 
---nextPart13802127.O9o76ZdvQC--
+init_pci() enables the device with pcim_enable_device() without pinning it,
+and qaic_pm_suspend() calls pci_disable_device(), dropping pdev->enable_cnt
+to 0.  Returning early here skips pci_enable_device() while the driver stays
+bound.
 
+When the device is later unbound or removed, devres runs
+pcim_disable_device(), which calls pci_disable_device() unconditionally,
+triggering the "disabling already-disabled device" warning and underflowing
+enable_cnt to -1.
 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217091617.2409=
+7-1-icheng@nvidia.com?part=3D7
 
