@@ -2,65 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2368D606A338
-	for <linux-nvme@archiver.kernel.org>; Sat, 19 Dec 2026 08:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DCF606A334
+	for <linux-nvme@archiver.kernel.org>; Sat, 19 Dec 2026 12:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AjA+t202;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPZSWcBr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NIhw/by0;
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9L2KXpTpasxFXewEaqjqiKOyH6dFu86+TGoX9RKjmnA=; b=AjA+t202mgNWos
-	7q4totZa2Fw44+CtVtxzWH3wMLaC5QX0BOiU8S5kSbGL+hMyAP/Za2EmkiYngT3LSQcW9CE6W5XFM
-	LoDDItd8yYL/50hziAILnIwQSTQbTUoUBW1cq9zGwJv6HwnuuSipT4M3ZXa66oMgnivUV96B5CtpO
-	n/4+hRtz6x0Zj5TPL/mzDLOuYnhkoy2U9O/Ocg2YIqXJbDRZ8lPHoE4Or29hVNrqY3xgQfkxzJwpE
-	FlK3ZDQCFx5H5iA+K2dENaZELpDGZtwIFuSDl/eaAsz45/KPC4cyiu4zTMOhIStJmCceuCti8B1+r
-	xISC1u4/p49EkPtYdBUw==;
+	List-Owner; bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=; b=NIhw/by0rY1wsY
+	STEXb2DKvPqVUg+54rdZ/lxxX5nFc+aJycJCWBf0ZlvhMExavyZvGisj/X7CNX8d72l0r7TNJ8XRU
+	nAR1t+w9Am0YyV+0CFGtYrRilIy1YIsYuaUPOWBn1DSf7h1CiaZmKaB02YLudQP/kkxJnIKfKJ0RN
+	kp6Syo2/D8fzgTauYWQ1Q6G7+hFXMOwgHaogwNSWBHGVGGYYA2Q96q/4Ea7+itIaCfCTgBfXY3pPl
+	gS0WBtGEnfOF9aed7c3JNZ1Ghz+ATeEffgHWRQbO4RkwGwDyc4kyqNt7HmJifTDgg0F0uuXp9BWHr
+	DszBJ0H8fEplnCmCwTcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepyP-00000004PmU-2vE3;
-	Sat, 19 Dec 2026 08:39:25 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xetjy-00000004oiK-2CGH;
+	Sat, 19 Dec 2026 12:40:46 +0000
+Received: from smtp-out1.suse.de ([2a07:de40:b251:101:10:150:64:1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepyO-00000004PmN-3wLI
+	id 1xetjv-00000004ohU-1pO3
 	for linux-nvme@lists.infradead.org;
-	Sat, 19 Dec 2026 08:39:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6152843A2E;
-	Sat, 19 Dec 2026 08:39:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E42D1F000D9;
-	Sat, 19 Dec 2026 08:39:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797669564;
-	bh=9L2KXpTpasxFXewEaqjqiKOyH6dFu86+TGoX9RKjmnA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mPZSWcBrFh4+CeCBtKomAVgD9ShBA3xl3Mu9RDI6vjH9Hk/spf3y0CGymIhKeCeWk
-	 yayJCTKXWZ4oN/urFyaHNwztyZh7Z9z8MuGxlfnWQ6bfOSY5g5AV0r5VwX/AL0KBEq
-	 gscICoB0G5tYEx/5Ot5P72tIjhDN0AQwYJQZFcXqw/lcr3z7B53EgUKsLw+8UaJEqV
-	 wcsL7+Qch0vuRdJAdRyDlx5VotFBWgyCs1kWf9gvWccN0N4Iodn8PsSYEa2PLOk8/2
-	 bImv5X7VK0WQOU0HlUG03EjZd0pzqQ5b1Zmfe03cYgQs68edhOzKlqjyuPr5XKGfY+
-	 ZbvhloDGfl6CQ==
-Message-ID: <7cdeaad0-df2e-4f92-82d0-4e048dd6dd82@kernel.org>
-Date: Sat, 19 Dec 2026 17:39:21 +0900
+	Sat, 19 Dec 2026 12:40:44 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0032A22253;
+	Sat, 19 Dec 2026 12:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
+	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
+	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797684041;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
+	ioJJEoNc6n1KTmBA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
+	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
+	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797684041;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
+	ioJJEoNc6n1KTmBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D807E1363A;
+	Sat, 19 Dec 2026 12:40:39 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id s2VIMEd7JmvQUgAAD6G6ig
+	(envelope-from <hare@suse.de>); Sat, 19 Dec 2026 12:40:39 +0000
+Message-ID: <81c98d2a-3f72-43bd-b061-ec21a95fb00c@suse.de>
+Date: Sat, 19 Dec 2026 13:40:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] nvmet: pci-epf: bound the SGL segment walk
-To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
- <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261218182803.61372-1-bugs@stellman-greene.com>
+Subject: Re: [PATCH v12 00/11] nvme-auth: switch to use the kernel keyring
+To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>,
+ Ben Boeckel <mathstuf@gmail.com>, Martin Belanger <martin.nvme.dev@gmail.com>
+References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
+ <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
 Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261218182803.61372-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Score: -11.79
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
+	ARC_NA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[22];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[lists.infradead.org,vger.kernel.org,dell.com,gmail.com];
+	MID_RHS_MATCH_FROM(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_044043_820917_EF7C9301 
+X-CRM114-Status: UNSURE (   6.98  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,37 +152,25 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/19/26 03:28, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
+On 12/18/26 4:54 PM, Jens Axboe wrote:
+> Will you stop respinning ours after spamming with a v11?
 > 
-> A PCI host can send an SGL segment containing only a descriptor that
-> points back to the segment itself. The parser keeps fetching the same
-> segment with no limit. Limit the number of segments the parser can
-> process per command to one per byte of the controller's MDTS. Commands
-> with longer chains now fail with status 0x400e.
-> 
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
-> 
-> Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+yes, sorry.
 
-Allowing up to one segment per sector would probably be enough, but since that
-is only a limit for gracefully handling broken requests, I think this is fine.
+Cheers,
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-
+Hannes
 -- 
-Damien Le Moal
-Western Digital Research
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
 
