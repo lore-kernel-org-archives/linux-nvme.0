@@ -2,63 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CD8606A32F
-	for <linux-nvme@archiver.kernel.org>; Sat, 19 Dec 2026 08:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2368D606A338
+	for <linux-nvme@archiver.kernel.org>; Sat, 19 Dec 2026 08:39:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WatErd82;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCccQkrg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AjA+t202;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPZSWcBr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=t1ZYswjrmGy6rsjblLVTw8NWMzS/OD92OYOtPdcHd/Y=; b=WatErd82VFdoHB
-	vVpH4yHodq2mSItmUOUkTomptD9U5NV3BfYFQi8dIRNLyoDWvQncgtKSsluWQ6xP8JwCPQoyR0hL0
-	JHcKH4h4ZMswE2W0RghxyJa6LZWeSPd5jF9DZ10T9YXEHCuwlpiJiDJ2BIjHR0mng5GIW9EnB8u9k
-	TKJefFWscFvCmBf63CdlPC9s8bf3At9gsMTAsEuDPj5w0Oz+S471UdRhorkqvzemKh07m2sv0KUBW
-	J5tbxWKPPF1hO5QiBP72H9AmaTz8YRIK5y9s5an2xTMcSsNxQb78rYXVSFXPiyVSWu8qMgw+ciMho
-	UWvOc9acMBdRSoWn/sRg==;
+	List-Owner; bh=9L2KXpTpasxFXewEaqjqiKOyH6dFu86+TGoX9RKjmnA=; b=AjA+t202mgNWos
+	7q4totZa2Fw44+CtVtxzWH3wMLaC5QX0BOiU8S5kSbGL+hMyAP/Za2EmkiYngT3LSQcW9CE6W5XFM
+	LoDDItd8yYL/50hziAILnIwQSTQbTUoUBW1cq9zGwJv6HwnuuSipT4M3ZXa66oMgnivUV96B5CtpO
+	n/4+hRtz6x0Zj5TPL/mzDLOuYnhkoy2U9O/Ocg2YIqXJbDRZ8lPHoE4Or29hVNrqY3xgQfkxzJwpE
+	FlK3ZDQCFx5H5iA+K2dENaZELpDGZtwIFuSDl/eaAsz45/KPC4cyiu4zTMOhIStJmCceuCti8B1+r
+	xISC1u4/p49EkPtYdBUw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepsv-00000004PCp-0I3n;
-	Sat, 19 Dec 2026 08:33:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xepyP-00000004PmU-2vE3;
+	Sat, 19 Dec 2026 08:39:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepsr-00000004PCW-05tV
+	id 1xepyO-00000004PmN-3wLI
 	for linux-nvme@lists.infradead.org;
-	Sat, 19 Dec 2026 08:33:41 +0000
+	Sat, 19 Dec 2026 08:39:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1EEC86023E;
-	Sat, 19 Dec 2026 08:33:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00FD1F000D9;
-	Sat, 19 Dec 2026 08:33:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6152843A2E;
+	Sat, 19 Dec 2026 08:39:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E42D1F000D9;
+	Sat, 19 Dec 2026 08:39:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797669219;
-	bh=t1ZYswjrmGy6rsjblLVTw8NWMzS/OD92OYOtPdcHd/Y=;
+	s=k20260515; t=1797669564;
+	bh=9L2KXpTpasxFXewEaqjqiKOyH6dFu86+TGoX9RKjmnA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PCccQkrgaid5C618QYvm2s/PBucmhko4w5pp9ALy1xMS4lXyYxWx9X4aXHGssS0vP
-	 Qi6XgoOQUWasJ8O8t0i9DiRso1VAvJzBVi/TYrqVa4sGVJbc8V2cphS2kcH4SeDxpz
-	 Yy8ErXEiQ/5X6wFhcqrBZwjjGP9SVTGu8qsHqV7GltkiGJ84HtSeQYUhTCrEZDIt4b
-	 687iJgsugeETNNIWNl7BDlJYyda3ZD9ov7LcU46wJrrngFo4hoXAtgjeikCk7fqaoF
-	 avjB/Vx9f2JWTlXdTfPeAZm6VxnETQq93tvpqvaBNB2moSdBDIi41S+K7OUchLaUgp
-	 5R9v74Biw0Q5A==
-Message-ID: <38a020ad-b9d2-48b6-8f6f-99433a3d9d5f@kernel.org>
-Date: Sat, 19 Dec 2026 17:33:37 +0900
+	b=mPZSWcBrFh4+CeCBtKomAVgD9ShBA3xl3Mu9RDI6vjH9Hk/spf3y0CGymIhKeCeWk
+	 yayJCTKXWZ4oN/urFyaHNwztyZh7Z9z8MuGxlfnWQ6bfOSY5g5AV0r5VwX/AL0KBEq
+	 gscICoB0G5tYEx/5Ot5P72tIjhDN0AQwYJQZFcXqw/lcr3z7B53EgUKsLw+8UaJEqV
+	 wcsL7+Qch0vuRdJAdRyDlx5VotFBWgyCs1kWf9gvWccN0N4Iodn8PsSYEa2PLOk8/2
+	 bImv5X7VK0WQOU0HlUG03EjZd0pzqQ5b1Zmfe03cYgQs68edhOzKlqjyuPr5XKGfY+
+	 ZbvhloDGfl6CQ==
+Message-ID: <7cdeaad0-df2e-4f92-82d0-4e048dd6dd82@kernel.org>
+Date: Sat, 19 Dec 2026 17:39:21 +0900
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] nvmet: pci-epf: complete commands on the SQ's bound CQ
+Subject: Re: [PATCH v2] nvmet: pci-epf: bound the SGL segment walk
 To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
  <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
  Chaitanya Kulkarni <kch@nvidia.com>
 Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
  linux-kernel@vger.kernel.org
-References: <20261218182801.61350-1-bugs@stellman-greene.com>
+References: <20261218182803.61372-1-bugs@stellman-greene.com>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <20261218182801.61350-1-bugs@stellman-greene.com>
+In-Reply-To: <20261218182803.61372-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -82,21 +82,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/19/26 03:28, Andrew Stellman wrote:
 > From: Andrew Stellman <astellman@stellman-greene.com>
 > 
-> The endpoint records which CQ an SQ is bound to but uses the SQ ID to
-> select the CQ when allocating an IOD. If SQ 2 is bound to CQ 1, the IOD
-> ends up on CQ 2 instead of CQ 1. Use the CQ bound to the SQ when
-> allocating the IOD.
+> A PCI host can send an SGL segment containing only a descriptor that
+> points back to the segment itself. The parser keeps fetching the same
+> segment with no limit. Limit the number of segments the parser can
+> process per command to one per byte of the controller's MDTS. Commands
+> with longer chains now fail with status 0x400e.
 > 
 > The issue was found by Claude Opus 5.5 running Quality Playbook, an
 > LLM-driven code review tool:
 > https://github.com/andrewstellman/quality-playbook
 > The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
 > 
-> Fixes: 94ee8708c91f ("nvmet: support completion queue sharing")
+> Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
 > Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-(I think Christoph sent a review on v1, not this V2).
+Allowing up to one segment per sector would probably be enough, but since that
+is only a limit for gracefully handling broken requests, I think this is fine.
 
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 
