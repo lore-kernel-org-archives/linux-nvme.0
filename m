@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997AB606A687
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 13:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5739A606A6A1
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 13:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OdUYwM0U;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBzrP2+l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RZOIwHaU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E16xnPmK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2F4jZcdhG6AXoKkP8UtcinKJSh5w1AIoxtSP2snJStI=; b=OdUYwM0UImFVD+
-	scgOHcs8LFbl/tgfBNvprPAGVw7UX+IT10CNSk7MEJAH0dqjRbMKN2Q/vhnBfp8a+NsQyC3W703EK
-	+HsKsBPmDfFvI1npkm23K72Eo5B0BmQJQxUELX/cF543CYMf9pxIpo7nlX/QE6E0d+JmM0rEW6Tqr
-	XRQGhUcnoaJ+lF84Sz1n3goGwoluw7+bSDi7L79YKiXv3YmCiNm8cFFH9HM6Mrnolf2/O5mC5i7Ub
-	f2LTI7lEZ5brBeJIHUfuolJAqi31sZs/mdPkK/T5Phgct63/pDhDJA1IMlOvXXqEZRYO0oSP+v9gU
-	eGHIIBm9XL0DE4cfCgRg==;
+	List-Owner; bh=rXHSVc9H0XidtKxRFtT639DLvMdhMWnPCkOxuXWE/Eg=; b=RZOIwHaUFw+c86
+	I2KMHOT3Vn4aFRjXLVVow+UZEksUn3gZvo6hP/sO97DtMRIrpZzcZxci6Xx1iofndQdAJnZiXt2eV
+	FC5WHq1gYKIzsZxgBmnwFN6AQ+qy2NnnEfXpA/BWXPC+zpHE/SrFebkEBc3Ar1wkOGZMec8Vv3Wf8
+	qj7qLhpH2s49pqzvcIMZuzZSiS5aTPFNzsT80j2+PzwVF6d/Ho5dSe/He+0taUdQa1k9zOZTXL/Xx
+	TKGxBQMeiO3YNCMO28USUsNNc19Whlv6tA4DcJQ/bVLClmVMmtP+4YvNL4xhgcwC2KI99HXusxvsH
+	5jcTu5933ziscET6xuJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdWL-000000089Lt-3V3w;
-	Mon, 21 Dec 2026 13:33:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfdbF-00000008A69-1snF;
+	Mon, 21 Dec 2026 13:38:49 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdWI-000000089LH-0KzQ
+	id 1xfdbD-00000008A63-2g7e
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 13:33:44 +0000
+	Mon, 21 Dec 2026 13:38:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0B25661EF1
-	for <linux-nvme@lists.infradead.org>; Mon, 21 Dec 2026 13:33:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A162C1F000DC;
-	Mon, 21 Dec 2026 13:33:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3222142E62
+	for <linux-nvme@lists.infradead.org>; Mon, 21 Dec 2026 13:38:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D201F000DA;
+	Mon, 21 Dec 2026 13:38:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860020;
-	bh=2F4jZcdhG6AXoKkP8UtcinKJSh5w1AIoxtSP2snJStI=;
+	s=k20260515; t=1797860327;
+	bh=rXHSVc9H0XidtKxRFtT639DLvMdhMWnPCkOxuXWE/Eg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iBzrP2+lo1H8K1+MvykE9T0F77bbY8i4bwFYTVWnRwjwS1iPsY5P+2ITX/gBrmD6j
-	 HSaBE6jaHPkO1TUULyFgjOzIaSC7slOLRF7nqmUYlsCaoUfi1y8VjIcfMGh3p0Hhh4
-	 mNLjB6rHIF0KrQ/9BWWvqQuyBS2/JVGa9YkkQWSHAXs0e8itX+S/W09JZzhYEgaF0I
-	 hq3gclMJdwmouJJypelcnHwZtBq57kh9U9p/BN7E/bQGpFXZhADKcYFlDJzCOHGD8T
-	 e8Zl2S8fqGw5dwrtXSJMMygtwxDfrRX1Uqx2yZ66PlPV9Idmcm5hDZUkGNlSP4VStr
-	 bB53duD149HGg==
-Message-ID: <sashiko-outbox-281703@kernel.org>
+	b=E16xnPmKWmjlWGByYXqyfJ2kIRnNHSN156z6rfSTADp5kXEieuonTYD+j8VLGb4mg
+	 bqhR3HA3kk3t8hyf6Kw6p7xclX973YB4bjDhIE103TO5dijaPq1xku6rs8zuteUW5X
+	 4oeNmtELbUN6OghIwN1v1wfC1zk7C6pQHrjI1n4tHFEak7whYxnWocZONNIIDzxtjm
+	 7NTRc+2uB0m1g3xyGW0OiYYog6YQMibS4PLArsjvz3FUtchMmvrvGr5VTXhbY4Hozx
+	 WEHbFgyC89TpOudlBG3qwJNLNqOcIh5AsgMH32bhNGfpFo9oNndiIysMS7d0r4oDCl
+	 g/KU53MYsaCQQ==
+Message-ID: <sashiko-outbox-281723@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] nvmet-fcloop: unlink a local port before
- unregistering it
+Subject: Re: [PATCH 5/5] nvmet-fcloop: use the named local port when a
+ remote port is re-added
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261221132113.1887818-2-sashal@kernel.org>
+In-Reply-To: <20261221132113.1887818-5-sashal@kernel.org>
 References: <20261221132113.1887818-1-sashal@kernel.org>
- <20261221132113.1887818-2-sashal@kernel.org>
+ <20261221132113.1887818-5-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:33:40 +0000
+Date: Mon, 21 Dec 2026 13:38:46 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,48 +75,101 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nvmet-fcloop: fcloop_lport_lookup() destructively unlinks from
-  fcloop_lports
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] nvmet-fcloop: unpinned replacement rport UAF in
+  fcloop_h2t_xmt_ls_rsp()
+- [Low] nvmet-fcloop: unused rport->lport and tport->lport retain
+  dangling pointers
 --
 
-commit 0169369ea89a9cf0ac6ce8035157777fd8286db1
+commit 9ee7b4e6dbe6d03704e857e3a530329de97989f1
 Author: Sasha Levin <sashal@kernel.org>
 
-nvmet-fcloop: unlink a local port before unregistering it
+nvmet-fcloop: use the named local port when a remote port is re-added
 
-This commit unlinks a local port from fcloop_lports under fcloop_lock
-before unregistering it in fcloop_lport_lookup() and fcloop_exit(),
-preventing lookups from dereferencing a freed nvme_fc_local_port.
+This commit updates fcloop_alloc_nport() to replace nport->lport with the
+local port specified when re-adding a remote port, drops the nport->rport
+clear from fcloop_remoteport_delete(), and switches fcloop_t2h_host_traddr()
+to read the local port names via rport->remoteport->localport.
 
 > diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
-> index 8cb26c436e1a7..eb80738298072 100644
+> index 2eeb249ad62eb..18545ea94ba27 100644
 > --- a/drivers/nvme/target/fcloop.c
 > +++ b/drivers/nvme/target/fcloop.c
-> @@ -1316,6 +1316,8 @@ fcloop_lport_lookup(u64 node_name, u64 port_name)
+> @@ -543,8 +543,8 @@ fcloop_t2h_host_traddr(void *hosthandle, u64 *wwnn, u=
+64 *wwpn)
+>  {
+>  	struct fcloop_rport *rport =3D hosthandle;
 > =20
->  	spin_lock_irqsave(&fcloop_lock, flags);
->  	lport =3D __fcloop_lport_lookup(node_name, port_name);
-> +	if (lport)
-> +		list_del_init(&lport->lport_list);
->  	spin_unlock_irqrestore(&fcloop_lock, flags);
-> =20
->  	return lport;
+> -	*wwnn =3D rport->lport->localport->node_name;
+> -	*wwpn =3D rport->lport->localport->port_name;
+> +	*wwnn =3D rport->remoteport->localport->node_name;
+> +	*wwpn =3D rport->remoteport->localport->port_name;
+>  	return 0;
+>  }
 
 [Severity: Low]
-Should fcloop_lport_lookup() unlink lport from fcloop_lports while keeping
-its lookup name?
+Can rport->lport and tport->lport be removed now?
 
-Sibling helpers fcloop_nport_lookup() and __fcloop_lport_lookup() only take
-a reference without mutating list membership.  Although
-fcloop_delete_local_port() is the sole caller today, any future caller
-expecting a read-only lookup would silently detach and leak the local port.
+Neither field is read anywhere in fcloop.c after this change, yet
+fcloop_create_remote_port() and fcloop_create_target_port() still store
+uncounted pointers in them that dangle once fcloop_alloc_nport() swaps
+and puts nport->lport.
 
-Renaming it to fcloop_lport_unlink() would keep the lookup contract
-consistent with __unlink_remote_port() and __unlink_target_port().
+[ ... ]
+
+> @@ -1420,10 +1419,8 @@ fcloop_alloc_nport(const char *buf, size_t count, =
+bool remoteport)
+>  		nport->port_role =3D opts->roles;
+>  	if (opts->mask & NVMF_OPT_FCADDR)
+>  		nport->port_id =3D opts->fcaddr;
+> -	if (lport && !nport->lport) {
+> -		nport->lport =3D lport;
+> -		lport =3D NULL;
+> -	}
+> +	if (lport)
+> +		swap(nport->lport, lport);
+>  	spin_unlock_irqrestore(&fcloop_lock, flags);
+> =20
+>  	if (lport)
+
+[Severity: Medium]
+Does replacing nport->lport allow a use-after-free on a replacement rport
+in fcloop_h2t_xmt_ls_rsp()?
+
+When rport1 is deleted while it still has an LS request in flight on
+tport and the remote port is re-added on another local port,
+fcloop_create_remote_port() registers a new rport2 with no active
+controllers and points tport->remoteport at rport2.
+
+Because rport1's in-flight LS request only pins rport1 and
+fcloop_h2t_xmt_ls_rsp() reads tport->remoteport without a lock or
+reference, a concurrent del_remote_port on rport2 can free rport2 before
+fcloop_h2t_xmt_ls_rsp() queues the response work:
+
+CPU0 (nvmet_wq)                   CPU1 (del_remote_port on rport2)
+fcloop_h2t_xmt_ls_rsp()
+  remoteport =3D tport->remoteport
+  memcpy(...)
+  lsrsp->done(lsrsp)
+                                  __unlink_remote_port()
+                                  nvme_fc_unregister_remoteport(rport2)
+                                    fcloop_remoteport_delete(rport2)
+                                      flush_work(&rport2->ls_work)
+                                    nvme_fc_rport_put(rport2)
+                                      kfree(rport2)
+  rport =3D remoteport->private     <-- use-after-free
+  spin_lock(&rport->lock)
+  list_add_tail(..., &rport->ls_list)
+  queue_work(nvmet_wq, &rport->ls_work)
+
+This dereferences freed memory, corrupts the freed spinlock and list,
+and schedules work on the freed rport2.  Routing the LS response back to
+the originating rport or taking a reference under fcloop_lock before
+using tport->remoteport would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221132113.1887=
-818-1-sashal@kernel.org?part=3D2
+818-1-sashal@kernel.org?part=3D5
 
