@@ -2,47 +2,48 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27068606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D88F606A333
 	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 13:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m/Jlew/c;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyaIKADu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=go+kwGw0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edf4QzbU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2nKWfHnLAi91oNMujycrX2lwPwPvApi1bAN5ccnFNQg=; b=m/Jlew/cNRYQ9i
-	3yaTtua48wGy4u8Pje96p7eFmbnm2ZvKIUpjt7gVru6mZCQAwqcU9pPbeRXrZacoiZUr2YCJx2Xcf
-	jj296iWYXatTdUoKtGOt+FOODTUOi19L6+uRjguv1Nf2MZqO7ZKBXZqgikSvY68Lps30C/bT4icZJ
-	hvgF3YDh5tCh+woDqPvmju1E3c+0SrSup1XAcLBM+bfg/Urm0A+5od7kBgHUDFfahjK1c64ClKPRu
-	EHJ9KgtoKDjQP124dgB5ZFWzLmavfeXm1WYArC+ZI9LcCRPtGVjJc/FLg/7QufFgHMCEFLFCZEluW
-	WDyeokfAsEwzdEkjMtUg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mfUp8i3ztsgNUqF3vTNpgZ2KcucCPm54MdT8QzCoi6Q=; b=go+kwGw064cLEiUkEiYmIjpCod
+	L0dKcQqFjs5i8dRr3vZzFtZNZONcAyhYbIUrAXupdRbOzpr28K7f3sIfw5Mx5mEuGX+e3MbPVyJOe
+	kmofH99y31lRJW7Kpz0mKGBTMSNn3oGWQ03P3HCo44qSJZXGT8lak72aNXAX9OaJIfEbsQBTHCcmJ
+	Ul7h/hvHdLl3xgJpvuamkfcc/CiO+m55J4/gvEu5o6QI5LdBoHNBcYWMbuH3sy9P1/V/ovEw1Pd+Q
+	HrRHWHlcnMmqC2a0q6mHm2aMeYtu9Ps3RY5QDYsgJXjA8d93K84roxferC2X4yQFwKHeKjzXRyZIy
+	0H/AousA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdKH-0000000862q-25UM;
+	id 1xfdKH-0000000862X-0uai;
 	Mon, 21 Dec 2026 13:21:17 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdKG-00000008626-3riL
+	id 1xfdKF-0000000861g-3mom
 	for linux-nvme@lists.infradead.org;
 	Mon, 21 Dec 2026 13:21:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AACB241094;
-	Mon, 21 Dec 2026 13:21:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE861F000D9;
+	by sea.source.kernel.org (Postfix) with ESMTP id 734DB41738;
 	Mon, 21 Dec 2026 13:21:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64CF31F000D9;
+	Mon, 21 Dec 2026 13:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859276;
-	bh=2nKWfHnLAi91oNMujycrX2lwPwPvApi1bAN5ccnFNQg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZyaIKADuQMVKkKKiM6/phrvtRPHV9QVq0VAwqaZ9ONxzw07P8Io7jPaEYnKVlOTRr
-	 OmwXBJAGPP82G4r3U+x9ElS4SyAbZsCngv3zFxEbvyfaezrAod6V3nAUxlQnEO8St4
-	 CZS59vXdlDvnK2F5v+jAaoNaHuWhvac8o9AytgPeKLogIZHyXpWzADI+emovCfjZqI
-	 fWB7yWcA0jGfHHtWwr/Gu6PqP+qY/DaNqsUXhjbXHq3Fikieg/e32ElOQ8OGbGaxmz
-	 YOS6BHLSI7RiuExOFyx+FA2s0+uR1PIiNaYc7JjNKKgLzRT4khs8CJRgulazpbh/pU
-	 MAeGK9YMpUWqg==
+	s=k20260515; t=1797859275;
+	bh=mfUp8i3ztsgNUqF3vTNpgZ2KcucCPm54MdT8QzCoi6Q=;
+	h=From:To:Cc:Subject:Date;
+	b=edf4QzbUu/yLO/X4jHRZ97K52dH/sXzlZzHYIEn0P7Mowq4R4rDMsNZAeUf19+f37
+	 JZozI6WaOxMfhQDIbe/SQd+Q9L8OBbe6OBYEzlVBClnxrU5ekgZilhjazQKG/QVhn5
+	 GSsVZ+blE+NdmtEoSnWDRmUTe8D1x400oc95G4CfIXZnmB4Uu51+N2FLhjeYBKOAF+
+	 N9pUATiyWSiNL5OnI2kTHML9/Y7zBfoM5H4UIU+HaAo4Jc+/th7kpVKv1gfxVmlBVL
+	 xcJTe4nyQyO5aDIXRpDCxf7sCHLdOxmAPh3z7dXmBAFgUnfP7Z/40iMVYJxXZOxzZl
+	 kMZYOEL/uJYcw==
 From: Sasha Levin <sashal@kernel.org>
 To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
 	Paul Ely <paul.ely@broadcom.com>,
@@ -53,12 +54,10 @@ To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
 Cc: Daniel Wagner <wagi@kernel.org>,
 	James Smart <jsmart2021@gmail.com>,
 	linux-nvme@lists.infradead.org
-Subject: [PATCH 2/5] nvmet-fcloop: unlink a local port before unregistering it
-Date: Mon, 21 Dec 2026 08:21:10 -0500
-Message-ID: <20261221132113.1887818-2-sashal@kernel.org>
+Subject: [PATCH 1/5] nvmet-fcloop: drop the last nport reference under fcloop_lock
+Date: Mon, 21 Dec 2026 08:21:09 -0500
+Message-ID: <20261221132113.1887818-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221132113.1887818-1-sashal@kernel.org>
-References: <20261221132113.1887818-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -80,63 +79,63 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Root can make nvme-fcloop read freed memory through its control files.
-These writes, one after another, are enough: add_local_port L,
-add_remote_port R on L, add_target_port R, del_local_port L,
-del_remote_port R. The next add_target_port, add_remote_port or
-del_local_port write then reads freed memory:
+rmmod nvme-fcloop while a controller is connected can hang, printing
+"fcloop_exit: Failed deleting local port" forever.
 
-  BUG: KASAN: slab-use-after-free in fcloop_alloc_nport+0x37b/0x830 [nvme_fcloop]
-  Read of size 8 at addr ff1100010207ef08 by task fcctl/379
-  Call Trace:
-   fcloop_alloc_nport+0x37b/0x830 [nvme_fcloop]
-   fcloop_create_target_port+0x2c/0x3c0 [nvme_fcloop]
-   kernfs_fop_write_iter+0x2e3/0x480
-  Freed by task 378:
-   nvme_fc_unregister_remoteport+0x403/0x4a0
+fcloop_nport_put() drops the last reference before it takes fcloop_lock
+to unlink the nport. fcloop_exit() stops its first loop at an nport
+whose last reference is being dropped; the nports behind it keep their
+ports, and the local port loop retries a local port they hold forever.
 
-A lookup that races another del_local_port can read freed memory too.
-
-A local port leaves fcloop_lports only on its last fcloop reference,
-but nvme-fc frees the nvme_fc_local_port on its own count, in
-nvme_fc_unregister_localport() or when its last remote port goes away.
-For each entry it visits, __fcloop_lport_lookup() reads the names
-through lport->localport. An nport that also has a target port keeps
-its local port referenced after del_local_port and del_remote_port,
-and del_local_port drops its own reference only after the unregister.
-
-Take the local port off the list in the fcloop_lock section where
-del_local_port and module exit pick it, before unregistering it.
+Drop the last reference with refcount_dec_and_lock_irqsave() so that no
+other task holding fcloop_lock sees a listed nport with a count of zero.
 
 Found while reviewing a fix for a report from slockdep.
 
-Fixes: 72511b1dc414 ("nvmet-fcloop: add ref counting to lport")
+Fixes: b999efc8cf41 ("nvmet-fcloop: remove nport from list on last user")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/fcloop.c | 3 +++
- 1 file changed, 3 insertions(+)
+This series goes on top of "nvmet-fcloop: drop fcloop_lock before
+putting references in alloc_nport", reviewed but not applied yet:
+
+  https://lore.kernel.org/all/20261216155349.896087-1-sashal@kernel.org/
+
+5/5 does not apply without it. With it, the series applies to v7.4-rc7,
+nvme-7.5-staging and next-20261218. 3/5 does not apply to nvme-7.5,
+which lacks commit d2590da0412e ("nvme-fcloop: initialize port
+structures before publishing them").
+
+Not closed here:
+- With 2/5, an rmmod that races the teardown of a connected controller
+  can return before nvme-fc calls fcloop_localport_delete() through the
+  ops of the unloaded module, as nvme-fc calls remoteport_delete first.
+- With 5/5, as before commit d54a9d7f6d74 ("nvmet-fcloop: refactor
+  fcloop_nport_alloc and track lport"), LS traffic of an old remote port
+  can be routed to a remote port of the same name re-added on another
+  local port; fcloop_h2t_xmt_ls_rsp() queues on it without a reference.
+
+ drivers/nvme/target/fcloop.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
-index 8cb26c436e1a7..eb80738298072 100644
+index 32a26ab5ee51c..8cb26c436e1a7 100644
 --- a/drivers/nvme/target/fcloop.c
 +++ b/drivers/nvme/target/fcloop.c
-@@ -1316,6 +1316,8 @@ fcloop_lport_lookup(u64 node_name, u64 port_name)
+@@ -1076,10 +1076,9 @@ fcloop_nport_put(struct fcloop_nport *nport)
+ {
+ 	unsigned long flags;
  
- 	spin_lock_irqsave(&fcloop_lock, flags);
- 	lport = __fcloop_lport_lookup(node_name, port_name);
-+	if (lport)
-+		list_del_init(&lport->lport_list);
+-	if (!refcount_dec_and_test(&nport->ref))
++	if (!refcount_dec_and_lock_irqsave(&nport->ref, &fcloop_lock, &flags))
+ 		return;
+ 
+-	spin_lock_irqsave(&fcloop_lock, flags);
+ 	list_del(&nport->nport_list);
  	spin_unlock_irqrestore(&fcloop_lock, flags);
  
- 	return lport;
-@@ -1789,6 +1791,7 @@ static void __exit fcloop_exit(void)
- 		if (!lport || !fcloop_lport_get(lport))
- 			break;
- 
-+		list_del_init(&lport->lport_list);
- 		spin_unlock_irqrestore(&fcloop_lock, flags);
- 
- 		ret = __localport_unreg(lport);
+
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+prerequisite-patch-id: d7d970fe37286672f49b06883b574ddb110ed631
 -- 
 2.53.0
 
