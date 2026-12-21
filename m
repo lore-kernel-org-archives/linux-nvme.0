@@ -2,51 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EEF606DA75
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACF3606C8AE
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fgSIV7df;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1WV+uwN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yIaz/W0l;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG+vSIYj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=; b=fgSIV7dfc/h4sb
-	JwGwvXU3d1oJ9VwkrZG8XFIih9OLNAsVMdeiMh7gv+MLuyXEsiHWTRdDo0WTPz1PcK7F2s7KhV59G
-	HQMJ3vJy24z+CQ+EiEVG04qfjtvhjJgYkICE8cYOTB1gddXUywIWUlcml4vDWdOLrFtcCfj379jL4
-	gZOpzhtb84uC326EVF9YwKzkcPPFJoIui5t3P1CfWMX5IwcpNPQffSuN+Hgn0PGhnx1fqkHMUCZPx
-	pjNJ7hOW8jl64Eb05GOHH9VbAIqZbo/7g270j4S+rh3FvWqRQFO6MEit2irmHq8hnJwDDBauVA96n
-	jHDMbl2EbRxAARFaMRxA==;
+	List-Owner; bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=; b=yIaz/W0lxtEO02
+	dB6OZa2zb8Y/PlM/Byp/vUS61qRkFgzdXErAS4qhzTekf6KOi6hz60xB2+FOiuXqe2mqPQn42YLfZ
+	cw6S87WGdn24qUm0G4SmXFNvlp2+Xf/mfGlPPrB78Ks/qna56YlTExRspeVep/dSaJ9atiya4Wjvc
+	fEpu8AkFwqnde8CQDDIQpGHR2whet/ZJ8w1T1j8JRnGF1gVchXTn9En5o9mgWruah9QHXYM9sgGf+
+	Y4L7XqcqUZgYhrTQp47fE1CA94Oldcxyyg+s1/gWg2LMKTu/sjFV1Zq/Z5UxUX9QG4qCFAwtmlHXT
+	Zvu6cf4DfyFSMsBFfqLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgzo-00000008eTg-3F94;
-	Mon, 21 Dec 2026 17:16:24 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfh2U-00000008fav-2Evk;
+	Mon, 21 Dec 2026 17:19:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgzm-00000008eSb-2aWs
+	id 1xfh2T-00000008faH-2Mv6
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 17:16:22 +0000
+	Mon, 21 Dec 2026 17:19:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5EBE842A27;
-	Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2794B1F000D9;
-	Mon, 21 Dec 2026 17:16:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id ADDB86227A;
+	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D021F008B5;
+	Mon, 21 Dec 2026 17:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873382;
-	bh=b1Sn7N3JSsAUps8zsevA8YeZXifpAARP44GgBiezq0Y=;
+	s=k20260515; t=1797873548;
+	bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o1WV+uwNbZZGw/EUg42dx8P2qh6C1ZwbOBFQxLWdMSbYib1dHoSLPGCcMlXYUDL+T
-	 E/fdxiBfB+Y920ZQ36V4CYtBAtz0Z00UVJCuQoxGHz1Y/NCz8B4qwXuXlgpcDPaxoC
-	 Z0cxyWl1xTipT+NzDxSoGD9Do/LNitwG/L/UD+3n6OEN8lfYyRZNND88XgjermcfdU
-	 JbRMHNbXupAoL8qNYQS474Rox6hCM44+3Zk3Gb6bA0sdKEVjOtRrTNVjEeS8k31HzM
-	 6Abe9l8WjYgp5Kq8s/3yzEZio0x0hMCqwztC89KVeDbC9qBuLM3q5kk1CBpxIz+BEs
-	 PHgbzKvxsiSyw==
+	b=hG+vSIYjE2/mpDpkrRaSlP5/4zdMgoefXDHLTFdg3oEU3Cb3zVtggANTsSUT9IhIT
+	 EuyqU7tn7jX+2p5ek/liIAT2EvN5dfSSStSUh3XYHVhSELpTaeeC3vRa0V8i6auGAN
+	 q4N5X41WsbZ7f0ZcIL3cxXvowGcOhEUj0OnmTboQ12d4yQsjL5pgkDeOCK5bqqCMWo
+	 7HysHsnEOzgiOgLz+mFIqLxn+z+OTtqDkj6h7qgvpsa2LEedWWCcHjHne0pk/WfNqJ
+	 p96Leh0arb+BIfn6p/qA9RwOHd1/dHqmMu3aCx4uNexdeMGiMChjJnPgs4rhAMeyE+
+	 4b8435zsMKT4Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kyle Smith <kyles@hpe.com>,
+Cc: Martin George <martinus.gpy@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Martin George <marting@netapp.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
@@ -54,9 +56,9 @@ Cc: Kyle Smith <kyles@hpe.com>,
 	sagi@grimberg.me,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] nvme: Fix potential gendisk leak in nvme_alloc_ns
-Date: Mon, 21 Dec 2026 11:50:16 -0500
-Message-ID: <20261221171316.1184659-101-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] nvme-sysfs: serialize DH-HMAC-CHAP secret updates
+Date: Mon, 21 Dec 2026 11:51:44 -0500
+Message-ID: <20261221171316.1184659-189-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,34 +87,24 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kyle Smith <kyles@hpe.com>
+From: Martin George <martinus.gpy@gmail.com>
 
-[ Upstream commit 1e1d36e7610fc2c2c425ea246caf8ea0380d5fd6 ]
+[ Upstream commit bdd56686afbc4e84eebff90ae7be7c1c62e21c49 ]
 
-Multiple BUGs were seen after the following sequence:
-1) ctrl A in subsys A allocs ns nvmeAcAn1 and ns_head nvmeAn1 and sets
-   both as live
-2) ctrl B in subsys A allocs ns nvmeAcBn1 under ns_head nvmeAn1, but is
-   interrupted or stalled between nvme_init_ns_head and healthy return
-3) the namespace is removed from subsystem, triggering rescan
-4) nvmeAcAn1 completes nvme_ns_remove
-5) nvmeAcBn1 allocation returns through an error pathway in nvme_alloc_ns
+dhchap_secret_store() and dhchap_ctrl_secret_store() free/replace the
+stored secret and swap ctrl->host_key / ctrl->ctrl_key, but hold
+dhchap_auth_mutex only around the key assignment; the free/replace and
+the show handlers run unlocked. Concurrent writes to the same attribute
+can thus double-free the secret or the old key, and a concurrent show()
+can read the secret as it is freed (use-after-free).
 
-In this sequence, when nvmeAcBn1 returns, it is the last path and has the
-responsibility of shutting down the live ns_head, but does not call
-nvme_mpath_shutdown_disk. Failure to call nvme_mpath_shutdown_disk leaves
-the gendisk active in sysfs/devfs while components around it are freed.
-The result is that a new nvme_ns_head with the same namespace number
-cannot be created in sysfs and freed memory can be accessed through
-remaining userspace files. Most observed panics were seen from paths
-utilizing nvme_find_path, such as nuse_show or blkdev_ioctl, though
-occasionally corruption of the dpm list was detected as well.
+Hold dhchap_auth_mutex across the whole update, and in the show handlers.
+Keep nvme_auth_stop() outside the mutex, since it waits for
+dhchap_auth_work, which itself takes dhchap_auth_mutex.
 
-Fix here is to simply keep ns_head cleanup the same as nvme_ns_remove.
-This ensures we don't break delayed removal and that we clean up the
-gendisk when appropriate.
-
-Signed-off-by: Kyle Smith <kyles@hpe.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-marting@netapp.com?part=1
+Signed-off-by: Martin George <marting@netapp.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -120,316 +112,440 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1e1d36e7610f` to the checked-out Linux `v7.3.6` tree
-(`1a0388846138`).** When a failed namespace allocation removes the last
-path to a live NVMe multipath disk, this tree drops the namespace-head
-reference without unregistering the disk. The author observed kernel
-panics and failed namespace recreation. The patch uses the same teardown
-helper as normal removal, applies without edits, and passed focused
-local checks. [Allocation error path](/home/sasha/linux-
-cve/drivers/nvme/host/core.c:4363) · [Normal removal](/home/sasha/linux-
-cve/drivers/nvme/host/core.c:4413) · [Author’s
-report](https://lists.openwall.net/linux-kernel/2026/11/05/4075)
+The DH-HMAC-CHAP sysfs handlers in this 7.3.6 tree free and replace
+secrets outside `dhchap_auth_mutex`. That is a real double-free and use-
+after-free, and the fix is small enough to backport.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record |
-|---|---|
-| 1.1 Subject | Record: `nvme` · `Fix` · Correct last-path gendisk
-cleanup in `nvme_alloc_ns()`. |
-| 1.2 Tags | Record: `Signed-off-by: Kyle Smith <kyles@hpe.com>`,
-`Reviewed-by: Christoph Hellwig <hch@lst.de>`, `Signed-off-by: Keith
-Busch <kbusch@kernel.org>`. These are the complete trailers. |
-| 1.3 Body | Record: One controller had made the shared head live. A
-second controller attached a path but failed to finish allocation.
-Removing the first path left the second controller’s error handler
-responsible for teardown. Smith reported a stale disk, failure to
-recreate the same namespace number, panics in path lookup, and
-occasional device power-management list corruption. The message gives no
-affected version or stack trace. |
-| 1.4 Hidden fix | Record: The fix is explicit. “Leak” understates the
-impact because the surviving disk registration exposes callbacks after
-teardown has begun. |
+**Step 1.1**
+Record: [nvme-sysfs] [serialize] [hold `dhchap_auth_mutex` across DH-
+HMAC-CHAP secret updates and shows]. The verb is “serialize”; the
+message describes a concurrency bug, not a feature.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record:
+- Reported-by: Sashiko <sashiko-bot@kernel.org>
+- Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-
+  marting@netapp.com?part=1
+- Signed-off-by: Martin George <marting@netapp.com>
+- Reviewed-by: Christoph Hellwig <hch@lst.de>
+- Signed-off-by: Keith Busch <kbusch@kernel.org>
+- No Fixes: tag and no Cc: stable@vger.kernel.org (expected for this
+  review)
+- One reporter, an automated bot. The maintainer review is the stronger
+  signal.
 
-| Step | Record |
-|---|---|
-| 2.1 Inventory | Record: One file, `drivers/nvme/host/core.c`, one
-function, `nvme_alloc_ns()`, **4 additions and 12 deletions**. |
-| 2.2 Before and after | Record: At `out_unlink_ns`, the old code always
-unlinked an empty head from the subsystem and marked it as the last path
-only if it had a disk. The patch honors the existing queue-if-no-path
-policy before unlinking and records every last path. After the existing
-SRCU grace period, it replaces the extra `nvme_put_ns_head()` with
-`nvme_mpath_remove_disk()`. The namespace still drops its own head
-reference. |
-| 2.3 Mechanism | Record: This is a disk-registration lifetime bug.
-`device_add_disk()` publishes the head disk. A reference drop alone
-skips its matching `del_gendisk()`. The removal helper handles immediate
-or delayed teardown and drops the disk’s head reference when removal
-completes. [Disk registration contract](/home/sasha/linux-
-cve/block/genhd.c:795) |
-| 2.4 Quality | Record: The helper runs after the subsystem mutex is
-released. It handles a missing disk, rechecks the path list under the
-mutex, and uses the live flag to decide whether to unregister the disk.
-This preserves the existing delayed-removal policy and the single
-reference drop for diskless heads. Regression risk is low. [Removal
-helper](/home/sasha/linux-cve/drivers/nvme/host/multipath.c:1383) ·
-[Final teardown](/home/sasha/linux-
-cve/drivers/nvme/host/multipath.c:694) |
+**Step 1.3**
+Record: `dhchap_secret_store()` and `dhchap_ctrl_secret_store()` free
+and replace the stored secret and swap `ctrl->host_key` /
+`ctrl->ctrl_key`, but the mutex covers only the pointer assignment. Show
+handlers read the secret with no lock. Concurrent stores can double-free
+the secret or the old key. A concurrent show can read the secret while
+it is freed. `nvme_auth_stop()` stays outside the mutex because it waits
+for `dhchap_auth_work`, and that work takes the same mutex. No kernel
+version range is named. No stack trace is included.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit memory-safety fix, not a cleanup disguised
+as one.
 
-| Step | Record |
-|---|---|
-| 3.1 Blame and origin | Record: `5396fdac56d8`, first present in
-`v5.14-rc3`, moved live-disk shutdown into normal last-path removal
-while allocation unwind still only put the head. Blame traces the exact
-extra put in this checkout to `ba806c900379`, first present in
-`v6.16-rc5`. That change addressed reference accounting for a head that
-might never become live. |
-| 3.2 Fixes target | Record: The candidate has no `Fixes:` trailer. The
-attribution above comes from blame, historical diffs, and release-tag
-ancestry. |
-| 3.3 Related history | Record: `62188639ec16` introduced delayed head
-removal. `ef248d5de446` added the SRCU grace period in this error path.
-Both are ancestors of the target. The grace period protects readers
-already traversing the path list, but leaves the head disk registered. |
-| 3.4 Author | Record: The path-limited author search found this
-candidate in its upstream history and no earlier NVMe-host commit under
-Kyle Smith’s name in the target history. The local `MAINTAINERS` lists
-reviewer Christoph Hellwig and signatory Keith Busch as NVMe
-maintainers. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:19580)
-|
-| 3.5 Prerequisites | Record: The target has the queue policy, removal
-helper, delayed worker, and cancellation handling. `9e221d8cf90b`
-explains the naming difference between `nvme_mpath_shutdown_disk()` in
-the commit message and `nvme_mpath_remove_disk()` in the diff. No
-prerequisite backport was identified. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: `drivers/nvme/host/sysfs.c`, +26/−8. Functions:
+`dhchap_secret_show`, `dhchap_secret_store`, `dhchap_ctrl_secret_show`,
+`dhchap_ctrl_secret_store`. Single-file, surgical. Both attributes are
+`DEVICE_ATTR_ADMIN_RW` (mode 0600).
 
-| Step | Record |
-|---|---|
-| 4.1 Original discussion | Record: `b4 dig` matched the submission by
-patch ID. Its revision search found one v1. Hellwig reviewed it and
-Busch confirmed the upstream commit. The three-message thread contains
-no objection, requested change, stable nomination, or post-fix test
-result. [Original submission](https://lore.kernel.org/linux-nvme/DM4PR84
-MB1590C08CB556D28CBA707E74A0772@DM4PR84MB1590.NAMPRD84.PROD.OUTLOOK.COM/
-) · [Full review thread](https://lore.landau.one/lkml/179398160956.36510
-19.17847243207833237031.b4-ty@kernel.org/T/) |
-| 4.2 Recipients | Record: `b4 dig -w` identified LKML, linux-nvme,
-Keith Busch, Jens Axboe, Christoph Hellwig, and Sagi Grimberg. Hellwig
-supplied the review. |
-| 4.3 Bug report | Record: The original email adds an observation absent
-from the commit body. Smith’s setup had a faulty target and a namespace
-Identify command timed out in `nvme_update_ns_info_block()`. One
-reporting setup is documented. The number of affected users is unknown.
-[Original report](https://lists.openwall.net/linux-
-kernel/2026/11/05/4075) |
-| 4.4 Series | Record: The archive search found the submission and its
-two replies. Busch identified it as patch `1/1`. |
-| 4.5 Stable discussion | Record: Searches of the stable-list archive by
-exact subject and by bug terms returned no matches. I found no stable-
-specific technical objection or nomination. |
+**Step 2.2**
+Record:
+- Show handlers: previously returned `sysfs_emit()` of
+  `opts->dhchap_secret` or `opts->dhchap_ctrl_secret` with no lock.
+  After the change they copy the string into the sysfs buffer while
+  `dhchap_auth_mutex` is held, then unlock and return.
+- Store handlers: previously called `nvme_auth_stop()`, then `strcmp`,
+  `kfree_sensitive` of the old secret, pointer replace, and a snapshot
+  of `host_key`/`ctrl_key` all unlocked. The mutex covered only
+  `ctrl->host_key = key` / `ctrl->ctrl_key = key`. After the change,
+  `nvme_auth_stop()` is still first, then the mutex covers compare,
+  parse, free/replace, and the key snapshot/swap. The old key is freed
+  after unlock. Every error and same-secret path unlocks before return.
 
-### Phase 5 — Code semantics
+**Step 2.3**
+Record: Synchronization fix for a double-free and a use-after-free. Two
+stores can both observe the same secret pointer and the same key
+pointer, then both free them. A show can be inside `sysfs_emit()` on
+that string while a store frees it. Moving the snapshot and the
+free/replace under the same mutex the show path takes closes those
+windows. `nvme_auth_transform_key()` copies key bytes into a new object,
+and the auth work calls it only while holding `dhchap_auth_mutex`
+(`nvme_auth_dhchap_setup_host_response` /
+`nvme_auth_dhchap_setup_ctrl_response`). Freeing the old key after the
+swap and unlock is consistent with that.
 
-| Step | Record |
-|---|---|
-| 5.1 Changed functions | Record: Only `nvme_alloc_ns()` changes. |
-| 5.2 Callers | Record: Its sole direct caller is `nvme_scan_ns()`,
-reached through sequential scanning or asynchronous namespace-list
-scanning. `nvme_scan_work()` takes a per-controller scan mutex, so scans
-on different controllers can overlap. [Scan caller](/home/sasha/linux-
-cve/drivers/nvme/host/core.c:4513) |
-| 5.3 Callees | Record: `nvme_init_ns_head()` links the path before
-namespace update and disk registration finish. An update error, a frozen
-controller, or failed path-disk registration can unwind through the
-changed block. On the fixed path, the removal helper rechecks whether
-the head is empty and either removes it, schedules delayed removal, or
-leaves it for a returning path. |
-| 5.4 Reachability | Record: A controller namespace-change notification
-queues scan work. On the userspace side, the head’s `nuse` attribute and
-block-device ioctl handler both reach `nvme_find_path()`. This
-corroborates the author’s reported crash locations. [Notification
-handler](/home/sasha/linux-cve/drivers/nvme/host/core.c:4926) · [Sysfs
-reader](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:187) · [NVMe
-ioctl](/home/sasha/linux-cve/drivers/nvme/host/ioctl.c:745) |
-| 5.5 Sibling pattern | Record: A search of the NVMe host driver found
-the corresponding last-path test in `nvme_ns_remove()`. It already uses
-the queue-policy check and `nvme_mpath_remove_disk()` that the patch
-brings to allocation unwind. |
+**Step 2.4**
+Record: The fix is obvious from the handlers. Lock is not held across
+`nvme_auth_stop()` (`cancel_work_sync` of work that takes this mutex),
+so the change does not add that deadlock. `nvme_auth_parse_key()` can
+sleep on `GFP_KERNEL`; a mutex allows that, and the parser does not take
+`dhchap_auth_mutex`. No new API, no data-structure change. Residual risk
+is low: the mutex is held a bit longer during key parse.
 
-### Phase 6 — Applicability to this checkout
+## Phase 3: Git history
 
-| Step | Record |
-|---|---|
-| 6.1 Local bug | Record: The final checkout was exactly `v7.3.6`,
-`1a0388846138`. Its allocation unwind still calls the bare
-`nvme_put_ns_head()` at line 4384. The shared checkout moved during
-review, so I repeated the relevant source and history checks against
-this pinned commit and reconfirmed `HEAD` before answering. [Affected
-line](/home/sasha/linux-cve/drivers/nvme/host/core.c:4384) |
-| 6.2 Application | Record: `git apply --check --verbose` succeeded at
-line 4364 with a 14-line offset. The original patch also applied to an
-isolated copy of the pinned source and compiled without adaptation. |
-| 6.3 Equivalent fixes | Record: The local SRCU fix protects list
-readers. The local cdev reference fix addresses failure of
-`cdev_device_add()`. Inspection of the allocation unwind confirms the
-head-disk unregister operation is still missing. |
+**Step 3.1**
+Record: On the v7.3.6 tag, the unlocked show and the narrow mutex are
+attributed to `942e21c042e6f7` (“nvme: move sysfs code to a dedicated
+sysfs.c file”, 2023-06-12). The secret store itself comes from
+`f50fff73d620c` (“nvme: implement In-Band authentication”, 2022-08-02).
+Both commits are ancestors of v7.3.6. The narrow lock has been in this
+tree’s baseline since the sysfs move.
 
-### Phase 7 — Subsystem context
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The buggy pattern is the code at
+v7.3.6, confirmed by reading that version of
+`drivers/nvme/host/sysfs.c`.
 
-| Step | Record |
-|---|---|
-| 7.1 Criticality | Record: **IMPORTANT**. This is NVMe host multipath
-block-device lifetime management. The failure affects storage hosts with
-a live multipath namespace head. |
-| 7.2 Activity | Record: The last 20 local NVMe-host commits include
-namespace-list synchronization, cdev lifetime, and PCI, TCP, and RDMA
-fixes. The subsystem is active. |
+**Step 3.3**
+Record: Recent history on this file includes `3982d186cd1eb` (“nvme-
+sysfs: use kfree_sensitive() for DH-HMAC-CHAP secrets”), which only
+changes the free function. The locking fix does not depend on it for
+correctness. No later commit touches these four handlers. Standalone,
+not a “patch X/Y” series.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Martin George has several recent NVMe auth and fabrics fixes.
+Christoph Hellwig and Keith Busch are listed maintainers of NVM EXPRESS
+DRIVER in `MAINTAINERS`. Hannes Reinecke maintains NVM EXPRESS FABRICS
+AUTHENTICATION. The patch was reviewed by Hellwig and committed by
+Busch.
 
-| Step | Record |
-|---|---|
-| 8.1 Affected population | Record: Hosts using native NVMe multipath
-with a live head disk. The reported case involved multiple controllers
-sharing a namespace. |
-| 8.2 Trigger | Record: Timing-dependent overlap between path removal
-and a failed allocation on another controller. The author observed it
-after an Identify timeout. Local source exposes `nuse` read-only with
-mode `0444`. An ordinary reader can therefore encounter the stale head
-where sysfs permissions allow access. Unprivileged ability to create the
-underlying device condition and its field frequency are unverified. |
-| 8.3 Severity | Record: **CRITICAL** for a host that encounters it. The
-author reported kernel panics, failed namespace recreation, and
-occasional power-management list corruption. The verdict does not depend
-on assuming privilege escalation or on-disk data loss. |
-| 8.4 Trade-off | Record: **High benefit, low regression risk.** The
-patch addresses an observed host crash in a narrow error path, reuses
-exercised removal logic, and passed checks for immediate removal,
-delayed removal, a diskless head, and a surviving path. |
+**Step 3.5**
+Record: Needs `struct nvme_ctrl`’s `dhchap_auth_mutex`, the four sysfs
+handlers, and `nvme_auth_stop()`. All of those exist at v7.3.6.
+`nvme_auth_parse_key()` is already what the tag’s store path calls
+(`0beeca72cf21c7`). The exact upstream diff context says
+`kfree_sensitive()`; v7.3.6 still has `kfree()` on those lines. The
+logic backports with a context adjustment if that earlier free change is
+absent. No missing helper.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** Evidence for backporting is the observed panic,
-confirmed teardown mismatch, maintainer review, clean application,
-successful builds, and focused cleanup tests. The remaining uncertainty
-is hardware validation of the patched kernel and how often the overlap
-occurs in production.
+**Step 4.1**
+Record: `b4 dig` matched upstream
+`bdd56686afbc4e84eebff90ae7be7c1c62e21c49` to
+https://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
+Only v1. Christoph Hellwig replied “Looks good” and gave Reviewed-by:
+https://lore.kernel.org/all/20261120172742.GA1055@lst.de/. No NAK, no
+requested rewrite, no stable nomination in the replies.
 
-**9.2 Record:** I applied the six requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+**Step 4.2**
+Record: To linux-nvme@lists.infradead.org. Cc: hch@lst.de,
+kbusch@kernel.org, sagi@grimberg.me, hare@kernel.org. Those are the NVMe
+and auth maintainers.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Matches normal removal.
-Patched objects compiled in both configurations and six isolated cleanup
-cases passed. Hardware validation remains unverified. |
-| Fixes a real user-visible bug | **PASS** | The author observed panics
-and failure to recreate a namespace. |
-| Important issue | **PASS** | Kernel panic in a storage-device lifetime
-path. |
-| Small and contained | **PASS** | One error path in one function,
-`+4/−12`. |
-| No new feature or API | **PASS** | Uses existing internal teardown and
-queue-policy helpers. |
-| Applies to the local tree | **PASS** | Clean application and
-successful object builds against pinned `v7.3.6`. |
+**Step 4.3**
+Record: Reported by Sashiko and closed against a sashiko.dev patchset
+URL. The lore copy did not include a crash log or a reproducer. The race
+is visible in the v7.3.6 source, so the report is not the only evidence.
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-crash fix.
+**Step 4.4**
+Record: Single patch, not a multi-patch series. `b4 dig -a` shows only
+v1.
 
-**9.4 Record:** The missing unregister operation is present in the local
-source, the failure was observed, and the established teardown
-implementation is available on this tree. Those findings support
-backporting the candidate as written.
+**Step 4.5**
+Record: The stable-list search URL returned 404. No stable discussion
+was retrieved.
 
-### Verification
+## Phase 5: Code semantics
 
-- **Phase 1.** Located the exact upstream commit with a file-scoped
-  history search. `git show` and `git interpret-trailers --parse`
-  confirmed the subject, body, authorship, and three trailers.
-- **Phase 2.** `git show --numstat -p` and `git show --check` confirmed
-  the diff and scope. Compared the allocation unwind, normal removal,
-  disk registration, final reference release, and block-layer unregister
-  contract.
-- **Phase 3.** Ran line-range blame, path-limited file and author
-  histories, historical `git show`, and `git merge-base --is-ancestor`
-  checks against the target and release tags. These established the
-  shutdown split, the later extra put, the helper rename, and the
-  prerequisites.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  all three archived messages. Direct browser access to the canonical
-  Lore message failed and direct archive-feed requests returned HTTP
-  403. The `b4` mailbox, archive-query interface, and web mirrors
-  supplied the thread and search results. [Archived discussion](https://
-  lore.landau.one/lkml/179398160956.3651019.17847243207833237031.b4-
-  ty@kernel.org/T/)
-- **Phase 5.** Semcode was unavailable. Used `git grep` and pinned
-  source reads to trace both scan paths, the per-controller lock, head
-  publication and removal, sysfs access, and ioctl dispatch.
-- **Phase 6.** Verified the exact tag, Makefile version, and source
-  match. Checked patch application in the checkout and applied it in an
-  isolated snapshot. Built x86-64 `core.o` with `CONFIG_NVME_MULTIPATH`
-  enabled and disabled, plus `multipath.o` when enabled. The initial
-  isolated build lacked an objtool makefile. Restoring the build support
-  files from the same commit resolved it, and both builds completed.
-- **Phase 7.** Checked the pinned `MAINTAINERS`, Kconfig, driver
-  Makefile, and the last 20 path-limited NVMe-host commits.
-- **Phase 8.** Checked attribute permissions and the controller-rescan
-  privilege check. Ran six isolated tests using the patched cleanup
-  block and actual removal-helper bodies with mocked kernel primitives.
-  All passed, covering diskless, never-live, immediate, delayed, and
-  surviving-path cases.
-- **Phase 9.** Checked the local stable rules and confirmed upstream
-  ancestry. **Unverified:** post-fix hardware behavior, production
-  incidence, and independent crash traces. The focused tests establish
-  cleanup decisions and reference handling under their mocks.
+**Step 5.1**
+Record: `dhchap_secret_show`, `dhchap_secret_store`,
+`dhchap_ctrl_secret_show`, `dhchap_ctrl_secret_store`.
+
+**Step 5.2**
+Record: These are device-attribute callbacks. `sysfs_kf_seq_show()`
+calls `ops->show`, and `sysfs_kf_write()` calls `ops->store`. kernfs
+locks `of->mutex` on that open file only, so two opens of the same
+attribute run concurrently. Callers are root (mode 0600) reads and
+writes of the controller `dhchap_secret` and `dhchap_ctrl_secret`
+attributes. Process context, not IRQ.
+
+**Step 5.3**
+Record: Store calls `nvme_auth_stop()` (`cancel_work_sync` of
+`dhchap_auth_work`), `nvme_auth_parse_key()`, `kfree_sensitive`/`kfree`,
+`nvme_auth_free_key()`, and `queue_work` of `dhchap_auth_work`. The work
+takes `dhchap_auth_mutex` around host and controller response setup.
+Show calls `sysfs_emit()`.
+
+**Step 5.4**
+Record: Reachable from userspace sysfs on a live NVMe controller when
+`CONFIG_NVME_HOST_AUTH` is set and a secret is already installed. Store
+returns `-EINVAL` when the corresponding secret pointer is NULL, so this
+path is secret rotation, not first-time provisioning. An admin reader
+during a rotation is enough for the use-after-free. Two overlapping
+writes are enough for the double-free.
+
+**Step 5.5**
+Record: The same hole is duplicated for the host secret and the
+controller secret, and the patch fixes both. Target configfs has its own
+secret handling and is not this host sysfs path.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`. `Makefile` is `VERSION
+= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. At the v7.3.6 tag, both show
+handlers emit the secret with no lock, and both store handlers free and
+replace it before taking `dhchap_auth_mutex` only for the key pointer
+write. The bug is in this tree. It dates from the 2022–2023 auth sysfs
+code, which is contained in v7.3.6.
+
+**Step 6.2**
+Record: The handlers, mutex, and `nvme_auth_stop()` match what the patch
+expects. Against the v7.3.6 tag the hunk context differs where that tag
+still uses `kfree()` and the submitted diff uses `kfree_sensitive()`.
+That is a trivial context fix. On the branch state that already contains
+the `kfree_sensitive()` conversion, the diff matches.
+
+**Step 6.3**
+Record: No other commit in this tree’s history of
+`drivers/nvme/host/sysfs.c` widens this mutex. The v7.3.6 tag does not
+contain the fix (`git merge-base --is-ancestor` of the fix against
+`v7.3.6` is false).
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: NVMe host sysfs / in-band DH-HMAC-CHAP authentication.
+Criticality: IMPORTANT for NVMe-oF hosts that use authentication,
+peripheral for everyone else. Gated by `CONFIG_NVME_HOST_AUTH`.
+
+**Step 7.2**
+Record: `drivers/nvme/host/sysfs.c` is still changing (timeouts, diag
+attributes, auth permissions). The buggy lock scope itself has been
+stable since 2023.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Config-specific and driver-specific. NVMe controllers with host
+authentication enabled. Attributes are mode 0600, so the actor is root.
+
+**Step 8.2**
+Record: Trigger is a concurrent read and write, or two writes, of
+`dhchap_secret` or `dhchap_ctrl_secret` while a secret is already set.
+Ordinary sysfs concurrency, not a single-instruction race. Not reachable
+by an unprivileged user in this tree.
+
+**Step 8.3**
+Record: Double-free of the secret string or the old `nvme_dhchap_key`,
+and use-after-free of the secret string in `sysfs_emit()`. Failure mode
+is kernel memory corruption and a likely oops. Severity: HIGH.
+
+**Step 8.4**
+Record: Benefit is high for hosts that rotate or display these secrets:
+it removes a memory-corruption crash in the auth control path. Risk is
+low: one file, lock scope extended, deadlock with `cancel_work_sync`
+left unchanged. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real double-free and use-after-free; code is in v7.3.6; fix is
+small and local; maintainer reviewed it as “Looks good”; Keith Busch
+applied it; deadlock with the auth work is explicitly preserved; both
+secret attributes are fixed together.
+
+Against: root-only and `CONFIG_NVME_HOST_AUTH` only; trigger needs
+overlapping sysfs operations on an existing secret; the bot report has
+no public crash dump in the thread; exact patch context needs `kfree`
+versus `kfree_sensitive` adjusted if applied to the plain v7.3.6 tag.
+
+Unresolved: stable-list archive search returned 404, so prior stable
+discussion was not confirmed. That does not change the code-level
+finding.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The lock movement matches the
+   race, and an NVMe maintainer reviewed it. No separate Tested-by tag.
+2. Fixes a real bug that affects users? PASS. Concurrent admin sysfs
+   access corrupts memory on the v7.3.6 handlers.
+3. Important issue? PASS. Double-free and use-after-free, severity HIGH.
+4. Small and contained? PASS. +26/−8, one file, four functions.
+5. No new features or APIs? PASS. Same attributes and same mutex.
+6. Can apply to the local tree? PASS. Handlers and mutex exist at
+   v7.3.6. Context adjustment only if `kfree_sensitive()` is not already
+   in the file.
+
+**Step 9.3**
+Record: No device-ID, quirk, devicetree, build, or documentation
+exception. It qualifies as a normal memory-safety bugfix.
+
+**Step 9.4**
+This should be backported to this 7.3.6 tree. The unlocked free/replace
+is present here, the mutex it needs is already here, and the patch only
+closes that race.
+
+Verification:
+- [Phase 1] Parsed the supplied message: Reported-by Sashiko, Closes
+  sashiko.dev, Reviewed-by Christoph Hellwig, Signed-off-by Martin
+  George and Keith Busch. No Fixes: tag and no Cc: stable.
+- [Phase 2] Diff is `drivers/nvme/host/sysfs.c`, +26/−8. Show paths take
+  `dhchap_auth_mutex` around `sysfs_emit`. Store paths take it around
+  compare, parse, free/replace, and key swap, and still call
+  `nvme_auth_stop()` before the lock.
+- [Phase 2] Read current handlers at `drivers/nvme/host/sysfs.c` lines
+  816–946 and `nvme_auth_stop()` at `drivers/nvme/host/auth.c` lines
+  1075–1078. `nvme_auth_stop()` is
+  `cancel_work_sync(&ctrl->dhchap_auth_work)`.
+- [Phase 2] Auth work uses `ctrl->host_key` / `ctrl->ctrl_key` only
+  inside `dhchap_auth_mutex` (`auth.c` 826–828 and 873–885).
+  `nvme_auth_transform_key()` copies into a new key
+  (`drivers/nvme/common/auth.c` 320–350). `nvme_auth_parse_key()` does
+  not take this mutex (`auth.c` 488–510).
+- [Phase 3] `git blame` on v7.3.6: unlocked show/store and the narrow
+  mutex come from `942e21c042e6f7`. Original store added in
+  `f50fff73d620c` (2022-08-02). Both are ancestors of `v7.3.6`.
+- [Phase 3] `git show v7.3.6:drivers/nvme/host/sysfs.c`: show has no
+  lock; store frees the secret and snapshots the key before `mutex_lock`
+  / assignment / `mutex_unlock` / `nvme_auth_free_key`.
+- [Phase 3] `git log --oneline -30 -- drivers/nvme/host/sysfs.c`:
+  `3982d186cd1eb` is the `kfree_sensitive()` change only. No follow-up
+  locking fix after this change on that file.
+- [Phase 3] `MAINTAINERS` NVM EXPRESS DRIVER: Keith Busch, Jens Axboe,
+  Christoph Hellwig, Sagi Grimberg. Fabrics auth: Hannes Reinecke.
+- [Phase 4] `b4 dig -c bdd56686afbc4e84eebff90ae7be7c1c62e21c49` found h
+  ttps://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
+  `b4 dig -a`: v1 only. `b4 dig -w`: linux-nvme plus hch, kbusch, sagi,
+  hare.
+- [Phase 4] Fetched Christoph’s reply: “Looks good” and Reviewed-by. No
+  NAK.
+- [Phase 4] Stable-list query URL returned 404. UNVERIFIED: whether
+  stable@ discussed this patch.
+- [Phase 5] `fs/sysfs/file.c`: `sysfs_kf_seq_show` calls `ops->show`,
+  `sysfs_kf_write` calls `ops->store`. kernfs locks per-open-file
+  `of->mutex` (`fs/kernfs/file.c`), so separate opens are concurrent.
+- [Phase 5] `DEVICE_ATTR_ADMIN_RW` is mode 0600
+  (`include/linux/device.h` lines 255–262). In v7.3.6 these attributes
+  use that macro (`d13aa384a56ed`).
+- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. `dhchap_auth_mutex` exists in
+  `v7.3.6:drivers/nvme/host/nvme.h`. Fix commit is not an ancestor of
+  tag `v7.3.6`.
+- [Phase 8] Failure mode from the v7.3.6 store/show code: double-free
+  and use-after-free on admin sysfs access. Severity HIGH.
+- UNVERIFIED: no runtime reproducer was executed in this tree, and the
+  sashiko report body was not fetched.
 
 **YES**
 
- drivers/nvme/host/core.c | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ drivers/nvme/host/sysfs.c | 34 ++++++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 0c4423d98f32e..8b15ec0604c12 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4396,24 +4396,16 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
- 	mutex_lock(&ctrl->subsys->lock);
- 	list_del_rcu(&ns->siblings);
- 	if (list_empty(&ns->head->list)) {
--		list_del_init(&ns->head->entry);
--		/*
--		 * If multipath is not configured, we still create a namespace
--		 * head (nshead), but head->disk is not initialized in that
--		 * case.  As a result, only a single reference to nshead is held
--		 * (via kref_init()) when it is created. Therefore, ensure that
--		 * we do not release the reference to nshead twice if head->disk
--		 * is not present.
--		 */
--		if (ns->head->disk)
--			last_path = true;
-+		if (!nvme_mpath_queue_if_no_path(ns->head))
-+			list_del_init(&ns->head->entry);
-+		last_path = true;
- 	}
- 	mutex_unlock(&ctrl->subsys->lock);
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index e26ef4d44de2e..b9a4b8f4b2d8a 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -817,10 +817,16 @@ static ssize_t dhchap_secret_show(struct device *dev,
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+ 	struct nvmf_ctrl_options *opts = ctrl->opts;
++	int ret;
  
- 	/* guarantee not available in head->list */
- 	synchronize_srcu(&ns->head->srcu);
- 	if (last_path)
--		nvme_put_ns_head(ns->head);
-+		nvme_mpath_remove_disk(ns->head);
- 	nvme_put_ns_head(ns->head);
-  out_cleanup_disk:
- 	put_disk(disk);
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (!opts->dhchap_secret)
+-		return sysfs_emit(buf, "none\n");
+-	return sysfs_emit(buf, "%s\n", opts->dhchap_secret);
++		ret = sysfs_emit(buf, "none\n");
++	else
++		ret = sysfs_emit(buf, "%s\n", opts->dhchap_secret);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++
++	return ret;
+ }
+ 
+ static ssize_t dhchap_secret_store(struct device *dev,
+@@ -842,24 +848,27 @@ static ssize_t dhchap_secret_store(struct device *dev,
+ 		return -ENOMEM;
+ 	memcpy(dhchap_secret, buf, count);
+ 	nvme_auth_stop(ctrl);
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
+ 		struct nvme_dhchap_key *key, *host_key;
+ 		int ret;
+ 
+ 		ret = nvme_auth_parse_key(dhchap_secret, &key);
+ 		if (ret) {
++			mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 			kfree_sensitive(dhchap_secret);
+ 			return ret;
+ 		}
+ 		kfree_sensitive(opts->dhchap_secret);
+ 		opts->dhchap_secret = dhchap_secret;
+ 		host_key = ctrl->host_key;
+-		mutex_lock(&ctrl->dhchap_auth_mutex);
+ 		ctrl->host_key = key;
+ 		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		nvme_auth_free_key(host_key);
+-	} else
++	} else {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		kfree_sensitive(dhchap_secret);
++	}
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+@@ -874,10 +883,16 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+ 	struct nvmf_ctrl_options *opts = ctrl->opts;
++	int ret;
+ 
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (!opts->dhchap_ctrl_secret)
+-		return sysfs_emit(buf, "none\n");
+-	return sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
++		ret = sysfs_emit(buf, "none\n");
++	else
++		ret = sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++
++	return ret;
+ }
+ 
+ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+@@ -899,24 +914,27 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 		return -ENOMEM;
+ 	memcpy(dhchap_secret, buf, count);
+ 	nvme_auth_stop(ctrl);
++	mutex_lock(&ctrl->dhchap_auth_mutex);
+ 	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
+ 		struct nvme_dhchap_key *key, *ctrl_key;
+ 		int ret;
+ 
+ 		ret = nvme_auth_parse_key(dhchap_secret, &key);
+ 		if (ret) {
++			mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 			kfree_sensitive(dhchap_secret);
+ 			return ret;
+ 		}
+ 		kfree_sensitive(opts->dhchap_ctrl_secret);
+ 		opts->dhchap_ctrl_secret = dhchap_secret;
+ 		ctrl_key = ctrl->ctrl_key;
+-		mutex_lock(&ctrl->dhchap_auth_mutex);
+ 		ctrl->ctrl_key = key;
+ 		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		nvme_auth_free_key(ctrl_key);
+-	} else
++	} else {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		kfree_sensitive(dhchap_secret);
++	}
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
 -- 
 2.53.0
 
