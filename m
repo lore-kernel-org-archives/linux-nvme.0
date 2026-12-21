@@ -2,61 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EFC6121F1A
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423EF6149E14
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ich/etzh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj6O+x26
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t+faWC8Z;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsmlQ5xc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=; b=Ich/etzhnSWI+K
-	FTlPuKb9MYBfF8vs6Zs6vZ4H01ILq+ljAEWNlW6xeg2cLENh/jcWasO62sx0rDObQj0KMy143KPJ4
-	qASG9rVKoA4LNMAcmoFUdvFv4cKgIs2eErN97clBscuEbREADFCZghVV5Pyvdv2zC9y8UdnIyjyGV
-	TJmyCx4KD/OyTy6Y1spdEm5iQp8su6Vva9Bq3qVp2K8HSgowTowp49HflQ7lk82soYapsPNdRRQ+B
-	6mBXZhw/DvI76kknnDhIjbD2df+98zsNug5auP8GMZtrPg9M4TI5dWlG29BR46cK8w9Hc3nZJ93nj
-	wIGIPqxLL1ZiDWRmAHCQ==;
+	List-Owner; bh=U9FrVMBQJaSFFeehGUf+21Hhzf+KY9S2m4/V9VmwGJE=; b=t+faWC8ZwZPn/9
+	ix2vCdoEEpbCfJDip0avPIm4yeooYeuXLsP4xxF1jsiF8Z3YplGVY83K7FCBNu8q3AyQjJYjd4EfU
+	CmybD111rRVeayx60yFJavYxOOsW4/eanSkxo/mt/qQ7h++eiVrLWFykdOMBszVQgVbgiUdrlkMVA
+	cCpxKW7YNEk16Yv5TfOGQR8yrJuVlc14ai9lQ+0ocz/7eTOguhybUOoCnI8WVaVdB4aNBs6qK9NnZ
+	Iy1kpXFWLR/KywPB/eFm8+IS923AJmjc1TCuTOXM9S4uPr01wSBfsEMwyP1J0D6sfYj7cwh72PAdm
+	o1FGaCpxkeZa6+yyQerQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhHt-00000008kZj-2vOp;
-	Mon, 21 Dec 2026 17:35:05 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfhMQ-00000008mBs-3ell;
+	Mon, 21 Dec 2026 17:39:46 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhHq-00000008kZ3-0A2p
+	id 1xfhMP-00000008mBM-1Tz1
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 17:35:02 +0000
+	Mon, 21 Dec 2026 17:39:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 586B262513;
-	Mon, 21 Dec 2026 17:35:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6DB1F000D9;
-	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1DD9445725;
+	Mon, 21 Dec 2026 17:39:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4811F000DC;
+	Mon, 21 Dec 2026 17:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874501;
-	bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=;
+	s=k20260515; t=1797874785;
+	bh=U9FrVMBQJaSFFeehGUf+21Hhzf+KY9S2m4/V9VmwGJE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mj6O+x26ab/rBGUr9ZPVhba1PfrXn07l1IHhbDM95kPQCFjVSw5hzc3KRusnSU95o
-	 h5DHOPN/4BXrzzY7IPmj6rXt5mVOXjI9jb/MTC3DJrynli/wuDeSnIMxvTx6SD0Oxh
-	 BdcBdzaoQADuGj854iFIuTrOoBefKat0sfDQGZWsFvBOUSXWj7yv5t7/qRKYrcx/8c
-	 MZd7PwdHCPXOGOiNKpZyEEY12daAFMeaNFv1vFWaWq2filGHpyA32XAM+u2067iSMb
-	 ZQP//iPt+WcyF5ucVutHicStcYuydvNax8iWLaC27by7lhN+9PRcySsAl2R35VYysT
-	 dXumyG17sqIjg==
+	b=ZsmlQ5xcMFqoQOXTdqXuMFaexaqYRn5yS7CoWueRB0VGxxghiBGobi1XrN+aDcbWI
+	 aLbV+uUrL5i/cu6B/uF8f0UeM3eB8IgJsm0WH7qeA9IYmOj39i42A7P7viRU9hB0fO
+	 ZCjYeTeAdAjy9XTNo759pWBxm7dJ5Nn+hic/XwFfxSWmvbUDylzt4OI0ATSGY7U6uW
+	 1qF/eFvlGWjKo4hQPBZoTu7y3EqsE1yJrYkN/Rs5sLycj4cNhJ4A8ZGacwG6mkYu7Y
+	 NVySxKzpmeSVwDkJzi/HtUbCSnOu3Yhs8fplOvO3ebPz8WQROEpDqvQQb27cTZDFLU
+	 Lv2ofWgTiGITA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hugo Deco <hugodeco@sufficit.com.br>,
-	Christoph Hellwig <hch@lst.de>,
+Cc: Martin George <martinus.gpy@gmail.com>,
+	Martin George <marting@netapp.com>,
+	Hannes Reinecke <hare@kernel.org>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	axboe@fb.com,
 	sagi@grimberg.me,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] nvme-pci: add NO_FUA quirk for ADATA XPG GAMMIX S70 BLADE
-Date: Mon, 21 Dec 2026 12:00:18 -0500
-Message-ID: <20261221171316.1184659-703-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] nvme-sysfs: use kfree_sensitive() for DH-HMAC-CHAP secrets
+Date: Mon, 21 Dec 2026 12:02:55 -0500
+Message-ID: <20261221171316.1184659-860-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,376 +86,342 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hugo Deco <hugodeco@sufficit.com.br>
+From: Martin George <martinus.gpy@gmail.com>
 
-[ Upstream commit f4ae106069982da3e36293d8e627cb9a540034a0 ]
+[ Upstream commit 7fce38923253c27650835c91201b222214aeb149 ]
 
-On the ADATA XPG GAMMIX S70 BLADE (PCI 1cc1:5370, firmware 03020P5E)
-every Write with the FUA bit set takes 200, 400 or 600 ms to complete,
-always a multiple of ~200 ms, while a plain Write completes in
-0.0-0.4 ms and a Flush in ~1.3 ms. Tracing nvme_setup_cmd and
-nvme_complete_rq shows the whole delay is between submission and
-completion, i.e. inside the device (e.g. FUA write, control 0x4000:
-598.3 ms).
+dhchap_secret_store() and dhchap_ctrl_secret_store() free the raw
+"DHHC-1:..." secret with plain kfree(), leaving it in the freed
+slab. As these are the runtime rotation handlers, every secret
+change also leaves the previous secret behind. Free them with
+kfree_sensitive() instead.
 
-Because ext4/jbd2 issue FUA for every journal commit, fsync() on this
-drive stalls for 250-890 ms and desktop applications freeze.
-
-Add NVME_QUIRK_NO_FUA, which stops advertising BLK_FEAT_FUA while
-keeping the volatile write cache enabled, so the block layer emulates
-FUA with a Write followed by a Flush. Durability semantics are
-unchanged. Apply it to the S70 BLADE through nvme_id_table.
-
-With the quirk applied, 4 KiB O_DIRECT|O_DSYNC writes and
-create+write+fsync drop from 250-890 ms to a 0.82-0.85 ms median
-(30 samples, two partitions on the same drive).
-
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Hugo Deco <hugodeco@sufficit.com.br>
+Signed-off-by: Martin George <marting@netapp.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f4ae106069982` to the checked-out v7.3.6 tree.** This tree
-sends native Force Unit Access (FUA) writes to the affected SSD. On the
-tested drive, ordinary `fsync()` operations stalled for 250–890 ms. The
-quirk preserves the write-cache flush guarantee, applies cleanly, and
-compiled against the local kernel. The main uncertainty is firmware
-coverage: the PCI ID match covers every revision, while the measurements
-cover `03020P5E`. [Patch and measurements](https://lore-
-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
+**Backport `7fce38923253c` to the checked-out v7.3.6 tree
+(`1a0388846138`).** The clearest case is a duplicate write. Writing the
+currently valid secret creates a second copy, compares it equal, and
+frees that copy without explicitly wiping it. Controller teardown
+already wipes the same credential. This patch extends that protection to
+runtime updates through six substitutions that apply cleanly. I verified
+all six branches in an isolated test. I found no report of a user
+recovering a credential. [Host handler](/home/sasha/linux-
+cve/drivers/nvme/host/sysfs.c:823) · [Controller
+handler](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:880) ·
+[Teardown](/home/sasha/linux-cve/drivers/nvme/host/fabrics.c:1302)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `nvme-pci`. Action `add`. The patch adds a
-  device-specific workaround for unusually slow FUA writes on the ADATA
-  XPG GAMMIX S70 BLADE.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Christoph
-  Hellwig <hch@lst.de>`, `Signed-off-by: Hugo Deco
-  <hugodeco@sufficit.com.br>`, and `Signed-off-by: Keith Busch
-  <kbusch@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Acked-by`, `Link`, or `Cc` trailers. The author supplies the
-  test evidence in the body. [Upstream commit](https://linux.googlesourc
-  e.com/linux/kernel/git/torvalds/linux/%2B/f4ae106069982da3e36293d8e627
-  cb9a540034a0)
-- **1.3 Record:** On PCI `1cc1:5370`, firmware `03020P5E`, the author
-  measured FUA writes taking roughly 200, 400, or 600 ms. Ordinary
-  writes took 0–0.4 ms and an explicit flush about 1.3 ms. One traced
-  FUA command took 598.3 ms between submission and completion.
-  Applications waiting for synchronous I/O froze visibly. The report
-  identifies the firmware but gives no affected kernel release.
-  [Author’s report](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n
-  %2BFhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
-- **1.4 Record:** The word “add” describes the implementation. The
-  before-and-after measurements establish a hardware workaround with a
-  concrete user-visible benefit.
+- **1.1 Record:** Subsystem `nvme-sysfs`, action `use`. The stated
+  intent is to wipe raw DH-HMAC-CHAP secrets when the host releases them
+  during runtime updates.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Martin
+  George <marting@netapp.com>`, `Reviewed-by: Hannes Reinecke
+  <hare@kernel.org>`, and `Signed-off-by: Keith Busch
+  <kbusch@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author describes raw `DHHC-1:...` strings
+  remaining in freed slab memory because the handlers call `kfree()`.
+  The message gives no affected version, crash trace, or observed
+  disclosure.
+- **1.4 Record:** The security purpose is explicit. The cover letter
+  describes the series as hardening. Authentication can succeed while
+  the discarded copy of a credential remains in memory. [Author’s cover
+  letter](https://lore-kernel.gnuweeb.org/linux-
+  nvme/20261116100244.7824-1-marting%40netapp.com/)
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/nvme/host/core.c` adds 2 lines,
-  `drivers/nvme/host/nvme.h` adds 8, and `drivers/nvme/host/pci.c` adds
-  2. Total **12 insertions, 0 deletions**, all in the NVMe host driver.
-- **2.2 Record:** The four hunks have distinct effects.
-  `nvme_update_ns_info_block()` clears `BLK_FEAT_FUA` after the existing
-  cache-capability decision. `enum nvme_quirks` allocates bit 24.
-  `nvme_quirk_name()` maps that bit to `no_fua`. `nvme_id_table[]`
-  assigns it to `1cc1:5370` before the generic NVMe class match. The
-  behavioral change occurs during namespace configuration. [Candidate di
-  ff](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/%2B
-  /f4ae106069982da3e36293d8e627cb9a540034a0%5E%21/)
-- **2.3 Record:** The mechanism is a hardware quirk. On a write-cached
-  queue without native FUA, `blk_insert_flush()` keeps any requested
-  preflush, strips FUA from the data write, and schedules a postflush.
-  The block layer completes the sequence after the postflush or returns
-  an error. This preserves the kernel’s durability contract. [Local
-  flush sequencing](/home/sasha/linux-cve/block/blk-flush.c:390)
-- **2.4 Record:** The implementation is small and uses the existing
-  flush path. Its main regression risk is an extra flush on another
-  firmware revision with the same PCI ID and efficient native FUA. The
-  patch contains no firmware-version filter. [PCI matching
-  definition](/home/sasha/linux-cve/include/linux/pci.h:1061)
+- **2.1 Record:** One file, `drivers/nvme/host/sysfs.c`, with 6
+  additions and 6 deletions. Each of `dhchap_secret_store()` and
+  `dhchap_ctrl_secret_store()` has three substitutions.
+- **2.2 Record:** Both hunks change the same three paths.
+
+  | Path | Buffer released | Effect of the patch |
+  |---|---|---|
+  | Parsing a changed value fails | Newly allocated input copy | Wipe it
+  before returning the parser error |
+  | A changed value parses successfully | Previously configured secret |
+  Wipe it before installing the replacement |
+  | Submitted value equals the current value | Newly allocated duplicate
+  of the active secret | Wipe the duplicate and continue to
+  reauthentication |
+
+- **2.3 Record:** The defect is sensitive data remaining in released
+  memory. Plain `kfree()` provides no unconditional wipe. The local
+  `kfree_sensitive()` obtains the allocation size, calls
+  `memzero_explicit()`, then calls `kfree()`. [Allocator
+  implementation](/home/sasha/linux-cve/mm/slab_common.c:1269)
+- **2.4 Record:** The new helper is appropriate for both allocation
+  sources. The handlers use `kzalloc()` for incoming copies, and the
+  fabrics option parser uses `match_strdup()` for the initial strings.
+  The diff preserves the release points, return values, lock operations,
+  and work scheduling. The additional cost is clearing one allocation on
+  an administrative write. [Option parsing](/home/sasha/linux-
+  cve/drivers/nvme/host/fabrics.c:1023) ·
+  [`match_strdup()`](/home/sasha/linux-cve/lib/parser.c:360)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the paired `BLK_FEAT_WRITE_CACHE |
-  BLK_FEAT_FUA` assignments to `1122c0c1cc71` (first in v6.11) and the
-  namespace `no_vwc` condition to `8a825d22a709` (v6.13). The underlying
-  policy goes back to `a7d2ce2832d8` (v3.16), which advertised flush and
-  FUA together for NVMe devices with a volatile cache. These commits
-  date the **driver policy**. The first kernel on which someone
-  experienced the S70 BLADE symptom is unverified.
-- **3.2 Record:** No `Fixes:` target was supplied. Inspection of
-  `1122c0c1cc71` shows that its predecessor already passed `vwc, vwc` to
-  `blk_queue_write_cache()`. The queue-limits conversion preserved the
-  earlier behavior.
-- **3.3 Record:** Recent local history includes the KIOXIA XG10d quirk
-  (`f333182e8881`) and Micron 4100AT quirk (`c72f9f7bd23c`). Both
-  concern DMA alignment. Neither supplies a prerequisite for this patch.
-- **3.4 Record:** The author-filtered NVMe host history returned this
-  contribution from Hugo Deco. The local `MAINTAINERS` file lists
-  reviewer Christoph Hellwig and committer Keith Busch as NVMe
-  maintainers. [NVM Express maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:19580)
-- **3.5 Record:** The patch is standalone. The local tree has the
-  feature bits, quirk-name helper, PCI quirk propagation, and block-
-  layer postflush implementation. Bit 24 is available. The application
-  and compilation checks below confirmed compatibility.
+- **3.1 Record:** Blame initially identifies `942e21c042e6f`, which
+  moved the handlers from `core.c` to `sysfs.c`. Blaming the parent’s
+  `core.c` identifies the actual origins. `f50fff73d620c` introduced
+  both plain frees of replaced secrets in v6.0. `a836ca33c5b07` and
+  `99c2dcc8ffc24` added the host and controller temporary-buffer frees
+  while fixing allocation leaks. Both were present by v6.5-rc1. All
+  three are ancestors of the target.
+- **3.2 Record:** The candidate has no `Fixes:` target. The introducing
+  commits above were identified from the code history.
+- **3.3 Record:** Relevant local changes include `0beeca72cf21c`, which
+  renamed the key parser, and `d13aa384a56ed`, which restricted access
+  to the secret attributes. Both leave the six plain frees in place.
+- **3.4 Record:** Martin George is a prior NVMe authentication
+  contributor. Local examples include `7e091add9c433` and
+  `6ff1bd7846680`. `MAINTAINERS` lists reviewer Hannes Reinecke for
+  fabrics authentication and signatory Keith Busch for the NVMe driver.
+  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:19580)
+- **3.5 Record:** The candidate uses the existing allocator helper and
+  introduces no prerequisite. Its companion, `68099cf27253a`, changes
+  only `nvmf_parse_options()` in `fabrics.c`. The sysfs fix applies and
+  builds independently.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` located v2 by author and subject after the
-  patch-ID endpoint returned an error. `b4 dig -a` listed v2. A separate
-  archive search found v1 on October 22 and v2 on November 3. In v1,
-  Busch requested PCI-ID matching, and Hellwig acknowledged the
-  magnitude of the improvement despite his general reluctance to add
-  quirks. V2 incorporated Busch’s request and received Hellwig’s review.
-  I found no later revision or outstanding objection. [V1 submission](ht
-  tps://lore.kernel.org/r/CAGFVba_mDRomduXFV5HugBvb9sKhNzdhgDvkCvUvcdOhy
-  4ri4Q@mail.gmail.com/) · [Busch’s requested
-  change](https://lore.kernel.org/r/aun-iBepyYhdGsZ5@kbusch-mbp/) · [V2
-  review thread](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2B
-  Fhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
-- **4.2 Record:** `b4 dig -w` confirmed submission to `linux-nvme`, with
-  Keith Busch, Jens Axboe, Christoph Hellwig, Sagi Grimberg, and Andres
-  Freund copied. Hellwig supplied the explicit review.
-- **4.3 Record:** The submission is the first-hand bug report. Deco
-  tested 4 KiB `O_DIRECT|O_DSYNC` writes and create/write/`fsync()`
-  across two partitions of **one physical drive**, reporting 30 samples
-  and patched medians of **0.82–0.85 ms**. I found no independent
-  reproduction on another S70 BLADE. [Test report](https://lore-
-  kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
-  _2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
-- **4.4 Record:** V1 and v2 are revisions of one patch. Their difference
-  in matching strategy requires no companion patch. The v2 and committed
-  diffs have identical added code.
-- **4.5 Record:** Stable-list searches for the model and firmware
-  returned no matches. Neither retrieved review thread contained a
-  stable nomination or a stable-specific objection.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID and
+  found one revision, v1, patch 1/2. Hannes Reinecke reviewed it, and
+  Christoph Hellwig also posted a `Reviewed-by` after the commit. The
+  nine-message thread contains no NAK or stable nomination. An automated
+  reply raised a separate, pre-existing synchronization concern. I did
+  not count that as a defect fixed by this patch. [Submission](https://p
+  atch.msgid.link/20261116100244.7824-2-marting@netapp.com) · [Hellwig’s
+  review](https://lore.kernel.org/linux-
+  nvme/20261120172919.GC1055@lst.de/)
+- **4.2 Record:** `b4 dig -w` identified `linux-nvme`, Christoph
+  Hellwig, Keith Busch, Sagi Grimberg, and Hannes Reinecke among the
+  recipients. The NVMe and authentication maintainers were included.
+- **4.3 Record:** There was no linked bug report. Searching for the
+  handler and the freed-slab description found the submission and its
+  review. A disclosure incident and an affected-user count remain
+  unverified.
+- **4.4 Record:** Patch 2/2 wipes a secret overridden while parsing
+  connection options. Patch 1/2 covers writes to an existing controller.
+  Each fixes its own release sites. [Companion
+  patch](https://lore.kernel.org/linux-
+  nvme/20261116100244.7824-3-marting@netapp.com/)
+- **4.5 Record:** Stable archive mirrors returned no exact-subject or
+  commit-hash match. A broader search found release messages and an
+  unrelated authentication rename. I found no stable-specific technical
+  objection or nomination.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The two modified functions are
-  `nvme_update_ns_info_block()` and `nvme_quirk_name()`. The other edits
-  are the enum and PCI ID table.
-- **5.2 Record:** `nvme_update_ns_info()` calls the block helper for NVM
-  namespaces and supported zoned namespaces. Namespace allocation and
-  validation both call it during scanning. `nvme_quirk_name()` serves
-  the existing PCI quirk-parameter parser and the controller’s `quirks`
-  sysfs display. [Namespace dispatch](/home/sasha/linux-
-  cve/drivers/nvme/host/core.c:2544) · [Parameter
-  parser](/home/sasha/linux-cve/drivers/nvme/host/pci.c:116) · [Sysfs
-  display](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:703)
-- **5.3 Record:** `nvme_pci_alloc_dev()` takes quirks from
-  `id->driver_data` and passes them to `nvme_init_ctrl()`. The namespace
-  helper identifies the namespace and commits its queue limits with
-  `queue_limits_commit_update()`. The name helper returns a string and
-  calls no other function. [PCI setup](/home/sasha/linux-
-  cve/drivers/nvme/host/pci.c:3689) · [Queue-limit
-  commit](/home/sasha/linux-cve/drivers/nvme/host/core.c:2512)
-- **5.4 Record:** An ordinary file `fsync()` reaches `ext4_sync_file()`.
-  When a full journal commit is needed, JBD2 submits the commit record
-  with `REQ_PREFLUSH | REQ_FUA` if barriers are enabled and asynchronous
-  commit is disabled. The PCI submission path reaches `nvme_setup_rw()`,
-  which translates `REQ_FUA` to `NVME_RW_FUA`. With the quirk, the block
-  layer instead sequences the postflush, and `nvme_setup_flush()` emits
-  an NVMe Flush. This path is reachable by an unprivileged process
-  syncing its own file. [VFS entry](/home/sasha/linux-cve/fs/sync.c:202)
-  · [ext4 fsync](/home/sasha/linux-cve/fs/ext4/fsync.c:96) · [JBD2
-  condition](/home/sasha/linux-cve/fs/jbd2/commit.c:151) · [NVMe write
-  setup](/home/sasha/linux-cve/drivers/nvme/host/core.c:1016)
-- **5.5 Record:** The local SCSI disk driver uses the same capability
-  combination. Its `broken_fua` handling clears FUA support, and
-  `sd_set_flush_flag()` independently advertises the write cache. [SCSI
-  precedent](/home/sasha/linux-cve/drivers/scsi/sd.c:204)
+- **5.1 Record:** The two modified functions are the host-secret and
+  controller-secret store callbacks. Both have `DEVICE_ATTR_ADMIN_RW`
+  registrations.
+- **5.2 Record:** Each callback is reached through its corresponding
+  controller device attribute. The attribute group includes both entries
+  under `CONFIG_NVME_HOST_AUTH`, and its visibility callback hides them
+  when the controller has no fabrics options. [Registration and
+  visibility](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:954)
+- **5.3 Record:** Both handlers allocate and copy the input, stop
+  authentication work, and parse a changed key. On successful
+  replacement they update the parsed key under `dhchap_auth_mutex` and
+  release the old parsed key with `nvme_auth_free_key()`. Successful and
+  duplicate writes queue reauthentication. The candidate changes only
+  disposal of the raw strings. [Parsed-key release](/home/sasha/linux-
+  cve/drivers/nvme/common/auth.c:216)
+- **5.4 Record:** A userspace write reaches `kernfs_fop_write_iter()` →
+  `sysfs_kf_write()` → `dev_attr_store()` → the corresponding NVMe
+  handler. The attributes have mode `0600`. Ordinary unprivileged users
+  lack write access under the default permissions. [kernfs
+  write](/home/sasha/linux-cve/fs/kernfs/file.c:304) · [sysfs
+  dispatch](/home/sasha/linux-cve/fs/sysfs/file.c:136) · [Device
+  dispatch](/home/sasha/linux-cve/drivers/base/core.c:2501) ·
+  [Permission macro](/home/sasha/linux-cve/include/linux/device.h:261)
+- **5.5 Record:** Local commit `0a1fc2f301529` made
+  `nvmf_free_options()` wipe these exact two raw strings at teardown.
+  The common authentication code also wipes the parsed key. The runtime
+  stores therefore have a direct local precedent.
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. This checkout advertises native FUA when the
-  controller has a volatile cache and the namespace permits it. PCI
-  `1cc1:5370` has no specific entry and falls through to the generic
-  NVMe match. The neighboring S50 and S70 entries have different PCI
-  IDs. [Local cache decision](/home/sasha/linux-
-  cve/drivers/nvme/host/core.c:2481) · [Local PCI
-  table](/home/sasha/linux-cve/drivers/nvme/host/pci.c:4254)
-- **6.2 Record:** `git apply --check --verbose` passed on all three
-  files. The PCI hunk had a two-line offset and needed no edit. I
-  applied the patch to a temporary copy of the v7.3.6 driver and
-  compiled `core.o`, `pci.o`, and `sysfs.o` against the local kernel
-  headers.
-- **6.3 Record:** Local code and path-limited history searches found no
-  equivalent workaround. The unrelated S70 entry at `1dbe:5236` sets
-  `NVME_QUIRK_BOGUS_NID`, which does not change FUA handling.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The pinned
+  source has plain frees at lines 848, 851, 859, 905, 908, and 916. The
+  stable ABI documentation dates both attributes to v6.0. [Local ABI
+  documentation](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-
+  nvme:169)
+- **6.2 Record:** `git apply --check` passed against the checkout. The
+  patch also applied to an isolated copy of the exact target source. An
+  x86-64 Kbuild compilation with the authentication code enabled
+  succeeded, and the resulting object had three `kfree_sensitive()` call
+  sites per handler. No backport edits were needed.
+- **6.3 Record:** The tree contains related fixes for attribute
+  permissions and teardown. Direct inspection confirms that all six
+  runtime release sites still need the change.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — NVMe host storage. The generic block
-  layer supplies the existing fallback. The automatic behavioral change
-  is scoped by the PCI device match.
-- **7.2 Record:** The latest 20 local `drivers/nvme/host/` commits show
-  active maintenance across PCI, core, and fabrics, including device
-  quirks and namespace fixes. The FUA policy itself predates that recent
-  activity.
+- **7.1 Record:** **IMPORTANT** — NVMe-over-Fabrics host authentication.
+  The affected operations administer credentials for a fabrics
+  controller. They are outside the block I/O submission path.
+- **7.2 Record:** The path-limited 20-commit host history shows active
+  maintenance, including TCP, RDMA, PCI, and fabrics fixes dated
+  November 2026. Blame establishes the age of this defect independently
+  of that recent activity.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is hardware-specific: systems
-  using the matching PCI SSD through `CONFIG_BLK_DEV_NVME`. The
-  workspace’s saved `.config` disables that driver. For the compile
-  check I explicitly selected its objects. The verdict concerns v7.3.6
-  source builds that enable the driver. [NVMe
-  Kconfig](/home/sasha/linux-cve/drivers/nvme/host/Kconfig:5)
-- **8.2 Record:** The trigger is a write requiring persistence on the
-  affected write-cached drive. The author reproduced it with ordinary
-  synchronous file workloads. The local journal path confirms that it
-  requires neither privileged device access nor a timing race.
-- **8.3 Record:** **MEDIUM severity** under the supplied scale. The
-  demonstrated failure is a repeated application-visible stall of up to
-  890 ms. The report establishes a serious interactivity problem, with
-  no reported panic, deadlock, or data loss.
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The author measured sub-millisecond patched medians. The local
-  code preserves requested preflush and post-write persistence ordering.
-  The residual risk is the performance of the additional flush on
-  untested firmware sharing the ID. [Measurements and
-  review](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X
-  4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/) · [Block-
-  layer durability contract](/home/sasha/linux-
-  cve/Documentation/block/writeback_cache_control.rst:86)
+- **8.1 Record:** Affected users operate fabrics controllers with
+  `CONFIG_NVME_HOST_AUTH` and an existing host or controller secret. The
+  controller secret serves bidirectional authentication. [Documented
+  scope](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-nvme:175)
+- **8.2 Record:** A privileged write reaching replacement, duplicate
+  handling, or parse failure releases a raw string. No race is required.
+  The frequency depends on credential administration. The early checks
+  for an absent secret, short input, or wrong prefix return before
+  allocating the copy.
+- **8.3 Record:** **MEDIUM** confidentiality impact. The missing wipe is
+  verified, and duplicate writes discard a copy of a still-valid
+  credential. Actual recovery would require a separate means of
+  accessing residual memory. I found no demonstrated disclosure,
+  authentication bypass, or crash attributable to these frees.
+- **8.4 Record:** **Meaningful benefit, low regression risk.** Six
+  substitutions shorten the lifetime of authentication material in
+  driver-owned memory. The helper is already used for the same strings,
+  and the added clearing runs on sysfs writes. The protection is scoped
+  to those driver-owned allocations.
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the measured application
-  stall, maintainer-reviewed PCI match, existing flush implementation,
-  clean application, and successful object build. The evidence limiting
-  confidence is the single drive and firmware tested. Independent
-  hardware reproduction, other firmware revisions, and power-loss
-  testing remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting includes the six reachable
+  release sites, the active-secret duplicate case, the teardown
+  precedent, maintainer review, clean applicability, successful
+  compilation, and six passing branch checks. The limits are the
+  administrative scope, the absence of a reported disclosure, and the
+  lack of a live-controller rotation test. The verified credential-
+  lifetime defect and low implementation risk support inclusion.
+- **9.2 Record:** Assessment against the requested stable criteria
+  follows. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local flush sequencing checked,
-author tested the hardware, patched objects compiled |
-| Real bug affecting users | PASS | Repeatable synchronous-I/O stalls on
-the identified drive |
-| Important issue | PASS | Ordinary journal commits can visibly freeze
-applications |
-| Small and contained | PASS | 12 added lines in three NVMe host files,
-52-line standard diff including context and headers |
-| No new feature or API | PASS | Adds a quirk value to existing driver
-machinery, including its existing display and parser |
-| Applies to this local tree | PASS | All hunks apply to v7.3.6 without
-editing |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Allocator semantics verified,
+  patched object compiled, all six isolated branch checks passed |
+  | Fixes a real user-affecting bug | PASS | Routine credential
+  administration can release an unwiped copy of the active secret |
+  | Important issue | PASS | Authentication-key confidentiality, with
+  medium assessed severity |
+  | Small and contained | PASS | Six substitutions in two functions in
+  one file |
+  | No new feature or API | PASS | Existing helper at existing release
+  points |
+  | Applies to this tree | PASS | Exact candidate applied to v7.3.6
+  without adjustment |
 
-- **9.3 Record:** The applicable stable exception is a **hardware-
-  specific workaround** in an existing driver. The local stable rules
-  explicitly recognize hardware quirks.
-- **9.4 Record:** The measured reduction in synchronous-I/O latency and
-  the verified flush ordering justify taking the patch as written for
-  v7.3.6.
+- **9.3 Record:** No exception category applies. The case rests on
+  credential handling.
+- **9.4 Record:** The technical merits support backporting this commit
+  independently to the checked-out tree.
 
 ### Verification
 
-| Phase | Checks performed and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Identified the checkout using `git rev-parse`, `git describe
-HEAD`, and the Makefile. Located the exact non-merge commit by a path-
-limited subject search and checked its full message and trailers. |
-| 2 | Inspected `git show --stat --patch` and `git diff --check`.
-Confirmed four hunks, 12 additions, three files, and no whitespace
-errors. |
-| 3 | Ran line-limited blame on all affected areas, inspected the
-historical diffs, tested release ancestry with `git merge-base --is-
-ancestor`, and checked file-, function-, and author-specific history.
-These establish the policy history and local prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved v1 separately,
-and read both three-message threads. Direct archive web fetches failed,
-but mailbox retrieval succeeded. Raw v2 and commit patch IDs differed. A
-direct diff comparison found only blob indexes, hunk location, and blank
-context-line formatting differed. Archive searches recovered both
-revisions and returned no stable-list model or firmware match. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection across NVMe, VFS, ext4, JBD2, block flush handling, and SCSI
-to verify the callers, request flags, NVMe commands, completion
-ordering, and analogous workaround. |
-| 6 | Checked the local device table, quirk enum, cache flags, and
-recent history. Ran the application check, applied the patch in a
-temporary directory, and confirmed all three compiled outputs. The
-reviewed checkout files remained clean. |
-| 7 | Checked `MAINTAINERS`, the NVMe host Kconfig, and the latest 20
-path-limited host commits for ownership, scope, and activity. |
-| 8 | Checked the author’s measurements against the workload path and
-the breadth of `PCI_DEVICE()`. No matching device was visible in local
-PCI sysfs, so the timings are the author’s hardware results. |
-| 9 | Compared the verified results with the checked-out stable rules.
-Hardware behavior beyond the reported firmware and physical power-loss
-durability were not independently tested. |
+| 1 | Matched the subject in path-limited history. `git show` confirmed
+the commit body, three trailers, and blob IDs from the supplied diff. |
+| 2 | `git diff-tree`, `--numstat`, and inspection of both complete
+callbacks confirmed the two hunks and six substitutions. Read the
+allocator implementation, `match_strdup()`, and the option parser to
+verify the wipe and allocation types. |
+| 3 | Ran line-limited blame in `sysfs.c` and in `core.c` before the
+move. Inspected the introducing changes and checked ancestry against the
+target and release tags. Path-limited file, function-name, and author
+histories established the related commits and contributor history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all nine archived
+messages. Direct Lore requests encountered access errors, and `b4 -w`
+reported transient HTTP 503s before returning recipients. The saved
+thread and archive mirrors supplied the review evidence. Exact-subject
+and SHA searches on stable mirrors returned no match. |
+| 5 | Traced the attribute declarations, group registration, visibility,
+mode, and kernfs/sysfs/device dispatch in the pinned revision. Read the
+parser, authentication work functions, parsed-key release, and fabrics
+teardown. |
+| 6 | Rechecked `git describe HEAD`, the Makefile version, and the
+target file. Ran `git apply --check`, applied the patch in a temporary
+copy, compiled `sysfs.o`, and inspected its symbols and relocations. The
+workspace configuration omits host authentication, so the isolated
+object build explicitly enabled the affected code. |
+| 7–8 | Read `MAINTAINERS`, Kconfig, ABI documentation, allocator zero-
+on-free conditions, and the target’s 20-commit NVMe host history. These
+establish subsystem scope, access conditions, and why plain `kfree()`
+gives no wipe guarantee. |
+| 9 | Ran both patched handler bodies through parse failure, successful
+replacement, and duplicate input. The isolated harness checked the
+buffer selected for release, zeroing before release, retained
+credential, return value, and reauthentication scheduling. All six
+passed. Kernel services and the transport were stubbed. Live NVMe-oF
+operation and real-world credential recovery remain unverified. |
 
 **YES**
 
- drivers/nvme/host/core.c | 2 ++
- drivers/nvme/host/nvme.h | 8 ++++++++
- drivers/nvme/host/pci.c  | 2 ++
- 3 files changed, 12 insertions(+)
+ drivers/nvme/host/sysfs.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f1b7d7c50d65f..0c4423d98f32e 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2493,6 +2493,8 @@ static int nvme_update_ns_info_block(struct nvme_ns *ns,
- 		lim.features |= BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA;
- 	else
- 		lim.features &= ~(BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA);
-+	if (ns->ctrl->quirks & NVME_QUIRK_NO_FUA)
-+		lim.features &= ~BLK_FEAT_FUA;
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 86e46f788ff3d..e26ef4d44de2e 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -848,10 +848,10 @@ static ssize_t dhchap_secret_store(struct device *dev,
  
- 	if (info->is_rotational)
- 		lim.features |= BLK_FEAT_ROTATIONAL;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 11d82eb62f677..0b353cb7cb089 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -192,6 +192,12 @@ enum nvme_quirks {
- 	 * Admin queue DMA buffers must be page aligned
- 	 */
- 	NVME_QUIRK_ADMIN_PAGE_ALIGN		= (1 << 23),
-+
-+	/*
-+	 * The device is extremely slow on FUA writes but fast on Flush;
-+	 * do not advertise FUA so the block layer emulates it.
-+	 */
-+	NVME_QUIRK_NO_FUA			= (1 << 24),
- };
+ 		ret = nvme_auth_parse_key(dhchap_secret, &key);
+ 		if (ret) {
+-			kfree(dhchap_secret);
++			kfree_sensitive(dhchap_secret);
+ 			return ret;
+ 		}
+-		kfree(opts->dhchap_secret);
++		kfree_sensitive(opts->dhchap_secret);
+ 		opts->dhchap_secret = dhchap_secret;
+ 		host_key = ctrl->host_key;
+ 		mutex_lock(&ctrl->dhchap_auth_mutex);
+@@ -859,7 +859,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
+ 		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		nvme_auth_free_key(host_key);
+ 	} else
+-		kfree(dhchap_secret);
++		kfree_sensitive(dhchap_secret);
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+@@ -905,10 +905,10 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
  
- static inline char *nvme_quirk_name(enum nvme_quirks q)
-@@ -245,6 +251,8 @@ static inline char *nvme_quirk_name(enum nvme_quirks q)
- 		return "dmapool_align_512";
- 	case NVME_QUIRK_ADMIN_PAGE_ALIGN:
- 		return "admin_page_align";
-+	case NVME_QUIRK_NO_FUA:
-+		return "no_fua";
- 	}
- 
- 	return "unknown";
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index fc245ed2dded1..d09d1380cefcb 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -4266,6 +4266,8 @@ static const struct pci_device_id nvme_id_table[] = {
- 		.driver_data = NVME_QUIRK_BOGUS_NID, },
- 	{ PCI_DEVICE(0x1cc1, 0x5350),   /* ADATA XPG GAMMIX S50 */
- 		.driver_data = NVME_QUIRK_BOGUS_NID, },
-+	{ PCI_DEVICE(0x1cc1, 0x5370),   /* ADATA XPG GAMMIX S70 BLADE */
-+		.driver_data = NVME_QUIRK_NO_FUA, },
- 	{ PCI_DEVICE(0x1dbe, 0x5216),   /* Acer/INNOGRIT FA100/5216 NVMe SSD */
- 		.driver_data = NVME_QUIRK_BOGUS_NID, },
- 	{ PCI_DEVICE(0x1dbe, 0x5236),   /* ADATA XPG GAMMIX S70 */
+ 		ret = nvme_auth_parse_key(dhchap_secret, &key);
+ 		if (ret) {
+-			kfree(dhchap_secret);
++			kfree_sensitive(dhchap_secret);
+ 			return ret;
+ 		}
+-		kfree(opts->dhchap_ctrl_secret);
++		kfree_sensitive(opts->dhchap_ctrl_secret);
+ 		opts->dhchap_ctrl_secret = dhchap_secret;
+ 		ctrl_key = ctrl->ctrl_key;
+ 		mutex_lock(&ctrl->dhchap_auth_mutex);
+@@ -916,7 +916,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		nvme_auth_free_key(ctrl_key);
+ 	} else
+-		kfree(dhchap_secret);
++		kfree_sensitive(dhchap_secret);
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
 -- 
 2.53.0
 
