@@ -2,51 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209206099C2E
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA38460A3802
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=to/Z+/B5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1pw8Kib
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JMrK3qGS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0ZVB+ht
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=; b=to/Z+/B5hPNl3T
-	aC/neZpsxmFyKwMr6NU5M0vtl2F0Z5VQMjfAuG+FWJ6P29Tv4IexRX8M/278GxLyI4qorZm1FZjL9
-	rMIrRl8YUCol+QvVAdVjngkQQEba260LJJhk6FlHK46XloaMGmVYkxx0N1SNH+diM0jLe1tPDRuN9
-	jGZcjsFgb94t7EV13uSfN30XrJ+t110c0Tw3EknRL4Cal4sAlY0sSSgYFMG2R9vFTP2FlByhE1nmO
-	lpGahcgOKt3Cacd9eCPgt0Vrr+I0IR49LKksNYs0s1pwc+YLgb92JnAiyi689fpTbQA9GFWJ7pboU
-	AjNWYYxkjGVl2T/4Sw8w==;
+	List-Owner; bh=fczHjONlKNsHczIB2PlKx33K1AOMWTRwdz44YS0abgU=; b=JMrK3qGS8c/yTg
+	w/yXvOq7No6QJk6ZlTsbqfxAulom9J4VrBKzqAVVkH6USsOiSOoEYBNlLYhcDMrZkeQemiNOCDGzF
+	KHjSLCBwJoKXZ2DY3g3LJ+roMXyo4rioIgFDubfhH0C31g7gNq0IbEBTWiPfF+CtYyuNaN2nJMlqC
+	dvsN+WPgM7VXtHB154KeMV0eKwzuBkIVkNCM9nn9LjVoPFdK527Ka4LmXP/TSl7/rXO49PUugUzeG
+	qJJWx5Q7rVuncTL8R14PvenOFCkpWAimDU2Le0TupOblSVL8VcWSvehfdFH3hhPyf86h9ieL6ehXV
+	tPlJWRRi8odRwP4IhwAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh3d-00000008fsd-3QMD;
-	Mon, 21 Dec 2026 17:20:21 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfh8g-00000008hrL-2peQ;
+	Mon, 21 Dec 2026 17:25:34 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh3c-00000008fsH-2NYj
+	id 1xfh8e-00000008hqN-3KXm
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 17:20:20 +0000
+	Mon, 21 Dec 2026 17:25:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 09713452A5;
-	Mon, 21 Dec 2026 17:20:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91E81F000DA;
-	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 034DC623A3;
+	Mon, 21 Dec 2026 17:25:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788A41F000DB;
+	Mon, 21 Dec 2026 17:25:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873619;
-	bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=;
+	s=k20260515; t=1797873931;
+	bh=fczHjONlKNsHczIB2PlKx33K1AOMWTRwdz44YS0abgU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L1pw8Kib6Ww/MF5nFNLeQbkztbVmfPoelme2RPiIoY76Hzz7xgXSdc5RYsJjtoY5b
-	 3x3Hu9B/5ht3gy7mULsKoYN51jXN9ytIatN6dDlF0QQxqZnxAT4rtUmV0m7gHIwj2H
-	 3UDCZl6WyXjtEWaOuT3zIZv3jD1uJVqiSLqavZysl+Ew0VYw3NrLKqSm1P5Jil/YTv
-	 2f8YLI6EwFAj7mrMh7EwMZ4oHXzSKUYfOPm99XjBkCytZdLdaOMdHFRJx2cgZDkpCn
-	 Af6je0D5FfDB1/Oaq/imHLhM8XKDhzTxidlbqjPHNQX944fWCeXE2IENwvL96XNBIY
-	 xy0QT4gF190Uw==
+	b=E0ZVB+htsyejryeBEgLi+L4oDneovk5T5vvNxUcD6kHlKPvmSUr/tPS0PTsEDzEiB
+	 pRlUlkde/LAQb6HLKcAbFrG2uwuiz6th0UE/IqnX+4OcdzVR1rRL9D8pWS4THThYVb
+	 Vl0kho0hK0h+CAWDxWBi4fkzWcBPSKmsTpbBs5Xdab+ivpBziOjdgygMsW6F4OwLd7
+	 cXCz0fES2AFKxcyBTIu0xXtsQuyoOtK2eeVFWU0wwug6Nxs4aWmJovsMrzXdSiuBBo
+	 AqLjqxYAxEsf9KT61TDIh5eoScfEYkDfjYh2gn4dleXWJkJ0/xALNqXrRY+b46kZWf
+	 G9yxe4BVQOGdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Moritz Hiller <m.hiller@pc-heini.de>,
+Cc: Martin George <martinus.gpy@gmail.com>,
+	Martin George <marting@netapp.com>,
+	Laurence Oberman <loberman@redhat.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
@@ -54,9 +56,9 @@ Cc: Moritz Hiller <m.hiller@pc-heini.de>,
 	sagi@grimberg.me,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] nvme-pci: wait for MMIO to come back after resume from suspend
-Date: Mon, 21 Dec 2026 11:52:24 -0500
-Message-ID: <20261221171316.1184659-229-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] nvme-fabrics: bound keep_alive_tmo to avoid overflow
+Date: Mon, 21 Dec 2026 11:55:10 -0500
+Message-ID: <20261221171316.1184659-395-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,47 +87,21 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Moritz Hiller <m.hiller@pc-heini.de>
+From: Martin George <martinus.gpy@gmail.com>
 
-[ Upstream commit b2e0423d643818158371825a998401cfd257c74d ]
+[ Upstream commit 95312acf502748e63623069380c39fe5f055d245 ]
 
-On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
-attached directly to a CPU root port, the root NVMe drive sporadically
-does not come back after resume from S3 (roughly 5-10% of resumes):
+keep_alive_tmo (kato) is only checked for being negative, yet it is sent
+to the controller as "kato * 1000" ms and used as "kato * HZ" jiffies for
+the keep-alive timer; a large value overflows both.
 
-  nvme nvme0: Disabling device after reset failure: -19
+Reject values above INT_MAX / 1000 so the millisecond form "kato * 1000"
+stays within 32 bits. kato is unsigned, so the "kato * HZ" jiffies form
+cannot wrap even on architectures where HZ exceeds 1000 (e.g. alpha).
+This mirrors the target, which caps kato via NVMET_MAX_KATO.
 
-The single readl() of CSTS in nvme_pci_enable() returns all-ones about
-200 ms after resume. At that point config space answers, the link is
-up, the device is in D0 and there are no AER errors. The controller is
-not dead, it just needs a few hundred milliseconds longer before its
-MMIO space responds.
-
-The platform apparently removes power from the device during S3 while
-the PCI core still treats it as D3hot. pci_power_up() finds PMCSR
-already in D0 and does not wait, and pci_bridge_wait_for_secondary_bus()
-only runs after D3cold and only checks config space, so nothing waits
-for MMIO to come back.
-
-Move the CSTS check into a helper. If CSTS reads all-ones and the
-controller was shut down for suspend (NVME_CC_SHN_NORMAL still set in
-ctrl_config, the same test nvme_reset_work() uses), poll CSTS every
-100 ms for up to 10 s while the device is still present. Controllers
-that answer on the first read, probe and other resets are not affected.
-
-Without the patch, 4 of 39 automated S3 cycles on the machine above
-failed. With it, none of 45 failed (30 on a v7.3.4 based kernel, 15 on
-v7.4-rc2), and whenever the wait triggered the controller answered
-after 200-400 ms. This version has been running on the same machine
-for several days of normal use: 9 resumes from S3, none failed, and
-the wait triggered 4 times (200-400 ms).
-
-The failure analysis, the code reading and this patch were done with
-the help of an LLM assistant (Claude). I reviewed the change and ran
-all tests on my hardware.
-
-Link: https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de
-Signed-off-by: Moritz Hiller <m.hiller@pc-heini.de>
+Signed-off-by: Martin George <marting@netapp.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -133,355 +109,269 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3 tree still fails a root NVMe on S3 resume when MMIO lags config
-space. This wait belongs in that tree: it is the mainline fix, it is
-small, and controllers that answer on the first CSTS read are unchanged.
-
-This checkout is the 7.3 series (`git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`). Upstream
-`b2e0423d643818` is in v7.4 and is not in v7.3.10. v7.3.6 and v7.3.10
-still give up on the first all-ones CSTS read in `nvme_pci_enable()`.
+The keep-alive option overflow is present in this 7.3.6 tree and the
+one-line bound fixes it. A too-large `keep_alive_tmo` is multiplied in
+32-bit arithmetic, so the controller and the host timer can disagree and
+the NVMe-oF connection is dropped.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [nvme-pci] [wait] After S3, poll CSTS until MMIO
-answers instead of disabling the controller on the first all-ones read.
+**1.1 Subject.** Subsystem `nvme-fabrics`. Action: bound. Intent: reject
+`keep_alive_tmo` values that overflow when converted to milliseconds and
+jiffies.
 
-**Step 1.2:** Record: No Fixes: tag (expected). No Reported-by tag; the
-author is the reporter. Reviewed-by: Christoph Hellwig. Signed-off-by:
-Moritz Hiller, Keith Busch. Link:
-https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
-heini.de. No Cc: stable (expected). No Tested-by tag; the body describes
-the author’s own S3 runs.
+**1.2 Tags.**
+- Signed-off-by: Martin George `<marting@netapp.com>` (author)
+- Reviewed-by: Laurence Oberman `<loberman@redhat.com>`
+- Reviewed-by: Christoph Hellwig `<hch@lst.de>` (NVMe maintainer)
+- Signed-off-by: Keith Busch `<kbusch@kernel.org>` (applied the patch)
+- No `Fixes:`, no `Cc: stable`, no `Reported-by`, no syzbot. That
+  absence is expected for this review.
+- The `[ Upstream commit 95312acf5027... ]` marker and Sasha Levin's
+  sign-off are pipeline preparation and are ignored.
 
-**Step 1.3:** Record: On an ASUS ROG STRIX X570-F GAMING (BIOS 5044)
-with a Samsung 9100 PRO on a CPU root port, the root NVMe is lost on
-about 5–10% of S3 resumes. Symptom is `nvme nvme0: Disabling device
-after reset failure: -19` (`-ENODEV`). About 200 ms after resume,
-`readl(CSTS)` is all-ones while config space answers, the link is up,
-the device is in D0, and there are no AER errors. `pci_power_up()` sees
-PMCSR already in D0 and does not wait;
-`pci_bridge_wait_for_secondary_bus()` runs only after D3cold and only
-checks config space. Reproduced on a v7.3.4 kernel: 4 of 39 cycles
-failed unpatched; 0 of 45 failed with the patch (200–400 ms when the
-wait ran).
+**1.3 Body.** `keep_alive_tmo` (kato), in seconds, is only rejected when
+negative. It is then sent as `kato * 1000` milliseconds and used as
+`kato * HZ` jiffies. A large value wraps both. The patch rejects values
+above `INT_MAX / 1000`. It states that kato is unsigned, so `kato * HZ`
+still fits on architectures where `HZ` exceeds 1000 (alpha), and that
+this matches the target cap `NVMET_MAX_KATO`.
 
-**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
-“wait” verb matches a missing timeout on resume.
+**1.4 Hidden fix?** No disguise. The subject and body describe an
+integer overflow.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `drivers/nvme/host/pci.c`, +37/−1. Adds
-`<linux/delay.h>`, `nvme_pci_csts_readable()`, and replaces the one-shot
-CSTS check in `nvme_pci_enable()`. Single-file, surgical.
+**2.1 Inventory.** One file, `drivers/nvme/host/fabrics.c`, in
+`nvmf_parse_options()`, `NVMF_OPT_KATO`. One condition changes. Scope:
+single-file surgical fix.
 
-**Step 2.2:** Record:
-- Before: one `readl(CSTS) == -1` returns `-ENODEV` and the reset path
-  disables the controller.
-- After: that read lives in `nvme_pci_csts_readable()`. A non-all-ones
-  read returns immediately. All-ones with `NVME_CC_SHN_NORMAL` clear
-  (probe and ordinary resets) still fails immediately. All-ones with
-  `NVME_CC_SHN_NORMAL` set polls every 100 ms for up to 10 s while
-  `pci_device_is_present()` is true. The resume path is the one that
-  changes; the fast path is the same read.
+**2.2 Behavior.** Before: `token < 0` returns `-EINVAL`; any other `int`
+from `match_int` is stored in `opts->kato`. After: `token > INT_MAX /
+1000` (2,147,483 seconds, about 24.8 days) also returns `-EINVAL`. The
+normal connect path and the zero-timeout debug warning are unchanged.
 
-**Step 2.3:** Record: Hardware resume timing. After a suspend shutdown,
-MMIO can lag config space. `NVME_CC_SHN_NORMAL` is the same bit
-`nvme_reset_work()` already uses as `was_suspend`. It is set by
-`nvme_disable_ctrl(..., shutdown=true)` and cleared only later when
-`nvme_enable_ctrl()` rewrites `ctrl_config`. If CSTS is `0xffffffff`,
-`nvme_pci_ctrl_is_dead()` treats CFS as set, so the resume reset skips
-`nvme_disable_ctrl(false)` and leaves `NVME_CC_SHN_NORMAL` set for the
-new helper. `-19` is `ENODEV` (`include/uapi/asm-generic/errno-base.h`).
+**2.3 Mechanism.** Logic / integer-overflow validation.
+- `token` is an `int`. `match_int()` accepts only `[INT_MIN, INT_MAX]`.
+- `opts->kato` and `ctrl->kato` are `unsigned int`.
+- `cmd->connect.kato = cpu_to_le32(ctrl->kato * 1000)` is a 32-bit
+  unsigned multiply into a `__le32`. It wraps when `kato > UINT_MAX /
+  1000` (4,294,967). Example: `keep_alive_tmo=4294968` sends **704 ms**
+  instead of about 49.7 days.
+- `unsigned long delay = ctrl->kato * HZ / 2` and `rq->timeout =
+  ctrl->kato * HZ` also multiply in 32 bits before the result widens.
+  With the default `HZ` of 250, that wrap starts at `kato > 17,179,869`.
+- On that default, values from 4,294,968 through 17,179,869 wrap the
+  value sent to the controller and do not wrap the host timer. The
+  controller waits 704 ms (or another wrapped interval); the host waits
+  on the order of days. The controller then drops the connection.
+- `INT_MAX / 1000` is tighter than the unsigned overflow point. `2147483
+  * 1000 = 2,147,483,000`, which fits in a signed 32-bit and an unsigned
+  32-bit. `2147483 * 1200` (largest `HZ` in this tree, alpha) is
+  2,576,979,600, which still fits in `unsigned int`. The commit's
+  arithmetic claim holds on this tree.
 
-**Step 2.4:** Record: The fix is obvious and minimal. Unaffected
-controllers take the same first-read success path. A controller that
-stays all-ones after a real shutdown now waits up to 10 s under
-`shutdown_lock` before the existing failure path. `msleep` runs from
-`nvme_probe` (process context, and the shutdown bit is clear so it does
-not sleep) or `nvme_reset_work` (workqueue). `nvme_wait_ready()` already
-sleeps in `nvme_dev_disable()` while that mutex is held. No API or
-structure change. Regression risk is a longer failed resume, bounded at
-10 s, and only when the device is still present and was shut down for
-suspend.
+**2.4 Quality.** The change is obviously correct and limited to the
+parse of one option. Regression risk is limited to connect strings that
+already asked for a keep-alive longer than about 24.8 days; those values
+are either already wrapping or far outside normal use. Default kato
+remains `NVME_DEFAULT_KATO` (5). No API or structure change.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: On v7.3.10, `if (readl(dev->bar + NVME_REG_CSTS)
-== -1)` is from `7a67cbea653e44` (Christoph Hellwig, 2015-11-20).
-`was_suspend` is from `a98e58e54fbd0c` (Scott Bauer, 2017-02-03). Both
-are in this tree. The debug string was added later by `78723fe309f189`
-and is also present.
+**3.1 Origin.** The negative-only check is from `038bd4cb6766c` ("nvme:
+add keep-alive support", 2016-07-05). That commit is an ancestor of
+`v7.3.6`.
 
-**Step 3.2:** Record: No Fixes: tag. The failing check has been in
-`nvme_pci_enable()` since 2015, so there is no newer introducing commit
-to require.
+**3.2 Fixes tag.** None. The introducing commit is the 2016 keep-alive
+support above.
 
-**Step 3.3:** Record: Upstream follow-ups through v7.4 only add
-unrelated quirks (`13af0fe8022a9`, `ddd6548154167`). Nothing else
-touches `nvme_pci_csts_readable()`. Standalone, not a series.
+**3.3 Related history.** This is patch 2/3 of "bound reconnect_delay,
+kato and fast_io_fail_tmo". Each patch bounds a different option. This
+hunk's context is the existing `if (token < 0)` block, which `v7.3.6`
+still has, so it does not need the other two patches.
 
-**Step 3.4:** Record: Moritz Hiller has this one NVMe commit. Christoph
-Hellwig reviewed it. Keith Busch applied it to `nvme-7.4` as
-`b2e0423d643818` (committer date 2026-11-30). It is in v7.4
-(`v7.4-rc1-118`).
+**3.4 Author.** Martin George (NetApp). Reviewed by Christoph Hellwig
+and Laurence Oberman; applied by Keith Busch to `nvme-7.4` as
+`95312acf5027`.
 
-**Step 3.5:** Record: No prerequisite commit. `pci_device_is_present()`,
-`NVME_CC_SHN_NORMAL`, `ctrl_config`, and the CSTS read all exist on
-v7.3.6. The parent of the change in this checkout still has the one-shot
-`readl(...) == -1` check and the `was_suspend` test. Patch-id of
-upstream and of this tree’s copy match
-(`93626acfb313e0a304f52385f689cce58600226d`).
+**3.5 Dependencies.** None for this hunk. `INT_MAX` is already visible
+in this file through `nvme.h` → `blk-mq.h` → `blkdev.h` (that header
+uses `INT_MAX`). The target cap `NVMET_MAX_KATO` is already in `v7.3.6`
+via `884b47ced96c0`, which was itself marked for stable. The related
+host fixes `4a5aeebf1a00` (admin/io timeout) and `f92fe8dea19c`
+(reconnect_delay sysfs) are not in `v7.3.6` and are not required here.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig -c b2e0423d643818` found the bug report
-and the patch. Bug report (2026-11-15):
-https://patch.msgid.link/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
-heini.de. Patch (2026-11-27):
-https://patch.msgid.link/20261127104637.219891-1-m.hiller@pc-heini.de.
-Hellwig asked that the first CSTS read move into the helper; the
-submitted patch does that. Hellwig: “Looks good,” Reviewed-by. Keith:
-“Thanks, applied to nvme-7.4.” Bjorn Helgaas replied after it was
-merged: the behavior resembles `pci_suspend_retains_context()`, the PCIe
-spec does not require extra MMIO delay after
-`pci_bridge_wait_for_secondary_bus()`, and `PCI_POSSIBLE_ERROR()` would
-be clearer than `!= -1`. That is a style note on top of the existing `==
--1` pattern. No NAK. No newer unapplied revision. No Cc: stable in the
-thread.
+**4.1 Thread.**
+https://patch.msgid.link/20261113165002.12536-3-marting@netapp.com —
+`[PATCH v2 2/3]`. v1's changelog claimed `1000 >= HZ`; Laurence Oberman
+flagged that, and v2 only reworded the message. The committed diff is
+v2. Christoph replied "Looks good" with `Reviewed-by`. No NAKs. Nobody
+added `Cc: stable` in review.
 
-**Step 4.2:** Record: Recipients included Keith Busch, Jens Axboe,
-Christoph Hellwig, Sagi Grimberg, Bjorn Helgaas, Rafael J. Wysocki,
-linux-nvme, linux-pci, and linux-pm.
+**4.2 Recipients.** `linux-nvme@lists.infradead.org`, Christoph Hellwig,
+Keith Busch, Sagi Grimberg, Laurence Oberman.
 
-**Step 4.3:** Record: One reporter, same machine, root NVMe gone on
-resume, captured via netconsole because the root filesystem disappears.
-Automated runs: 4/39 failed unpatched, 0/45 with the patch. The author
-says the same slot misbehaved for about a year, possibly with the
-previous SSD. Severity from the reporter: the machine loses its root
-disk.
+**4.3 Bug report.** No separate bug tracker or syzbot report. The
+failure mode is from code analysis, and the same class is already fixed
+on the target in this tree.
 
-**Step 4.4:** Record: One patch, not a multi-patch series. The proof-of-
-concept in the bug report was rewritten into the committed helper.
+**4.4 Series.** Patches 1/3 and 3/3 bound `reconnect_delay` and
+`fast_io_fail_tmo`. They are independent. Keith applied all three to
+`nvme-7.4`.
 
-**Step 4.5:** Record: lore.kernel.org returned 403 to both WebFetch and
-curl, so a stable-list search could not be read. The retrieved thread
-has no stable nomination and no reason to keep it out.
+**4.5 Stable list.** No stable-list discussion of this patch turned up.
+The target-side counterpart in this tree does carry `Cc:
+stable@vger.kernel.org`.
 
-## Phase 5: Code paths
+## Phase 5: Call chain
 
-**Step 5.1:** Record: `nvme_pci_csts_readable()` added;
-`nvme_pci_enable()` modified. No semcode tools in this session; callers
-come from git grep.
+**5.1 Functions.** `nvmf_parse_options()` only.
 
-**Step 5.2:** Record: `nvme_pci_enable()` has two callers, both in
-`drivers/nvme/host/pci.c`: `nvme_reset_work()` (resume, hibernate
-thaw/restore, and other resets) and `nvme_probe()`. Resume reaches it
-from `nvme_resume()` / `nvme_simple_resume()` via
-`nvme_try_sched_reset()`.
+**5.2 Callers.** Static function, called only from `nvmf_create_ctrl()`,
+called only from `nvmf_dev_write()` (`/dev/nvme-fabrics` write). The
+stored value is copied into `ctrl->kato` by the tcp, rdma, and fc
+connect paths.
 
-**Step 5.3:** Record: The helper uses `readl`, `pci_device_is_present`,
-`msleep`, and `dev_warn`. `nvme_suspend()` calls
-`nvme_disable_prepare_reset(ndev, true)` when the platform does not
-retain context, which sets `NVME_CC_SHN_NORMAL`.
+**5.3 Callees.** `match_int()`; later `nvmf_connect_cmd_prep()` and
+`nvme_keep_alive_work()` / `nvme_keep_alive_work_period()`.
 
-**Step 5.4:** Record: A user-triggered S3 suspend of an NVMe system disk
-reaches this path. Probe does not sleep: `ctrl_config` does not have
-`NVME_CC_SHN_NORMAL` yet, so an all-ones read still returns false
-immediately.
+**5.4 Reachability.** Root write of a connect string. `nvmf_misc` sets
+no mode, and devtmpfs creates the node `0600` root:root. Not reachable
+by an unprivileged user under the kernel default.
 
-**Step 5.5:** Record: The driver already treats CSTS `== -1` as “device
-not there” in `nvme_pci_enable()`. No sibling copy of this resume wait
-was added elsewhere through v7.4.
+**5.5 Similar patterns.** The target already rejects an overflowing KATO
+(`NVMET_MAX_KATO`). There is no kato sysfs store; `kato` is show-only. A
+later Set Features passthrough can still assign `ctrl->kato` in
+`nvme_update_keep_alive()` without this check. That is a separate entry
+point and does not block this fix.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: The buggy one-shot check is in v7.3.6
-(`drivers/nvme/host/pci.c` around line 3220) and in v7.3.10 (line 3224),
-with the same `was_suspend` test. Upstream `b2e0423d643818` is not an
-ancestor of v7.3.10. The all-ones failure path dates from 2015, well
-before 7.3.
+**6.1 Bug present.** `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`; Makefile is 7.3.6. At tag `v7.3.6` the
+check is still only `if (token < 0)`, and both multiply sites exist
+(`fabrics.c` connect command, `core.c` keep-alive timer). Upstream
+`95312acf5027` is not an ancestor of `v7.3.6`.
 
-**Step 6.2:** Record: Clean apply. The change is the same 37-line diff
-as mainline, and every symbol it uses is already in v7.3.6, including
-`pci_suspend_retains_context()` on the suspend path that forces a full
-shutdown.
+**6.2 Apply.** The `v7.3.6` context matches the patch. Clean apply, no
+rework.
 
-**Step 6.3:** Record: No other fix for this CSTS resume failure is in
-v7.3.10 or in this checkout’s pre-change code.
+**6.3 Already fixed here?** Not in `v7.3.6`. No other host-side bound on
+this option.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: NVMe PCI driver (`drivers/nvme/host/pci.c`).
-Important: it is the driver for the system disk on a large share of
-machines. Criticality: IMPORTANT.
-
-**Step 7.2:** Record: The file is actively maintained (quirks and
-suspend fixes through 7.3 and 7.4). The failing check itself is old.
+NVMe over Fabrics host, `drivers/nvme/host/`. Important for systems that
+use NVMe-oF for storage, not a universal core path. The fabrics parser
+has been in the tree since 2016 and is still actively fixed.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and platform-specific. Any NVMe
-that was shut down for suspend and whose MMIO returns all-ones while
-config space is already live. Reported on one X570 board and a Samsung
-9100 PRO; the author suspects the slot, not only that SSD. Everyone else
-takes the original single read.
+**Who.** Operators of NVMe-oF (tcp, rdma, fc) who pass `keep_alive_tmo`.
+Config is `CONFIG_NVME_FABRICS` and a fabrics transport.
 
-**Step 8.2:** Record: S3 resume, and the same shutdown bit on hibernate
-thaw/restore. About 5–10% of resumes on the reported machine. Not a
-privilege boundary; it is ordinary system suspend. When it hits the root
-disk, userspace is gone.
+**Trigger.** A connect string with `keep_alive_tmo` above 2,147,483
+seconds. The kernel default when the option is omitted is 5 seconds.
+Only root can write the device node.
 
-**Step 8.3:** Record: Controller disabled, namespaces marked dead, root
-filesystem lost. Failure mode is loss of the system disk after resume.
-Severity: HIGH.
+**Failure.** Wrong keep-alive contract. On the common `HZ=250` build, a
+value such as 4,294,968 seconds programs the controller for a sub-second
+timeout while the host timer stays on a multi-day interval. The
+controller drops the host. In-flight I/O on that controller fails. This
+is not a memory-safety crash. Severity is high for that storage path,
+and the trigger is an extreme timeout.
 
-**Step 8.4:** Record: Benefit is high for affected machines (resume
-works instead of dropping the root NVMe) and zero on the common path.
-Risk is low: one file, under 100 lines, maintainer-reviewed, hardware-
-tested, and the only new delay is on the path that already failed the
-device.
+**Risk/benefit.** Benefit: stop a wrapped KATO from silently killing an
+NVMe-oF session, consistent with the target fix already in this tree.
+Risk: very low (one comparison; only timeouts past about 24.8 days start
+failing connect with `-EINVAL`).
 
-## Phase 9: Synthesis
+## Phase 9: Decision
 
-**Step 9.1:** Record:
-- For: Real, repeated loss of the root NVMe after S3; reproduced on
-  v7.3.4; fix tested across 45 cycles plus normal use; reviewed by
-  Hellwig and applied by Busch; in mainline v7.4; fast path unchanged;
-  code and the shutdown-bit test are in this 7.3 tree; patch matches
-  upstream and applies as-is.
-- Against: One public reporter; a dead controller after shutdown now
-  takes up to 10 s to fail; the wait holds `shutdown_lock`; Bjorn would
-  prefer `PCI_POSSIBLE_ERROR()` and wondered whether PCI core should
-  wait instead. No PCI-core replacement exists. The 10 s bound only runs
-  when the alternative is disabling the device.
-- Unresolved: The stable mailing list could not be fetched (lore 403).
-  Nothing in the nvme/pci/pm thread argues against backporting.
+**For backporting.** Real 32-bit overflow of a connect option; host and
+controller timers diverge; NVMe-oF I/O dies; one-line check; maintainer
+reviewed; bug present since 2016 and still in 7.3.6; applies as-is; same
+class as the stable target fix already in this tree.
 
-**Step 9.2:** Stable rules in this tree:
-1. Obviously correct and tested? PASS. Maintainer review, and the
-   author’s before/after S3 counts.
-2. Fixes a real bug that affects users? PASS. Root NVMe disabled after
-   resume (`-ENODEV`).
-3. Important (hardware quirk / device lost)? PASS. Severity HIGH. The
-   local rules list a hardware quirk as stable material.
-4. Small and contained? PASS. 37 lines, one file, under the 100-line
-   rule.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Same CSTS check and `NVME_CC_SHN_NORMAL`
-   test as v7.3.6 and v7.3.10; identical patch-id to mainline.
+**Against.** No crash or CVE; only root, and only a timeout of many
+days; no `Cc: stable` and no user report for this specific option. The
+bound also rejects some values (about 25 to 49 days) whose unsigned
+`kato * 1000` still fits in 32 bits. Those timeouts are not realistic
+keep-alives, and the product still fits in signed 32-bit as the
+changelog requires.
 
-**Step 9.3:** Record: This is a hardware resume workaround in an
-existing driver. It is not a new device ID, a new driver, or a userspace
-API.
+**Stable checklist.**
+1. Obviously correct and tested? **PASS** — one comparison, reviewed by
+   Hellwig and Oberman, applied by Busch. v2 changed only the changelog.
+2. Fixes a real bug that affects users? **PASS** — wrapped KATO on the
+   connect command and a wrapped host timer.
+3. Important? **PASS** — wrong keep-alive causes the controller to drop
+   the NVMe-oF connection and fail I/O. Trigger is uncommon; outcome is
+   serious for storage.
+4. Small and contained? **PASS** — one condition in one function.
+5. No new features or APIs? **PASS** — rejects values the protocol and
+   the timer math cannot represent.
+6. Applies to this tree? **PASS** — `v7.3.6` has the old check and the
+   multiply sites; no prerequisite missing.
 
-**Step 9.4:** The 7.3 driver declares a live controller dead when MMIO
-is merely late after S3. The mainline fix waits only in that shutdown
-case, leaves every other enable path alone, and is already proven on a
-v7.3.4 kernel. It should be backported here.
+Not a device-id, quirk, DT, build, or documentation exception. It
+qualifies as an overflow fix.
 
-Verification:
-- [Phase 1] Parsed the message: ASUS X570-F + Samsung 9100 PRO,
-  `Disabling device after reset failure: -19`, 4/39 vs 0/45, Reviewed-by
-  Hellwig, Link to the bug report.
-- [Phase 2] Diff is `drivers/nvme/host/pci.c` +37/−1: helper polls CSTS
-  only when `NVME_CC_SHN_NORMAL` is set.
-- [Phase 2] `ENODEV` is 19 in `include/uapi/asm-generic/errno-base.h`.
-  `nvme_disable_ctrl()` sets `NVME_CC_SHN_NORMAL` only for shutdown.
-  `nvme_reset_work()` reads that bit before `nvme_pci_enable()`.
-- [Phase 3] `git blame` on v7.3.10: CSTS `== -1` from `7a67cbea653e44`
-  (2015); `was_suspend` from `a98e58e54fbd0c` (2017).
-- [Phase 3] `git merge-base --is-ancestor b2e0423d643818 v7.4`
-  succeeded; the same check against `v7.3.10` and `v7.4-rc2` did not.
-  `git describe` of that commit is `v7.4-rc1-118-gb2e0423d64381`.
-- [Phase 3] `git log -S nvme_pci_csts_readable b2e0423d643818..v7.4` is
-  empty. Patch-ids of upstream and the local copy match.
-- [Phase 4] `b4 dig -c b2e0423d643818` saved the thread to `/tmp/nvme-
-  mmio.mbox`. Hellwig requested the helper shape, then sent Reviewed-by.
-  Keith applied `b2e0423d643818`. Bjorn’s post-merge note suggests
-  `PCI_POSSIBLE_ERROR()` (`include/linux/pci.h`).
-- [Phase 4] WebFetch and curl to lore.kernel.org returned 403. Stable-
-  list discussion was not readable.
-- [Phase 5] `nvme_pci_enable()` callers are `nvme_reset_work()` and
-  `nvme_probe()` only. Suspend uses `nvme_disable_prepare_reset(ndev,
-  true)` when context is not retained.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. v7.3.6 line 3220 and v7.3.10 line 3224 are the one-
-  shot CSTS failure. The pre-change file in this checkout has that same
-  check.
-- [Phase 8] Reset failure warns `Disabling device after reset failure`
-  and moves the controller to `NVME_CTRL_DEAD`.
-- UNVERIFIED: Whether anyone discussed this on the stable list (lore
-  returned 403). That gap does not change the code or the test results.
+## Verification
+
+- [Phase 1] Commit message of upstream `95312acf5027` and the prepared
+  commit match the overflow description; tags recorded; pipeline SOB and
+  upstream marker ignored.
+- [Phase 2] `v7.3.6` `fabrics.c` has `if (token < 0)` only; `token` is
+  `int`; `opts->kato` and `ctrl->kato` are `unsigned int`; `match_int()`
+  rejects values outside `int` via `simple_strtol`.
+- [Phase 2] Multiply sites on `v7.3.6`: `fabrics.c`
+  `cpu_to_le32(ctrl->kato * 1000)`; `core.c` `ctrl->kato * HZ / 2` and
+  `rq->timeout = ctrl->kato * HZ`.
+- [Phase 2] `4294968 * 1000` wraps to 704 in 32 bits; with `HZ=250` that
+  product does not wrap. `INT_MAX/1000 * 1200` still fits in `unsigned
+  int`.
+- [Phase 2] `kernel/Kconfig.hz` defaults to 250; alpha `HZ` goes up to
+  1200; generic max is 1000.
+- [Phase 3] `038bd4cb6766c` is an ancestor of `v7.3.6`. `884b47ced96c0`
+  (`NVMET_MAX_KATO`, `Cc: stable`) is an ancestor. `4a5aeebf1a00` and
+  `f92fe8dea19c` are not.
+- [Phase 4] `b4 dig -c 95312acf5027` found v2 2/3; `b4 dig -a` showed
+  v1→v2 changelog-only change; `b4 dig -w` listed the NVMe maintainers;
+  mbox shows Hellwig and Oberman `Reviewed-by` and Keith Busch applying
+  it. No NAK.
+- [Phase 4] Stable-list search did not find this patch. UNVERIFIED: no
+  distro udev rule was checked; the kernel node itself is created
+  `0600`.
+- [Phase 5] `nvmf_parse_options` has one caller, `nvmf_create_ctrl`,
+  reached from `nvmf_dev_write`. No kato sysfs store.
+- [Phase 6] `git describe` → `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
+  `7.3.6`. Upstream commit is not an ancestor of `v7.3.6`. The pre-fix
+  check is in the tag.
+- [Phase 8] devtmpfs sets mode `0600` when `miscdevice.mode` is 0;
+  `nvmf_misc` does not set `mode`.
 
 **YES**
 
- drivers/nvme/host/pci.c | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ drivers/nvme/host/fabrics.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index d09d1380cefcb..422fa787decc3 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -9,6 +9,7 @@
- #include <linux/blkdev.h>
- #include <linux/blk-mq-dma.h>
- #include <linux/blk-integrity.h>
-+#include <linux/delay.h>
- #include <linux/dmi.h>
- #include <linux/init.h>
- #include <linux/interrupt.h>
-@@ -3210,6 +3211,41 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
- 	return true;
- }
+diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+index 9d611f922ecb0..c55a5933804b8 100644
+--- a/drivers/nvme/host/fabrics.c
++++ b/drivers/nvme/host/fabrics.c
+@@ -837,7 +837,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ 				goto out;
+ 			}
  
-+/*
-+ * A controller that was shut down for suspend may have lost power while the
-+ * PCI core still treats it as D3hot, so nothing waited for it to come back.
-+ * Config space can already answer while MMIO still reads all-ones. Give such
-+ * a controller some time instead of declaring it dead on the first read.
-+ */
-+#define NVME_RESUME_MMIO_TIMEOUT_MS	10000
-+#define NVME_RESUME_MMIO_POLL_MS	100
-+
-+static bool nvme_pci_csts_readable(struct nvme_dev *dev)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev->dev);
-+	unsigned int waited = 0;
-+
-+	if (readl(dev->bar + NVME_REG_CSTS) != -1)
-+		return true;
-+
-+	/* Same test nvme_reset_work() uses to detect a resume. */
-+	if (!(dev->ctrl.ctrl_config & NVME_CC_SHN_NORMAL))
-+		return false;
-+
-+	while (waited < NVME_RESUME_MMIO_TIMEOUT_MS &&
-+	       pci_device_is_present(pdev)) {
-+		msleep(NVME_RESUME_MMIO_POLL_MS);
-+		waited += NVME_RESUME_MMIO_POLL_MS;
-+		if (readl(dev->bar + NVME_REG_CSTS) != -1) {
-+			dev_warn(dev->ctrl.device,
-+				 "CSTS read all-ones after resume, controller ready after %u ms\n",
-+				 waited);
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
- static int nvme_pci_enable(struct nvme_dev *dev)
- {
- 	int result = -ENOMEM;
-@@ -3221,7 +3257,7 @@ static int nvme_pci_enable(struct nvme_dev *dev)
- 
- 	pci_set_master(pdev);
- 
--	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
-+	if (!nvme_pci_csts_readable(dev)) {
- 		dev_dbg(dev->ctrl.device, "reading CSTS register failed\n");
- 		result = -ENODEV;
- 		goto disable;
+-			if (token < 0) {
++			if (token < 0 || token > INT_MAX / 1000) {
+ 				pr_err("Invalid keep_alive_tmo %d\n", token);
+ 				ret = -EINVAL;
+ 				goto out;
 -- 
 2.53.0
 
