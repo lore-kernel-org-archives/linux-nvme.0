@@ -2,62 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423EF6149E14
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7980860D4677
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t+faWC8Z;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsmlQ5xc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eTJY4Hdc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwOdwcYz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=U9FrVMBQJaSFFeehGUf+21Hhzf+KY9S2m4/V9VmwGJE=; b=t+faWC8ZwZPn/9
-	ix2vCdoEEpbCfJDip0avPIm4yeooYeuXLsP4xxF1jsiF8Z3YplGVY83K7FCBNu8q3AyQjJYjd4EfU
-	CmybD111rRVeayx60yFJavYxOOsW4/eanSkxo/mt/qQ7h++eiVrLWFykdOMBszVQgVbgiUdrlkMVA
-	cCpxKW7YNEk16Yv5TfOGQR8yrJuVlc14ai9lQ+0ocz/7eTOguhybUOoCnI8WVaVdB4aNBs6qK9NnZ
-	Iy1kpXFWLR/KywPB/eFm8+IS923AJmjc1TCuTOXM9S4uPr01wSBfsEMwyP1J0D6sfYj7cwh72PAdm
-	o1FGaCpxkeZa6+yyQerQ==;
+	List-Owner; bh=DKCu+1ivpFcnwPF30CDOIHYpz+XzKQKsV8cS8fjIwbM=; b=eTJY4HdczeqqBO
+	V/n25K5j89aXQDAzcL63yiMUnJgzBNOgGsNbRcQtuU1upX1n99BZj3nJTsZfwRN8hg9SWld+UGM0M
+	+4+W4O3l129mctQT7Fi2fj5x2lY20pChqT/qrXYyFq+15RGm2i0+4guXJD+5r4hTLYon01kqN1W2U
+	2x2yP6fTSiA2olYiRFIwWVxX6icDUPlcHiwDTobv/zynRrt1Oa5UN1+PXxnGBzNUGmiSiDtcVExT8
+	AT6lHFLmFyzSg+NrxK2VDuGUD/psDFU74hCil3CtUlyzZujioO+cmbXgblzAEun+s3qFvox2rVEkh
+	Hg06fsB+Rj3Yurm9y8RQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhMQ-00000008mBs-3ell;
-	Mon, 21 Dec 2026 17:39:46 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfhUO-00000008pJ6-1aSa;
+	Mon, 21 Dec 2026 17:48:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhMP-00000008mBM-1Tz1
+	id 1xfhUN-00000008pIo-2nHR
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 17:39:45 +0000
+	Mon, 21 Dec 2026 17:47:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1DD9445725;
-	Mon, 21 Dec 2026 17:39:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4811F000DC;
-	Mon, 21 Dec 2026 17:39:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F268F627A7;
+	Mon, 21 Dec 2026 17:47:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3471F008B5;
+	Mon, 21 Dec 2026 17:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874785;
-	bh=U9FrVMBQJaSFFeehGUf+21Hhzf+KY9S2m4/V9VmwGJE=;
+	s=k20260515; t=1797875278;
+	bh=DKCu+1ivpFcnwPF30CDOIHYpz+XzKQKsV8cS8fjIwbM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZsmlQ5xcMFqoQOXTdqXuMFaexaqYRn5yS7CoWueRB0VGxxghiBGobi1XrN+aDcbWI
-	 aLbV+uUrL5i/cu6B/uF8f0UeM3eB8IgJsm0WH7qeA9IYmOj39i42A7P7viRU9hB0fO
-	 ZCjYeTeAdAjy9XTNo759pWBxm7dJ5Nn+hic/XwFfxSWmvbUDylzt4OI0ATSGY7U6uW
-	 1qF/eFvlGWjKo4hQPBZoTu7y3EqsE1yJrYkN/Rs5sLycj4cNhJ4A8ZGacwG6mkYu7Y
-	 NVySxKzpmeSVwDkJzi/HtUbCSnOu3Yhs8fplOvO3ebPz8WQROEpDqvQQb27cTZDFLU
-	 Lv2ofWgTiGITA==
+	b=SwOdwcYzk34R08Lb0hu3dCJEB/8onoOIxWKusuAZXjuh4s5gZal0k2p/gN2r2xgfO
+	 I4ZelnZ9Ya9aUGZxB/9UZ3WNDxiHlJHyB3RJpVTRBkbDCCGryzdPDNb74rk5Bc66zn
+	 drJEV5X5FFlax8dYW2qOC5wqrbbRgCCy+EMy1ncuMdd/Edb3FDZmTubjhlGy+OwjW2
+	 FI89ZE2feOS8Z0e/vQdtMVvA4N58HS73hdBEk06oTd4jiyBOoWkMOted6yLt/MQbg2
+	 kDmkxO0OCJdNRSWU6VG/hiWi0PhtHolzEfDkQWObR3nsVtv6hhPTQohastQmXwjy8O
+	 xtr6mrdmI92Zw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Martin George <martinus.gpy@gmail.com>,
-	Martin George <marting@netapp.com>,
-	Hannes Reinecke <hare@kernel.org>,
+Cc: Martin George <marting@netapp.com>,
+	Laurence Oberman <loberman@redhat.com>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	james.smart@broadcom.com,
 	axboe@fb.com,
 	sagi@grimberg.me,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] nvme-sysfs: use kfree_sensitive() for DH-HMAC-CHAP secrets
-Date: Mon, 21 Dec 2026 12:02:55 -0500
-Message-ID: <20261221171316.1184659-860-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] nvme-fc: fix reference leak in nvme_fc_nvme_discovery_store()
+Date: Mon, 21 Dec 2026 12:07:28 -0500
+Message-ID: <20261221171316.1184659-1133-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -86,342 +86,301 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin George <martinus.gpy@gmail.com>
+From: Martin George <marting@netapp.com>
 
-[ Upstream commit 7fce38923253c27650835c91201b222214aeb149 ]
+[ Upstream commit a563f13a54efb5662627743ef56b3d5f87ef6045 ]
 
-dhchap_secret_store() and dhchap_ctrl_secret_store() free the raw
-"DHHC-1:..." secret with plain kfree(), leaving it in the freed
-slab. As these are the runtime rotation handlers, every secret
-change also leaves the previous secret behind. Free them with
-kfree_sensitive() instead.
+nvme_fc_nvme_discovery_store() takes an lport and rport reference before
+checking whether the rport is already queued on the local discovery
+list. On the retry path (goto restart), rports that were queued in an
+earlier pass are skipped by the list_empty() check, but the references
+taken for them in the current pass are never dropped, leaking one lport
+and one rport reference per retry.
 
+Check list_empty() first and only take references for rports that are
+actually added to the local discovery list.
+
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
 Signed-off-by: Martin George <marting@netapp.com>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7fce38923253c` to the checked-out v7.3.6 tree
-(`1a0388846138`).** The clearest case is a duplicate write. Writing the
-currently valid secret creates a second copy, compares it equal, and
-frees that copy without explicitly wiping it. Controller teardown
-already wipes the same credential. This patch extends that protection to
-runtime updates through six substitutions that apply cleanly. I verified
-all six branches in an isolated test. I found no report of a user
-recovering a credential. [Host handler](/home/sasha/linux-
-cve/drivers/nvme/host/sysfs.c:823) · [Controller
-handler](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:880) ·
-[Teardown](/home/sasha/linux-cve/drivers/nvme/host/fabrics.c:1302)
+**Backport `a563f13a54efb` to the checked-out v7.3.6 tree.** On a
+discovery retry, the local code takes a second pair of references for
+each remote port it revisits, but its cleanup loop releases only one
+pair per queued port. The extra references can keep both port objects
+allocated after teardown. The patch applies cleanly, the patched driver
+object builds, and six isolated tests of the patched function passed.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `nvme-sysfs`, action `use`. The stated
-  intent is to wipe raw DH-HMAC-CHAP secrets when the host releases them
-  during runtime updates.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Martin
-  George <marting@netapp.com>`, `Reviewed-by: Hannes Reinecke
-  <hare@kernel.org>`, and `Signed-off-by: Keith Busch
-  <kbusch@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, `Link`, or `Cc` trailer.
-- **1.3 Record:** The author describes raw `DHHC-1:...` strings
-  remaining in freed slab memory because the handlers call `kfree()`.
-  The message gives no affected version, crash trace, or observed
-  disclosure.
-- **1.4 Record:** The security purpose is explicit. The cover letter
-  describes the series as hardening. Authentication can succeed while
-  the discarded copy of a credential remains in memory. [Author’s cover
-  letter](https://lore-kernel.gnuweeb.org/linux-
-  nvme/20261116100244.7824-1-marting%40netapp.com/)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `nvme-fc`, action `fix`. The stated intent is
+to repair reference accounting in `nvme_fc_nvme_discovery_store()`. |
+| 1.2 Tags | `Reviewed-by: Laurence Oberman <loberman@redhat.com>` ·
+`Signed-off-by: Martin George <marting@netapp.com>` · `Signed-off-by:
+Keith Busch <kbusch@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author identifies the retry, the two unmatched
+references, and the late list-membership check. The message gives no
+affected version, field report, crash trace, or test result. |
+| 1.4 Hidden fix | The subject explicitly identifies a reference leak.
+The diff confirms it. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and reference accounting
 
-- **2.1 Record:** One file, `drivers/nvme/host/sysfs.c`, with 6
-  additions and 6 deletions. Each of `dhchap_secret_store()` and
-  `dhchap_ctrl_secret_store()` has three substitutions.
-- **2.2 Record:** Both hunks change the same three paths.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/nvme/host/fc.c`, **4 insertions and
+3 deletions**, all in one function. |
+| 2.2 Hunks | The first hunk skips an already-queued remote port before
+either `get`. The second makes insertion unconditional after both gets
+succeed. A failed remote-port get still drops the local-port reference
+before retrying. |
+| 2.3 Mechanism | An entry queued on the first pass owns one local-port
+reference and one remote-port reference. Before the fix, revisiting it
+acquired both again without adding a second entry. The drain therefore
+had no entry against which to release the extra pair. The leak is **one
+pair per already-queued remote port revisited**, so a single retry can
+leak several pairs. |
+| 2.4 Quality | The existing `nvme_fc_lock` protects both the membership
+test and insertion. Remote-port removal from the endpoint list also
+takes that lock before freeing the object, so examining `disc_list`
+during the locked walk is safe. The fix preserves event delivery, retry
+handling, and lock ordering. |
 
-  | Path | Buffer released | Effect of the patch |
-  |---|---|---|
-  | Parsing a changed value fails | Newly allocated input copy | Wipe it
-  before returning the parser error |
-  | A changed value parses successfully | Previously configured secret |
-  Wipe it before installing the replacement |
-  | Submitted value equals the current value | Newly allocated duplicate
-  of the active secret | Wipe the duplicate and continue to
-  reauthentication |
-
-- **2.3 Record:** The defect is sensitive data remaining in released
-  memory. Plain `kfree()` provides no unconditional wipe. The local
-  `kfree_sensitive()` obtains the allocation size, calls
-  `memzero_explicit()`, then calls `kfree()`. [Allocator
-  implementation](/home/sasha/linux-cve/mm/slab_common.c:1269)
-- **2.4 Record:** The new helper is appropriate for both allocation
-  sources. The handlers use `kzalloc()` for incoming copies, and the
-  fabrics option parser uses `match_strdup()` for the initial strings.
-  The diff preserves the release points, return values, lock operations,
-  and work scheduling. The additional cost is clearing one allocation on
-  an administrative write. [Option parsing](/home/sasha/linux-
-  cve/drivers/nvme/host/fabrics.c:1023) ·
-  [`match_strdup()`](/home/sasha/linux-cve/lib/parser.c:360)
+The acquisition and release sites can be read together in the [local
+discovery handler](/home/sasha/linux-cve/drivers/nvme/host/fc.c:3768).
+The corresponding release callbacks show which resources the leaked
+references retain. [Remote-port release](/home/sasha/linux-
+cve/drivers/nvme/host/fc.c:513) · [Local-port
+release](/home/sasha/linux-cve/drivers/nvme/host/fc.c:240)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame initially identifies `942e21c042e6f`, which
-  moved the handlers from `core.c` to `sysfs.c`. Blaming the parent’s
-  `core.c` identifies the actual origins. `f50fff73d620c` introduced
-  both plain frees of replaced secrets in v6.0. `a836ca33c5b07` and
-  `99c2dcc8ffc24` added the host and controller temporary-buffer frees
-  while fixing allocation leaks. Both were present by v6.5-rc1. All
-  three are ancestors of the target.
-- **3.2 Record:** The candidate has no `Fixes:` target. The introducing
-  commits above were identified from the code history.
-- **3.3 Record:** Relevant local changes include `0beeca72cf21c`, which
-  renamed the key parser, and `d13aa384a56ed`, which restricted access
-  to the secret attributes. Both leave the six plain frees in place.
-- **3.4 Record:** Martin George is a prior NVMe authentication
-  contributor. Local examples include `7e091add9c433` and
-  `6ff1bd7846680`. `MAINTAINERS` lists reviewer Hannes Reinecke for
-  fabrics authentication and signatory Keith Busch for the NVMe driver.
-  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:19580)
-- **3.5 Record:** The candidate uses the existing allocator helper and
-  introduces no prerequisite. Its companion, `68099cf27253a`, changes
-  only `nvmf_parse_options()` in `fabrics.c`. The sysfs fix applies and
-  builds independently.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | James Smart’s `97faec531460c` introduced the gets, late
+membership check, retry, and drain together in 2018. Ancestry checks
+place its first release in **v4.20**, and confirm it is an ancestor of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. Inspecting the
+commit identified by blame independently confirmed that it added the
+`nvme_discovery` sysfs attribute to replay discovery events that
+userspace may have missed. |
+| 3.3 File history | Recent changes include `62b70e6c87121` for
+controller removal and `56e6279266f69` for fabrics-option cleanup.
+Neither changes this handler. |
+| 3.4 Author | Martin George is a recurring NVMe contributor. Local
+history includes his earlier FC fix `614fc1c0d9804`. Keith Busch, the
+committer, is a listed NVMe host maintainer. |
+| 3.5 Prerequisites | The list node, lock, reference helpers, retry, and
+drain all exist locally. The patch introduces no helper or prerequisite
+commit. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID and
-  found one revision, v1, patch 1/2. Hannes Reinecke reviewed it, and
-  Christoph Hellwig also posted a `Reviewed-by` after the commit. The
-  nine-message thread contains no NAK or stable nomination. An automated
-  reply raised a separate, pre-existing synchronization concern. I did
-  not count that as a defect fixed by this patch. [Submission](https://p
-  atch.msgid.link/20261116100244.7824-2-marting@netapp.com) · [Hellwig’s
-  review](https://lore.kernel.org/linux-
-  nvme/20261120172919.GC1055@lst.de/)
-- **4.2 Record:** `b4 dig -w` identified `linux-nvme`, Christoph
-  Hellwig, Keith Busch, Sagi Grimberg, and Hannes Reinecke among the
-  recipients. The NVMe and authentication maintainers were included.
-- **4.3 Record:** There was no linked bug report. Searching for the
-  handler and the freed-slab description found the submission and its
-  review. A disclosure incident and an affected-user count remain
-  unverified.
-- **4.4 Record:** Patch 2/2 wipes a secret overridden while parsing
-  connection options. Patch 1/2 covers writes to an existing controller.
-  Each fixes its own release sites. [Companion
-  patch](https://lore.kernel.org/linux-
-  nvme/20261116100244.7824-3-marting@netapp.com/)
-- **4.5 Record:** Stable archive mirrors returned no exact-subject or
-  commit-hash match. A broader search found release messages and an
-  unrelated authentication rename. I found no stable-specific technical
-  objection or nomination.
+| Step | Record: |
+|---|---|
+| 4.1 Original review | `b4 dig` matched the exact patch ID. The October
+23, 2026 thread contains the submission, Laurence Oberman’s positive
+review, and Keith Busch’s upstream acceptance. The three messages
+contain no objection, requested change, test report, or stable
+nomination. [Original thread](https://lore.kernel.org/linux-
+nvme/20261023140057.6045-1-marting@netapp.com/T/) |
+| 4.2 Recipients | The submission went to `linux-nvme`, with Christoph
+Hellwig, Keith Busch, and Sagi Grimberg copied. All three are listed
+NVMe maintainers. Oberman supplied the review. [Review
+reply](https://lore.kernel.org/linux-
+nvme/cc8cee8648fd4a1614b71a49606c9520f87ae1e4.camel@redhat.com/) |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The thread supplies no separate incident report or affected-user count.
+|
+| 4.4 Series | `b4 dig -a` identified one standalone v1. An independent
+archive subject search returned the submission and its two replies. No
+companion patch or later revision surfaced. |
+| 4.5 Stable discussion | Stable-archive searches for the function name
+in subjects and bodies returned zero matches. This finding is limited to
+those searches and carries no weight in the technical verdict. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The two modified functions are the host-secret and
-  controller-secret store callbacks. Both have `DEVICE_ATTR_ADMIN_RW`
-  registrations.
-- **5.2 Record:** Each callback is reached through its corresponding
-  controller device attribute. The attribute group includes both entries
-  under `CONFIG_NVME_HOST_AUTH`, and its visibility callback hides them
-  when the controller has no fabrics options. [Registration and
-  visibility](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:954)
-- **5.3 Record:** Both handlers allocate and copy the input, stop
-  authentication work, and parse a changed key. On successful
-  replacement they update the parsed key under `dhchap_auth_mutex` and
-  release the old parsed key with `nvme_auth_free_key()`. Successful and
-  duplicate writes queue reauthentication. The candidate changes only
-  disposal of the raw strings. [Parsed-key release](/home/sasha/linux-
-  cve/drivers/nvme/common/auth.c:216)
-- **5.4 Record:** A userspace write reaches `kernfs_fop_write_iter()` →
-  `sysfs_kf_write()` → `dev_attr_store()` → the corresponding NVMe
-  handler. The attributes have mode `0600`. Ordinary unprivileged users
-  lack write access under the default permissions. [kernfs
-  write](/home/sasha/linux-cve/fs/kernfs/file.c:304) · [sysfs
-  dispatch](/home/sasha/linux-cve/fs/sysfs/file.c:136) · [Device
-  dispatch](/home/sasha/linux-cve/drivers/base/core.c:2501) ·
-  [Permission macro](/home/sasha/linux-cve/include/linux/device.h:261)
-- **5.5 Record:** Local commit `0a1fc2f301529` made
-  `nvmf_free_options()` wipe these exact two raw strings at teardown.
-  The common authentication code also wipes the parsed key. The runtime
-  stores therefore have a direct local precedent.
+| Step | Record: |
+|---|---|
+| 5.1 Function | The only changed function is
+`nvme_fc_nvme_discovery_store()`. |
+| 5.2 Caller | Its sole callback registration is the `nvme_discovery`
+device attribute. The FC class exposes the attribute on
+`fc_udev_device`. |
+| 5.3 Callees | Both port-get helpers use `kref_get_unless_zero()`. The
+drain removes each entry, calls `nvme_fc_signal_discovery_scan()`, then
+puts both ports. The signal helper emits a change event for a discovery-
+role remote port. |
+| 5.4 Reachability | A userspace sysfs write reaches
+`kernfs_fop_write_iter()` → `sysfs_kf_write()` → `dev_attr_store()` →
+the FC store callback. The attribute is root-owned and mode `0200` by
+default. This is an administrative rediscovery operation. |
+| 5.5 Similar patterns | A search of `drivers/nvme/host` found the
+`disc_list` initialization, release-time assertion, and this
+enqueue/drain loop. It found no sibling enqueue path requiring the same
+edit. |
 
-### Phase 6 — Applicability to this checkout
+[Attribute declaration](/home/sasha/linux-
+cve/drivers/nvme/host/fc.c:3828) · [Sysfs write
+dispatch](/home/sasha/linux-cve/fs/sysfs/file.c:136) · [Device attribute
+dispatch](/home/sasha/linux-cve/drivers/base/core.c:2501)
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The pinned
-  source has plain frees at lines 848, 851, 859, 905, 908, and 916. The
-  stable ABI documentation dates both attributes to v6.0. [Local ABI
-  documentation](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-
-  nvme:169)
-- **6.2 Record:** `git apply --check` passed against the checkout. The
-  patch also applied to an isolated copy of the exact target source. An
-  x86-64 Kbuild compilation with the authentication code enabled
-  succeeded, and the resulting object had three `kfree_sensitive()` call
-  sites per handler. No backport edits were needed.
-- **6.3 Record:** The tree contains related fixes for attribute
-  permissions and teardown. Direct inspection confirms that all six
-  runtime release sites still need the change.
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile agrees. The checked-out handler still takes
+both references before the membership check. |
+| 6.2 Application | `git apply --check --index --verbose` passed.
+Comparing the candidate’s parent with local `HEAD` found just one
+difference elsewhere in `fc.c`, in `nvme_fc_reconnect_or_delete()`. A
+scratch copy accepted the patch with zero fuzz. |
+| 6.3 Equivalent fix | The local function body, blame, and path-limited
+history confirm that the reference imbalance remains. The candidate
+itself is not an ancestor of `HEAD`. |
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — NVMe-over-Fabrics host authentication.
-  The affected operations administer credentials for a fabrics
-  controller. They are outside the block I/O submission path.
-- **7.2 Record:** The path-limited 20-commit host history shows active
-  maintenance, including TCP, RDMA, PCI, and fabrics fixes dated
-  November 2026. Blame establishes the age of this defect independently
-  of that recent activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for hosts using NVMe over Fibre
+Channel. `CONFIG_NVME_FC` selects this transport. The workspace’s
+current `.config` disables it, but the affected source is present and
+buildable in this tree. |
+| 7.2 Activity | The 20 most recent local NVMe host commits include
+multiple November 2026 fixes. Blame nevertheless traces this particular
+loop back to its original 2018 implementation. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users operate fabrics controllers with
-  `CONFIG_NVME_HOST_AUTH` and an existing host or controller secret. The
-  controller secret serves bidirectional authentication. [Documented
-  scope](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-nvme:175)
-- **8.2 Record:** A privileged write reaching replacement, duplicate
-  handling, or parse failure releases a raw string. No race is required.
-  The frequency depends on credential administration. The early checks
-  for an absent secret, short input, or wrong prefix return before
-  allocating the copy.
-- **8.3 Record:** **MEDIUM** confidentiality impact. The missing wipe is
-  verified, and duplicate writes discard a copy of a still-valid
-  credential. Actual recovery would require a separate means of
-  accessing residual memory. I found no demonstrated disclosure,
-  authentication bypass, or crash attributable to these frees.
-- **8.4 Record:** **Meaningful benefit, low regression risk.** Six
-  substitutions shorten the lifetime of authentication material in
-  driver-owned memory. The helper is already used for the same strings,
-  and the added clearing runs on sysfs writes. The protection is scoped
-  to those driver-owned allocations.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Hosts using the NVMe/FC transport with registered
+ports and an administrative discovery scan. |
+| 8.2 Trigger | A scan queues at least one remote port, a later remote-
+port get fails, and the retry revisits the queued entry. The release
+path explains how a port can still be listed while its reference count
+has reached zero. Ordinary unprivileged users lack write access under
+the default permissions. Field frequency is unverified. |
+| 8.3 Severity | **MEDIUM** for this administrative path. Extra
+references prevent final release of port allocations and associated IDs.
+The retry limit bounds retries within a write but does not recover
+leaked references. No crash, corruption, or field outage was
+established. |
+| 8.4 Trade-off | The benefit is correct teardown on an affected host.
+Regression risk is **low** because the change restores one reference
+pair per queued entry under the existing lock. The clean build and
+focused tests support that assessment. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the six reachable
-  release sites, the active-secret duplicate case, the teardown
-  precedent, maintainer review, clean applicability, successful
-  compilation, and six passing branch checks. The limits are the
-  administrative scope, the absence of a reported disclosure, and the
-  lack of a live-controller rotation test. The verified credential-
-  lifetime defect and low implementation risk support inclusion.
-- **9.2 Record:** Assessment against the requested stable criteria
-  follows. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+**9.1 Record:** The evidence for inclusion is the demonstrable ownership
+imbalance in v7.3.6, a standalone correction, upstream review, clean
+application, successful compilation, and focused tests. The limiting
+factors are the administrative trigger, unknown field frequency, and
+absence of a hardware runtime test.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Allocator semantics verified,
-  patched object compiled, all six isolated branch checks passed |
-  | Fixes a real user-affecting bug | PASS | Routine credential
-  administration can release an unwiped copy of the active secret |
-  | Important issue | PASS | Authentication-key confidentiality, with
-  medium assessed severity |
-  | Small and contained | PASS | Six substitutions in two functions in
-  one file |
-  | No new feature or API | PASS | Existing helper at existing release
-  points |
-  | Applies to this tree | PASS | Exact candidate applied to v7.3.6
-  without adjustment |
+**9.2 Record:**
 
-- **9.3 Record:** No exception category applies. The case rests on
-  credential handling.
-- **9.4 Record:** The technical merits support backporting this commit
-  independently to the checked-out tree.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | One successful reference
+pair per new list entry. Six isolated cases passed against the patched
+function, and the patched driver object compiled. |
+| Fixes a real user-affecting bug | **PASS** | An accessible sysfs
+operation can leave port references outstanding after the scan and
+prevent final cleanup. |
+| Important issue | **PASS** | Persistent resource retention across port
+teardown is a substantive driver defect. |
+| Small and contained | **PASS** | Seven changed lines in one function.
+|
+| No new feature or API | **PASS** | The existing attribute,
+permissions, event interface, and function signature are preserved. |
+| Applies to the local tree | **PASS** | The unmodified patch passed the
+index check and applied with zero fuzz. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+reference-leak fix.
+
+**9.4 Record:** The narrow fix and verified cleanup benefit justify
+inclusion in v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject in path-limited history. `git show` confirmed
-the commit body, three trailers, and blob IDs from the supplied diff. |
-| 2 | `git diff-tree`, `--numstat`, and inspection of both complete
-callbacks confirmed the two hunks and six substitutions. Read the
-allocator implementation, `match_strdup()`, and the option parser to
-verify the wipe and allocation types. |
-| 3 | Ran line-limited blame in `sysfs.c` and in `core.c` before the
-move. Inspected the introducing changes and checked ancestry against the
-target and release tags. Path-limited file, function-name, and author
-histories established the related commits and contributor history. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all nine archived
-messages. Direct Lore requests encountered access errors, and `b4 -w`
-reported transient HTTP 503s before returning recipients. The saved
-thread and archive mirrors supplied the review evidence. Exact-subject
-and SHA searches on stable mirrors returned no match. |
-| 5 | Traced the attribute declarations, group registration, visibility,
-mode, and kernfs/sysfs/device dispatch in the pinned revision. Read the
-parser, authentication work functions, parsed-key release, and fabrics
-teardown. |
-| 6 | Rechecked `git describe HEAD`, the Makefile version, and the
-target file. Ran `git apply --check`, applied the patch in a temporary
-copy, compiled `sysfs.o`, and inspected its symbols and relocations. The
-workspace configuration omits host authentication, so the isolated
-object build explicitly enabled the affected code. |
-| 7–8 | Read `MAINTAINERS`, Kconfig, ABI documentation, allocator zero-
-on-free conditions, and the target’s 20-commit NVMe host history. These
-establish subsystem scope, access conditions, and why plain `kfree()`
-gives no wipe guarantee. |
-| 9 | Ran both patched handler bodies through parse failure, successful
-replacement, and duplicate input. The isolated harness checked the
-buffer selected for release, zeroing before release, retained
-credential, return value, and reauthentication scheduling. All six
-passed. Kernel services and the transport were stubbed. Live NVMe-oF
-operation and real-world credential recovery remain unverified. |
+| 1 | Located the candidate by exact subject on `origin/master`. Read
+its full message, author, committer, and trailers with `git show`. |
+| 2 | Checked the diff, blob statistics, full local function, list
+implementation, and both port-release callbacks. Confirmed `+4/−3`, the
+locking scope, and one put pair per drained entry. |
+| 3 | Ran line-range blame, inspected `97faec531460c`, and checked
+ancestry against v4.19, v4.20-rc1, v4.20, and `HEAD`. Reviewed path-
+limited file, function-name, and author history and the relevant
+`MAINTAINERS` entries. |
+| 4 | Ran `b4 dig` with the base, `-a`, `-w`, and `-m` forms. Direct web
+and compound archive queries encountered access errors, including HTTP
+403/503. The saved `b4` thread, direct lore mbox, and `lei` recovered
+the discussion. Simpler `lei` queries succeeded for revision and stable-
+list checks. |
+| 5 | Semcode was unavailable. Used Git/source searches to trace the
+attribute registration, write dispatch, default ownership, kref helpers,
+discovery event, and every host-side use of `disc_list`. |
+| 6 | Checked the tag, Makefile, `HEAD`, source against the index,
+candidate ancestry, parent-to-local file differences, scoped history,
+and clean application. Confirmed the checkout’s `fc.c` remained
+unchanged. |
+| 7 | Read the transport Kconfig, Makefile, `.config`, maintainer
+entries, and the latest 20 local NVMe host commits. |
+| 8 | Compared unregister and release with the scan’s retry and drain.
+**Unverified:** production incidence, affected-user count, and hardware
+runtime behavior. |
+| 9 | Built the patched `fc.o` with local Kbuild and verified the
+callback symbol with `nm`. Compiled and ran the patched function with
+mocked reference, lock, and event helpers. Empty scan, ordinary scan,
+unavailable local port, successful retry, retry exhaustion, and already-
+queued port all passed. `checkpatch.pl` reported no style problems. |
 
 **YES**
 
- drivers/nvme/host/sysfs.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/nvme/host/fc.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-index 86e46f788ff3d..e26ef4d44de2e 100644
---- a/drivers/nvme/host/sysfs.c
-+++ b/drivers/nvme/host/sysfs.c
-@@ -848,10 +848,10 @@ static ssize_t dhchap_secret_store(struct device *dev,
- 
- 		ret = nvme_auth_parse_key(dhchap_secret, &key);
- 		if (ret) {
--			kfree(dhchap_secret);
-+			kfree_sensitive(dhchap_secret);
- 			return ret;
+diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+index ba188e52b5e71..26b9f59c3a549 100644
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -3782,6 +3782,9 @@ static ssize_t nvme_fc_nvme_discovery_store(struct device *dev,
+ restart:
+ 	list_for_each_entry(lport, &nvme_fc_lport_list, port_list) {
+ 		list_for_each_entry(rport, &lport->endp_list, endp_list) {
++			/* skip rports already queued for discovery */
++			if (!list_empty(&rport->disc_list))
++				continue;
+ 			if (!nvme_fc_lport_get(lport))
+ 				continue;
+ 			if (!nvme_fc_rport_get(rport)) {
+@@ -3803,9 +3806,7 @@ static ssize_t nvme_fc_nvme_discovery_store(struct device *dev,
+ 				       "failures\n");
+ 				goto process_local_list;
+ 			}
+-			if (list_empty(&rport->disc_list))
+-				list_add_tail(&rport->disc_list,
+-					      &local_disc_list);
++			list_add_tail(&rport->disc_list, &local_disc_list);
  		}
--		kfree(opts->dhchap_secret);
-+		kfree_sensitive(opts->dhchap_secret);
- 		opts->dhchap_secret = dhchap_secret;
- 		host_key = ctrl->host_key;
- 		mutex_lock(&ctrl->dhchap_auth_mutex);
-@@ -859,7 +859,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
- 		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		nvme_auth_free_key(host_key);
- 	} else
--		kfree(dhchap_secret);
-+		kfree_sensitive(dhchap_secret);
- 	/* Start re-authentication */
- 	dev_info(ctrl->device, "re-authenticating controller\n");
- 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-@@ -905,10 +905,10 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 	}
  
- 		ret = nvme_auth_parse_key(dhchap_secret, &key);
- 		if (ret) {
--			kfree(dhchap_secret);
-+			kfree_sensitive(dhchap_secret);
- 			return ret;
- 		}
--		kfree(opts->dhchap_ctrl_secret);
-+		kfree_sensitive(opts->dhchap_ctrl_secret);
- 		opts->dhchap_ctrl_secret = dhchap_secret;
- 		ctrl_key = ctrl->ctrl_key;
- 		mutex_lock(&ctrl->dhchap_auth_mutex);
-@@ -916,7 +916,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
- 		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		nvme_auth_free_key(ctrl_key);
- 	} else
--		kfree(dhchap_secret);
-+		kfree_sensitive(dhchap_secret);
- 	/* Start re-authentication */
- 	dev_info(ctrl->device, "re-authenticating controller\n");
- 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
 -- 
 2.53.0
 
