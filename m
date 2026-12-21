@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD90607D6D9
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EFC6121F1A
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g5pciwuK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTZVRBCv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ich/etzh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj6O+x26
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=x/kshIR1/5aGNnEfnD/4V0h86XspFFeqbHI1NnZlS0E=; b=g5pciwuKARGv75
-	hXBG02zr4XaKIJCdQv7oMtpjCDPS+vigcvqTaqWS/sqZgyvd16JPsgZdlf6PTXyj5PsThJwO3NFli
-	TVOpdKTQmGkeUEM1ILsNal3P3OqIy7a9Z3CoLIEgunpgHT3ryQF37yEQuInRDZmPqgmvHv2hFydox
-	nqMuGRyGvaIKeAks0xhvHYzlIIfwdwabXBi8lSxIemnjX+GHPihxeDva1We9EKbkShB8N5GE9D5WE
-	61XEQ4HSBN5rf5hISPRzohgPkEthkQv/5JTFcT+5W6PM+zlpL/JynB31CoUSmkkvUKaKoWU9lQPcD
-	BC8gJeZ1hhmtdrkG+aYA==;
+	List-Owner; bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=; b=Ich/etzhnSWI+K
+	FTlPuKb9MYBfF8vs6Zs6vZ4H01ILq+ljAEWNlW6xeg2cLENh/jcWasO62sx0rDObQj0KMy143KPJ4
+	qASG9rVKoA4LNMAcmoFUdvFv4cKgIs2eErN97clBscuEbREADFCZghVV5Pyvdv2zC9y8UdnIyjyGV
+	TJmyCx4KD/OyTy6Y1spdEm5iQp8su6Vva9Bq3qVp2K8HSgowTowp49HflQ7lk82soYapsPNdRRQ+B
+	6mBXZhw/DvI76kknnDhIjbD2df+98zsNug5auP8GMZtrPg9M4TI5dWlG29BR46cK8w9Hc3nZJ93nj
+	wIGIPqxLL1ZiDWRmAHCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhGa-00000008kAq-365j;
-	Mon, 21 Dec 2026 17:33:44 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfhHt-00000008kZj-2vOp;
+	Mon, 21 Dec 2026 17:35:05 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhGZ-00000008kAR-1Lfq
+	id 1xfhHq-00000008kZ3-0A2p
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 17:33:43 +0000
+	Mon, 21 Dec 2026 17:35:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 09063419B1;
-	Mon, 21 Dec 2026 17:33:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C331F000DA;
-	Mon, 21 Dec 2026 17:33:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 586B262513;
+	Mon, 21 Dec 2026 17:35:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6DB1F000D9;
+	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874422;
-	bh=x/kshIR1/5aGNnEfnD/4V0h86XspFFeqbHI1NnZlS0E=;
+	s=k20260515; t=1797874501;
+	bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JTZVRBCvbbavwOBGF32QQoCSvdwXajk3E3IZmOANvxd3i9Bxqu7nScgR3E9oYQ2OO
-	 WmKSluwgf0EmxAPRrIkVA+hkRGqUP5tzfMeryKNAX56GyCdYcqCBYSRSaPUtTk0KZY
-	 hLgTj8F01P5v6Tv9KjClUzLccOYQ4G20WJizmZyzHjNzbdhliaB3vMg9m2DEbPAv18
-	 AU7usdHJVqJOJTRcYB3g8Xlv0tuJKp+smQYb8zKGlwvyLXbDnK0HGYcG7IzXlUbiHx
-	 YhTfdn/w/AfgKQ/EKF2PJnEzmpf8e4wlZuWZbvsfdyFujFGQcPZKu4ltYNEapG9/h0
-	 b/jLyZUOoXB8Q==
+	b=mj6O+x26ab/rBGUr9ZPVhba1PfrXn07l1IHhbDM95kPQCFjVSw5hzc3KRusnSU95o
+	 h5DHOPN/4BXrzzY7IPmj6rXt5mVOXjI9jb/MTC3DJrynli/wuDeSnIMxvTx6SD0Oxh
+	 BdcBdzaoQADuGj854iFIuTrOoBefKat0sfDQGZWsFvBOUSXWj7yv5t7/qRKYrcx/8c
+	 MZd7PwdHCPXOGOiNKpZyEEY12daAFMeaNFv1vFWaWq2filGHpyA32XAM+u2067iSMb
+	 ZQP//iPt+WcyF5ucVutHicStcYuydvNax8iWLaC27by7lhN+9PRcySsAl2R35VYysT
+	 dXumyG17sqIjg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Omar Alzand <omaribrahimfadel@gmail.com>,
+Cc: Hugo Deco <hugodeco@sufficit.com.br>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
@@ -54,9 +54,9 @@ Cc: Omar Alzand <omaribrahimfadel@gmail.com>,
 	sagi@grimberg.me,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Micron 2200
-Date: Mon, 21 Dec 2026 11:59:28 -0500
-Message-ID: <20261221171316.1184659-653-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] nvme-pci: add NO_FUA quirk for ADATA XPG GAMMIX S70 BLADE
+Date: Mon, 21 Dec 2026 12:00:18 -0500
+Message-ID: <20261221171316.1184659-703-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,375 +85,376 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Omar Alzand <omaribrahimfadel@gmail.com>
+From: Hugo Deco <hugodeco@sufficit.com.br>
 
-[ Upstream commit 13af0fe8022a9cf906af214600e885f3bf9e9676 ]
+[ Upstream commit f4ae106069982da3e36293d8e627cb9a540034a0 ]
 
-The Micron 2200 (1344:5410) corrupts the last page of reads of exactly
-33 pages (132 KiB).  Such a read uses a 32-entry PRP list, which exactly
-fills a 256-byte small-pool descriptor, and the final page is dropped
-while the read still returns success.  On btrfs this appears as
-intermittent "csum failed" read errors that succeed on retry.
+On the ADATA XPG GAMMIX S70 BLADE (PCI 1cc1:5370, firmware 03020P5E)
+every Write with the FUA bit set takes 200, 400 or 600 ms to complete,
+always a multiple of ~200 ms, while a plain Write completes in
+0.0-0.4 ms and a Flush in ~1.3 ms. Tracing nvme_setup_cmd and
+nvme_complete_rq shows the whole delay is between submission and
+completion, i.e. inside the device (e.g. FUA write, control 0x4000:
+598.3 ms).
 
-A raw-device test (eight O_DIRECT readers of N pages into a 0xAA-filled
-buffer, plus mixed-size background load) isolates it to 33-page reads:
+Because ext4/jbd2 issue FUA for every journal commit, fsync() on this
+drive stalls for 250-890 ms and desktop applications freeze.
 
-  pages   reads    bad pages
-     32   23515    0
-     33   17715    1001   (all at page 33, ~5.65%)
-     34   13735    0
+Add NVME_QUIRK_NO_FUA, which stops advertising BLK_FEAT_FUA while
+keeping the volatile write cache enabled, so the block layer emulates
+FUA with a Write followed by a Flush. Durability semantics are
+unchanged. Apply it to the S70 BLADE through nvme_id_table.
 
-Booting with nvme.quirks=1344:5410:dmapool_align_512 eliminates it
-(133280 reads at 33 pages, 0 bad) and clears the btrfs checksum errors.
-Splitting the read via max_sectors_kb=128 also avoids it; writes are
-unaffected.  This is the same quirk the Micron 4100AT needed.
+With the quirk applied, 4 KiB O_DIRECT|O_DSYNC writes and
+create+write+fsync drop from 250-890 ms to a 0.82-0.85 ms median
+(30 samples, two partitions on the same drive).
 
-Verified through the nvme.quirks module parameter on a single 2200V
-(Micron_2200V_MTFDHBA512TCK, firmware P1MA0V4); this adds the equivalent
-id_table entry.
-
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Omar Alzand <omaribrahimfadel@gmail.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Hugo Deco <hugodeco@sufficit.com.br>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Micron 2200 entry is a two-line hardware quirk for silent read
-corruption, and the quirk it uses is already in this 7.3.6 tree. It
-should be backported here.
+**Backport `f4ae106069982` to the checked-out v7.3.6 tree.** This tree
+sends native Force Unit Access (FUA) writes to the affected SSD. On the
+tested drive, ordinary `fsync()` operations stalled for 250–890 ms. The
+quirk preserves the write-cache flush guarantee, applies cleanly, and
+compiled against the local kernel. The main uncertainty is firmware
+coverage: the PCI ID match covers every revision, while the measurements
+cover `03020P5E`. [Patch and measurements](https://lore-
+kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
+_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [nvme-pci] [add] an existing DMA-pool alignment
-quirk for PCI ID 1344:5410 (Micron 2200). The verb is “add”, but the
-object is a device quirk, not a feature.
+- **1.1 Record:** Subsystem `nvme-pci`. Action `add`. The patch adds a
+  device-specific workaround for unusually slow FUA writes on the ADATA
+  XPG GAMMIX S70 BLADE.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Christoph
+  Hellwig <hch@lst.de>`, `Signed-off-by: Hugo Deco
+  <hugodeco@sufficit.com.br>`, and `Signed-off-by: Keith Busch
+  <kbusch@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, `Link`, or `Cc` trailers. The author supplies the
+  test evidence in the body. [Upstream commit](https://linux.googlesourc
+  e.com/linux/kernel/git/torvalds/linux/%2B/f4ae106069982da3e36293d8e627
+  cb9a540034a0)
+- **1.3 Record:** On PCI `1cc1:5370`, firmware `03020P5E`, the author
+  measured FUA writes taking roughly 200, 400, or 600 ms. Ordinary
+  writes took 0–0.4 ms and an explicit flush about 1.3 ms. One traced
+  FUA command took 598.3 ms between submission and completion.
+  Applications waiting for synchronous I/O froze visibly. The report
+  identifies the firmware but gives no affected kernel release.
+  [Author’s report](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n
+  %2BFhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
+- **1.4 Record:** The word “add” describes the implementation. The
+  before-and-after measurements establish a hardware workaround with a
+  concrete user-visible benefit.
 
-**Step 1.2.** Tags on upstream commit
-`13af0fe8022a9cf906af214600e885f3bf9e9676`:
+### Phase 2 — Diff analysis
 
-- Suggested-by: Christoph Hellwig `<hch@lst.de>` (NVMe maintainer)
-- Signed-off-by: Omar Alzand `<omaribrahimfadel@gmail.com>`
-- Reviewed-by: Christoph Hellwig `<hch@lst.de>`
-- Signed-off-by: Keith Busch `<kbusch@kernel.org>` (NVMe maintainer,
-  committer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable tag. That
-  absence is expected for this review and is not a negative signal.
-- The local autosel copy adds an upstream-commit marker and `Signed-off-
-  by: Sasha Levin`. Those are pipeline markers and are ignored.
+- **2.1 Record:** `drivers/nvme/host/core.c` adds 2 lines,
+  `drivers/nvme/host/nvme.h` adds 8, and `drivers/nvme/host/pci.c` adds
+  2. Total **12 insertions, 0 deletions**, all in the NVMe host driver.
+- **2.2 Record:** The four hunks have distinct effects.
+  `nvme_update_ns_info_block()` clears `BLK_FEAT_FUA` after the existing
+  cache-capability decision. `enum nvme_quirks` allocates bit 24.
+  `nvme_quirk_name()` maps that bit to `no_fua`. `nvme_id_table[]`
+  assigns it to `1cc1:5370` before the generic NVMe class match. The
+  behavioral change occurs during namespace configuration. [Candidate di
+  ff](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/%2B
+  /f4ae106069982da3e36293d8e627cb9a540034a0%5E%21/)
+- **2.3 Record:** The mechanism is a hardware quirk. On a write-cached
+  queue without native FUA, `blk_insert_flush()` keeps any requested
+  preflush, strips FUA from the data write, and schedules a postflush.
+  The block layer completes the sequence after the postflush or returns
+  an error. This preserves the kernel’s durability contract. [Local
+  flush sequencing](/home/sasha/linux-cve/block/blk-flush.c:390)
+- **2.4 Record:** The implementation is small and uses the existing
+  flush path. Its main regression risk is an extra flush on another
+  firmware revision with the same PCI ID and efficient native FUA. The
+  patch contains no firmware-version filter. [PCI matching
+  definition](/home/sasha/linux-cve/include/linux/pci.h:1061)
 
-**Step 1.3.** Record: The Micron 2200 (1344:5410) drops the last page of
-reads of exactly 33 pages (132 KiB) and still returns success. A 33-page
-read builds a 32-entry PRP list that exactly fills a 256-byte small-pool
-descriptor. On btrfs this shows up as intermittent `csum failed` errors
-that succeed on retry. A raw `O_DIRECT` test (eight readers plus mixed
-background I/O) saw 1001 bad pages out of 17715 reads at 33 pages
-(~5.65%), every bad page at page 33, and zero bad pages at 32 and 34.
-`nvme.quirks=1344:5410:dmapool_align_512` cleared it (133280 reads, 0
-bad) and cleared the btrfs errors. `max_sectors_kb=128` also avoids it.
-Writes are unaffected. Verified on one 2200V
-(`Micron_2200V_MTFDHBA512TCK`, firmware `P1MA0V4`). No kernel version
-range is stated.
+### Phase 3 — Git history
 
-**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
-hardware-quirk entry for a measured data-corruption bug.
+- **3.1 Record:** Blame attributes the paired `BLK_FEAT_WRITE_CACHE |
+  BLK_FEAT_FUA` assignments to `1122c0c1cc71` (first in v6.11) and the
+  namespace `no_vwc` condition to `8a825d22a709` (v6.13). The underlying
+  policy goes back to `a7d2ce2832d8` (v3.16), which advertised flush and
+  FUA together for NVMe devices with a volatile cache. These commits
+  date the **driver policy**. The first kernel on which someone
+  experienced the S70 BLADE symptom is unverified.
+- **3.2 Record:** No `Fixes:` target was supplied. Inspection of
+  `1122c0c1cc71` shows that its predecessor already passed `vwc, vwc` to
+  `blk_queue_write_cache()`. The queue-limits conversion preserved the
+  earlier behavior.
+- **3.3 Record:** Recent local history includes the KIOXIA XG10d quirk
+  (`f333182e8881`) and Micron 4100AT quirk (`c72f9f7bd23c`). Both
+  concern DMA alignment. Neither supplies a prerequisite for this patch.
+- **3.4 Record:** The author-filtered NVMe host history returned this
+  contribution from Hugo Deco. The local `MAINTAINERS` file lists
+  reviewer Christoph Hellwig and committer Keith Busch as NVMe
+  maintainers. [NVM Express maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:19580)
+- **3.5 Record:** The patch is standalone. The local tree has the
+  feature bits, quirk-name helper, PCI quirk propagation, and block-
+  layer postflush implementation. Bit 24 is available. The application
+  and compilation checks below confirmed compatibility.
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list research
 
-**Step 2.1.** Record: One file, `drivers/nvme/host/pci.c`, two lines
-inserted in `nvme_id_table[]`. No other functions change. Scope: single-
-file device-ID quirk.
+- **4.1 Record:** `b4 dig` located v2 by author and subject after the
+  patch-ID endpoint returned an error. `b4 dig -a` listed v2. A separate
+  archive search found v1 on October 22 and v2 on November 3. In v1,
+  Busch requested PCI-ID matching, and Hellwig acknowledged the
+  magnitude of the improvement despite his general reluctance to add
+  quirks. V2 incorporated Busch’s request and received Hellwig’s review.
+  I found no later revision or outstanding objection. [V1 submission](ht
+  tps://lore.kernel.org/r/CAGFVba_mDRomduXFV5HugBvb9sKhNzdhgDvkCvUvcdOhy
+  4ri4Q@mail.gmail.com/) · [Busch’s requested
+  change](https://lore.kernel.org/r/aun-iBepyYhdGsZ5@kbusch-mbp/) · [V2
+  review thread](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2B
+  Fhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
+- **4.2 Record:** `b4 dig -w` confirmed submission to `linux-nvme`, with
+  Keith Busch, Jens Axboe, Christoph Hellwig, Sagi Grimberg, and Andres
+  Freund copied. Hellwig supplied the explicit review.
+- **4.3 Record:** The submission is the first-hand bug report. Deco
+  tested 4 KiB `O_DIRECT|O_DSYNC` writes and create/write/`fsync()`
+  across two partitions of **one physical drive**, reporting 30 samples
+  and patched medians of **0.82–0.85 ms**. I found no independent
+  reproduction on another S70 BLADE. [Test report](https://lore-
+  kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
+  _2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
+- **4.4 Record:** V1 and v2 are revisions of one patch. Their difference
+  in matching strategy requires no companion patch. The v2 and committed
+  diffs have identical added code.
+- **4.5 Record:** Stable-list searches for the model and firmware
+  returned no matches. Neither retrieved review thread contained a
+  stable nomination or a stable-specific objection.
 
-**Step 2.2.** Record: Before, 1344:5410 matches only the generic NVMe
-class entry at the end of the table and gets no device quirk. After, it
-matches `PCI_DEVICE(0x1344, 0x5410)` with
-`NVME_QUIRK_DMAPOOL_ALIGN_512`, placed between 1344:5407 and 1344:6001.
-Affected path: probe of that PCI ID, then small descriptor-pool
-creation.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.3.** Record: Hardware quirk. Category (h).
-`nvme_pci_alloc_dev()` takes `id->driver_data` as the quirk mask (v7.3.6
-`pci.c` around the `quirks = id->driver_data` assignment).
-`nvme_setup_descriptor_pools()` already does:
+- **5.1 Record:** The two modified functions are
+  `nvme_update_ns_info_block()` and `nvme_quirk_name()`. The other edits
+  are the enum and PCI ID table.
+- **5.2 Record:** `nvme_update_ns_info()` calls the block helper for NVM
+  namespaces and supported zoned namespaces. Namespace allocation and
+  validation both call it during scanning. `nvme_quirk_name()` serves
+  the existing PCI quirk-parameter parser and the controller’s `quirks`
+  sysfs display. [Namespace dispatch](/home/sasha/linux-
+  cve/drivers/nvme/host/core.c:2544) · [Parameter
+  parser](/home/sasha/linux-cve/drivers/nvme/host/pci.c:116) · [Sysfs
+  display](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:703)
+- **5.3 Record:** `nvme_pci_alloc_dev()` takes quirks from
+  `id->driver_data` and passes them to `nvme_init_ctrl()`. The namespace
+  helper identifies the namespace and commits its queue limits with
+  `queue_limits_commit_update()`. The name helper returns a string and
+  calls no other function. [PCI setup](/home/sasha/linux-
+  cve/drivers/nvme/host/pci.c:3689) · [Queue-limit
+  commit](/home/sasha/linux-cve/drivers/nvme/host/core.c:2512)
+- **5.4 Record:** An ordinary file `fsync()` reaches `ext4_sync_file()`.
+  When a full journal commit is needed, JBD2 submits the commit record
+  with `REQ_PREFLUSH | REQ_FUA` if barriers are enabled and asynchronous
+  commit is disabled. The PCI submission path reaches `nvme_setup_rw()`,
+  which translates `REQ_FUA` to `NVME_RW_FUA`. With the quirk, the block
+  layer instead sequences the postflush, and `nvme_setup_flush()` emits
+  an NVMe Flush. This path is reachable by an unprivileged process
+  syncing its own file. [VFS entry](/home/sasha/linux-cve/fs/sync.c:202)
+  · [ext4 fsync](/home/sasha/linux-cve/fs/ext4/fsync.c:96) · [JBD2
+  condition](/home/sasha/linux-cve/fs/jbd2/commit.c:151) · [NVMe write
+  setup](/home/sasha/linux-cve/drivers/nvme/host/core.c:1016)
+- **5.5 Record:** The local SCSI disk driver uses the same capability
+  combination. Its `broken_fua` handling clears FUA support, and
+  `sd_set_flush_flag()` independently advertises the write cache. [SCSI
+  precedent](/home/sasha/linux-cve/drivers/scsi/sd.c:204)
 
-```612:616:drivers/nvme/host/pci.c
-        if (dev->ctrl.quirks & NVME_QUIRK_DMAPOOL_ALIGN_512)
-                small_align = 512;
+### Phase 6 — Local applicability
 
-        pools->small = dma_pool_create_node("nvme descriptor small",
-dev->dev,
-                        NVME_SMALL_POOL_SIZE, small_align, 0,
-numa_node);
-```
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. This checkout advertises native FUA when the
+  controller has a volatile cache and the namespace permits it. PCI
+  `1cc1:5370` has no specific entry and falls through to the generic
+  NVMe match. The neighboring S50 and S70 entries have different PCI
+  IDs. [Local cache decision](/home/sasha/linux-
+  cve/drivers/nvme/host/core.c:2481) · [Local PCI
+  table](/home/sasha/linux-cve/drivers/nvme/host/pci.c:4254)
+- **6.2 Record:** `git apply --check --verbose` passed on all three
+  files. The PCI hunk had a two-line offset and needed no edit. I
+  applied the patch to a temporary copy of the v7.3.6 driver and
+  compiled `core.o`, `pci.o`, and `sysfs.o` against the local kernel
+  headers.
+- **6.3 Record:** Local code and path-limited history searches found no
+  equivalent workaround. The unrelated S70 entry at `1dbe:5236` sets
+  `NVME_QUIRK_BOGUS_NID`, which does not change FUA handling.
 
-`NVME_SMALL_POOL_SIZE` is 256. `mm/dmapool.c` then does `size =
-ALIGN(size, align)`, so the small pool blocks become 512 bytes. A
-33-page read puts the first page in PRP1 and the remaining 32 entries
-(`32 * 8 = 256` bytes) in the small pool (`DIV_ROUND_UP` check against
-`NVME_SMALL_POOL_SIZE / sizeof(__le64)` in `nvme_setup_prp`). That is
-the full 256-byte block the commit describes. The same flag is already
-used in this tree for the Micron 4100AT (1344:6004) and the KIOXIA XG10d
-(1e0f:0032).
+### Phase 7 — Subsystem context
 
-**Step 2.4.** Record: Obviously correct and minimal. Other PCI IDs are
-unchanged. Regression risk is limited to this device using 512-byte
-small descriptors instead of 256-byte ones, which is the behavior
-already shipped here for two other controllers. No new quirk bit, no
-API, no locking change.
+- **7.1 Record:** **IMPORTANT** — NVMe host storage. The generic block
+  layer supplies the existing fallback. The automatic behavioral change
+  is scoped by the PCI device match.
+- **7.2 Record:** The latest 20 local `drivers/nvme/host/` commits show
+  active maintenance across PCI, core, and fabrics, including device
+  quirks and namespace fixes. The FUA policy itself predates that recent
+  activity.
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1.** Record: The pool behavior this quirk relies on came from
-`ebefac5647968` (“nvme-pci: 512 byte aligned dma pool segment quirk”,
-December 2024). That commit is an ancestor of v7.3.6. It documents the
-same class of bug: a controller treats a PRP entry that lands on the end
-of the small-pool block as a list link and corrupts data. `dma_pool`
-alignment was the fix, at the cost of 256 bytes of padding per small
-block.
+- **8.1 Record:** The affected population is hardware-specific: systems
+  using the matching PCI SSD through `CONFIG_BLK_DEV_NVME`. The
+  workspace’s saved `.config` disables that driver. For the compile
+  check I explicitly selected its objects. The verdict concerns v7.3.6
+  source builds that enable the driver. [NVMe
+  Kconfig](/home/sasha/linux-cve/drivers/nvme/host/Kconfig:5)
+- **8.2 Record:** The trigger is a write requiring persistence on the
+  affected write-cached drive. The author reproduced it with ordinary
+  synchronous file workloads. The local journal path confirms that it
+  requires neither privileged device access nor a timing race.
+- **8.3 Record:** **MEDIUM severity** under the supplied scale. The
+  demonstrated failure is a repeated application-visible stall of up to
+  890 ms. The report establishes a serious interactivity problem, with
+  no reported panic, deadlock, or data loss.
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The author measured sub-millisecond patched medians. The local
+  code preserves requested preflush and post-write persistence ordering.
+  The residual risk is the performance of the additional flush on
+  untested firmware sharing the ID. [Measurements and
+  review](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X
+  4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/) · [Block-
+  layer durability contract](/home/sasha/linux-
+  cve/Documentation/block/writeback_cache_control.rst:86)
 
-**Step 3.2.** Record: There is no Fixes: tag. The bug is device errata
-against the long-standing 256-byte small pool, not a recent regression.
-The same flag was then bound to real devices that are in v7.3.6:
-`c72f9f7bd23c9` (Micron 4100AT; that commit itself carries `Cc: stable`
-for 6.4.x) and `f333182e88810` (KIOXIA XG10d).
+### Phase 9 — Stable criteria and decision
 
-**Step 3.3.** Record: Recent `pci.c` history on this branch is mostly
-other quirk-table entries. This change does not depend on them. It is a
-one-patch series (the resend says “No changes” from the 7 Nov copy).
-Upstream is `13af0fe8022a`, committed by Keith Busch on 8 Dec 2026. It
-is not an ancestor of v7.3.6 (`git merge-base --is-ancestor` exit 1).
-v7.3.6 has no `0x5410` entry in `drivers/nvme/host/pci.c`.
+- **9.1 Record:** Evidence for inclusion is the measured application
+  stall, maintainer-reviewed PCI match, existing flush implementation,
+  clean application, and successful object build. The evidence limiting
+  confidence is the single drive and firmware tested. Independent
+  hardware reproduction, other firmware revisions, and power-loss
+  testing remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-**Step 3.4.** Record: Omar Alzand has no earlier NVMe commits in v7.3.6.
-The patch was suggested and reviewed by Christoph Hellwig and applied by
-Keith Busch. Both are listed as maintainers of `NVM EXPRESS DRIVER` in
-`MAINTAINERS`.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local flush sequencing checked,
+author tested the hardware, patched objects compiled |
+| Real bug affecting users | PASS | Repeatable synchronous-I/O stalls on
+the identified drive |
+| Important issue | PASS | Ordinary journal commits can visibly freeze
+applications |
+| Small and contained | PASS | 12 added lines in three NVMe host files,
+52-line standard diff including context and headers |
+| No new feature or API | PASS | Adds a quirk value to existing driver
+machinery, including its existing display and parser |
+| Applies to this local tree | PASS | All hunks apply to v7.3.6 without
+editing |
 
-**Step 3.5.** Record: No prerequisite commit is required.
-`NVME_QUIRK_DMAPOOL_ALIGN_512` and its `dmapool_align_512` module-
-parameter name already exist in v7.3.6 `drivers/nvme/host/nvme.h`. The
-upstream commit’s trailing diff context mentions the 1344:6001
-`NVME_QUIRK_APST_BUF_512` lines from `2dde11b69038a`, which is not in
-v7.3.6. That is adjacent context only. The two inserted lines do not use
-that quirk. The author’s original submission context still matches
-v7.3.6: 1344:6001 is “Micron Nitro NVMe” with only
-`NVME_QUIRK_BOGUS_NID`.
+- **9.3 Record:** The applicable stable exception is a **hardware-
+  specific workaround** in an existing driver. The local stable rules
+  explicitly recognize hardware quirks.
+- **9.4 Record:** The measured reduction in synchronous-I/O latency and
+  the verified flush ordering justify taking the patch as written for
+  v7.3.6.
 
-## Phase 4: Mailing list
+### Verification
 
-**Step 4.1.** Record: `b4 dig -c 13af0fe8022a` found one revision, a
-resend:
-
-https://patch.msgid.link/20261121204652.16374-1-
-omaribrahimfadel@gmail.com
-
-Hellwig replied “Looks good” and gave Reviewed-by
-(`20261125050102.GA19926@lst.de`). Keith Busch applied it to `nvme-7.4`
-(`179674646075.1810555.1505757399437695108.b4-ty@kernel.org`). The
-resend note says the quirk has no functional downside and that Bean Huo
-had no objection to 1344:5410. Bean’s own mail was not in the saved mbox
-because `b4` dropped parent messages, so that specific objection-free
-note is the author’s statement, not a mail I read. No NAK appears in the
-thread. Nobody added Cc: stable in review.
-
-**Step 4.2.** Record: Original recipients were `linux-
-nvme@lists.infradead.org`, Keith Busch, Jens Axboe, Christoph Hellwig,
-Sagi Grimberg, and Bean Huo. That is the full NVMe maintainer set plus a
-Micron engineer.
-
-**Step 4.3.** Record: There is no separate bugzilla or syzbot report.
-The bug report is the commit message itself: a reproducible O_DIRECT
-corruption test and matching btrfs checksum failures, cleared by the
-existing module parameter.
-
-**Step 4.4.** Record: Standalone. `b4 dig -a` shows only this resend,
-not a multi-patch series.
-
-**Step 4.5.** Record: A lore stable-list search returned HTTP 403, so
-prior stable-list discussion is unverified. The same quirk was already
-explicitly stable-tagged for the 4100AT and the XG10d.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: No function body changes. The only addition is an
-`nvme_id_table[]` element consumed by `nvme_pci_alloc_dev()`.
-
-**Step 5.2.** Record: `nvme_admin_init_hctx` and `nvme_init_hctx` (the
-admin and I/O `blk_mq_ops.init_hctx` hooks) both call
-`nvme_init_hctx_common()`, which calls `nvme_setup_descriptor_pools()`.
-Pools are created when queues are set up, which is normal probe and
-reset, not a rare error path. PRP setup then allocates from
-`descriptor_pools.small` whenever `IOD_SMALL_DESCRIPTOR` is set.
-
-**Step 5.3.** Record: The quirk path calls `dma_pool_create_node()` with
-alignment 512. Callers of the small pool are the PRP and SGL descriptor
-allocators used for ordinary NVMe I/O.
-
-**Step 5.4.** Record: Reachable from userspace. Any read whose PRP list
-exactly fills the 256-byte small descriptor can hit it. The reported
-trigger is a 132 KiB read, which is a normal I/O size, including
-unprivileged reads and `O_DIRECT`. Filesystems without checksums would
-return the truncated page as success.
-
-**Step 5.5.** Record: The same table already has this quirk for
-1344:6004 and 1e0f:0032. No second 1344:5410 entry exists in v7.3.6. The
-generic `PCI_DEVICE_CLASS(PCI_CLASS_STORAGE_EXPRESS, ...)` entry is
-last, so a specific `PCI_DEVICE` row inserted earlier wins.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b` on
-`autosel`. `Makefile` is 7.3.6. The bug is present in v7.3.6: small
-pools are 256 bytes, and 1344:5410 is not quirked. The pool quirk itself
-has been in this tree since `ebefac5647968`. Upstream `13af0fe8022a` is
-not in v7.3.6.
-
-**Step 6.2.** Record: Backport difficulty is a trivial context
-adjustment. `git apply` of the upstream diff fails because the three
-lines after the insertion point were later edited in mainline (6001
-comment and `NVME_QUIRK_APST_BUF_512`). v7.3.6 still has the pre-image
-the author submitted against:
-
-```4195:4198:drivers/nvme/host/pci.c
-         { PCI_DEVICE(0x1344, 0x5407), /* Micron Technology Inc NVMe SSD
-*/
-                .driver_data = NVME_QUIRK_IGNORE_DEV_SUBNQN },
-         { PCI_DEVICE(0x1344, 0x6001),   /* Micron Nitro NVMe */
-                 .driver_data = NVME_QUIRK_BOGUS_NID, },
-```
-
-The two new lines drop in between those entries. No rework of the quirk
-implementation is required.
-
-**Step 6.3.** Record: No earlier fix for 1344:5410 is in v7.3.6. `git
-grep 0x5410` on v7.3.6 `drivers/nvme/host/pci.c` is empty.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: NVMe PCI driver (`drivers/nvme/host/pci.c`).
-Criticality: IMPORTANT. It is the driver for a widely shipped SSD, and
-this entry affects only that PCI ID.
-
-**Step 7.2.** Record: The quirk table is actively extended. The
-mechanism those entries call has been stable in this tree since 2024.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and device-specific. Users of
-Micron 2200 (1344:5410). Confirmed on the 2200V 512 GB SKU, firmware
-`P1MA0V4`. The ID match covers every function with that device ID, which
-is how the 4100AT entry already works.
-
-**Step 8.2.** Record: Trigger is a 33-page (132 KiB) read whose 32-entry
-PRP list fills the small descriptor. Under the author’s mixed load about
-5.65% of those reads were wrong. Not every I/O, but ordinary filesystem
-and `O_DIRECT` reads. An unprivileged process can issue the read. Writes
-were unaffected.
-
-**Step 8.3.** Record: Silent data corruption. The command completes
-successfully with the last page dropped. btrfs turns that into checksum
-errors; other filesystems can store or return the bad page. Severity:
-CRITICAL.
-
-**Step 8.4.** Record: Benefit is high for owners of this SSD (stops
-silent corruption on a common transfer size). Risk is very low: two
-lines, one PCI ID, an existing flag, and the only side effect is the
-512-byte small-pool alignment this tree already uses for other drives.
-Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: measured silent read corruption, existing tested
-quirk, two-line change, maintainer review and apply, same pattern
-already in v7.3.6 for the 4100AT and the XG10d, userspace-reachable, no
-new API. Against: the upstream diff context does not apply byte-for-byte
-because a neighboring ID’s lines changed after 7.3.6; only one firmware
-was named in the test. Unresolved: stable-list archive search (lore
-returned 403); Bean Huo’s mail was not in the saved mbox.
-
-**Step 9.2.** Stable rules:
-
-1. Obviously correct and tested? PASS. Two-line ID bind to an existing
-   quirk. Author reproduced and cleared it with
-   `nvme.quirks=...:dmapool_align_512`. Hellwig reviewed it; Busch
-   applied it.
-2. Fixes a real bug that affects users? PASS. Reproducible bad page on
-   132 KiB reads, seen as btrfs checksum failures.
-3. Important issue? PASS. Silent data corruption, which the stable rules
-   list explicitly, along with hardware quirks.
-4. Small and contained? PASS. Two insertions in one table.
-5. No new features or APIs? PASS. No new quirk bit and no userspace ABI
-   change.
-6. Can apply to this tree? PASS. The needed flag, pool setup, and
-   insertion point all exist in v7.3.6. Trailing context in the upstream
-   diff needs a trivial refresh; the change does not need
-   `2dde11b69038a`.
-
-**Step 9.3.** Record: Hardware quirk for an existing driver. Same class
-as the USB/PCI/codec quirk exceptions, and the same flag this tree
-already carries for other NVMe devices.
-
-**Step 9.4.** v7.3.6 has the bug and the workaround machinery, and it
-does not yet bind that workaround to the Micron 2200. The fix is the
-kind of small, device-specific data-corruption quirk stable trees take.
-
-Verification:
-- [Phase 1] `git show -s --format=fuller 13af0fe8022a` and the local
-  copy `56412729feb4a`: tags and corruption description match the
-  analysis. Pipeline SOB and upstream marker ignored.
-- [Phase 2] Upstream diff is two added lines in `nvme_id_table[]`.
-  v7.3.6 `pci.c` uses `NVME_QUIRK_DMAPOOL_ALIGN_512` to set `small_align
-  = 512`. `NVME_SMALL_POOL_SIZE` is 256. PRP small-pool check is
-  `NVME_SMALL_POOL_SIZE / sizeof(__le64)` (32 entries). `mm/dmapool.c`
-  aligns pool size up to the alignment.
-- [Phase 3] `git merge-base --is-ancestor`: `ebefac5647968`,
-  `c72f9f7bd23c9`, `f333182e88810`, and `ddfb8b322bbd8` are in v7.3.6.
-  `13af0fe8022a` and `2dde11b69038a` are not. `git describe HEAD` is
-  `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is 7.3.6. `git grep 0x5410` on
-  v7.3.6 `drivers/nvme/host/pci.c` found nothing. `git log
-  --author='Omar Alzand' v7.3.6 -- drivers/nvme` is empty.
-- [Phase 4] `b4 dig -c 13af0fe8022a`, `-a`, `-w`, and `-m
-  /tmp/micron2200.mbox`. One resend. Hellwig Reviewed-by. Busch applied
-  to nvme-7.4. Recipients were the NVMe maintainers plus Bean Huo. Lore
-  WebFetch and the stable-list curl both returned 403.
-- [Phase 5] `nvme_admin_init_hctx` / `nvme_init_hctx` are the blk-mq
-  `init_hctx` ops and call `nvme_setup_descriptor_pools`.
-  `nvme_pci_alloc_dev()` sets quirks from `id->driver_data`. Class match
-  is the last ID-table entry.
-- [Phase 6] v7.3.6 lines at 1344:5407 and 1344:6001 match the author’s
-  submitted context (“Micron Nitro NVMe”, `NVME_QUIRK_BOGUS_NID` only).
-  `git apply` of the upstream diff fails on the later 6001 context.
-- [Phase 7] `MAINTAINERS` NVM EXPRESS DRIVER: Busch, Axboe, Hellwig,
-  Grimberg.
-- [Phase 8] Failure mode taken from the commit’s read counts and from
-  the PRP fill math above. Severity is silent successful reads with a
-  dropped last page.
-- UNVERIFIED: stable-list discussion (lore 403). Bean Huo’s own message
-  (parent thread stripped by b4). Whether every firmware behind
-  1344:5410, beyond `P1MA0V4`, shows the same rate. The alignment side
-  effect is the one already accepted for the 4100AT in this tree, so
-  that gap does not change the decision.
+| Phase | Checks performed and results |
+|---|---|
+| 1 | Identified the checkout using `git rev-parse`, `git describe
+HEAD`, and the Makefile. Located the exact non-merge commit by a path-
+limited subject search and checked its full message and trailers. |
+| 2 | Inspected `git show --stat --patch` and `git diff --check`.
+Confirmed four hunks, 12 additions, three files, and no whitespace
+errors. |
+| 3 | Ran line-limited blame on all affected areas, inspected the
+historical diffs, tested release ancestry with `git merge-base --is-
+ancestor`, and checked file-, function-, and author-specific history.
+These establish the policy history and local prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved v1 separately,
+and read both three-message threads. Direct archive web fetches failed,
+but mailbox retrieval succeeded. Raw v2 and commit patch IDs differed. A
+direct diff comparison found only blob indexes, hunk location, and blank
+context-line formatting differed. Archive searches recovered both
+revisions and returned no stable-list model or firmware match. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection across NVMe, VFS, ext4, JBD2, block flush handling, and SCSI
+to verify the callers, request flags, NVMe commands, completion
+ordering, and analogous workaround. |
+| 6 | Checked the local device table, quirk enum, cache flags, and
+recent history. Ran the application check, applied the patch in a
+temporary directory, and confirmed all three compiled outputs. The
+reviewed checkout files remained clean. |
+| 7 | Checked `MAINTAINERS`, the NVMe host Kconfig, and the latest 20
+path-limited host commits for ownership, scope, and activity. |
+| 8 | Checked the author’s measurements against the workload path and
+the breadth of `PCI_DEVICE()`. No matching device was visible in local
+PCI sysfs, so the timings are the author’s hardware results. |
+| 9 | Compared the verified results with the checked-out stable rules.
+Hardware behavior beyond the reported firmware and physical power-loss
+durability were not independently tested. |
 
 **YES**
 
- drivers/nvme/host/pci.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/nvme/host/core.c | 2 ++
+ drivers/nvme/host/nvme.h | 8 ++++++++
+ drivers/nvme/host/pci.c  | 2 ++
+ 3 files changed, 12 insertions(+)
 
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index f1b7d7c50d65f..0c4423d98f32e 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2493,6 +2493,8 @@ static int nvme_update_ns_info_block(struct nvme_ns *ns,
+ 		lim.features |= BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA;
+ 	else
+ 		lim.features &= ~(BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA);
++	if (ns->ctrl->quirks & NVME_QUIRK_NO_FUA)
++		lim.features &= ~BLK_FEAT_FUA;
+ 
+ 	if (info->is_rotational)
+ 		lim.features |= BLK_FEAT_ROTATIONAL;
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 11d82eb62f677..0b353cb7cb089 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -192,6 +192,12 @@ enum nvme_quirks {
+ 	 * Admin queue DMA buffers must be page aligned
+ 	 */
+ 	NVME_QUIRK_ADMIN_PAGE_ALIGN		= (1 << 23),
++
++	/*
++	 * The device is extremely slow on FUA writes but fast on Flush;
++	 * do not advertise FUA so the block layer emulates it.
++	 */
++	NVME_QUIRK_NO_FUA			= (1 << 24),
+ };
+ 
+ static inline char *nvme_quirk_name(enum nvme_quirks q)
+@@ -245,6 +251,8 @@ static inline char *nvme_quirk_name(enum nvme_quirks q)
+ 		return "dmapool_align_512";
+ 	case NVME_QUIRK_ADMIN_PAGE_ALIGN:
+ 		return "admin_page_align";
++	case NVME_QUIRK_NO_FUA:
++		return "no_fua";
+ 	}
+ 
+ 	return "unknown";
 diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 6f02294bf77ed..0213de67d1ee1 100644
+index fc245ed2dded1..d09d1380cefcb 100644
 --- a/drivers/nvme/host/pci.c
 +++ b/drivers/nvme/host/pci.c
-@@ -4242,6 +4242,8 @@ static const struct pci_device_id nvme_id_table[] = {
- 				NVME_QUIRK_IGNORE_DEV_SUBNQN, },
- 	 { PCI_DEVICE(0x1344, 0x5407), /* Micron Technology Inc NVMe SSD */
- 		.driver_data = NVME_QUIRK_IGNORE_DEV_SUBNQN },
-+	{ PCI_DEVICE(0x1344, 0x5410),	/* Micron 2200 */
-+		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
- 	 { PCI_DEVICE(0x1344, 0x6001),   /* Micron 2100AI/AT NVMe SSD */
- 		 .driver_data = NVME_QUIRK_BOGUS_NID |
- 				NVME_QUIRK_APST_BUF_512, },
+@@ -4266,6 +4266,8 @@ static const struct pci_device_id nvme_id_table[] = {
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x1cc1, 0x5350),   /* ADATA XPG GAMMIX S50 */
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
++	{ PCI_DEVICE(0x1cc1, 0x5370),   /* ADATA XPG GAMMIX S70 BLADE */
++		.driver_data = NVME_QUIRK_NO_FUA, },
+ 	{ PCI_DEVICE(0x1dbe, 0x5216),   /* Acer/INNOGRIT FA100/5216 NVMe SSD */
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x1dbe, 0x5236),   /* ADATA XPG GAMMIX S70 */
 -- 
 2.53.0
 
