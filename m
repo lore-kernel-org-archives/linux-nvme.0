@@ -2,53 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA38460A3802
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C396609D89E
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JMrK3qGS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0ZVB+ht
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=47Lpm+8L;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0tWTZGs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fczHjONlKNsHczIB2PlKx33K1AOMWTRwdz44YS0abgU=; b=JMrK3qGS8c/yTg
-	w/yXvOq7No6QJk6ZlTsbqfxAulom9J4VrBKzqAVVkH6USsOiSOoEYBNlLYhcDMrZkeQemiNOCDGzF
-	KHjSLCBwJoKXZ2DY3g3LJ+roMXyo4rioIgFDubfhH0C31g7gNq0IbEBTWiPfF+CtYyuNaN2nJMlqC
-	dvsN+WPgM7VXtHB154KeMV0eKwzuBkIVkNCM9nn9LjVoPFdK527Ka4LmXP/TSl7/rXO49PUugUzeG
-	qJJWx5Q7rVuncTL8R14PvenOFCkpWAimDU2Le0TupOblSVL8VcWSvehfdFH3hhPyf86h9ieL6ehXV
-	tPlJWRRi8odRwP4IhwAw==;
+	List-Owner; bh=2GiS0CR5Hzak1flFd2tlQ1ljbnHbEjSbMw6AhR1n/24=; b=47Lpm+8LvhJMz9
+	niupgCbCAwWvX7IrIJMFR94+QiLSUpu5nLkdp16J9pn6xYrJzjsRADbJZVfioV3EjC0e7EUY2j+AF
+	tyTw456KiT9KnAlpt/5kvvngJJhrrnMS2xDpdR7oQpmmfAGtsl82qnWp2vb948s/XcaU6ZFaozB+G
+	WNF0QfqwhTb+SG+m5Mxt9YDs2wH2wubWKv6wdX52fpYhwi0jVIpOl6NQeQ3cw//md/m7ObGRXM0IB
+	M0fDLJk/SKe0jwrm3nqap30SUF318We/XIP4KtwQn7htfYwvlYKpsQqi/OemAvlCaiEkpKWii2gqF
+	ymADzKYWRD9ViErZufrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh8g-00000008hrL-2peQ;
-	Mon, 21 Dec 2026 17:25:34 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfhFZ-00000008jjO-2ROL;
+	Mon, 21 Dec 2026 17:32:41 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh8e-00000008hqN-3KXm
+	id 1xfhFX-00000008jik-2hUD
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 17:25:32 +0000
+	Mon, 21 Dec 2026 17:32:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 034DC623A3;
-	Mon, 21 Dec 2026 17:25:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788A41F000DB;
-	Mon, 21 Dec 2026 17:25:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6364745211;
+	Mon, 21 Dec 2026 17:32:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111891F000DD;
+	Mon, 21 Dec 2026 17:32:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873931;
-	bh=fczHjONlKNsHczIB2PlKx33K1AOMWTRwdz44YS0abgU=;
+	s=k20260515; t=1797874359;
+	bh=2GiS0CR5Hzak1flFd2tlQ1ljbnHbEjSbMw6AhR1n/24=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E0ZVB+htsyejryeBEgLi+L4oDneovk5T5vvNxUcD6kHlKPvmSUr/tPS0PTsEDzEiB
-	 pRlUlkde/LAQb6HLKcAbFrG2uwuiz6th0UE/IqnX+4OcdzVR1rRL9D8pWS4THThYVb
-	 Vl0kho0hK0h+CAWDxWBi4fkzWcBPSKmsTpbBs5Xdab+ivpBziOjdgygMsW6F4OwLd7
-	 cXCz0fES2AFKxcyBTIu0xXtsQuyoOtK2eeVFWU0wwug6Nxs4aWmJovsMrzXdSiuBBo
-	 AqLjqxYAxEsf9KT61TDIh5eoScfEYkDfjYh2gn4dleXWJkJ0/xALNqXrRY+b46kZWf
-	 G9yxe4BVQOGdg==
+	b=h0tWTZGshCmf4gKQV5Vxa5unG/vaF842tEchzA1EEuTTggQXuHS878KeYpeZwgU5Q
+	 0liq3JWwY6Crrkr3RXye1b3MptvyhuF7coJdkBnLU8EK1rrDx9L5pqFVTJUnjQy1X0
+	 M7ulSazlXD3D+nXUaqiwRJpVisdHouNduBjWTFJA6g8/FVnqZJe/xUBNjtTILNtX47
+	 by97tm8fCARHW6Qxqn3UCWE6zPpF27gcEq4NSFJxQ/xByKh4QM0gYMvObTfExpPpIq
+	 LfnKztaQMBfsE5wAhBGQPyYVbaAlk4cuktEJYYSSDSV5uSxjVobsdrWGz7JbeCrKb+
+	 vx6urH6u18HDA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Martin George <martinus.gpy@gmail.com>,
-	Martin George <marting@netapp.com>,
-	Laurence Oberman <loberman@redhat.com>,
+Cc: Bean Huo <beanhuo@micron.com>,
+	Gaurav Sinha <gsinha@micron.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
@@ -56,9 +55,9 @@ Cc: Martin George <martinus.gpy@gmail.com>,
 	sagi@grimberg.me,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] nvme-fabrics: bound keep_alive_tmo to avoid overflow
-Date: Mon, 21 Dec 2026 11:55:10 -0500
-Message-ID: <20261221171316.1184659-395-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] nvme-pci: add NVME_QUIRK_APST_BUF_512 for Micron 2100AI/AT
+Date: Mon, 21 Dec 2026 11:58:54 -0500
+Message-ID: <20261221171316.1184659-619-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -87,21 +86,28 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin George <martinus.gpy@gmail.com>
+From: Bean Huo <beanhuo@micron.com>
 
-[ Upstream commit 95312acf502748e63623069380c39fe5f055d245 ]
+[ Upstream commit 0a2aa9e35308577f38dda20e123592a6354b0eb8 ]
 
-keep_alive_tmo (kato) is only checked for being negative, yet it is sent
-to the controller as "kato * 1000" ms and used as "kato * HZ" jiffies for
-the keep-alive timer; a large value overflows both.
+The APST table is 256 bytes and nvme_configure_apst() allocates exactly
+that much, so the table can be the last 256 bytes of a page.
 
-Reject values above INT_MAX / 1000 so the millisecond form "kato * 1000"
-stays within 32 bits. kato is unsigned, so the "kato * HZ" jiffies form
-cannot wrap even on architectures where HZ exceeds 1000 (e.g. alpha).
-This mirrors the target, which caps kato via NVMET_MAX_KATO.
+The Micron 2100AI/AT (PCI 1344:6001) reads the data for this command
+in one 512 byte unit. When the table ends a page, the read reaches into
+the next page, and with an IOMMU enabled this can be reported as a
+fault. The command itself still completes.
 
-Signed-off-by: Martin George <marting@netapp.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Add NVME_QUIRK_APST_BUF_512 for this device. With the quirk, allocate
+and map 512 zeroed bytes. kmalloc aligns a power-of-two size to that
+size, so the buffer never crosses a page. PRPs carry no length, so the
+command is unchanged.
+
+The table format and the APST policy do not change. While here, use
+the product name in the comment of this PCI entry.
+
+Signed-off-by: Bean Huo <beanhuo@micron.com>
+Signed-off-by: Gaurav Sinha <gsinha@micron.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -109,269 +115,405 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-The keep-alive option overflow is present in this 7.3.6 tree and the
-one-line bound fixes it. A too-large `keep_alive_tmo` is multiplied in
-32-bit arithmetic, so the controller and the host timer can disagree and
-the NVMe-oF connection is dropped.
+The Micron 2100AI/AT quirk fixes a real IOMMU fault on hardware this
+7.3.6 tree already supports. It should be backported.
+
+This tree is Linux 7.3.6 (`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL =
+6`; `git describe` is `v7.3.6-9106-gd1461b6bd0c5b` on `autosel`).
+Upstream `0a2aa9e35308577f38dda20e123592a6354b0eb8` is not an ancestor
+of `v7.3.6`. The buggy APST allocation and PCI ID `1344:6001` are both
+in that release.
 
 ## Phase 1: Commit message forensics
 
-**1.1 Subject.** Subsystem `nvme-fabrics`. Action: bound. Intent: reject
-`keep_alive_tmo` values that overflow when converted to milliseconds and
-jiffies.
+**Step 1.1:** Record: [nvme-pci] [add] [NVME_QUIRK_APST_BUF_512 for
+Micron 2100AI/AT]. The verb is “add”, and the object is a device quirk,
+not a new feature.
 
-**1.2 Tags.**
-- Signed-off-by: Martin George `<marting@netapp.com>` (author)
-- Reviewed-by: Laurence Oberman `<loberman@redhat.com>`
-- Reviewed-by: Christoph Hellwig `<hch@lst.de>` (NVMe maintainer)
-- Signed-off-by: Keith Busch `<kbusch@kernel.org>` (applied the patch)
-- No `Fixes:`, no `Cc: stable`, no `Reported-by`, no syzbot. That
-  absence is expected for this review.
-- The `[ Upstream commit 95312acf5027... ]` marker and Sasha Levin's
-  sign-off are pipeline preparation and are ignored.
+**Step 1.2:** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
+by:`. No `Cc: stable`. `Reviewed-by: Christoph Hellwig <hch@lst.de>`.
+`Signed-off-by: Bean Huo <beanhuo@micron.com>`, `Gaurav Sinha
+<gsinha@micron.com>`, `Keith Busch <kbusch@kernel.org>`. No syzbot or
+bugzilla link. The author and the second sign-off are Micron; Hellwig
+and Busch are the NVMe maintainers.
 
-**1.3 Body.** `keep_alive_tmo` (kato), in seconds, is only rejected when
-negative. It is then sent as `kato * 1000` milliseconds and used as
-`kato * HZ` jiffies. A large value wraps both. The patch rejects values
-above `INT_MAX / 1000`. It states that kato is unsigned, so `kato * HZ`
-still fits on architectures where `HZ` exceeds 1000 (alpha), and that
-this matches the target cap `NVMET_MAX_KATO`.
+**Step 1.3:** Record: The APST table is 256 bytes and
+`nvme_configure_apst()` allocates exactly that. The Micron 2100AI/AT
+(`1344:6001`) fetches the Set Features data in one 512-byte unit. If the
+buffer is the last 256 bytes of a page, that read crosses into the next
+page and an IOMMU reports a fault. The command still completes. The fix
+allocates and maps 512 zeroed bytes for this device only. The table
+contents and APST policy stay the same. No affected-version range is
+stated.
 
-**1.4 Hidden fix?** No disguise. The subject and body describe an
-integer overflow.
+**Step 1.4:** Record: This is a hardware quirk, not a hidden bug fix.
+The failure mode (IOMMU fault on a DMA read past the mapped buffer) is
+explicit.
 
 ## Phase 2: Diff analysis
 
-**2.1 Inventory.** One file, `drivers/nvme/host/fabrics.c`, in
-`nvmf_parse_options()`, `NVMF_OPT_KATO`. One condition changes. Scope:
-single-file surgical fix.
+**Step 2.1:** Record: `drivers/nvme/host/core.c` (+12/−2),
+`drivers/nvme/host/nvme.h` (+7), `drivers/nvme/host/pci.c` (+3/−2).
+Upstream stat is 22 insertions, 4 deletions. Functions touched:
+`nvme_configure_apst()`, `nvme_quirk_name()`, and the PCI ID table.
+Single-subsystem, surgical.
 
-**2.2 Behavior.** Before: `token < 0` returns `-EINVAL`; any other `int`
-from `match_int` is stored in `opts->kato`. After: `token > INT_MAX /
-1000` (2,147,483 seconds, about 24.8 days) also returns `-EINVAL`. The
-normal connect path and the zero-timeout debug warning are unchanged.
+**Step 2.2:** Record:
+- `nvme_configure_apst()` previously did `kzalloc_obj(*table)` and
+  passed `sizeof(*table)` to `nvme_set_features()`. After the change,
+  `len` starts at `sizeof(*table)` and becomes 512 only when
+  `NVME_QUIRK_APST_BUF_512` is set. The same `len` is allocated with
+  `kzalloc(len, GFP_KERNEL)` and passed as the DMA length. Non-quirked
+  controllers still use 256 bytes.
+- `nvme.h` adds `NVME_QUIRK_APST_BUF_512 = (1 << 25)` and the name
+  `"apst_buf_512"`.
+- The existing `1344:6001` entry keeps `NVME_QUIRK_BOGUS_NID` and ORs in
+  the new quirk. The comment changes from “Micron Nitro NVMe” to “Micron
+  2100AI/AT NVMe SSD”.
 
-**2.3 Mechanism.** Logic / integer-overflow validation.
-- `token` is an `int`. `match_int()` accepts only `[INT_MIN, INT_MAX]`.
-- `opts->kato` and `ctrl->kato` are `unsigned int`.
-- `cmd->connect.kato = cpu_to_le32(ctrl->kato * 1000)` is a 32-bit
-  unsigned multiply into a `__le32`. It wraps when `kato > UINT_MAX /
-  1000` (4,294,967). Example: `keep_alive_tmo=4294968` sends **704 ms**
-  instead of about 49.7 days.
-- `unsigned long delay = ctrl->kato * HZ / 2` and `rq->timeout =
-  ctrl->kato * HZ` also multiply in 32 bits before the result widens.
-  With the default `HZ` of 250, that wrap starts at `kato > 17,179,869`.
-- On that default, values from 4,294,968 through 17,179,869 wrap the
-  value sent to the controller and do not wrap the host timer. The
-  controller waits 704 ms (or another wrapped interval); the host waits
-  on the order of days. The controller then drops the connection.
-- `INT_MAX / 1000` is tighter than the unsigned overflow point. `2147483
-  * 1000 = 2,147,483,000`, which fits in a signed 32-bit and an unsigned
-  32-bit. `2147483 * 1200` (largest `HZ` in this tree, alpha) is
-  2,576,979,600, which still fits in `unsigned int`. The commit's
-  arithmetic claim holds on this tree.
+**Step 2.3:** Record: Hardware workaround / DMA overrun. `struct
+nvme_feat_auto_pst` is `__le64 entries[32]` (256 bytes) in
+`include/linux/nvme.h`. `nvme_set_features()` maps `buflen` through
+`__nvme_submit_sync_cmd()` → `blk_rq_map_kern()`. PRPs carry no length,
+so the device still issues its 512-byte read; the host must map a
+512-byte, page-contained buffer. `mm/slab_common.c` documents that a
+power-of-two kmalloc size is aligned to that size, so a 512-byte buffer
+does not cross a page. `kzalloc_obj(*table)` expands to
+`kzalloc(sizeof(*table), GFP_KERNEL)` via `default_gfp()` (`GFP_KERNEL`
+when no flags are passed), so the non-quirk path is the same allocation
+as before.
 
-**2.4 Quality.** The change is obviously correct and limited to the
-parse of one option. Regression risk is limited to connect strings that
-already asked for a keep-alive longer than about 24.8 days; those values
-are either already wrapping or far outside normal use. Default kato
-remains `NVME_DEFAULT_KATO` (5). No API or structure change.
+**Step 2.4:** Record: The change is obvious and limited to one device’s
+quirk bit. Other controllers keep a 256-byte zeroed buffer and the same
+Set Features length. No new API, no lock, no policy change. Regression
+risk is low. The only backport friction is enum context (Phase 6).
 
 ## Phase 3: Git history
 
-**3.1 Origin.** The negative-only check is from `038bd4cb6766c` ("nvme:
-add keep-alive support", 2016-07-05). That commit is an ancestor of
-`v7.3.6`.
+**Step 3.1:** Record: On `v7.3.6`, `nvme_configure_apst()` still does
+`table = kzalloc_obj(*table)` and `nvme_set_features(...,
+sizeof(*table), ...)`. That allocation pattern comes from APST support
+added by Andy Lutomirski in `c5552fde102fcc` (2017). PCI `1344:6001` was
+added by Bean Huo in `d5ceb4d1c50786` (2022-11-14, “Micron Nitro NVMe”,
+`NVME_QUIRK_BOGUS_NID` only). `git merge-base --is-ancestor
+d5ceb4d1c50786 v7.3.6` succeeds. The highest quirk bit in `v7.3.6` is
+`NVME_QUIRK_ADMIN_PAGE_ALIGN = (1 << 23)`.
 
-**3.2 Fixes tag.** None. The introducing commit is the 2016 keep-alive
-support above.
+**Step 3.2:** Record: No `Fixes:` tag. The bug is the interaction of the
+long-standing 256-byte APST buffer with this controller’s 512-byte
+fetch, not a single recent regression commit.
 
-**3.3 Related history.** This is patch 2/3 of "bound reconnect_delay,
-kato and fast_io_fail_tmo". Each patch bounds a different option. This
-hunk's context is the existing `if (token < 0)` block, which `v7.3.6`
-still has, so it does not need the other two patches.
+**Step 3.3:** Record: `git log --grep='APST_BUF' -- drivers/nvme` shows
+only this change. It is a single v1 patch, not part of a series.
+`core.c`’s APST function and the `6001` PCI entry are unchanged between
+`v7.3.6` and the parent of the quirk diff. `NVME_QUIRK_NO_FUA` (`1 <<
+24`) appears only in a later commit, `4469610badb6c`, which is not an
+ancestor of `v7.3.6`.
 
-**3.4 Author.** Martin George (NetApp). Reviewed by Christoph Hellwig
-and Laurence Oberman; applied by Keith Busch to `nvme-7.4` as
-`95312acf5027`.
+**Step 3.4:** Record: Bean Huo works on Micron NVMe quirks (he also
+added `1344:6001` and the Micron 4100AT `DMAPOOL_ALIGN_512` entry that
+is already in `v7.3.6`). Hellwig reviewed the patch; Busch applied it.
 
-**3.5 Dependencies.** None for this hunk. `INT_MAX` is already visible
-in this file through `nvme.h` → `blk-mq.h` → `blkdev.h` (that header
-uses `INT_MAX`). The target cap `NVMET_MAX_KATO` is already in `v7.3.6`
-via `884b47ced96c0`, which was itself marked for stable. The related
-host fixes `4a5aeebf1a00` (admin/io timeout) and `f92fe8dea19c`
-(reconnect_delay sysfs) are not in `v7.3.6` and are not required here.
+**Step 3.5:** Record: No functional prerequisite. `1161be71d1ec` (“nvme:
+reject passthrough of driver-managed Set Features”, 2026-08-11) is
+already in `v7.3.6`, which matches the patch note that userspace cannot
+issue this Set Features command. The quirk bit does not depend on
+`NVME_QUIRK_NO_FUA`. Bit 25 is free on `v7.3.6`. The patch can stand
+alone.
 
 ## Phase 4: Mailing list
 
-**4.1 Thread.**
-https://patch.msgid.link/20261113165002.12536-3-marting@netapp.com —
-`[PATCH v2 2/3]`. v1's changelog claimed `1000 >= HZ`; Laurence Oberman
-flagged that, and v2 only reworded the message. The committed diff is
-v2. Christoph replied "Looks good" with `Reviewed-by`. No NAKs. Nobody
-added `Cc: stable` in review.
+**Step 4.1:** Record: `b4 dig` found one revision, v1, at
+https://patch.msgid.link/20261127133538.3032289-1-beanhuo@iokpp.de
+(2026-11-27). Christoph Hellwig replied on 2026-11-30: “I guess we have
+to live with this” and gave `Reviewed-by:`. No NAK, no requested
+rewrite. Keith Busch applied it to `nvme-7.4` as `0a2aa9e35308` on
+2026-11-30. Below the `---` the author noted the change covers only
+`nvme_configure_apst()`, not `nvmet` passthrough. The committed diff
+matches v1.
 
-**4.2 Recipients.** `linux-nvme@lists.infradead.org`, Christoph Hellwig,
-Keith Busch, Sagi Grimberg, Laurence Oberman.
+**Step 4.2:** Record: Recipients were Keith Busch, Jens Axboe, Christoph
+Hellwig, Sagi Grimberg, and `linux-nvme@lists.infradead.org`, plus Bean
+Huo and Gaurav Sinha. The subsystem maintainers were on the patch;
+Hellwig reviewed it and Busch took it.
 
-**4.3 Bug report.** No separate bug tracker or syzbot report. The
-failure mode is from code analysis, and the same class is already fixed
-on the target in this tree.
+**Step 4.3:** Record: No external bug tracker. The report is from the
+device vendor. The symptom is an IOMMU fault when the 256-byte APST
+buffer ends a page. No user count beyond that report.
 
-**4.4 Series.** Patches 1/3 and 3/3 bound `reconnect_delay` and
-`fast_io_fail_tmo`. They are independent. Keith applied all three to
-`nvme-7.4`.
+**Step 4.4:** Record: Standalone patch. `b4 dig -a` shows only v1. No
+companion patches are required.
 
-**4.5 Stable list.** No stable-list discussion of this patch turned up.
-The target-side counterpart in this tree does carry `Cc:
-stable@vger.kernel.org`.
+**Step 4.5:** Record: The original thread has no stable nomination and
+no discussion of withholding it. A lore stable-list search returned HTTP
+403, so a separate stable thread was not confirmed.
 
-## Phase 5: Call chain
+## Phase 5: Code semantics
 
-**5.1 Functions.** `nvmf_parse_options()` only.
+**Step 5.1:** Record: `nvme_configure_apst()`, `nvme_quirk_name()`, PCI
+ID `1344:6001`.
 
-**5.2 Callers.** Static function, called only from `nvmf_create_ctrl()`,
-called only from `nvmf_dev_write()` (`/dev/nvme-fabrics` write). The
-stored value is copied into `ctrl->kato` by the tcp, rdma, and fc
-connect paths.
+**Step 5.2:** Record: `nvme_configure_apst()` is called from
+`nvme_init_ctrl_finish()` and from `nvme_set_latency_tolerance()` when
+the controller is live. `nvme_init_ctrl_finish()` runs from PCI probe
+(`nvme_pci_alloc_dev` path, `pci.c` probe) and from `nvme_reset_work()`
+(reset and resume). The same helper is also used by TCP, RDMA, FC, Apple
+NVMe, and the loop target, but the quirk bit is set only from the PCI ID
+table, so only this PCI device takes the 512-byte path.
 
-**5.3 Callees.** `match_int()`; later `nvmf_connect_cmd_prep()` and
-`nvme_keep_alive_work()` / `nvme_keep_alive_work_period()`.
+**Step 5.3:** Record: The function builds the APST table and calls
+`nvme_set_features()` → `nvme_features()` → `__nvme_submit_sync_cmd()` →
+`blk_rq_map_kern()` with the buffer length. Quirks are copied from
+`id->driver_data` in `nvme_pci_alloc_dev()` into `ctrl->quirks`
+(`unsigned long`).
 
-**5.4 Reachability.** Root write of a connect string. `nvmf_misc` sets
-no mode, and devtmpfs creates the node `0600` root:root. Not reachable
-by an unprivileged user under the kernel default.
+**Step 5.4:** Record: Reachable on every probe and reset of this SSD
+when the controller reports APST support (`ctrl->apsta`).
+`nvme_init_identify()` sets `apst_enabled` from `id->apsta` unless
+`NVME_QUIRK_NO_APST` is set; this ID does not have that quirk. The
+disable path still falls through to `nvme_set_features()` with the
+buffer, so the DMA happens even when the table is programmed off. An
+unprivileged user does not need to do anything; boot and resume are
+enough. Whether the fault fires depends on kmalloc placement (a 256-byte
+slot at the end of a page).
 
-**5.5 Similar patterns.** The target already rejects an overflowing KATO
-(`NVMET_MAX_KATO`). There is no kato sysfs store; `kato` is show-only. A
-later Set Features passthrough can still assign `ctrl->kato` in
-`nvme_update_keep_alive()` without this check. That is a separate entry
-point and does not block this fix.
+**Step 5.5:** Record: The same tree already carries the same class of
+workaround: `NVME_QUIRK_DMAPOOL_ALIGN_512` and
+`NVME_QUIRK_ADMIN_PAGE_ALIGN`, including Micron 4100AT (`1344:6004`).
+`quirks_show()` walks every set bit, so bit 25 still prints. The module-
+parameter parser in `nvme_parse_quirk_names()` stops at the first bit
+whose name is `"unknown"`. On a tree that has bit 25 and no bit 24,
+`nvme.quirks=...:apst_buf_512` would not match by name. The PCI ID path
+does not use that parser.
 
 ## Phase 6: This tree
 
-**6.1 Bug present.** `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`; Makefile is 7.3.6. At tag `v7.3.6` the
-check is still only `if (token < 0)`, and both multiply sites exist
-(`fabrics.c` connect command, `core.c` keep-alive timer). Upstream
-`95312acf5027` is not an ancestor of `v7.3.6`.
+**Step 6.1:** Record: The bug is in this tree. At `v7.3.6`,
+`nvme_configure_apst()` allocates and maps 256 bytes, and `1344:6001` is
+present with only `NVME_QUIRK_BOGUS_NID`. Upstream `0a2aa9e35308` is not
+contained in `v7.3.6`. The device ID has been present since 2022; the
+short APST buffer has been present since 2017.
 
-**6.2 Apply.** The `v7.3.6` context matches the patch. Clean apply, no
-rework.
+**Step 6.2:** Record: `core.c` and `pci.c` match the patch context on
+`v7.3.6` (`git diff v7.3.6 <parent>` has no APST or `6001` changes).
+`nvme.h` does not apply cleanly: the hunk context is `NVME_QUIRK_NO_FUA
+= (1 << 24)`, and that enumerator is absent from `v7.3.6`. Bit 25 is
+free. The adjustment is to add the new flag after bit 23. That is a
+context fix, not a logic change.
 
-**6.3 Already fixed here?** Not in `v7.3.6`. No other host-side bound on
-this option.
+**Step 6.3:** Record: No other APST buffer-size fix is in `v7.3.6`. `git
+log --grep='APST_BUF' -- drivers/nvme` finds only this patch.
 
 ## Phase 7: Subsystem
 
-NVMe over Fabrics host, `drivers/nvme/host/`. Important for systems that
-use NVMe-oF for storage, not a universal core path. The fabrics parser
-has been in the tree since 2016 and is still actively fixed.
+**Step 7.1:** Record: NVMe PCI host driver (`drivers/nvme/host/`).
+Criticality: IMPORTANT. It affects users of this SSD, not every system.
+
+**Step 7.2:** Record: The NVMe PCI quirk table is actively maintained.
+`v7.3.6` already contains several 2026 quirk entries (Micron 4100AT,
+Kioxia XG10d). This is a new entry on a mature driver, not a new
+subsystem.
 
 ## Phase 8: Impact and risk
 
-**Who.** Operators of NVMe-oF (tcp, rdma, fc) who pass `keep_alive_tmo`.
-Config is `CONFIG_NVME_FABRICS` and a fabrics transport.
+**Step 8.1:** Record: Driver-specific. Systems with a Micron 2100AI/AT
+(`1344:6001`) and an IOMMU enabled. The device has had an in-tree PCI ID
+since 2022.
 
-**Trigger.** A connect string with `keep_alive_tmo` above 2,147,483
-seconds. The kernel default when the option is omitted is 5 seconds.
-Only root can write the device node.
+**Step 8.2:** Record: Trigger is controller init and reset/resume
+whenever the drive reports APST, which is the default. The fault occurs
+when the 256-byte allocation sits at the end of a page. No special user
+action. Not a userspace-triggered security bug; it is a device DMA over-
+read of the host buffer.
 
-**Failure.** Wrong keep-alive contract. On the common `HZ=250` build, a
-value such as 4,294,968 seconds programs the controller for a sub-second
-timeout while the host timer stays on a multi-day interval. The
-controller drops the host. In-flight I/O on that controller fails. This
-is not a memory-safety crash. Severity is high for that storage path,
-and the trigger is an extreme timeout.
+**Step 8.3:** Record: IOMMU fault on an out-of-bounds device read. The
+vendor says the Set Features command still completes. Severity is HIGH
+for the affected machines (fault on probe/resume, DMA past the mapped
+buffer) rather than a universal panic. With the IOMMU off, the extra 256
+bytes are a read of the next page. The fix maps zeros instead.
 
-**Risk/benefit.** Benefit: stop a wrapped KATO from silently killing an
-NVMe-oF session, consistent with the target fix already in this tree.
-Risk: very low (one comparison; only timeouts past about 24.8 days start
-failing connect with `-EINVAL`).
+**Step 8.4:** Record: Benefit is high for owners of this drive: it stops
+a real IOMMU fault on a normal boot/resume path, same class as quirks
+already shipped in this tree. Risk is low: about 20 lines, one PCI ID,
+maintainer-reviewed, and the non-quirk allocation is unchanged. Benefit
+outweighs risk.
 
-## Phase 9: Decision
+## Phase 9: Synthesis
 
-**For backporting.** Real 32-bit overflow of a connect option; host and
-controller timers diverge; NVMe-oF I/O dies; one-line check; maintainer
-reviewed; bug present since 2016 and still in 7.3.6; applies as-is; same
-class as the stable target fix already in this tree.
+**Step 9.1:** Record:
+- For: Vendor-written quirk for a DMA over-read that faults the IOMMU;
+  device ID already in 7.3.6 since 2022; reviewed by Hellwig and applied
+  by Busch; small; no behavior change for other drives; sister alignment
+  quirks already in this tree; APST setup runs on every probe and reset.
+- Against: The fault is probabilistic and the command still completes.
+  `nvme.h` needs a trivial context adjustment because bit 24 is unused
+  on `v7.3.6`. No `Cc: stable` and no separate bug report (absence of
+  that tag is expected). `nvmet` passthrough is intentionally unchanged.
+- Unresolved: The stable mailing list search was refused with HTTP 403.
+  Nothing in the original review thread argues against a backport.
 
-**Against.** No crash or CVE; only root, and only a timeout of many
-days; no `Cc: stable` and no user report for this specific option. The
-bound also rejects some values (about 25 to 49 days) whose unsigned
-`kato * 1000` still fits in 32 bits. Those timeouts are not realistic
-keep-alives, and the product still fits in signed 32-bit as the
-changelog requires.
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The allocation/mapping change
+   matches the described 512-byte fetch; kmalloc alignment for 512 is
+   documented in `mm/slab_common.c`; Hellwig reviewed it and Busch
+   applied it. The vendor authors are the ones describing the device
+   behavior.
+2. Fixes a real bug that affects users? PASS. IOMMU fault on
+   probe/resume for a drive the kernel already claims to support.
+3. Important issue? PASS. Hardware quirk and DMA past the mapped buffer.
+   Stable rules list hardware quirks explicitly. Severity is an IOMMU
+   fault, not a speculative cleanup.
+4. Small and contained? PASS. 22 insertions, 4 deletions, three files in
+   one driver.
+5. No new features or APIs? PASS. One quirk bit on an existing PCI ID.
+   APST policy and the table format stay the same. The quirk name is
+   consumed by the existing `nvme.quirks` parameter and sysfs, the same
+   way every other quirk bit is.
+6. Can apply to this tree? PASS, with a trivial `nvme.h` context edit.
+   `core.c` and `pci.c` match `v7.3.6`. Bit 25 is free. No missing
+   helper or structure.
 
-**Stable checklist.**
-1. Obviously correct and tested? **PASS** — one comparison, reviewed by
-   Hellwig and Oberman, applied by Busch. v2 changed only the changelog.
-2. Fixes a real bug that affects users? **PASS** — wrapped KATO on the
-   connect command and a wrapped host timer.
-3. Important? **PASS** — wrong keep-alive causes the controller to drop
-   the NVMe-oF connection and fail I/O. Trigger is uncommon; outcome is
-   serious for storage.
-4. Small and contained? **PASS** — one condition in one function.
-5. No new features or APIs? **PASS** — rejects values the protocol and
-   the timer math cannot represent.
-6. Applies to this tree? **PASS** — `v7.3.6` has the old check and the
-   multiply sites; no prerequisite missing.
+**Step 9.3:** Record: Hardware quirk for an existing device ID. That is
+an explicit stable exception.
 
-Not a device-id, quirk, DT, build, or documentation exception. It
-qualifies as an overflow fix.
+**Step 9.4:** The 7.3.6 driver programs a 256-byte APST buffer. This
+controller reads 512 bytes and faults the IOMMU when that buffer ends a
+page. The patch gives only that PCI ID a 512-byte, page-contained zeroed
+buffer and maps that length. It is small, reviewed, and confined to
+hardware that this tree already supports.
 
 ## Verification
 
-- [Phase 1] Commit message of upstream `95312acf5027` and the prepared
-  commit match the overflow description; tags recorded; pipeline SOB and
-  upstream marker ignored.
-- [Phase 2] `v7.3.6` `fabrics.c` has `if (token < 0)` only; `token` is
-  `int`; `opts->kato` and `ctrl->kato` are `unsigned int`; `match_int()`
-  rejects values outside `int` via `simple_strtol`.
-- [Phase 2] Multiply sites on `v7.3.6`: `fabrics.c`
-  `cpu_to_le32(ctrl->kato * 1000)`; `core.c` `ctrl->kato * HZ / 2` and
-  `rq->timeout = ctrl->kato * HZ`.
-- [Phase 2] `4294968 * 1000` wraps to 704 in 32 bits; with `HZ=250` that
-  product does not wrap. `INT_MAX/1000 * 1200` still fits in `unsigned
-  int`.
-- [Phase 2] `kernel/Kconfig.hz` defaults to 250; alpha `HZ` goes up to
-  1200; generic max is 1000.
-- [Phase 3] `038bd4cb6766c` is an ancestor of `v7.3.6`. `884b47ced96c0`
-  (`NVMET_MAX_KATO`, `Cc: stable`) is an ancestor. `4a5aeebf1a00` and
-  `f92fe8dea19c` are not.
-- [Phase 4] `b4 dig -c 95312acf5027` found v2 2/3; `b4 dig -a` showed
-  v1→v2 changelog-only change; `b4 dig -w` listed the NVMe maintainers;
-  mbox shows Hellwig and Oberman `Reviewed-by` and Keith Busch applying
-  it. No NAK.
-- [Phase 4] Stable-list search did not find this patch. UNVERIFIED: no
-  distro udev rule was checked; the kernel node itself is created
-  `0600`.
-- [Phase 5] `nvmf_parse_options` has one caller, `nvmf_create_ctrl`,
-  reached from `nvmf_dev_write`. No kato sysfs store.
-- [Phase 6] `git describe` → `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `7.3.6`. Upstream commit is not an ancestor of `v7.3.6`. The pre-fix
-  check is in the tag.
-- [Phase 8] devtmpfs sets mode `0600` when `miscdevice.mode` is 0;
-  `nvmf_misc` does not set `mode`.
+- [Phase 1] Parsed the supplied message: quirk addition, vendor sign-
+  offs, `Reviewed-by: Christoph Hellwig`, `Signed-off-by: Keith Busch`.
+  No `Fixes:`, `Reported-by`, `Tested-by`, or `Cc: stable`.
+- [Phase 2] Upstream diff `0a2aa9e35308` is 3 files, +22/−4. Local
+  `v7.3.6` code uses `kzalloc_obj(*table)` and `sizeof(*table)`. `struct
+  nvme_feat_auto_pst` is 32 `__le64`s (256 bytes).
+- [Phase 2] `kzalloc_obj` → `__alloc_objs(kzalloc, default_gfp(), ...)`;
+  `default_gfp()` with no flags is `GFP_KERNEL`
+  (`include/linux/gfp_types.h`).
+- [Phase 2] `nvme_set_features()` passes `buflen` to
+  `__nvme_submit_sync_cmd()`, which maps it with `blk_rq_map_kern()`.
+- [Phase 2] `mm/slab_common.c` states power-of-two kmalloc sizes are
+  aligned to that size.
+- [Phase 3] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  is 7.3.6. `v7.3.6` tag is `1a0388846138e`, 2026-11-23.
+- [Phase 3] `git merge-base --is-ancestor 0a2aa9e35308 v7.3.6` is false.
+  `d5ceb4d1c50786` (PCI `6001`, 2022-11-14) and `1161be71d1ec` are
+  ancestors of `v7.3.6`. `4469610badb6c` (`NVME_QUIRK_NO_FUA`) is not.
+- [Phase 3] `git diff v7.3.6 <quirk-parent>` shows no APST or `6001`
+  changes; the only `nvme.h` quirk delta is `NO_FUA` at bit 24.
+- [Phase 3] `git log --grep='APST_BUF' -- drivers/nvme` returns only
+  this patch.
+- [Phase 4] `b4 dig -c 0a2aa9e35308` →
+  https://patch.msgid.link/20261127133538.3032289-1-beanhuo@iokpp.de.
+  `b4 dig -a` shows only v1. `b4 dig -w` lists Busch, Axboe, Hellwig,
+  Grimberg, and linux-nvme.
+- [Phase 4] Thread mbox: Hellwig `Reviewed-by` with no change request;
+  Busch “applied to nvme-7.4” as `0a2aa9e35308`. Author note below `---`
+  limits the fix to `nvme_configure_apst()`.
+- [Phase 4] lore.kernel.org stable search returned HTTP 403. UNVERIFIED:
+  no separate stable-list thread could be read.
+- [Phase 5] Callers: `nvme_init_ctrl_finish()` from PCI probe and
+  `nvme_reset_work()`, plus `nvme_set_latency_tolerance()`. PCI quirks
+  come from `id->driver_data` in `nvme_pci_alloc_dev()`.
+- [Phase 5] `quirks_show()` prints every set bit.
+  `nvme_parse_quirk_names()` stops at the first unnamed bit (relevant
+  only if bit 24 stays empty).
+- [Phase 6] `v7.3.6` `nvme.h` quirk enum ends at bit 23. `v7.3.6`
+  `pci.c` has `1344:6001` with only `NVME_QUIRK_BOGUS_NID`.
+- [Phase 8] `ctrl->apsta = id->apsta` and, without `NVME_QUIRK_NO_APST`,
+  `apst_enabled = id->apsta`. The done path still calls
+  `nvme_set_features()` with the buffer.
 
 **YES**
 
- drivers/nvme/host/fabrics.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/host/core.c | 14 ++++++++++++--
+ drivers/nvme/host/nvme.h |  7 +++++++
+ drivers/nvme/host/pci.c  |  5 +++--
+ 3 files changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-index 9d611f922ecb0..c55a5933804b8 100644
---- a/drivers/nvme/host/fabrics.c
-+++ b/drivers/nvme/host/fabrics.c
-@@ -837,7 +837,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
- 				goto out;
- 			}
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 8b15ec0604c12..f81c08de42f83 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2971,6 +2971,7 @@ static bool nvme_apst_get_transition_time(u64 total_latency,
+ static int nvme_configure_apst(struct nvme_ctrl *ctrl)
+ {
+ 	struct nvme_feat_auto_pst *table;
++	size_t len = sizeof(*table);
+ 	unsigned apste = 0;
+ 	u64 max_lat_us = 0;
+ 	__le64 target = 0;
+@@ -2991,7 +2992,16 @@ static int nvme_configure_apst(struct nvme_ctrl *ctrl)
+ 		return 0;
+ 	}
  
--			if (token < 0) {
-+			if (token < 0 || token > INT_MAX / 1000) {
- 				pr_err("Invalid keep_alive_tmo %d\n", token);
- 				ret = -EINVAL;
- 				goto out;
+-	table = kzalloc_obj(*table);
++	/*
++	 * Some controllers fetch 512 bytes for the 256 byte table.  Give them
++	 * a zeroed 512 byte buffer.  kmalloc aligns a power-of-two size to
++	 * that size, so the buffer never crosses a page and the extra fetch
++	 * stays inside it.
++	 */
++	if (ctrl->quirks & NVME_QUIRK_APST_BUF_512)
++		len = 512;
++
++	table = kzalloc(len, GFP_KERNEL);
+ 	if (!table)
+ 		return 0;
+ 
+@@ -3066,7 +3076,7 @@ static int nvme_configure_apst(struct nvme_ctrl *ctrl)
+ 
+ done:
+ 	ret = nvme_set_features(ctrl, NVME_FEAT_AUTO_PST, apste,
+-				table, sizeof(*table), NULL);
++				table, len, NULL);
+ 	if (ret)
+ 		dev_err(ctrl->device, "failed to set APST feature (%d)\n", ret);
+ 	kfree(table);
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 0b353cb7cb089..94bb6fddb3eea 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -198,6 +198,11 @@ enum nvme_quirks {
+ 	 * do not advertise FUA so the block layer emulates it.
+ 	 */
+ 	NVME_QUIRK_NO_FUA			= (1 << 24),
++
++	/*
++	 * The controller fetches 512 bytes for the 256 byte APST table
++	 */
++	NVME_QUIRK_APST_BUF_512			= (1 << 25),
+ };
+ 
+ static inline char *nvme_quirk_name(enum nvme_quirks q)
+@@ -253,6 +258,8 @@ static inline char *nvme_quirk_name(enum nvme_quirks q)
+ 		return "admin_page_align";
+ 	case NVME_QUIRK_NO_FUA:
+ 		return "no_fua";
++	case NVME_QUIRK_APST_BUF_512:
++		return "apst_buf_512";
+ 	}
+ 
+ 	return "unknown";
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index 422fa787decc3..6f02294bf77ed 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -4242,8 +4242,9 @@ static const struct pci_device_id nvme_id_table[] = {
+ 				NVME_QUIRK_IGNORE_DEV_SUBNQN, },
+ 	 { PCI_DEVICE(0x1344, 0x5407), /* Micron Technology Inc NVMe SSD */
+ 		.driver_data = NVME_QUIRK_IGNORE_DEV_SUBNQN },
+-	 { PCI_DEVICE(0x1344, 0x6001),   /* Micron Nitro NVMe */
+-		 .driver_data = NVME_QUIRK_BOGUS_NID, },
++	 { PCI_DEVICE(0x1344, 0x6001),   /* Micron 2100AI/AT NVMe SSD */
++		 .driver_data = NVME_QUIRK_BOGUS_NID |
++				NVME_QUIRK_APST_BUF_512, },
+ 	{ PCI_DEVICE(0x1344, 0x6004),	/* Micron 4100AT */
+ 		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
+ 	{ PCI_DEVICE(0x1e0f, 0x0032),	/* KIOXIA XG10d */
 -- 
 2.53.0
 
