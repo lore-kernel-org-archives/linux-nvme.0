@@ -2,105 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512B4606A334
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 10:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27068606A31A
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 13:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qAr/+xI8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVf40MAI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m/Jlew/c;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyaIKADu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=uV3kxuoH4P5G8nEYohNqe6/6MVdWS7fsiyj2Qoh34SM=; b=qAr/+xI8YHQJ8U0YBqC/VntoSd
-	djxagLqamTdUnuhrdhjBoPo5qyxR45eearbNPsFfeicJL0KEZ4m78pHGuzFBeV43po+91J69Pirm8
-	75ABTznm/xnIL6PW0Hd/fQ/uTJHRq+Y76iAvlwdrH7Nidv7S/vU4tjW2tcxkGVABR9jcuh7Pzwf8H
-	aKtkZ+hOjOA4dKp+TNW73Ejlx55O0UwZVn+H+k7RT1gI4EoII6aaGzpQksq6g4D7lZfSg3jdqkLuR
-	W0sRAvBUQ/ZjZ7xmUIgbT65NuLs0WCFJfpBhsx4w7InQKPH2MvMmIPmxC51ukJn0Pt/inrQ3CovXR
-	pNxFAzLw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2nKWfHnLAi91oNMujycrX2lwPwPvApi1bAN5ccnFNQg=; b=m/Jlew/cNRYQ9i
+	3yaTtua48wGy4u8Pje96p7eFmbnm2ZvKIUpjt7gVru6mZCQAwqcU9pPbeRXrZacoiZUr2YCJx2Xcf
+	jj296iWYXatTdUoKtGOt+FOODTUOi19L6+uRjguv1Nf2MZqO7ZKBXZqgikSvY68Lps30C/bT4icZJ
+	hvgF3YDh5tCh+woDqPvmju1E3c+0SrSup1XAcLBM+bfg/Urm0A+5od7kBgHUDFfahjK1c64ClKPRu
+	EHJ9KgtoKDjQP124dgB5ZFWzLmavfeXm1WYArC+ZI9LcCRPtGVjJc/FLg/7QufFgHMCEFLFCZEluW
+	WDyeokfAsEwzdEkjMtUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfaio-00000007j9V-02UV;
-	Mon, 21 Dec 2026 10:34:26 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfdKH-0000000862q-25UM;
+	Mon, 21 Dec 2026 13:21:17 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfail-00000007j9M-31b8
+	id 1xfdKG-00000008626-3riL
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 10:34:24 +0000
+	Mon, 21 Dec 2026 13:21:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6D7AE42E29;
-	Mon, 21 Dec 2026 10:34:23 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849263;
-	b=xOoaodq/IDxmWV3hgepEeSbh/cGzwjY4OztBfX7ftYddkAUj1bG49D/Y2cZVaWNlvpXe
-	 Ibvu3j9iA7ah6vrwXzPb5aS68AAQdkeW1zCu1dxdHTfbIQaw2qdwajF+Qyzr5D969qnA1
-	 F57sxYYphe1aF61wY1pXLayeQtJRUfAtz2BewPMMMc8V6cJNPyXHY6utSzBRvYvhjFUeR
-	 iZMJIo2iQgM+Vkqv+E2O14jTD/1/klmGW3GcyXUIdknLsDTdj94FfJ1UxQO8pmA+oDMHM
-	 Nn2R+r5SbxmNleK+Rk7A425fKCVb9puegYz4wJaZ/LycAErjjGNBTcG71lTvRrHQOow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849263;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uV3kxuoH4P5G8nEYohNqe6/6MVdWS7fsiyj2Qoh34SM=;
-	b=AK6BDzd8e5OTlyDxLGWwmZ+RmA0yxbGkGrnAav0Fg3JU4vENEuoGKEBfXVWLb5THFtXS
-	 iUUyj4yN5d5E7f0zBGRqGcFgKD1MEA7/J/1Kf/UaPoeAd2G8v9Gf3NwA3ev6YrhCvX+F0
-	 q7LnyHeKLMKz8FnjgU2qVn3TPoAKrDUinic0XmxK2Lhdw1kmbIkRzp9/mYPwgbqioeAcd
-	 Vsms1yWbLkQmo70/EXd1a8sKkz5VHDqmyzdzaCckRfQEVUAKgcWihhimfNFzIENYvsn9x
-	 mGgnhFOCSB3opDyAeR8BhH6TngJzq9isEmob9h18i3eV4x9eu4SSCkWFPjnsLBIYTCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC8881F000DA;
-	Mon, 21 Dec 2026 10:34:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AACB241094;
+	Mon, 21 Dec 2026 13:21:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE861F000D9;
+	Mon, 21 Dec 2026 13:21:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849263;
-	bh=uV3kxuoH4P5G8nEYohNqe6/6MVdWS7fsiyj2Qoh34SM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mVf40MAIM5+knugO9R4/RxIyrMDGKWOrh3vYK2uXXmb2EElah3ZWe5sn/4zvfGI4n
-	 1ZReCk6cLGLNHJ2kJBhWQAy4yX9xrMzfF3Yp4giaTJofd3jYSMQSShasTzZSXPT2LV
-	 0GbqIIITWxS7V6faMNU4XhtMz5WF44DM/3TAxldQGXROmw5Dn4xpM+ZVCZAqUNCfzX
-	 MmkRDNvhRvaSXnjsl+InLF8MTHspyM/Zh/P5WEeZJQH90zx77B8blk5OP4uz/VeZLF
-	 s9ZiqqjreibUsIq/DebNw1pcsiT9zLUX/mN6iy3UpjxrkbZsyj9RcQLGrGksCrdgT3
-	 MauzpLGH2K0Ig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4DEF15618A;
-	Mon, 21 Dec 2026 10:34:22 +0000 (UTC)
-From: Sihyeon Park via B4 Relay <devnull+me.7xz.dev@kernel.org>
-Date: Mon, 21 Dec 2026 19:34:21 +0900
-Subject: [PATCH] nvmet: check the TLS PSK identity against the Connect data
+	s=k20260515; t=1797859276;
+	bh=2nKWfHnLAi91oNMujycrX2lwPwPvApi1bAN5ccnFNQg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZyaIKADuQMVKkKKiM6/phrvtRPHV9QVq0VAwqaZ9ONxzw07P8Io7jPaEYnKVlOTRr
+	 OmwXBJAGPP82G4r3U+x9ElS4SyAbZsCngv3zFxEbvyfaezrAod6V3nAUxlQnEO8St4
+	 CZS59vXdlDvnK2F5v+jAaoNaHuWhvac8o9AytgPeKLogIZHyXpWzADI+emovCfjZqI
+	 fWB7yWcA0jGfHHtWwr/Gu6PqP+qY/DaNqsUXhjbXHq3Fikieg/e32ElOQ8OGbGaxmz
+	 YOS6BHLSI7RiuExOFyx+FA2s0+uR1PIiNaYc7JjNKKgLzRT4khs8CJRgulazpbh/pU
+	 MAeGK9YMpUWqg==
+From: Sasha Levin <sashal@kernel.org>
+To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
+	Paul Ely <paul.ely@broadcom.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Keith Busch <kbusch@kernel.org>
+Cc: Daniel Wagner <wagi@kernel.org>,
+	James Smart <jsmart2021@gmail.com>,
+	linux-nvme@lists.infradead.org
+Subject: [PATCH 2/5] nvmet-fcloop: unlink a local port before unregistering it
+Date: Mon, 21 Dec 2026 08:21:10 -0500
+Message-ID: <20261221132113.1887818-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221132113.1887818-1-sashal@kernel.org>
+References: <20261221132113.1887818-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-nvmet-psk-identity-fix-v1-1-917fc58ced1d@7xz.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2M0QqDMAxFf0XybKAJKnO/MnyQGmcYdtKWMpH++
- 4KP5x7uuSBJVEnwbC6IUjTpNxhQ24Df5vAW1MUY2PFAzISh7JLxSB8TErLmE1f94ej54bueaSU
- Hdj6i2HyHX1Otfz6dAspoAAAA
-X-Change-ID: 20261221-nvmet-psk-identity-fix-9c28c4521f10
-To: Hannes Reinecke <hare@suse.de>, Christoph Hellwig <hch@lst.de>, 
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, 
- Keith Busch <kbusch@kernel.org>
-Cc: Hannes Reinecke <hare@kernel.org>, linux-nvme@lists.infradead.org, 
- Mykola Marzhan <mykola@meshstor.io>, stable@vger.kernel.org, 
- Sihyeon Park <me@7xz.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849261; l=6193;
- i=me@7xz.dev; s=20261218; h=from:subject:message-id;
- bh=TksTDLAcr8SfC+fM4/A7b6FrV/DdzDINVDqyJjkdWO0=;
- b=WEgRPfUJOQUZIt0Heg8pFsoaDOmnH/4OpI7irpak7wlUo4Rkl3r/wSV/j8W5LWqsueAj4leDJ
- eQ/y0uA8l1eBtAwGcYTqFkba1iUZdDtyithpvWPOyYOX625ZJcpmEiw
-X-Developer-Key: i=me@7xz.dev; a=ed25519;
- pk=lYky2gsIcPW+uVpKPuhniUu5fxwShp/FaNs+A+fIzIQ=
-X-Endpoint-Received: by B4 Relay for me@7xz.dev/20261218 with auth_id=1924
-X-Original-From: Sihyeon Park <me@7xz.dev>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,7 +71,6 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: me@7xz.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -120,171 +80,64 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sihyeon Park <me@7xz.dev>
+Root can make nvme-fcloop read freed memory through its control files.
+These writes, one after another, are enough: add_local_port L,
+add_remote_port R on L, add_target_port R, del_local_port L,
+del_remote_port R. The next add_target_port, add_remote_port or
+del_local_port write then reads freed memory:
 
-The identity of a TLS PSK names the host NQN and the subsystem NQN the
-PSK was configured or generated for. nvmet-tcp keeps the key that was
-used for the handshake, but nothing checks that it belongs to the host
-and the subsystem named in the Connect data. A host holding the PSK of
-one allowed host can therefore connect to a subsystem as another
-allowed host. Since commit fa2e0f8bbc68 ("nvmet-tcp: support secure
-channel concatenation") DH-HMAC-CHAP is skipped on TLS connections, so
-a DH-HMAC-CHAP key configured for that other host does not prevent it
-either.
+  BUG: KASAN: slab-use-after-free in fcloop_alloc_nport+0x37b/0x830 [nvme_fcloop]
+  Read of size 8 at addr ff1100010207ef08 by task fcctl/379
+  Call Trace:
+   fcloop_alloc_nport+0x37b/0x830 [nvme_fcloop]
+   fcloop_create_target_port+0x2c/0x3c0 [nvme_fcloop]
+   kernfs_fop_write_iter+0x2e3/0x480
+  Freed by task 378:
+   nvme_fc_unregister_remoteport+0x403/0x4a0
 
-Check the PSK identity when allocating a controller and on I/O queue
-Connect, and fail the Connect with Invalid Host when it does not name
-the host NQN and the subsystem NQN of the Connect data. For the
-discovery subsystem only the host NQN is checked, as a host may reach it
-with a PSK for another subsystem.
+A lookup that races another del_local_port can read freed memory too.
 
-Tested in QEMU on v7.4-rc7 with Linux hosts using configured PSKs on a
-port that requires TLS, and with a Linux host using secure channel
-concatenation: the hosts connect, do I/O and reach the discovery
-controller as before, and a Connect naming a host other than the one in
-the PSK identity is rejected, for an I/O subsystem and for discovery.
+A local port leaves fcloop_lports only on its last fcloop reference,
+but nvme-fc frees the nvme_fc_local_port on its own count, in
+nvme_fc_unregister_localport() or when its last remote port goes away.
+For each entry it visits, __fcloop_lport_lookup() reads the names
+through lport->localport. An nport that also has a target port keeps
+its local port referenced after del_local_port and del_remote_port,
+and del_local_port drops its own reference only after the unregister.
 
-This was found and fixed with AI assistance.
+Take the local port off the list in the fcloop_lock section where
+del_local_port and module exit pick it, before unregistering it.
 
-Fixes: 675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sihyeon Park <me@7xz.dev>
+Found while reviewing a fix for a report from slockdep.
+
+Fixes: 72511b1dc414 ("nvmet-fcloop: add ref counting to lport")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-This applies on top of "nvmet: tie I/O queues to the admin queue's
-authentication" v3:
-https://lore.kernel.org/linux-nvme/20261221-nvmet-io-connect-fix-v3-1-eab7be900f15@7xz.dev/
-Both change nvmet_execute_io_connect(). A version for mainline alone
-is ready if preferred.
----
- drivers/nvme/target/core.c        | 52 +++++++++++++++++++++++++++++++++++++++
- drivers/nvme/target/fabrics-cmd.c |  8 ++++++
- drivers/nvme/target/nvmet.h       |  9 +++++++
- 3 files changed, 69 insertions(+)
+ drivers/nvme/target/fcloop.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index 52f9048036..3e58181b19 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -1613,10 +1613,47 @@ static void nvmet_fatal_error_handler(struct work_struct *work)
- 	ctrl->ops->delete_ctrl(ctrl);
- }
+diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
+index 8cb26c436e1a7..eb80738298072 100644
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -1316,6 +1316,8 @@ fcloop_lport_lookup(u64 node_name, u64 port_name)
  
-+#ifdef CONFIG_NVME_TARGET_TCP_TLS
-+/*
-+ * The PSK identity of a TLS connection is the description of its key:
-+ * "NVMe<version><R|G><hash> <hostnqn> <subsysnqn>", optionally followed by
-+ * " <digest>". It names the host and the subsystem the PSK was configured
-+ * or generated for. Check that it names the host and the subsystem given in
-+ * the Connect data; a NULL subsysnqn only checks the host.
-+ */
-+bool nvmet_tls_identity_match(struct nvmet_sq *sq, const char *hostnqn,
-+			      const char *subsysnqn)
-+{
-+	const char *id;
-+	size_t len;
-+
-+	if (!sq || !sq->tls_key)
-+		return true;
-+
-+	id = sq->tls_key->description;
-+	if (!id || strncmp(id, "NVMe", 4) || strnlen(id, 9) < 9 || id[8] != ' ')
-+		return false;
-+	id += 9;
-+
-+	len = strlen(hostnqn);
-+	if (strncmp(id, hostnqn, len) || id[len] != ' ')
-+		return false;
-+	if (!subsysnqn)
-+		return true;
-+	id += len + 1;
-+
-+	len = strlen(subsysnqn);
-+	if (strncmp(id, subsysnqn, len))
-+		return false;
-+	return id[len] == '\0' || id[len] == ' ';
-+}
-+#endif
-+
- struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- {
- 	struct nvmet_subsys *subsys;
- 	struct nvmet_ctrl *ctrl;
-+	const char *tls_subsysnqn;
- 	u32 kato = args->kato;
- 	u8 dhchap_status;
- 	int ret;
-@@ -1649,6 +1686,21 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 	}
- 	up_read(&nvmet_config_sem);
+ 	spin_lock_irqsave(&fcloop_lock, flags);
+ 	lport = __fcloop_lport_lookup(node_name, port_name);
++	if (lport)
++		list_del_init(&lport->lport_list);
+ 	spin_unlock_irqrestore(&fcloop_lock, flags);
  
-+	/*
-+	 * A TLS PSK only authenticates the host it was configured or generated
-+	 * for. The discovery subsystem may be reached with a PSK for another
-+	 * subsystem, so only the host is checked there.
-+	 */
-+	tls_subsysnqn = nvmet_is_disc_subsys(subsys) ? NULL : args->subsysnqn;
-+	if (!nvmet_tls_identity_match(args->sq, args->hostnqn, tls_subsysnqn)) {
-+		pr_warn("connect by host %s for subsystem %s: TLS PSK identity does not match\n",
-+			args->hostnqn, args->subsysnqn);
-+		args->result = IPO_IATTR_CONNECT_DATA(hostnqn);
-+		args->status = NVME_SC_CONNECT_INVALID_HOST | NVME_STATUS_DNR;
-+		args->error_loc = offsetof(struct nvme_common_command, dptr);
-+		goto out_put_subsystem;
-+	}
-+
- 	args->status = NVME_SC_INTERNAL;
- 	ctrl = kzalloc_obj(*ctrl);
- 	if (!ctrl)
-diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
-index 43c13b36bc..4661c7ffa5 100644
---- a/drivers/nvme/target/fabrics-cmd.c
-+++ b/drivers/nvme/target/fabrics-cmd.c
-@@ -372,6 +372,14 @@ static void nvmet_execute_io_connect(struct nvmet_req *req)
- 		goto out;
- 	}
+ 	return lport;
+@@ -1789,6 +1791,7 @@ static void __exit fcloop_exit(void)
+ 		if (!lport || !fcloop_lport_get(lport))
+ 			break;
  
-+	if (!nvmet_tls_identity_match(req->sq, d->hostnqn, d->subsysnqn)) {
-+		pr_warn("ctrl %d qid %d: TLS PSK identity does not match\n",
-+			ctrl->cntlid, qid);
-+		req->cqe->result.u32 = IPO_IATTR_CONNECT_DATA(hostnqn);
-+		status = NVME_SC_CONNECT_INVALID_HOST | NVME_STATUS_DNR;
-+		goto out_ctrl_put;
-+	}
-+
- 	/*
- 	 * The Connect data only names the subsystem, the host NQN and the
- 	 * controller ID, none of which is secret. An I/O queue may only join
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index fd4f397c7a..c232ab8e85 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -990,9 +990,18 @@ static inline void nvmet_sq_put_tls_key(struct nvmet_sq *sq)
- 		sq->tls_key = NULL;
- 	}
- }
-+
-+bool nvmet_tls_identity_match(struct nvmet_sq *sq, const char *hostnqn,
-+			      const char *subsysnqn);
- #else
- static inline key_serial_t nvmet_queue_tls_keyid(struct nvmet_sq *sq) { return 0; }
- static inline void nvmet_sq_put_tls_key(struct nvmet_sq *sq) {}
-+static inline bool nvmet_tls_identity_match(struct nvmet_sq *sq,
-+					    const char *hostnqn,
-+					    const char *subsysnqn)
-+{
-+	return true;
-+}
- #endif
- #ifdef CONFIG_NVME_TARGET_AUTH
- u32 nvmet_auth_send_data_len(struct nvmet_req *req);
-
----
-base-commit: f5514ca8b7236bd7c2ad701205a4cadccfd085ec
-change-id: 20261221-nvmet-psk-identity-fix-9c28c4521f10
-
-Best regards,
++		list_del_init(&lport->lport_list);
+ 		spin_unlock_irqrestore(&fcloop_lock, flags);
+ 
+ 		ret = __localport_unreg(lport);
 -- 
-Sihyeon Park <me@7xz.dev>
-
+2.53.0
 
 
