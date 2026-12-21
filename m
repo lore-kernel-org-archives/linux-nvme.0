@@ -2,97 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6D1606A31A
-	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 06:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDF4606A336
+	for <linux-nvme@archiver.kernel.org>; Mon, 21 Dec 2026 06:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=McCRQSbA;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pn3Dj0wj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vWrWjS5/;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVC2C95t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=seylBXSypAgDqKXDgXUXRD6pygqSSQuIXaQfh4gnrRQ=; b=McCRQSbA8mBTdpjbjb/naRrGdJ
-	n++R61Uwd0SZ1LibH1Oha28+C/YIqD/cMx2apw8cKjC5CKC8mmvr/NX5kiNujDXy9xV0A0dd0ayfy
-	M3/IdHdeR2N+tGxfe7hY6YuRyTmDPURQ9FfTA3W4Lrku1ZMlcwL7BbSkyjNVJf9EEtjCyPSGBHSQT
-	KCkQ13DiZJikYtPnxWGqrksvlmo8PSPmXYQJpsGsCDMLyOJCQjTzguKvXBNu8PfKZgptVE8s1uCQJ
-	zg7ZclOgwBbR3O8J1FgHyjm57w+lSu1F3X/WcZgLoF/cV4EtgyFnXi4LQhre7aAswIyHCfYBJbF7x
-	eWlkm3Mg==;
+	bh=F+jiBwqSE35j+kabKHeYqd/6AWDABVfwokTxqr41mzU=; b=vWrWjS5/Z7hW1l+bEtHwMW0lx6
+	gR4+0zaKUat+3Dt0rmtxRFTWAkD+9TbXn7SnIowgazMbRMgcIZugXkK3pUroxAMJQijbRYzKgLD6R
+	XXBEmL4Ke8NfiWKfKfVLqYyGylISkrmESuqtFkkxB8t/l9TcagztkI+Ha2MRR6UPqD9RJaHiyXJ5B
+	wWwDVr3X7/+umIIs7T++ewrFv0VJse0sj/x/T0ZtbgGwJgCsZweeJ+vd2/tJJCANaWPvxA7ZDOM2N
+	b7l6+nqrIAnEmW/o1CAMdct7TDNR0TNeIYeWZs1pBa2jbGGAeiKBizYRxzFlXqnybXsjx8L+HP1Z8
+	Rl50Xyhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWWV-00000007FG2-177B;
-	Mon, 21 Dec 2026 06:05:27 +0000
-Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+	id 1xfWmx-00000007GCA-1Uh6;
+	Mon, 21 Dec 2026 06:22:27 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWWT-00000007FFf-0env
+	id 1xfWms-00000007GBD-185A
 	for linux-nvme@lists.infradead.org;
-	Mon, 21 Dec 2026 06:05:26 +0000
-Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f05b465cd1so21221315ad.3
-        for <linux-nvme@lists.infradead.org>; Sun, 20 Dec 2026 22:05:24 -0800 (PST)
+	Mon, 21 Dec 2026 06:22:25 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso23561355e9.2
+        for <linux-nvme@lists.infradead.org>; Sun, 20 Dec 2026 22:22:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797833124; x=1798437924; darn=lists.infradead.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=seylBXSypAgDqKXDgXUXRD6pygqSSQuIXaQfh4gnrRQ=;
-        b=Pn3Dj0wjajaC2cYPHHIFpmOKWrZ2lU3PkwQUXWCspDnHqw2/MbPUdBIwd0o7zMWMpQ
-         Hm26kM1juRwHTfV3/y0qZvJGraTGnfOxViAP0zYUzKSiIT99Ji+YlvnkVsg8o2+GyRv0
-         TH6LoeyXAvFGlwwW5G79+BB55KvMmf9a0+Ia1vJrhw6Wan+Fl7XIqUvLfWefVy3OoX2d
-         /i3Kw76KNvU8nIoUiu8UDITKWX29tFkommiwJ6URtm3An9a7FXNp+RFT8FyWTv+sDTn7
-         mc/IbqwLZ+8zXjuo6gy35LJSXmmerKNcqKSm6uDuxYj5LgUIg6IzK8uJsAyS4ocMAHXR
-         flFw==
+        d=gmail.com; s=20260707; t=1797834140; x=1798438940; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F+jiBwqSE35j+kabKHeYqd/6AWDABVfwokTxqr41mzU=;
+        b=GVC2C95to5wP0eVlujV12aTCBgpG+nqu73k6lIDy5jiyHUsv9YL0GFQzO5Zwz1RqtO
+         wr8y1T3DH4amjEI6cXVmNbc7gLAbIr0Q0Z+J49gtMvBv6WGewCXu6i1tRs42S18KU7kb
+         t1gnjWvOoP5y+9T8calx0PdDOarwZFcd7oQ6pibVXtoOHY85jDJCx3k5hujVhW9cqC1A
+         8akUGkvyV/BT+sdOeyuSoWnPMbxL9EIdh2e3sFpoLa/lzoW0D1QdsnO23ApZ1+3OiaRN
+         lyxR+tgr7UY0fgxlqDDyXTbjrdQ9yTxtIpMhePnj9vT5B9qrCyMh7hp05kpx2j4brVyV
+         nFiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797833124; x=1798437924;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=seylBXSypAgDqKXDgXUXRD6pygqSSQuIXaQfh4gnrRQ=;
-        b=VKlro0rIh+ZQ05t2si22yjbO+BlT+HlvrRPLnkOlJLWnyVB0u4eLf7hRyKFOsWUiHi
-         Ydzli+ajHIqJA3qFb5sj3wOz22nhmp5zjpLJ/stzxirXINo87tySB/bTmT2JUFQPj3cL
-         TSuvL/pUWkVy1WyyRPl64FaHGKiSziwOPH0mytgynoiJlRaAjBNetIhrQX2uLUeOmAvz
-         tcHVlUnoVdUDjKbjb1+C61HHQawpL0MNd6yM4BSNbc+D5bwFsqKQWhQ78vTYnnEYCXmK
-         Oh21APsraxFUfhqeIEaEohgbvXsnhyUk5oQm6p56iSVG2eYLnfDfENOTN/uhz572PuNC
-         Oc5g==
-X-Forwarded-Encrypted: i=1; AL+hErEGIF/Ty3U/eJ+HFZiepLui8U38B6gP4bIR360pfICEu3wbpOrosHBjJwG+tlNPHg90ueo9pJ7/t5uf@lists.infradead.org
-X-Gm-Message-State: AB4q+uG0mfqp3KYhYiN0A5JDs6T1QJi7xsxtj/5eHdUplp/gMcv8XFIq
-	Ev8kFJmv/zPXoLokqSdYHznb7t+jCkXVGFX/zXxQYM8WRHMpl7AJNW4S+0YhOMlmF4o=
-X-Gm-Gg: AZFdTZfkDYW/xLG8ZcCyaRsZB0nYbJ2pUTIduvxvACbCfyVFHOTh5B9xLZFhnLalT3u
-	xCIxHJ22C2uLK16Wi/UKf+2B2nT+zeyVAHdUxNu8Ag8XOThD321XUHAhnhnLe0NuO9tGmvAwFn9
-	06ESxAgSu2Eldod/iKDi+s5xKWN0JhWFybKK2B2X6mXwBJTyi54v2MFAh0jFm/X3ck4fO+jaBiL
-	b/vyGwNtDjx0n2Fvjk9lkBlnZcAyzseuQFftm11yHnuy/BHtdVVETf4S4wn8YTG/4Ey8+gMNP0r
-	D7uo2SLUyEWjB+O9W1E9J/ViTifGtVNf7tArdjMl0W/RPKMMGn3Pe//cYDYNhUJt+DZ3fKETENv
-	3JxZ+02SyLPxE6JqlF3/dhN/wVBk7P/gee/12zUu7MOqnDgWGC4OVZw0BNmv7XJOFznk/UC3AG1
-	qlLeudPzWteDUbbtZwFD82GJcUjp8lPKweS+mLG9uOXENlQBaUVs77AhKT8b58IJQfSYMIntLQt
-	WbPoqtgyfclmB6AZtz1X/iZxdvazAI703Pp9YHxUN3z8G5H8NHg9cEpVOFW2Xb8VWaUVxuHNRLO
-	w1a8LB+XW/cAMccmeXF2pz24TiLVVczQ6/2m7Ug2uTLcsSbeJtVcsFkKELzBf381AHQ=
-X-Received: by 2002:a17:903:1ac4:b0:2ef:ed25:514a with SMTP id d9443c01a7336-2f58d0feed2mr46379125ad.44.1797833123628;
-        Sun, 20 Dec 2026 22:05:23 -0800 (PST)
-Received: from [10.0.2.15] ([167.103.88.172])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm5552445ad.35.2026.12.20.22.05.20
+        d=1e100.net; s=20260707; t=1797834140; x=1798438940;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F+jiBwqSE35j+kabKHeYqd/6AWDABVfwokTxqr41mzU=;
+        b=f7JFKRoh5Jtot6h5Lt9fR8fqihh8w5iNxnOMt2cTQHJuDOSKwdTMUQRgYPOunexKnN
+         qveS+ttoAcmGSipGzccKa8GA/xXjWD1qtT3/XQU0NxRG252LHfsOzM65UhIBrlFNVHJe
+         F2h1mmnSwSwcCShiGkmAsIy0S85x1q7Zdpfc9pQ31sB6Hj2wsT8PuEkJoT33N1IRrZJ1
+         AJsqEZF14csHtFUhkObYo7BM2SDOwra3RXqOdY+ybsK5oIssNT/rVsHh4HRg8i4RvvCk
+         rcg5AP+RABZs2X4tZjLpKINj3svn365ETCI6mRRefS9rqSyGq8SUT3xXKlkaVl+eDsIg
+         hMrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGdHsRUFUG+ss6DObqLmu1xJ2eD1/WqidZ8okoRdNYNo28j31t3RyLjswDI7AcpXgphkfxgktl0TAdP@lists.infradead.org
+X-Gm-Message-State: AB4q+uELUeWmh0TMK1UfFZGx/xvibwlcg7oe6K5sCazTz9Q5N3kPKlI8
+	S84Xwnz/HQs487vQmCRB/LWiKZ9MGaCkiVz4J9uKpgLutE1nV4t6lPrJ
+X-Gm-Gg: AZFdTZe5fIR8z0mMF+vUvvgTfQKzrPtsNhpM28RxSr9g5zaWwG4uzMEXfBRCEa0Xt0S
+	5+uWqp9KZDKBqh28dAu+HrC1IrvoKhVpWTzNduuOVovBYj2vQ/5e3l47eZD345uhm7nInDTbHsh
+	kqAjX8xDWudju+Wr9lov2KS6g2Lgg+rtkwcaNkWO62Bq2X9nhDuai4s/GzdeSeQwRG4da5XuPGT
+	nc6tc4NuQCEUjKNu29zylbxcEm3PUzPcNhbvBFIlXwlkQ3u/65t2jEef7dunsyT7EiKUqFodoH3
+	KeIklXCVFaP+i9kre2NlwO8Tbaoh9WEb2nZa7KAlWKZ2+CQMIiHrHNqCenLRx/kwseba5bXmWyf
+	/txa7gJCp68F14XI6zXSCnmlrxAkvdZIeIihGvGeDtUBCfubgdF1iNpePsJGZ/hjZiB8MWFS1ci
+	XYpxgQK2UcOS5Lhx2+gjzpRbDP0Lz+hEIwng5EWe5vOcCctm4plrfPrVYjB/C8rmgoVVgALxHWL
+	di3tb4c7zowhR2585bHn1ZxUiXnQWQlJ6dUwe3lJDWpz4Jc5ABj03/CErChjxs9FhZaKF43r5Ur
+	H2qIiH3XDoX7ebwoO26jjVhvnmNwbNZlJpARbftF5LHZxVBVeU2fohD5/JV8vLOdfriORPcvQRW
+	ISRy2nGWGe6lCO4ZUZPmEmj6cHvBJJ1+x5pt3laYtpquCBuTdCd2Pa2FGSY5FSQ==
+X-Received: by 2002:a05:600c:4f84:b0:4bd:c354:3892 with SMTP id 5b1f17b1804b1-4bdc3543c3amr19550585e9.2.1797834140116;
+        Sun, 20 Dec 2026 22:22:20 -0800 (PST)
+Received: from hermes-agent.lan (0.red-80-29-142.dynamicip.rima-tde.net. [80.29.142.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed191sm178584335e9.9.2026.12.20.22.22.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:05:23 -0800 (PST)
-Message-ID: <9eeba4c6cc0d930bc4c212bd98b41f0cb66e8e77.camel@gmail.com>
-Subject: Re: [PATCH] nvme-fabrics: remove stale keep_alive_tmo=0 warning
-From: Martin George <martinus.gpy@gmail.com>
-To: Andrew Stellman <bugs@stellman-greene.com>, Keith Busch
- <kbusch@kernel.org>,  Christoph Hellwig	 <hch@lst.de>, Sagi Grimberg
- <sagi@grimberg.me>
-Cc: Jens Axboe <axboe@kernel.dk>, Martin George <marting@netapp.com>, 
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 11:35:19 +0530
-In-Reply-To: <20261220142218.17779-1-bugs@stellman-greene.com>
-References: <20261220142218.17779-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        Sun, 20 Dec 2026 22:22:19 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-nvme@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Subject: [PATCH v2 0/3] nvme-pci: hibernation fixes
+Date: Mon, 21 Dec 2026 06:22:00 +0000
+Message-ID: <20261221062203.33513-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_220525_216966_F92A2316 
-X-CRM114-Status: GOOD (  11.44  )
+X-CRM114-CacheID: sfid-20261220_222223_730087_EE989B2F 
+X-CRM114-Status: GOOD (  12.70  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,32 +105,58 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 2026-12-20 at 09:22 -0500, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
->=20
-> nvmf_parse_options() warns that setting keep_alive_tmo to 0 disables
-> keep alives on an I/O controller, but it subsequently replaces the
-> zero
-> with NVME_DEFAULT_KATO. kato isn't 0, so remove the warning.
->=20
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with Claude Sonnet 5.5; I wrote this changelog.
->=20
-> Fixes: 32feb6de4724 ("nvme-fabrics: fix kato initialization")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> ---
+From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-Looks good to me.
+Found while making hibernation work on a Surface Pro 11 (X1E80100, WD
+SN740, DRAM-less).
 
-Reviewed-by: Martin George <marting@netapp.com>
+- 1: allocate the HMB with NOIO in the reset work (new, needed by 2).
+- 2: free the HMB on freeze/poweroff instead of re-enabling a stale one
+  with Memory Return after restore. Found by reading; no failure
+  reproduced.
+- 3: quirk for this drive on this machine: no normal shutdown in the
+  boot kernel before the jump to the image. With the shutdown the
+  platform reset itself in 16 of 69 restores; 0 of 102 without it.
+
+Changes since v1, all from the Sashiko review:
+- the shutdown skip is a quirk and restarts the queues
+- the HMB is freed after the controller is disabled, without Set
+  Features
+- new patch 1
+- order changed: HMB first
+- notifier under CONFIG_PM_SLEEP (W=1 warning with CONFIG_PM_SLEEP=n,
+  reported by the kernel test robot on v1)
+
+v1: https://lore.kernel.org/r/20261220075435.1269722-1-ramonjesusmiranda@gmail.com
+
+Tested as a backport on a 7.3.9 based kernel. Builds with W=1 on
+next-20261218. nvme-7.5 does not have NVME_QUIRK_APST_BUF_512 yet, so
+patch 3 conflicts there in nvme.h (context only).
+
+Written with the help of an AI coding assistant (Claude); I reviewed
+the changes and the results.
+
+Ramon Jesus Miranda (3):
+  nvme-pci: allocate the host memory buffer with NOIO in the reset work
+  nvme-pci: free the host memory buffer on hibernation
+  nvme-pci: add a quirk to skip the shutdown before a hibernation
+    restore
+
+ drivers/nvme/host/nvme.h |   8 +++
+ drivers/nvme/host/pci.c  | 107 ++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 113 insertions(+), 2 deletions(-)
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.43.0
+
 
