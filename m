@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15C9606A333
-	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 05:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4B6606A31A
+	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 05:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y6TxHrPw;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z21ZdbXk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tOZ1e+Ev;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sw/8Octw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HafET8qjmMSnGSgMz5lRHd8oqouAg18W9Ug/BVuvhxk=; b=y6TxHrPwMGXJrP2xJR6VZMCYoI
-	hS/loDkFpUD/C2lXlYthB8AjiJz5k4Yu76SzP6dM+Ie+kaSmiNlUfZ950xwyxJAwkiO1Lxpkj4eJe
-	2zJfC3HETwyCFcZx7m1ydeaY1u1hyAv2y/+cvUFhUeopfgDmLEsLyeHeaEh/5CU+Xc7fSM2Y8zugK
-	mt/tqdRGE8GNGZrphRVXmnpjor5QhcxmFLAcMZv879aRGF0gbuAzy0DLRX8aLolqX6fiMxMJ/h1++
-	ReeDQEY0lms1sEi/u2QwUFVFequ75s0vfP6EtYFN/mxf/GJLoZoEhVk3lkoEGSuP5h0EP/Sfs1VZX
-	MnEBKNmg==;
+	bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=; b=tOZ1e+EvyxgbL8XKjRTycvutFG
+	E2qzXpDhxFPm4f8vkBgzL9EKHeO8NBsKf9oFJw4iypFyiAnIKZUntMxnDWvD4cyUf2wbA7CQoENHp
+	9S8RNhGlDvlvFfgyVseyBmcPrW1raDd6rj4meCuMq/kYGL5vAbhg9I6HWKn8BGUAxo3FEYcFz0JB9
+	FT5zJsXPITMB3Ot9TRnQ5DWw/yNRgDXkrPhEJgQpoqMREXYBi7Oz/UjAe1cgxD6HsHBnJEjAXflD3
+	4grkLmaV2olRUo5uR95tyTfNkvS42cdLqgX41PedFDug+753zUiVG7xdOnoveRvJ5RBq11P89tSKN
+	5w4hfzwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsEG-00000009jlC-3VmP;
+	id 1xfsEG-00000009jl0-2UfJ;
 	Tue, 22 Dec 2026 05:16:04 +0000
 Received: from mgamail.intel.com ([192.198.163.17])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsCu-00000009jhF-14d9
+	id 1xfsA4-00000009jQw-1nU8
 	for linux-nvme@lists.infradead.org;
-	Tue, 22 Dec 2026 05:14:41 +0000
+	Tue, 22 Dec 2026 05:11:48 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797916480; x=1829452480;
+  t=1797916304; x=1829452304;
   h=from:to:cc:subject:date:message-id:references:
    in-reply-to:content-transfer-encoding:mime-version;
-  bh=HafET8qjmMSnGSgMz5lRHd8oqouAg18W9Ug/BVuvhxk=;
-  b=Z21ZdbXkPqbm5RacCt0DwDpHHHBqH5G/cmne/Lyb1AYmRxTY3Y0dI5+a
-   PgPgTgKUccKhoV8DJ03cPwld3D/pfZTUkOubBJaeis/4Sj6CvhnE6bmYu
-   4rhPnC/jrIa4j2IT4Du4U6KG0CBo4y73FwVrB1QM2DDjf5FwKlpfF0Dl3
-   W8cMhmLucs9LD0vRyO0rOrpop5dk+jU2CuBlzJuuWh+cS4p8UVX9s7K3B
-   LUUlfQWaggOJRfJ9n53YN3vErFnI7lWiy+47iPT4LNgvFqWXZXKu9rmYG
-   AInYN4T6JxZ0bFNHTOE49etoOwksya+rvRjFPZJUwuZSeZ2E1dNWBI1Gf
-   A==;
-X-CSE-ConnectionGUID: D/N4pqq3Sh+evS+MhuzxOw==
-X-CSE-MsgGUID: D4KLY2dUQqaBuTz23jFEjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6617831"
+  bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=;
+  b=Sw/8Octw+KzU7Iq7YEYjN0agHHGPfU7jLQVhrOBiR/Pd2RvfEE9ROQHl
+   iF4Z//iqdQBf4s5zv4z+BcURJrcdTdXbB2q2plA+E/0wBMjwxLennAWrp
+   SDYgnhsalhzn71o68gsScc+MsPiaOlDHINEpA5U2+k3fVU15hQDgFTIIJ
+   BG3OkTPxM1Ip6ELwBvSa5iws1hawPdQYKyvT3nv6uNzbCR9E4WtrachdI
+   tDc045dfHrfzmqyEurfzAZC2C3jMGKon6wx9h0B6YfkL2qBUBxBcD2ORR
+   d/Dzq9mvbLM+cfpNFD6Ydb9f1orubS/lSliaIVbU+bmd0OLZ+dK6tCstu
+   g==;
+X-CSE-ConnectionGUID: 0rR7xPXnSEiOdvS8CHVLZQ==
+X-CSE-MsgGUID: E7rvykrLQNm7fbjQ5d7XzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6617641"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6617831"
+   d="scan'208";a="6617641"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:14:39 -0800
-X-CSE-ConnectionGUID: q+w54uTcQVGCs34T7OQoBw==
-X-CSE-MsgGUID: yk0az5efRMWL1aHO6Q27Yw==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:11:42 -0800
+X-CSE-ConnectionGUID: UpS+urNES96xhZMm6oxGEQ==
+X-CSE-MsgGUID: zgWLH4qHQgS6RRTOKHJ93w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19042902"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:14:39 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+   d="scan'208";a="19042291"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:11:41 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 21:14:38 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.58; Mon, 21 Dec 2026 21:11:40 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 21:14:38 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.70) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 21:11:40 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.1) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 21:14:37 -0800
+ 15.2.2562.58; Mon, 21 Dec 2026 21:11:40 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yU5OiqNcW8SOI11aq3rk/0mlRKtKr70fkaUL8EvJPMQjfSgcW4014nxV8bvHwBSOxZMVrsF4+uE+omVTKFijVdcqKDZQq0ht90qcAcU3R7aLENe4HDuV/kGDfhIaV6F8XYME0nNG+yuvo2IvaHY9Puw8QS0f4o1STGdN9l9pz2+mgoyz9ulAZYRcmpXsOGAJo448+VNc4MBY4qmsEN4XEA10vGqx+Sq1MKdOx8a8IgqAddqsJKIoT6Se90TwunERovqqEpRnN9O8feVILkxEhEVRaUFm256HqdhmPPQ+sfNGAvqtfHFGIlrWT4CcoxtK4dgKflSNQ/upG+Ofh+ltoA==
+ b=K1Ijpr/fO5ci6/uFaef/F5a/Bvb3ZSxCbmY+25RiKoDyD3pES2ZHH5mNAQlsMTM1wPhMoKh+3N3Jj+tQ2p4eVSZX8euWg5ZvZRip7ZWWBY6PheYMSzvKGf01f42A6R+0qj4CqYzTQCQ83wrXaq9k0GM4j5C01iokhC+hyqbzW7n+DuzwXzedzoG1+t4CZzkk9XQFExqOcHb4uthVP1oVKZVLMX+MU1s+KGxbNDNY7sFWGMx+HzK5ijg9Pfjl6L+faAySOWIcQJ18qXoDKD4bS8L3qnzhr68VaE2w+SJ/qx4NyVtMklcEpfXBbEymSiVuDy3GMmNcZfoFrT08D4wtUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HafET8qjmMSnGSgMz5lRHd8oqouAg18W9Ug/BVuvhxk=;
- b=SbxgXqWLcmykCrYr/IxAVF85qJZr9BwzJ0u2BhLUmNKmOPTY1pSJ+QpEkhqz2tPgH5o7vVbEANHJjjOINzHaIJ2vIEh3mIKW+uWdOp+HTuQgcDjfNo8xO4ysY0lHZ6/H8IeCipqKEnzJyOrQpuo2OXLf/pUD6jnNwAGeYp7p2+DmecoZlgjtcGvCgh3TZg6F25xrNuLSJezXDxRBLxwOkh0MfB+Cetn92aNPX07ApevZ3u5x7WCN0CiLUxBymxp1esXXNwcjMKKGhd025eSj0no5vuIGJW09BQ14DFcjA3EsJBi5WOz97AzkNk5exXEwNQKQ2SlcPs+VeJu7JEghXg==
+ bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=;
+ b=Kt64Z/wk1u78ZE5fQ809fuCkrC4wBYSQERFhPIECzpOP/x876O7C4mmTnos62bpubsKBsy1YR5BVoPBic7pk+8hq6w/FKLnJPZlWAZzd7K96lLOOhcHP1Bz+D+st4p0571wid/f5/nR5wLIMEtnZ3f14S4LidkgZR+zF2BfdM3WK1V8SRzCm8yUotCfBccifKgHmnx16p3gTwrSnb+TJFVrtRzYxYVYlxTO0udhzziiq/dwJEe9IQJOD79jloJ9jPLUVUoW/l6oy/kLFUxojA8gvrtIEuo/FVQAcT7ZzaobaCvpaUNIuprzERSnjclFDnrSDbyKd8UaDCXNKKlGQBQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -82,11 +82,11 @@ Received: from CH3PR11MB566895.namprd11.prod.outlook.com
  (2603:10b6:610:34d::22) by DS6PR11MB733940.namprd11.prod.outlook.com
  (2603:10b6:8:46a::21) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 22 Dec
- 2026 05:14:35 +0000
+ 2026 05:11:38 +0000
 Received: from CH3PR11MB566895.namprd11.prod.outlook.com
  ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
  ([fe80::87f5:c8cf:d52:e584%2]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 05:14:35 +0000
+ 05:11:38 +0000
 From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
 To: Richard Cheng <icheng@nvidia.com>, "bhelgaas@google.com"
 	<bhelgaas@google.com>, "dave@stgolabs.net" <dave@stgolabs.net>,
@@ -122,16 +122,16 @@ CC: "iweiny@kernel.org" <iweiny@kernel.org>, "ming.li@zohomail.com"
 	"newtonl@nvidia.com" <newtonl@nvidia.com>, "kristinc@nvidia.com"
 	<kristinc@nvidia.com>, "kaihengf@nvidia.com" <kaihengf@nvidia.com>,
 	"kobak@nvidia.com" <kobak@nvidia.com>
-Subject: RE: [PATCH v4 3/7] PCI: Pass state restoration result to reset_done()
- callbacks
-Thread-Topic: [PATCH v4 3/7] PCI: Pass state restoration result to
- reset_done() callbacks
-Thread-Index: AQHdjlQ4uHIy6OOO1k2l2NRk/WyQjLdoibpw
-Date: Tue, 22 Dec 2026 05:14:35 +0000
-Message-ID: <CH3PR11MB56689581E1393DE5CBE19CE4DBE558A@CH3PR11MB566895.namprd11.prod.outlook.com>
+Subject: RE: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+ failure after reset
+Thread-Topic: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+ failure after reset
+Thread-Index: AQHdjlQz8goVUstIIEitu/W54BRxSrdoiPrA
+Date: Tue, 22 Dec 2026 05:11:37 +0000
+Message-ID: <CH3PR11MB566895F514E21C8EA7FA6378A1E558A@CH3PR11MB566895.namprd11.prod.outlook.com>
 References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-4-icheng@nvidia.com>
-In-Reply-To: <20261217091617.24097-4-icheng@nvidia.com>
+ <20261217091617.24097-7-icheng@nvidia.com>
+In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
@@ -140,62 +140,62 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|DS6PR11MB733940:EE_
-x-ms-office365-filtering-correlation-id: 0a66156a-f8b0-46fe-6401-08df5fea7809
+x-ms-office365-filtering-correlation-id: b48aac95-89f8-449e-a343-08df5fea0e87
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|921020|261028144727099003|38070700021|10067099003|260925021911599003|260925022911599003|260925021311599003|261021121427099003|261021123027099003|261021135927099003|261009223027099003|261022105027099003|261022075727099003|261102123227099003|261026121527099003|261026140227099003|6133799003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info: mU/KnW78quLakgBhYv27Cj67/7TL+0319aknflJjVfF6p/T0nkfF7QPNyFT63ThzzlBhO9ef7QU8cWL/3dQKfOf1m7Owg9ZNUtwg9z2a0ckXaKlTZZDaz7E4+MN6I6D2+57aUjqUshniIKX8z01vaULd7geh+UK7BjaJIA4HTIIQJm2G4Bx3eD3CI3Lt/n/+wdlTjuRafP7kWPcyHT1p3iwjL2j5k+lNoqAxzImPhM6vnuZG+zKKJia9cwZsoISf65iyjc/YHTVOc9PjJZwLCqg1+vmbqiHUbfht3BeaTZQw4WbNMD45X6665x61mz9Ssy2lX9AMuUgq+qp+xq0xcrNOsQVDHqWC9nSMbfmJYidsJxUmOOseF0B6uDKVI1jozlszZHmhuXFXImFPwzhZ+6VFee0hhv6ygZqK76fVXXRdko95wk22w5sQfbvK9An1cIsF65NiwhfgOd3p2DMQGf0RR5icLV6CeLZ6hGNIAqZi+w8nQi6MEM5aHSeS3SRTBY9wHHTwGvdxqKWN8NkhngZ9R/sbnTc3s/Bf2v7FT9Zb0uyHOZc8n5Pomdls/s9vVDqD71DcOZXwpgimq6IWmliKipwAosyTfdy5cqnFPJg56eP/TljmIOTPWL7s9vsh1UGdtTx1jSEZiBOW+qH2o6VIoVKKlujVGA/kUis1nWLGSGY+kFB2UTpiZGSBGBZtrAYRJ2Is1YW9zafsKMKtqpTTcdMgLxwbTYygZ/Ac5mPp6X2Qki3s8+17Fs3K/VM0
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB566895.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(921020)(261028144727099003)(38070700021)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261021121427099003)(261021123027099003)(261021135927099003)(261009223027099003)(261022105027099003)(261022075727099003)(261102123227099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|921020|261028144727099003|38070700021|10067099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261102123227099003|261026121527099003|261026140227099003|6133799003|56012099006|4143699003|11063799006;
+x-microsoft-antispam-message-info: tFissstcEhDyGcvQgsKGdSN86sHq0wi+DbjUMSIWdzJ3z6se7ur2mAJ5ca788EyShYZNbym/GowKnllh30IgwEZeC1BS1AaybysqGe6j75s+zAFFF+vmD+Dlrx5vpsn8KIxbKdCfhUV3uR7sDjMVVK6knQpwDVrMk9omsD5rskdck+kT6deid24+Q3jQeeax/ztnnwsgREESMIMmrZqSoZ68HwmkajyC2Do1ETxU4nQixUsuLuAbmi9yysBMjhDn7qP+iXwEPb/v9wkC/Of2n115QE7ZWAHgzjuO0rXLkfXJmlNLmXoRDyu4jONWln8Sb69OwFDlYIQhRI2iNAW/pu/hyel0E9hHeuDJ9TpnamnBUlInUpLLvuYRUyjMWLVyCaRAw0Z2zCsM8c3yLSvS1TwDc0be81p6UJOO7AVoVvNit7Q/hFhlNkEDSbi+bGhx0ERS736m874VgK66NlUDoqXvv7xxj530klvOOnKFfGEY0Z6Rl9J+jiumJ2jlA3bpNIyChcBxl+5HC/oDnzuJDxdo/35GaFWPHOQBnSXrmRf0tnPOSB9obzZCgQwEtqenldbpxhzrrxEIdqcAjKDeWh6px3q09ixyZ4w/n7TERzYX1RD2LkCbajDK5z2g5KCFeW2OjeiMzmL1sIcBiOcbtexqHJrXMNFajCbcZqZsn0CxbJkkNeBjL2pauvPl0fd1hi6+02pjkGHj3nHpoDSUWrmoss9Hqoal8qr8jnJNX/LJoQQXd2+QtwMPoJN3G3jf
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB566895.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(921020)(261028144727099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?ruO6Ry0m1iZJF3/4FliwfKCJxgjrMeQiEHjr9pUNE9pb8js4Z0TfPvyUcvdh?=
- =?us-ascii?Q?pY/afH9ld9Ow+4LZKiF3jm4lE3hPmmoxmIbQxZwvbYIsXZEKLMaTKobEht5d?=
- =?us-ascii?Q?CSTsOnZAp16Jxn9Vee4OAFj0CdtSDo/AfEOrSGyCfvjqpvS8ZsT9k0KnETk5?=
- =?us-ascii?Q?3yacVyJG9ISxPqMMKSqO/XLVjAQAMDnE8/AsY7cbasR3nP3/VXPsNQiNOko6?=
- =?us-ascii?Q?EZ6twgJVZbnKZ/NbC/mfCXN6g8dmqaj7GTnpnjqj+SVR3PuYvtCqajZQKsoA?=
- =?us-ascii?Q?jMIQMusV/M/MGCJhZWYUlWsfRbbiUIQcMgKm/7z5YiRlpFqx76DWcRX+dF/t?=
- =?us-ascii?Q?nDElPHk/Q+hIMd8/j/JTZrGT2n41fWRph/xLOVsG18dnnb/zWnA6fUG4PvQB?=
- =?us-ascii?Q?UNZdJuTTLNGsgW9cgGkSLODf92lP1Bp0hlaE+8HmIE9ArHGjLRazF7oR6Cr8?=
- =?us-ascii?Q?3Bl2P4S68fiiGIw2B3rHP1NDSvID+RJU3ZwA13IQOboKru9ywpV7FJDKKko3?=
- =?us-ascii?Q?2IW757jRAMWIpaKfNop01AxByOqas4VBdfzkb3DtfJ65YVo8jhoB/Jdz2WsI?=
- =?us-ascii?Q?geHFT/tUhy1cfCK3Xt4jahPikPmJs5fTyxUF99s/yuDyb8JewRbsA7Iogdgc?=
- =?us-ascii?Q?YWif50tNzP3ECifYvf80jYdfaIr+gZNkL47galLDWcZWyRmFD1zeLnzMjc3J?=
- =?us-ascii?Q?NJd5wsYM40GAIuL4A6ZnFIREoN/IsXhXzx0rTpPk/fagTVBpHbdSLkwwM5sQ?=
- =?us-ascii?Q?K0Zy3tzFG03Lh1wymLKZ4UbAH9tu6vo7OlolAcjKiQcqvUMnkfo7YzKiqWjx?=
- =?us-ascii?Q?E+NHVO9mYzJitrg5CklSMZ5VA1TaJxIQPUkmb1RPvPiXuC9LcUYhZhx+fDrA?=
- =?us-ascii?Q?uqf1XA3ITs8wbaXOPjHhDpKxnleDjgEVZTD1UUim1rmgel6zuioWcrJk50Xy?=
- =?us-ascii?Q?EnRO3hPjnGRDW6Z2MOqbkHvumFubOFlIvLpfsDew7Pbb9icNh07GdWigjYnp?=
- =?us-ascii?Q?M8Wc7+3MkXCbTfLyJzuTaWP1yt5IQ63eskTdjkF16AP8RdnEr9+rBnWW4pBT?=
- =?us-ascii?Q?z/v/oywKQv0k4MN56BOSRwFuEwm/B9pXWta4bN2kUZCljgq9AgC7fRmLOS2D?=
- =?us-ascii?Q?tsgwUJobBaSV5NrE9hY2tILjeMJjcy1ZRrD90SdBWkgUMWkzaFg22q3dzJLE?=
- =?us-ascii?Q?eifCKhZZX/PrIRCIjbEzo9HYWwEDWoRvOVf344e9uw8EBOHj8l8/tyGNQanl?=
- =?us-ascii?Q?sBcx+1eGEoyyGjpgzHkHrGlUoEFyrHbEWCbagGdtr/6DKm4iAPqziUVr8XyQ?=
- =?us-ascii?Q?rJCMux3RT2lEB+nIzuWaPFEfcEPXyK4tgrmsGUY/jvt44PZVnGwx1JjYHbP5?=
- =?us-ascii?Q?WTtsabVdHkIwHFAjn8NxGb3tEW66g11HxKx80QC9EnPnOeCHVyNvduvwdjiK?=
- =?us-ascii?Q?oh+KWqiUZUeBExksdQaw+QKVOlgz7hWV7QkQ/7Owmx6pFj9WNpgFK+U4hoGz?=
- =?us-ascii?Q?M7c2NWR3chyg6BplaO2NvBOfXIa10hU5azTMogf3Lx6apGDTyANvND9zpNDI?=
- =?us-ascii?Q?1328fGHmW/Al3PTV/Awf7eYcxCPaiPPsVSlEnXkQTN8ousoBoHvNQ4HzDF0a?=
- =?us-ascii?Q?YLfnJFVbmPEPOOqXhYHG6ADvOeDLczH/WVKkYOu0yigB3i4M/4kguLVh7z29?=
- =?us-ascii?Q?X2/one6uLp2pqUogucmzFxvSgW5XHeJjq9b3HabVVXNYjNkGgW6fpAl0pwSa?=
- =?us-ascii?Q?yFkRcjERVw=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?43EQvWOiTCiqjmD3QgQd20w08dHhP4kAnGYn2trxXUdLW3SWO7O0xrNPGWnB?=
+ =?us-ascii?Q?KJrKkqnV9zp54YmVu5zVRTwSyiS38wpvQoZSI1/35/9a4Idciyo1QL+NjXgW?=
+ =?us-ascii?Q?PQELLIGW6ZTVDcMv/bavpBYo+DugJpiYF9uA7li7owREHBO8GENFV6WQbdls?=
+ =?us-ascii?Q?0kwHDtGIkio6HaJMs8Y8cL7RHa3TAIB/q5AtupkbMGO33PzjY4FMzgIjOvF8?=
+ =?us-ascii?Q?gW6vdmniCcIOmPFaBtouVMhr+xlzEYfq7oirU4CLsARA4YOlC5jMgOUWEjP1?=
+ =?us-ascii?Q?luYLUnCkVSNBAkLZhSBccyH6CzqjKgb9+hBYCqn6rv9lAkOyl80tc3qAKws+?=
+ =?us-ascii?Q?VBUsTR0WnwUbwAeswri7HinAuFzOwq6RHeL8a5uBBB/g3vG+EV7Uhoe7hpvQ?=
+ =?us-ascii?Q?vXyoH5lQbX5yIVVrDk5BIpFPcp1f00w4+JKLHFPSOj3vdpzaYdygZjqH74So?=
+ =?us-ascii?Q?rHmpI4cnrlKNd2mF3LkKn2RtU55nmqdqASfdC5JS1nYe3k/LEb9+BwX+pzhS?=
+ =?us-ascii?Q?BpaqvheJRrcwyvPpSCk7A4hjp5z0frO4s8B5/n8M9f+IyGzfIb9EjdeW3Aqm?=
+ =?us-ascii?Q?QlFbzGGzUH6TDSa3nhX4bJfgEywKgKWN+TPEkmIsMcUqrXY/nTnErkjWyl6p?=
+ =?us-ascii?Q?dQnqjn+XRnF3Q6w3q9LdEKvNIuhregFTmW/a1yNBi0cCiDdNArFkgGuvrlt1?=
+ =?us-ascii?Q?af2+s9JISGQqVaEW3XvqkdU5RFdSwbO891L1I+p+K8eX3n5glDmmir6pQsiY?=
+ =?us-ascii?Q?EiWL+r93z2cWuZA8kwEp33orSsbMsIKgEV6jswbtccKH7EiTiVwit1zVSB8W?=
+ =?us-ascii?Q?KS298ghuFzy7xzW1jrHmhFj3G3v4Kl4oJWUFR6RCjICTAxC2xMbrCNcJz+SR?=
+ =?us-ascii?Q?vt46ZrUTSBjH7iLDbyRiTrZbDp5TFChiRy8pJZxR61xZuQ4T8q4fRUYV9ktV?=
+ =?us-ascii?Q?W56hX5aQ4Eq1fBaE1wdvPToclngxxgSNzd1WBYowXID5p+MpKaOdsJzQGILq?=
+ =?us-ascii?Q?vARfXn+vTFo1JwsQmjxfkzIf4IMCRGzNbMjE/0Bz8V6kWXsNQqIVZg4UljHd?=
+ =?us-ascii?Q?ZB3/PCr1iD7w/pCqoZFQq45b0kxGYMOyem1K04uLs0rXF8FtZOv5hp6AIKex?=
+ =?us-ascii?Q?YQYTX+XPMke+gsLCXvue9vg6/HCcAaaOuUmZT0KfFO/MWXe8r9qZnFec+xPz?=
+ =?us-ascii?Q?fHUKj65AlMzU/L0lSyyTc9jvxUqTDYMZyargx/gwIe5tVc5wq7bJA8DVI3ka?=
+ =?us-ascii?Q?E6Z7mXLBpzkGH9CntrTKAvJo6+5G286xB63QoMSqINCIYjaXmMdnOsE9zN64?=
+ =?us-ascii?Q?ToByDKcX48/mMwwRT6JVLtsl9QTlFnLWysTuXFLyrzij1tCvI1sr6jpSBT5w?=
+ =?us-ascii?Q?27Lf0nIvnK7RCxPN0XB3nWB2mSttwCSCbvIsYDPtt9TiFR7v1w42Z8VDX2jh?=
+ =?us-ascii?Q?lTbYMJRuXITEKhq51U75/BTcm7O8tkXmjFHGarNO4iuhktlWqogjth5HwbIP?=
+ =?us-ascii?Q?h3KFamfBJfb58D+qLNRjYCuRkUHAeD5j1rifCQOyCn9twUzv0YUM2Nu6BrG4?=
+ =?us-ascii?Q?ZGCQApvDHP4ZOI6hv5fmQCaURejPIDIVcBJG7cjw5hAXiJMJSfHwfk2iT29D?=
+ =?us-ascii?Q?7N2w6P8uRg8w5QBYSlqup6+wS73jTYe+wLAUcnbeDP9C+TVZcShMCbSomg27?=
+ =?us-ascii?Q?tgdalvbWWl3XOnyrbDooeNFlqPhxAH4FF7AFMqetGKUHGk54s0wZcxH4yFZr?=
+ =?us-ascii?Q?DBToHR5Aww=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: m83eJ8Pzch9kQ6Xf8sUdalT7QuPWmSdJu3BQWMqfUpJjPZ532OfbOvO0wKJHQ46MydAgtiBd65TBzXkX47UfdrBNLkpdRWW15/1OTXyHBjXsOYnNntwoos2ESgXIas2o4mzU6I89oeVzDKmmotsrZUjHrlNautA0KH6oRVkiEh0t0xUkzqQwVli7Cq/2VelNhawXB1M3rV7xbvUyFX5SqkjVLP7WpBEu/liyGiUPl6o/dtpWwf0cJyj+xvOMDUb3evyCpVv1JOEAl1bQPvQFL017YVH+AtKVVjWzUDhv6vq5Xi+IZtNmfRrsP/u44fn0NL92rl1Wy1TMlkey8HOweQ==
+X-Exchange-RoutingPolicyChecked: COF2X4CXT6K0/Q0rSKlwbATEBbjZ/ObewjjIPM1nhvUM2Ly5CYZAPlDZJnqaoAaB3FsSSaCIIep8QmMdH6inodx0tWefdaAei2Ct654zwciDFtgu04xKxADHedDavUHVngfEBpfa6UqkWdZ0lwHlwQMVZdu9JCNcX1tyiuUvFEs84nmAjsS8x0luIpDaJF9XMhNGxg3EW+sYxJLX9G95QTKoRuZvUkKGGevu47Sh3j07q9EkoD1sVB3/b6X6Gx3zgpEU8LS4RscEdUoTQ9/BO8V8r97YPI1PpqBlz/5E+gLjqEH3WqH89INiFII/gQ/wLy/Ay2RRTi224c30RLPmcw==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a66156a-f8b0-46fe-6401-08df5fea7809
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 05:14:35.0474
+X-MS-Exchange-CrossTenant-Network-Message-Id: b48aac95-89f8-449e-a343-08df5fea0e87
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 05:11:37.9652
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ypcq8ZN9jXNcSfLJ0PtPhzAmXHdZE7vz1RB7guUmYjx2SyVip2xlby2sd0yJNjpurwO+FJZ2O8scEXnkMCGGd6XV2wITyb5+wlr4Wc1kHBk=
+X-MS-Exchange-CrossTenant-userprincipalname: MDKNWimfjxu8bs1MYymg4581AgNMrEKy1FyfcKFQBGENzkh6bwP6TFGlocWRI0PwsO0hOFtXur+54HKo8yoWeYwd9TDZUjd0HlbhBHqPTNA=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB733940
 X-OriginatorOrg: intel.com
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_211440_365771_EEA3ACA3 
-X-CRM114-Status: GOOD (  13.99  )
+X-CRM114-CacheID: sfid-20261221_211144_509045_BCCAC488 
+X-CRM114-Status: GOOD (  16.80  )
 X-Spam-Score: -5.3 (-----)
 X-Mailman-Approved-At: Mon, 21 Dec 2026 21:16:03 -0800
 X-BeenThere: linux-nvme@lists.infradead.org
@@ -242,641 +242,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 > virtualization@lists.linux.dev; intel-xe@lists.freedesktop.org;
 > newtonl@nvidia.com; kristinc@nvidia.com; kaihengf@nvidia.com;
 > kobak@nvidia.com; Richard Cheng <icheng@nvidia.com>
-> Subject: [PATCH v4 3/7] PCI: Pass state restoration result to
-> reset_done() callbacks
+> Subject: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+> failure after reset
 >=20
-> Drivers that access the device in .reset_done() can trigger additional
-> errors if the device remains inaccessible after state restoration.
+> hisi_sas_reset_done_v3_hw() attempts to reinitialize the controller even
+> when PCI state restoration fails and the device may be inaccessible.
 >=20
-> Calling .reset_done() has no implication on either reset or state
-> restoration succeeded or not, thus it shouldn't be skipped. It only
-> indicates the completion of the reset attempt and responsible for
-> cleanup operation.
->=20
-> Simply skipping reset_done() may leave resources acquired in
-> reset_prepare() unreleased. For example, the IVPU driver acquires a
-> write lock in reset_prepare() and release it in reset_done().
->=20
-> Pass the return value of pci_restore_state() to reset_done() so each
-> driver can avoid to access inaccessible device while still performing
-> the necessary cleanup.
->=20
-> Updste all existing reset_done() implementations without changing their
-Probably "Update"
-
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-
-> behavior.
+> Skip controller initialization on restoration failure and reuse the
+> existing failure path to clear the reset flags, unblock SCSI requests
+> and release the semaphore acquired in hisi_sas_reset_prepare_v3_hw().
 >=20
 > Signed-off-by: Richard Cheng <icheng@nvidia.com>
 > ---
->  drivers/accel/habanalabs/common/habanalabs_drv.c    | 2 +-
->  drivers/accel/ivpu/ivpu_pm.c                        | 2 +-
->  drivers/accel/ivpu/ivpu_pm.h                        | 2 +-
->  drivers/accel/qaic/qaic_drv.c                       | 8 ++++----
->  drivers/bus/mhi/host/pci_generic.c                  | 2 +-
->  drivers/crypto/hisilicon/qm.c                       | 2 +-
->  drivers/crypto/intel/qat/qat_common/adf_aer.c       | 2 +-
->  drivers/cxl/pci.c                                   | 2 +-
->  drivers/dma/idxd/init.c                             | 2 +-
->  drivers/media/pci/intel/ipu6/ipu6.c                 | 2 +-
->  drivers/net/ethernet/amd/pds_core/main.c            | 2 +-
->  drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c     | 2 +-
->  drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c    | 2 +-
->  drivers/net/ethernet/hisilicon/hns3/hns3_enet.c     | 2 +-
->  drivers/net/ethernet/intel/fm10k/fm10k_pci.c        | 3 ++-
->  drivers/net/ethernet/intel/i40e/i40e_main.c         | 3 ++-
->  drivers/net/ethernet/intel/ice/ice_main.c           | 3 ++-
->  drivers/net/ethernet/intel/igbvf/netdev.c           | 3 ++-
->  drivers/net/ethernet/mellanox/mlxsw/pci.c           | 2 +-
->  drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c | 2 +-
->  drivers/net/wireless/marvell/mwifiex/pcie.c         | 2 +-
->  drivers/nvme/host/pci.c                             | 2 +-
->  drivers/pci/pci.c                                   | 2 +-
->  drivers/scsi/hisi_sas/hisi_sas_v3_hw.c              | 2 +-
->  drivers/scsi/qla2xxx/qla_os.c                       | 2 +-
->  drivers/staging/media/ipu7/ipu7.c                   | 2 +-
->  drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c      | 2 +-
->  drivers/vfio/pci/mlx5/main.c                        | 2 +-
->  drivers/vfio/pci/nvgrace-gpu/main.c                 | 2 +-
->  drivers/vfio/pci/pds/pci_drv.c                      | 2 +-
->  drivers/vfio/pci/qat/main.c                         | 2 +-
->  drivers/vfio/pci/virtio/main.c                      | 2 +-
->  drivers/vfio/pci/xe/main.c                          | 2 +-
->  drivers/virtio/virtio_pci_common.c                  | 2 +-
->  include/linux/hisi_acc_qm.h                         | 2 +-
->  include/linux/pci.h                                 | 2 +-
->  36 files changed, 43 insertions(+), 39 deletions(-)
->=20
-> diff --git a/drivers/accel/habanalabs/common/habanalabs_drv.c
-> b/drivers/accel/habanalabs/common/habanalabs_drv.c
-> index 483e1ad9fc41..622967a27983 100644
-> --- a/drivers/accel/habanalabs/common/habanalabs_drv.c
-> +++ b/drivers/accel/habanalabs/common/habanalabs_drv.c
-> @@ -685,7 +685,7 @@ static void hl_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	hdev->disabled =3D true;
->  }
->=20
-> -static void hl_pci_reset_done(struct pci_dev *pdev)
-> +static void hl_pci_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct hl_device *hdev;
->  	u32 flags;
-> diff --git a/drivers/accel/ivpu/ivpu_pm.c b/drivers/accel/ivpu/ivpu_pm.c
-> index e4b79c946ca0..400c0a050d27 100644
-> --- a/drivers/accel/ivpu/ivpu_pm.c
-> +++ b/drivers/accel/ivpu/ivpu_pm.c
-> @@ -390,7 +390,7 @@ void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
->  	ivpu_dbg(vdev, PM, "Pre-reset done.\n");  }
->=20
-> -void ivpu_pm_reset_done_cb(struct pci_dev *pdev)
-> +void ivpu_pm_reset_done_cb(struct pci_dev *pdev, int restore_status)
->  {
->  	struct ivpu_device *vdev =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/accel/ivpu/ivpu_pm.h b/drivers/accel/ivpu/ivpu_pm.h
-> index 2f07bb0b43be..338c3c18238d 100644
-> --- a/drivers/accel/ivpu/ivpu_pm.h
-> +++ b/drivers/accel/ivpu/ivpu_pm.h
-> @@ -33,7 +33,7 @@ int ivpu_pm_runtime_suspend_cb(struct device *dev);
-> int ivpu_pm_runtime_resume_cb(struct device *dev);
->=20
->  void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev); -void
-> ivpu_pm_reset_done_cb(struct pci_dev *pdev);
-> +void ivpu_pm_reset_done_cb(struct pci_dev *pdev, int restore_status);
->=20
->  int __must_check ivpu_rpm_get(struct ivpu_device *vdev);  void
-> ivpu_rpm_put(struct ivpu_device *vdev); diff --git
-> a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c index
-> 90c0d31e414a..52ac1b906171 100644
-> --- a/drivers/accel/qaic/qaic_drv.c
-> +++ b/drivers/accel/qaic/qaic_drv.c
-> @@ -649,7 +649,7 @@ static void qaic_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	qaic_dev_reset_clean_local_state(qdev);
->  }
->=20
-> -static void qaic_pci_reset_done(struct pci_dev *pdev)
-> +static void qaic_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct qaic_device *qdev =3D pci_get_drvdata(pdev);
->=20
-> @@ -754,18 +754,18 @@ static int qaic_pm_suspend(struct device *dev)
-> static int qaic_pm_resume(struct device *dev)  {
->  	struct qaic_device *qdev =3D pci_get_drvdata(to_pci_dev(dev));
-> -	int ret;
-> +	int ret, restore_status;
->=20
->  	dev_dbg(dev, "Resuming..\n");
->  	pci_set_power_state(qdev->pdev, PCI_D0);
-> -	pci_restore_state(qdev->pdev);
-> +	restore_status =3D pci_restore_state(qdev->pdev);
->  	ret =3D pci_enable_device(qdev->pdev);
->  	if (ret) {
->  		dev_err(dev, "pci_enable_device failed on resume %d\n",
-> ret);
->  		return ret;
->  	}
->  	pci_set_master(qdev->pdev);
-> -	qaic_pci_reset_done(qdev->pdev);
-> +	qaic_pci_reset_done(qdev->pdev, restore_status);
->  	return 0;
->  }
->=20
-> diff --git a/drivers/bus/mhi/host/pci_generic.c
-> b/drivers/bus/mhi/host/pci_generic.c
-> index ca9ef4aaa014..a2b8c3bb9860 100644
-> --- a/drivers/bus/mhi/host/pci_generic.c
-> +++ b/drivers/bus/mhi/host/pci_generic.c
-> @@ -1555,7 +1555,7 @@ static void mhi_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	msleep(MHI_POST_RESET_DELAY_MS);
->  }
->=20
-> -static void mhi_pci_reset_done(struct pci_dev *pdev)
-> +static void mhi_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct mhi_pci_device *mhi_pdev =3D pci_get_drvdata(pdev);
->  	struct mhi_controller *mhi_cntrl =3D &mhi_pdev->mhi_cntrl; diff --
-> git a/drivers/crypto/hisilicon/qm.c b/drivers/crypto/hisilicon/qm.c
-> index 5f223e3487c7..6d79f816ee0d 100644
-> --- a/drivers/crypto/hisilicon/qm.c
-> +++ b/drivers/crypto/hisilicon/qm.c
-> @@ -5087,7 +5087,7 @@ static bool qm_flr_reset_complete(struct pci_dev
-> *pdev)
->  	return true;
->  }
->=20
-> -void hisi_qm_reset_done(struct pci_dev *pdev)
-> +void hisi_qm_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct hisi_qm *pf_qm =3D pci_get_drvdata(pci_physfn(pdev));
->  	struct hisi_qm *qm =3D pci_get_drvdata(pdev); diff --git
-> a/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> b/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> index afded3030e9a..e54f62be338c 100644
-> --- a/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> +++ b/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> @@ -257,7 +257,7 @@ static void adf_reset_prepare(struct pci_dev *pdev)
->  	reset_prepare(pdev);
->  }
->=20
-> -static void adf_reset_done(struct pci_dev *pdev)
-> +static void adf_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	reset_done(pdev);
->  }
-> diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c index
-> 8ce58917c32d..8911bfde207a 100644
-> --- a/drivers/cxl/pci.c
-> +++ b/drivers/cxl/pci.c
-> @@ -1101,7 +1101,7 @@ static int
-> cxl_endpoint_decoder_clear_reset_flags(struct device *dev, void *data
->  	return 0;
->  }
->=20
-> -static void cxl_reset_done(struct pci_dev *pdev)
-> +static void cxl_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct cxl_dev_state *cxlds =3D pci_get_drvdata(pdev);
->  	struct cxl_memdev *cxlmd =3D cxlds->cxlmd; diff --git
-> a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c index
-> 4b827a329756..158ae9370d1d 100644
-> --- a/drivers/dma/idxd/init.c
-> +++ b/drivers/dma/idxd/init.c
-> @@ -1050,7 +1050,7 @@ static void idxd_reset_prepare(struct pci_dev
-> *pdev)
->  	pci_save_state(idxd->pdev);
->  }
->=20
-> -static void idxd_reset_done(struct pci_dev *pdev)
-> +static void idxd_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct idxd_device *idxd =3D pci_get_drvdata(pdev);
->  	const char *idxd_name;
-> diff --git a/drivers/media/pci/intel/ipu6/ipu6.c
-> b/drivers/media/pci/intel/ipu6/ipu6.c
-> index 2e0b78fe6220..29135ca42f79 100644
-> --- a/drivers/media/pci/intel/ipu6/ipu6.c
-> +++ b/drivers/media/pci/intel/ipu6/ipu6.c
-> @@ -920,7 +920,7 @@ static void ipu6_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	pm_runtime_forbid(&isp->pdev->dev);
->  }
->=20
-> -static void ipu6_pci_reset_done(struct pci_dev *pdev)
-> +static void ipu6_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct ipu6_device *isp =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/amd/pds_core/main.c
-> b/drivers/net/ethernet/amd/pds_core/main.c
-> index a971c66d36f9..55325f2eb10b 100644
-> --- a/drivers/net/ethernet/amd/pds_core/main.c
-> +++ b/drivers/net/ethernet/amd/pds_core/main.c
-> @@ -524,7 +524,7 @@ static void pdsc_reset_prepare(struct pci_dev *pdev)
->  	pdsc_deferred_dma_free(pdsc);
->  }
->=20
-> -static void pdsc_reset_done(struct pci_dev *pdev)
-> +static void pdsc_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct pdsc *pdsc =3D pci_get_drvdata(pdev);
->  	struct device *dev =3D pdsc->dev;
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> index e21162a86f38..ecce32e2481d 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> @@ -5557,7 +5557,7 @@ static void eeh_reset_prepare(struct pci_dev
-> *pdev)
->  		cxgb_down(adapter);
->  }
->=20
-> -static void eeh_reset_done(struct pci_dev *pdev)
-> +static void eeh_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct adapter *adapter =3D pci_get_drvdata(pdev);
->  	int err, i;
-> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> index 7234618e8e81..2b26bd0b80a2 100644
-> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> @@ -173,7 +173,7 @@ static void hbg_pci_err_reset_prepare(struct pci_dev
-> *pdev)
->  	hbg_reset_prepare(priv, HBG_RESET_TYPE_FLR);  }
->=20
-> -static void hbg_pci_err_reset_done(struct pci_dev *pdev)
-> +static void hbg_pci_err_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct net_device *netdev =3D pci_get_drvdata(pdev);
->  	struct hbg_priv *priv =3D netdev_priv(netdev); diff --git
-> a/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> b/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> index db4f584c4ce1..8ab3cfe2920a 100644
-> --- a/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> @@ -3331,7 +3331,7 @@ static void hns3_reset_prepare(struct pci_dev
-> *pdev)
->  		ae_dev->ops->reset_prepare(ae_dev, HNAE3_FLR_RESET);  }
->=20
-> -static void hns3_reset_done(struct pci_dev *pdev)
-> +static void hns3_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct hnae3_ae_dev *ae_dev =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> b/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> index afe939f8f4ef..a90e1e56bd7c 100644
-> --- a/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> +++ b/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> @@ -2470,11 +2470,12 @@ static void fm10k_io_reset_prepare(struct
-> pci_dev *pdev)
->  /**
->   * fm10k_io_reset_done - called when PCI function has finished
-> resetting
->   * @pdev: Pointer to PCI device
-> + * @restore_status: PCI configuration restore result
->   *
->   * This callback is called just after the PCI function is reset, such
-> as via
->   * /sys/class/net/<enpX>/device/reset or similar.
->   */
-> -static void fm10k_io_reset_done(struct pci_dev *pdev)
-> +static void fm10k_io_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct fm10k_intfc *interface =3D pci_get_drvdata(pdev);
->  	int err =3D fm10k_handle_resume(interface); diff --git
-> a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> index abbc71e815ae..cd04f24e0f6e 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> @@ -16541,8 +16541,9 @@ static void i40e_pci_error_reset_prepare(struct
-> pci_dev *pdev)
->  /**
->   * i40e_pci_error_reset_done - pci reset done, device driver reset can
-> begin
->   * @pdev: PCI device information struct
-> + * @restore_status: PCI configuration restore result
->   */
-> -static void i40e_pci_error_reset_done(struct pci_dev *pdev)
-> +static void i40e_pci_error_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct i40e_pf *pf =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c
-> b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 9644b25e7935..fcebcc3e5b50 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -5777,8 +5777,9 @@ static void ice_pci_err_reset_prepare(struct
-> pci_dev *pdev)
->  /**
->   * ice_pci_err_reset_done - PCI reset done, device driver reset can
-> begin
->   * @pdev: PCI device information struct
-> + * @restore_status: PCI configuration restore result
->   */
-> -static void ice_pci_err_reset_done(struct pci_dev *pdev)
-> +static void ice_pci_err_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	ice_pci_err_resume(pdev);
->  }
-> diff --git a/drivers/net/ethernet/intel/igbvf/netdev.c
-> b/drivers/net/ethernet/intel/igbvf/netdev.c
-> index c686ee120a14..d3ded1cb5433 100644
-> --- a/drivers/net/ethernet/intel/igbvf/netdev.c
-> +++ b/drivers/net/ethernet/intel/igbvf/netdev.c
-> @@ -2596,8 +2596,9 @@ static void igbvf_io_prepare(struct pci_dev *pdev)
->  /**
->   * igbvf_io_reset_done - PCI reset done, device driver reset can begin
->   * @pdev: PCI device information struct
-> + * @restore_status: PCI configuration restore result
->   */
-> -static void igbvf_io_reset_done(struct pci_dev *pdev)
-> +static void igbvf_io_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct net_device *netdev =3D pci_get_drvdata(pdev);
->  	struct igbvf_adapter *adapter =3D netdev_priv(netdev); diff --git
-> a/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> b/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> index dceb69945d26..f6fa3d3e793e 100644
-> --- a/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> +++ b/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> @@ -2504,7 +2504,7 @@ static void mlxsw_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	mlxsw_core_bus_device_unregister(mlxsw_pci->core, false);  }
->=20
-> -static void mlxsw_pci_reset_done(struct pci_dev *pdev)
-> +static void mlxsw_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct mlxsw_pci *mlxsw_pci =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> index ddc2f9770df4..aa4072128753 100644
-> --- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> +++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> @@ -467,7 +467,7 @@ static void ionic_reset_prepare(struct pci_dev
-> *pdev)
->  	ionic_debugfs_del_dev(ionic);
->  }
->=20
-> -static void ionic_reset_done(struct pci_dev *pdev)
-> +static void ionic_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct ionic *ionic =3D pci_get_drvdata(pdev);
->  	struct ionic_lif *lif =3D ionic->lif;
-> diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c
-> b/drivers/net/wireless/marvell/mwifiex/pcie.c
-> index ecbe864b0797..30742198cfac 100644
-> --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
-> +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
-> @@ -543,7 +543,7 @@ static void mwifiex_pcie_reset_prepare(struct
-> pci_dev *pdev)
->   * FLR respectively. Reconfigure the software and firmware including
-> firmware
->   * redownload.
->   */
-> -static void mwifiex_pcie_reset_done(struct pci_dev *pdev)
-> +static void mwifiex_pcie_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct pcie_service_card *card =3D pci_get_drvdata(pdev);
->  	struct mwifiex_adapter *adapter =3D card->adapter; diff --git
-> a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c index
-> f58fe6e63f7d..ae724b5819e2 100644
-> --- a/drivers/nvme/host/pci.c
-> +++ b/drivers/nvme/host/pci.c
-> @@ -4133,7 +4133,7 @@ static void nvme_reset_prepare(struct pci_dev
-> *pdev)
->  	nvme_sync_queues(&dev->ctrl);
->  }
->=20
-> -static void nvme_reset_done(struct pci_dev *pdev)
-> +static void nvme_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct nvme_dev *dev =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c index
-> d4cbf4ff25ff..724a947b64b1 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -5198,7 +5198,7 @@ static int pci_dev_restore(struct pci_dev *dev)
->  	 * the caller.
->  	 */
->  	if (err_handler && err_handler->reset_done)
-> -		err_handler->reset_done(dev);
-> +		err_handler->reset_done(dev, ret);
->  	else if (dev->driver)
->  		pci_warn(dev, "reset done");
+>  drivers/scsi/hisi_sas/hisi_sas_v3_hw.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
 >=20
 > diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
 > b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> index 9391d031f5df..15c8b75caa10 100644
+> index 15c8b75caa10..d455b43b6197 100644
 > --- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
 > +++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> @@ -5153,7 +5153,7 @@ static void hisi_sas_reset_prepare_v3_hw(struct
-> pci_dev *pdev)
->  		dev_err(dev, "FLR: disable host failed rc=3D%d\n", rc);  }
+> @@ -5161,11 +5161,12 @@ static void hisi_sas_reset_done_v3_hw(struct
+> pci_dev *pdev, int restore_status)
+>  	struct device *dev =3D hisi_hba->dev;
+>  	int rc;
 >=20
-> -static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev)
-> +static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct sas_ha_struct *sha =3D pci_get_drvdata(pdev);
->  	struct hisi_hba *hisi_hba =3D sha->lldd_ha; diff --git
-> a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c index
-> 6d2c55967da2..fcf5ade0b57c 100644
-> --- a/drivers/scsi/qla2xxx/qla_os.c
-> +++ b/drivers/scsi/qla2xxx/qla_os.c
-> @@ -8308,7 +8308,7 @@ qla_pci_reset_prepare(struct pci_dev *pdev)  }
->=20
->  static void
-> -qla_pci_reset_done(struct pci_dev *pdev)
-> +qla_pci_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	scsi_qla_host_t *base_vha =3D pci_get_drvdata(pdev);
->  	struct qla_hw_data *ha =3D base_vha->hw; diff --git
-> a/drivers/staging/media/ipu7/ipu7.c b/drivers/staging/media/ipu7/ipu7.c
-> index 543c9f08da88..80d6048c1996 100644
-> --- a/drivers/staging/media/ipu7/ipu7.c
-> +++ b/drivers/staging/media/ipu7/ipu7.c
-> @@ -2665,7 +2665,7 @@ static void ipu7_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	pm_runtime_forbid(&isp->pdev->dev);
->  }
->=20
-> -static void ipu7_pci_reset_done(struct pci_dev *pdev)
-> +static void ipu7_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct ipu7_device *isp =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> index c82c59246a3f..e348b2fb3aee 100644
-> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> @@ -1171,7 +1171,7 @@ static void hisi_acc_vf_pci_reset_prepare(struct
-> pci_dev *pdev)
->  	hisi_acc_vdev->set_reset_flag =3D true;
->  }
->=20
-> -static void hisi_acc_vf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void hisi_acc_vf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct hisi_acc_vf_core_device *hisi_acc_vdev =3D
-> hisi_acc_drvdata(pdev);
->  	struct hisi_qm *qm =3D hisi_acc_vdev->pf_qm; diff --git
-> a/drivers/vfio/pci/mlx5/main.c b/drivers/vfio/pci/mlx5/main.c index
-> 18a6d224b1fd..5d7b37550aae 100644
-> --- a/drivers/vfio/pci/mlx5/main.c
-> +++ b/drivers/vfio/pci/mlx5/main.c
-> @@ -1296,7 +1296,7 @@ static int mlx5vf_pci_get_device_state(struct
-> vfio_device *vdev,
->  	return 0;
->  }
->=20
-> -static void mlx5vf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void mlx5vf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct mlx5vf_pci_core_device *mvdev =3D mlx5vf_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c
-> b/drivers/vfio/pci/nvgrace-gpu/main.c
-> index 5ddec340b73b..2695d95a727f 100644
-> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
-> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-> @@ -1421,7 +1421,7 @@ MODULE_DEVICE_TABLE(pci,
-> nvgrace_gpu_vfio_pci_table);
->   * extends beyond the scope of vfio-pci initiated resets therefore we
->   * cannot assert this behavior and use lockdep_assert_held_write.
->   */
-> -static void nvgrace_gpu_vfio_pci_reset_done(struct pci_dev *pdev)
-> +static void nvgrace_gpu_vfio_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct nvgrace_gpu_pci_core_device *nvdev =3D
-> pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/pds/pci_drv.c
-> b/drivers/vfio/pci/pds/pci_drv.c index cf7e33d4d17b..294f8fa2e853 100644
-> --- a/drivers/vfio/pci/pds/pci_drv.c
-> +++ b/drivers/vfio/pci/pds/pci_drv.c
-> @@ -165,7 +165,7 @@ static const struct pci_device_id
-> pds_vfio_pci_table[] =3D {  };  MODULE_DEVICE_TABLE(pci,
-> pds_vfio_pci_table);
->=20
-> -static void pds_vfio_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void pds_vfio_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct pds_vfio_pci_device *pds_vfio =3D
-> pds_vfio_pci_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/qat/main.c b/drivers/vfio/pci/qat/main.c
-> index 69448fa57df4..5d3cd82a94f6 100644
-> --- a/drivers/vfio/pci/qat/main.c
-> +++ b/drivers/vfio/pci/qat/main.c
-> @@ -629,7 +629,7 @@ static struct qat_vf_core_device
-> *qat_vf_drvdata(struct pci_dev *pdev)
->  	return pci_get_drvdata(pdev);
->  }
->=20
-> -static void qat_vf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void qat_vf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct qat_vf_core_device *qat_vdev =3D qat_vf_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/virtio/main.c
-> b/drivers/vfio/pci/virtio/main.c index 123ff5193812..5434b19ce357 100644
-> --- a/drivers/vfio/pci/virtio/main.c
-> +++ b/drivers/vfio/pci/virtio/main.c
-> @@ -204,7 +204,7 @@ static const struct pci_device_id
-> virtiovf_pci_table[] =3D {
->=20
->  MODULE_DEVICE_TABLE(pci, virtiovf_pci_table);
->=20
-> -static void virtiovf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void virtiovf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  #ifdef CONFIG_VIRTIO_VFIO_PCI_ADMIN_LEGACY
->  	virtiovf_legacy_io_reset_done(pdev);
-> diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
-> index 7dab3e024aa8..8f7bd2cbfe7c 100644
-> --- a/drivers/vfio/pci/xe/main.c
-> +++ b/drivers/vfio/pci/xe/main.c
-> @@ -101,7 +101,7 @@ static void xe_vfio_pci_reset_prepare(struct pci_dev
-> *pdev)
->  		dev_err(&pdev->dev, "Failed to prepare FLR: %d\n", ret);
-> }
->=20
-> -static void xe_vfio_pci_reset_done(struct pci_dev *pdev)
-> +static void xe_vfio_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct xe_vfio_pci_core_device *xe_vdev =3D pci_get_drvdata(pdev);
->  	int ret;
-> diff --git a/drivers/virtio/virtio_pci_common.c
-> b/drivers/virtio/virtio_pci_common.c
-> index 79d3395f3705..a4b5e86eb4b1 100644
-> --- a/drivers/virtio/virtio_pci_common.c
-> +++ b/drivers/virtio/virtio_pci_common.c
-> @@ -818,7 +818,7 @@ static void virtio_pci_reset_prepare(struct pci_dev
-> *pci_dev)
->  		pci_disable_device(pci_dev);
->  }
->=20
-> -static void virtio_pci_reset_done(struct pci_dev *pci_dev)
-> +static void virtio_pci_reset_done(struct pci_dev *pci_dev, int
-> +restore_status)
->  {
->  	struct virtio_pci_device *vp_dev =3D pci_get_drvdata(pci_dev);
->  	int ret;
-> diff --git a/include/linux/hisi_acc_qm.h b/include/linux/hisi_acc_qm.h
-> index f2885d60b468..2bf5d8da81d0 100644
-> --- a/include/linux/hisi_acc_qm.h
-> +++ b/include/linux/hisi_acc_qm.h
-> @@ -589,7 +589,7 @@ pci_ers_result_t hisi_qm_dev_err_detected(struct
-> pci_dev *pdev,
->  					  pci_channel_state_t state);
->  pci_ers_result_t hisi_qm_dev_slot_reset(struct pci_dev *pdev);  void
-> hisi_qm_reset_prepare(struct pci_dev *pdev); -void
-> hisi_qm_reset_done(struct pci_dev *pdev);
-> +void hisi_qm_reset_done(struct pci_dev *pdev, int restore_status);
->=20
->  int hisi_qm_wait_mb_ready(struct hisi_qm *qm);  int hisi_qm_mb(struct
-> hisi_qm *qm, u8 cmd, dma_addr_t dma_addr, u16 queue, diff --git
-> a/include/linux/pci.h b/include/linux/pci.h index
-> f4c86ac3dcfa..782e776fcc89 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -964,7 +964,7 @@ struct pci_error_handlers {
->=20
->  	/* PCI function reset prepare or completed */
->  	void (*reset_prepare)(struct pci_dev *dev);
-> -	void (*reset_done)(struct pci_dev *dev);
-> +	void (*reset_done)(struct pci_dev *dev, int restore_status);
->=20
->  	/* Device driver may resume normal operations */
->  	void (*resume)(struct pci_dev *dev);
+> -	hisi_sas_init_mem(hisi_hba);
+> -
+> -	rc =3D hw_init_v3_hw(hisi_hba);
+> +	if (!restore_status) {
+> +		hisi_sas_init_mem(hisi_hba);
+> +		rc =3D hw_init_v3_hw(hisi_hba);
+> +	}
+UB: When restore_status !=3D 0, rc is uninitialized.
+
+>  	if (rc) {
+> -		dev_err(dev, "FLR: hw init failed rc=3D%d\n", rc);
+> +		dev_err(dev, "FLR: recovery failed rc=3D%d\n", rc);
+>  		clear_bit(HISI_SAS_REJECT_CMD_BIT, &hisi_hba->flags);
+>  		scsi_unblock_requests(shost);
+>  		clear_bit(HISI_SAS_RESETTING_BIT, &hisi_hba->flags);
 > --
 > 2.43.0
 
