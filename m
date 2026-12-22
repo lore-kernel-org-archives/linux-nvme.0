@@ -2,100 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416B5606A31A
-	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 09:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05BFE606A31A
+	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 09:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oki+Ku1M;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RNullm0x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dVQ99ziO;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jV8nLi1V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jaKEGygkDGH4+YV0ZWUtqYAgctvsqipm51CxtY+WgO0=; b=oki+Ku1MJfkIsv
-	yBnX998o/D1UR57etwJXlZPhs9vMaL6QsTbxRc0ZmmlAz066FNzY897Tn1mTHLeRjHkboBRC80tm5
-	vUdTyyG0t0ATPxu1AX5Kq5EcwIbKrctC7ZjknXQAiR+Y4rhIyhuCMxG6ic5JGJBpOvSy5KvNINx4l
-	A42fIpW/OwMtJDyF22EdI1tx1+4xJw+wPbaMGdhC7l7cSmlgmHPr/6ZfLqhGy8pxwdKjr03CVeQrn
-	lYpg1/IipP+8zHG3U0EG10UeT5ZvueK912qCWOp7L8zgNqiKyWRyZRABxfAtmt7RMdNhMSnwYvtTS
-	oCRdGVvt48aqFL6MBwVg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QmYVzi+9cKo1an67fF29FhBsFqVAj+YkUNv7Z7wonIQ=; b=dVQ99ziOs2hptQhoZ7Xa51lE8P
+	g31DhpVgf+fH/gjyjLgZtWpR4Ey7MFM5PnBfSUUcooOBUhS1GRDT+4zbHVfbwQx98C3tMmqcdD8HN
+	ysn8jEFlkIBDzWV/5O9gzDIVTe1QV+xJmzWH8VROIQsQNyhJ5nrv0h7938/mz3eelUChsMUNzgNB8
+	s0xmYBeQfx8VTT0MYpYarRD4L07/l4n3hjRaQxwEAy7P1X6hjAM32yYHBRFm1d4MiDcexw2pB/Oxs
+	C1leoy0yFpseKmnWS184ya/aZNB6In1DtPxgN4bWeQH14J4v9BSeZdIVha+e3FstluDIckPHzvFza
+	maoRjyQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvpB-0000000ABbL-1vOj;
-	Tue, 22 Dec 2026 09:06:25 +0000
-Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+	id 1xfwAG-0000000AFoV-1PFm;
+	Tue, 22 Dec 2026 09:28:12 +0000
+Received: from out30-124.freemail.mail.aliyun.com ([115.124.30.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvp7-0000000ABaz-2XL3
+	id 1xfwA9-0000000AFni-2QpL
 	for linux-nvme@lists.infradead.org;
-	Tue, 22 Dec 2026 09:06:22 +0000
-Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-33fb4680717so1463070eec.1
-        for <linux-nvme@lists.infradead.org>; Tue, 22 Dec 2026 01:06:21 -0800 (PST)
+	Tue, 22 Dec 2026 09:28:10 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797930381; x=1798535181; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jaKEGygkDGH4+YV0ZWUtqYAgctvsqipm51CxtY+WgO0=;
-        b=RNullm0x7Tw5tY98/m6eSqXbD0dmqs5b1Sw5Ap+KZe97cohlAlyQjX24EBL60HOjaS
-         b9WeQ+xOg+eXvSHF8JXVK1EnpCgy5nZdTY9K4I2QqP8KxICKJBLscLnzAiqVKIdcv7Mk
-         hyhsOCXmMes7NJ37ooC7thyQq3SzbWQrIq6YxGmHsX/4On3FiOlJ1hziOhQiotaIe7cX
-         xernym9HZjLww/mg9/90Z5BQV2ruvn61++qGI6qRYd5U39v+FZrIaq28EhK7U78m1SoL
-         prapC4uogqj+ScIhwihpIKc7uAGxOTIdzsjU7J+auLaiC0dmmGxLfu/QlaW6h9HWjsp5
-         G/sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930381; x=1798535181;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jaKEGygkDGH4+YV0ZWUtqYAgctvsqipm51CxtY+WgO0=;
-        b=xfd4EMeN995fxTslclXPN4lSZ/AkoZoD6ZUn9GWULO86iJVPvgBWf5J7ADsBNovseb
-         5TsEJgQK5N2S8Gtv70uEKXF48DUvlv3nTfGtyfJKlTaRQ3RHT2bhmBTvhuMJ9Ud058Et
-         INwgBtLSdOQkAcpyP9M9U66M/joCCB18D+MV4uneXpXkVyPnIN/6OlLecjDnmC7Wo2+0
-         xgWAbUJaKGIE+E7MbRCSleFzj9tLzWRpNojFMNjQxoml+87CBSZ6+CC12QlaucYaIOkO
-         Hsf/t8DN/HsAiHcdTsEeNeBFyPbuzWT0cN7CwUySXIGSdo0AKvPaAObtCRhReleGV/1z
-         Sgvg==
-X-Forwarded-Encrypted: i=1; AL+hErEtJwwGfd80TNStq1+0Azb9TWdCj4L0zyYajvplTQss8iWerlIa1ySJ+kJpYnj4BRGvftWBPUKb/60X@lists.infradead.org
-X-Gm-Message-State: AB4q+uHm0x0VHczLcOLorr3HadMHePC9PhmwpJy0hh65iNZIf5HVx3Fg
-	HLVwFGyHftM33FftY7bRUp5NX60R/QhHbk3/666PnkfoQLaiJq1WMOsK
-X-Gm-Gg: AZFdTZeZa4uQQ/09WXnw8d+pQph//34i+FEVEsuf6bCP8n9yfDTwHkGVlm1US1TOQR5
-	dMBjzmIna/52QmENwfyKDQZo7P6IO0c1FVFGwW6L8ZMoqTOHlmwcL2VbZgpocA+x9TZdoUPVhBy
-	k524zLiYeCUhm5n2Sgd8NSmY9NhqVBvaP/rsn9iMrNkCh7Tm8uA3ppM2EewwZ+K1xtQ8Xi3JDDj
-	UcrPi7kslkPG+x4gqewyJbXvmWp77GzUcXDibk/CvoxRSp3Yl06CFwsXECwwM3nHPHvU/YnFPUX
-	jou+dEUGna5QtC4om4UmIZuWJX8X5GXZ6Duu61qzwg89R1HRwr32s2n2NVWWBRlI+cPqYuMotzT
-	ssuanX2cy3HeMBljQY48dNJiYB4ixL19V8fqgNLpCYQTz0rwYbtggOprP7Ih2pcVR0y0l6vWwWD
-	RgfKaFZ2zABqtKe8XcLip35m/4Vs+9ex8vr/2sdNjibl+Y3wnwxnyfPYGiLvQEpuj2Hn6PMh3Yf
-	lAnTTEok513kIIstJULC6EVOVbBeHBRef0RbDVmCWvuD7ilSQYufPQ3KAhsk6l12+pyCR2ke4tC
-	EOPowzZ4L+qUejGkSwZrtbKKWTeaZTtxAjYm8HdZvn4naZb2qCWVbIWV63tykVchIlGTc5beCN7
-	9hv6703yV+JookrhhqS5CqmisoN42eupym1MtMiCPNFA/l6yqzb6e
-X-Received: by 2002:a05:7300:d70b:b0:38a:9f0f:35df with SMTP id 5a478bee46e88-38b27aebe58mr2052242eec.28.1797930380684;
-        Tue, 22 Dec 2026 01:06:20 -0800 (PST)
-Received: from greatness.localdomain ([117.205.38.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm31335751eec.16.2026.12.22.01.06.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:06:20 -0800 (PST)
-From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
-To: zwwe1f@gmail.com
-Cc: hch@lst.de,
-	kbusch@kernel.org,
-	kch@nvidia.com,
-	linux-block@vger.kernel.org,
-	linux-nvme@lists.infradead.org,
-	shinichiro.kawasaki@wdc.com,
-	Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Subject: Re: [PATCH blktests] nvme/085: test a file namespace on overlayfs
-Date: Tue, 22 Dec 2026 09:06:01 +0000
-Message-ID: <20261222090601.197534-1-soumyadipsaha1990@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221-blktests-nvme-085-v1-1-zwwe1f@gmail.com>
-References: <20261221-blktests-nvme-085-v1-1-zwwe1f@gmail.com>
+	d=linux.alibaba.com; s=default;
+	t=1797931680; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=QmYVzi+9cKo1an67fF29FhBsFqVAj+YkUNv7Z7wonIQ=;
+	b=jV8nLi1V8gvU/jv4tOut6/u7Nno/quKok6tDIGKGA0j5+6we683qSOZrCuzqxJR6Ko6dQRZvSUsiWH6em8hWbzBAKq+042iRVRy0dJhULwEhdjkTccDaYEbmKquxYJ87qS4nj0R6ijOROBron8qr1KY+wDVCbvGXKuDZUhApUF4=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R551e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XI3ymGR_1797931679;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XI3ymGR_1797931679 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 17:27:59 +0800
+From: Guixin Liu <kanie@linux.alibaba.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Daniel Wagner <dwagner@suse.de>,
+	Hannes Reinecke <hare@suse.de>
+Cc: linux-nvme@lists.infradead.org
+Subject: [PATCH v3] nvme: multipath: serialize the ANA state update of a namespace path
+Date: Tue, 22 Dec 2026 17:27:54 +0800
+Message-ID: <20261222092755.3950316-1-kanie@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_010621_646394_DF4828DC 
-X-CRM114-Status: UNSURE (   8.66  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261222_012806_106075_DA998D26 
+X-CRM114-Status: GOOD (  36.97  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,31 +68,255 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-27.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-20 16:53 UTC, Chung-Wei Lan wrote:
-> Back a namespace with a file on overlayfs and check that the host shows
-> it, with the size of the file and a logical block size of st_blksize,
-> capped at 4k.
+The ANA state of a namespace path is written from two places: by the
+ANA log update, which runs with ctrl->ana_lock held, and by
+nvme_mpath_add_disk(), which looks the state up under the lock but
+applies it after releasing the lock.  A namespace is linked into its
+controller before nvme_mpath_add_disk() is reached, so an ANA log
+update can assign the state of the new path in between.
+nvme_mpath_add_disk() then overwrites that state with the one from its
+earlier lookup, which also relies on the group id from Identify and is
+stale once the namespace has moved to another group.  And it clears
+NVME_NS_ANA_PENDING, which nvme_failover_req() may have set in the
+meantime for I/O that already failed on the path.
 
-Tested on x86_64 in a virtme-ng guest with NVMET_TRTYPES="loop tcp", on
-nvme-7.5 (aa83af9da4f6) without and with "nvmet: use vfs_getattr_nosec()
-for the size and block size of file-ns" (v3).
+Until the next ANA log update I/O is sent to the path although it is
+inaccessible, and every command fails with an ANA status and has to be
+retried on another path.
 
-Without the fix, both transports fail as described:
+Store the state under ctrl->ana_lock in nvme_mpath_add_disk() as well,
+and only if the path has no state yet.  A state assigned by the log
+update is kept together with the pending flag, which
+nvme_mpath_add_disk() no longer clears.  The part that can issue I/O
+to the path stays outside the lock: calling nvme_mpath_set_live() with
+ctrl->ana_lock held deadlocks scan_work against the ANA log update.
 
-  +the host hides the namespace
-  +logical block size 512, expected 4096
-  +size 0, expected 1073741824
+Fixes: 489dd102a2c7 ("nvme-multipath: fix deadlock between ana_work and scan_work")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+---
+Split out of the nvme tracepoint series, where it was sent as [PATCH
+v4 3/5]:
 
-With the fix, both pass: 5/5 runs each, and also with
-nvme_core.multipath=N.
+Link: https://lore.kernel.org/all/20261217094709.2815517-1-kanie@linux.alibaba.com/
 
-Tested-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Differences from [PATCH v4 3/5]:
+- Pass struct nvme_ctrl *ctrl to the function that stores the state
+  and annotate it with __must_hold(&ctrl->ana_lock).  v4 required the
+  lock through ns->ctrl, and the thread safety analysis of Clang 23
+  cannot prove that this is the mutex nvme_update_ana_state() holds,
+  so the build failed there (Nilay Shroff, Sashiko)
+- Store the state in nvme_mpath_add_disk() only while the path has no
+  state yet.  v4 cleared NVME_NS_ANA_PENDING there, before the ANA log
+  was read again, and restored the group id from Identify after the
+  namespace had moved to another group.  Only the ANA log update
+  clears the pending flag now, and both cases are reproduced below
+  (Sashiko)
+- The __guarded_by annotations for the ANA fields are not added: the
+  path selection and the ana_state sysfs attribute read ns->ana_state
+  without ctrl->ana_lock (Nilay Shroff)
+
+Changes since v2:
+- Look the group up again before keeping the state that the ANA log
+  update has assigned.  v2 skipped the lookup for a path with a state,
+  so a lookup that fails with -ENOENT because the ANA log buffer is
+  gone was not seen any more and the fallback to non-ANA was bypassed
+  (Sashiko)
+- Call nvme_mpath_set_live() directly on the -ENOENT fallback again,
+  as before the patch.  v2 routed it through nvme_finish_ns_ana_state(),
+  which only activates the path while the controller is live; with the
+  log buffer gone nothing else would activate it later (Sashiko)
+- Queue the ANA log update whenever nvme_mpath_add_disk() keeps the
+  NVME_NS_ANA_PENDING flag, not only when the group is not found.  v2
+  left a path pending that had assigned its state itself from the log
+  buffer after a failed command had set the flag, and nothing asked for
+  a re-read (Sashiko)
+- Set NVME_NS_ANA_PENDING and queue the ANA log update when the group
+  lookup finds no descriptor, as before the patch, also for a path that
+  already has a state.  v2 skipped both in that case, so a path whose
+  state came from an older log than the lookup was used without a
+  re-read (Sashiko)
+
+Link: https://lore.kernel.org/all/20261222055026.2888214-1-kanie@linux.alibaba.com/
+
+Changes since v1:
+- Rebased onto nvme-7.5-staging, on top of "nvme-multipath: serialize
+  ana_log_buf lifecycle with ana_lock" (Nilay Shroff).  nvme-7.5-staging
+  falls back to NVME_ANA_OPTIMIZED when the ANA log buffer is gone;
+  this fallback now stores the state and clears the pending flag under
+  ctrl->ana_lock as well
+- Set NVME_NS_ANA_PENDING under ctrl->ana_lock in the group-not-found
+  case as well.  An ANA log update between the unlock and the
+  set_bit() could assign a state to the path and make it live, and
+  the flag set afterwards disabled it again until the next log update
+  (Sashiko)
+- The __guarded_by annotations are still left out and are sent
+  separately (Nilay Shroff)
+
+Link: https://lore.kernel.org/all/20261218100034.1682986-1-kanie@linux.alibaba.com/
+
+Found by code inspection.  Keeping a state that the ANA log update
+has assigned, instead of updating it under the lock, was suggested by
+Sashiko.
+
+The window is too short to hit without help, so the reproduction adds
+test-only sleeps to nvme_mpath_add_disk() and to nvme_ana_work().
+
+Reproduced in a QEMU guest against an nvmet-tcp target with one
+subsystem exported on two TCP ports and connected twice (nvme0 through
+port 1, nvme1 through port 2), on nvme-7.5-staging with and without
+this patch.  With iopolicy set to round-robin and fio writing to the
+multipath device, namespace 3 was added to the subsystem and both
+controllers were rescanned; nvme_mpath_add_disk() on nvme0 slept for
+3 s.  Three cases were run:
+
+- Port 1 switched to inaccessible 1.5 s after the rescan.  The ANA
+  log update set the nvme0 path of nsid 3 to NVME_ANA_INACCESSIBLE,
+  nvme_mpath_add_disk() restored NVME_ANA_OPTIMIZED from its earlier
+  lookup: one failover with status 0x2302 on nvme0c0n3 before the
+  next log update, none with the fix.
+- I/O on the nvme0 path of nsid 3 failed with 0x2302 and set
+  NVME_NS_ANA_PENDING while the ANA log update of nvme0 was delayed.
+  nvme_mpath_add_disk() then cleared the flag: one more failover on
+  nvme0c0n3, none with the fix.
+- Namespace 3 moved to ANA group 2, which is inaccessible through
+  port 1: nvme_mpath_add_disk() restored the group id and the
+  NVME_ANA_OPTIMIZED state from Identify: 8 failovers on nvme0c0n3,
+  none with the fix.
+
+fio completed without errors in the first and the third case on both
+versions.
+
+The -ENOENT fallback was exercised separately, with a test-only hook
+that makes the group lookup fail for every path: both paths of the new
+namespace came up as optimized in group 1 and I/O completed without
+errors, as on the unfixed code.  The controller not being live when
+the fallback runs is not covered by a test.  The fallback needs
+ctrl->ana_log_buf to be NULL, which only nvme_mpath_uninit() arranges,
+from nvme_free_ctrl() or the error path of nvme_mpath_init(), and a
+scan_work that starts after the controller stopped being live returns
+at once.
+---
+ drivers/nvme/host/multipath.c | 63 +++++++++++++++++++++++++++--------
+ 1 file changed, 49 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index e2ded689323e..b3e3aa3c17a4 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -927,12 +927,23 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl, void *data,
+ 	return 0;
+ }
+ 
+-static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
+-		struct nvme_ns *ns)
++/*
++ * Called with ctrl->ana_lock held: nvme_mpath_add_disk() takes the same
++ * lock to decide whether the state of the path has been assigned.
++ */
++static void nvme_set_ns_ana_state(struct nvme_ctrl *ctrl,
++				  struct nvme_ana_group_desc *desc,
++				  struct nvme_ns *ns)
++	__must_hold(&ctrl->ana_lock)
+ {
++	lockdep_assert_held(&ctrl->ana_lock);
++
+ 	ns->ana_grpid = le32_to_cpu(desc->grpid);
+ 	ns->ana_state = desc->state;
+-	clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
++}
++
++static void nvme_finish_ns_ana_state(struct nvme_ns *ns)
++{
+ 	/*
+ 	 * nvme_mpath_set_live() will trigger I/O to the multipath path device
+ 	 * and in turn to this path device.  However we cannot accept this I/O
+@@ -970,6 +981,7 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
+ 
+ static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
+ 		struct nvme_ana_group_desc *desc, void *data)
++	__must_hold(&ctrl->ana_lock)
+ {
+ 	u32 nr_nsids = le32_to_cpu(desc->nnsids), n = 0;
+ 	unsigned *nr_change_groups = data;
+@@ -994,8 +1006,11 @@ static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
+ 		nsid = le32_to_cpu(desc->nsids[n]);
+ 		if (ns->head->ns_id < nsid)
+ 			continue;
+-		if (ns->head->ns_id == nsid)
+-			nvme_update_ns_ana_state(desc, ns);
++		if (ns->head->ns_id == nsid) {
++			nvme_set_ns_ana_state(ctrl, desc, ns);
++			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
++			nvme_finish_ns_ana_state(ns);
++		}
+ 		if (++n == nr_nsids)
+ 			break;
+ 		if (ns->head->ns_id > nsid)
+@@ -1518,24 +1533,44 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
+ 			.state = 0,
+ 		};
+ 		int ret;
++		bool assigned, pending;
+ 
+ 		mutex_lock(&ns->ctrl->ana_lock);
+-		ns->ana_grpid = le32_to_cpu(anagrpid);
+ 		ret = nvme_parse_ana_log(ns->ctrl, &desc,
+ 					 nvme_lookup_ana_group_desc);
+-		mutex_unlock(&ns->ctrl->ana_lock);
+ 		if (ret == -ENOENT) {
+ 			/* ANA log buffer gone: fall back to non-ANA */
+-			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
++			ns->ana_grpid = le32_to_cpu(anagrpid);
+ 			ns->ana_state = NVME_ANA_OPTIMIZED;
+-			nvme_mpath_set_live(ns);
+-		} else if (desc.state) {
+-			/* found the group desc: update */
+-			nvme_update_ns_ana_state(&desc, ns);
+-		} else {
++			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
++		} else if (!ns->ana_state) {
++			/*
++			 * The path is linked into the controller before we get
++			 * here, so an ANA log update may have assigned its state
++			 * already, from a log newer than anagrpid.  Keep that
++			 * state and the NVME_NS_ANA_PENDING flag; only the log
++			 * update clears it.
++			 */
++			ns->ana_grpid = le32_to_cpu(anagrpid);
++			if (desc.state)
++				nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
++		}
++		assigned = ns->ana_state != 0;
++		if (ret != -ENOENT && !desc.state) {
+ 			/* group desc not found: trigger a re-read */
+ 			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
+-			queue_work(nvme_wq, &ns->ctrl->ana_work);
++		}
++		pending = test_bit(NVME_NS_ANA_PENDING, &ns->flags);
++		mutex_unlock(&ns->ctrl->ana_lock);
++		if (ret == -ENOENT) {
++			nvme_mpath_set_live(ns);
++		} else {
++			if (assigned)
++				/* state assigned: finish setting up the path */
++				nvme_finish_ns_ana_state(ns);
++			if (pending)
++				/* the log update clears the pending flag */
++				queue_work(nvme_wq, &ns->ctrl->ana_work);
+ 		}
+ 	} else {
+ 		ns->ana_state = NVME_ANA_OPTIMIZED;
+-- 
+2.43.7
+
 
