@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2AE606A31A
-	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 12:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFDE606A31A
+	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 16:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fXwQ5bgW;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0cprW2P
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GIWNaH2p;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4zItpva
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,85 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TTYtvIo/5bf8/3ap/Qw7gHJLECTA2bVJCCCVPnb9vpo=; b=fXwQ5bgW0GoDUpLNzjw6WfQ1NV
-	/utnNpc6OcBciDlg9M4cEGaSaeN9aijVhXk1sjcvgiRcd9vqsIGl4XPxYpDHR17C9sKvhNl9G6bgw
-	11/VxsnXa0FZbKZomOu0rxZL3ab+DL4w+rJk0aax9RFcXm/+D2Uli7woh8yrYfJT93JiH4vGr/oy5
-	+RiEUo7XJmVGfgzMXy6LUAOL5MVmaHAmdBuKl5D6sg2wkjTnpxOV/jlPuW3QKwlhpFbeZAk31fsrl
-	p/eWIRVgTZV4Sqq7uhE01K4b0kxQ8sXJw2CoiGiRFTdlG+ir+mlnlB0Gzple2O5XJ+FZDwHPDZqgP
-	FsirDS6w==;
+	bh=7AfLH7Tx7w81xBx843CPPo/ybFs9Ki94+r2E99O7JuQ=; b=GIWNaH2p62RrbUJQxCPty/Nynz
+	6RwAwGfdD9xbXmX24kVwNoGGerah605FZ2lZCzplyvQ5T3SUSk5B9YxxV+wGMTSKBh+GHwoaYEFWY
+	bjzIgfTbo3GXgawJ8iwuvm45ffW1N8nLCsVTHZoZhnDsxP4ywgVWcTemW1ESUYgYpE1wPyzEba1ei
+	qqfjq1w46vfmz0pn7DV2+uUtmXSiL3k3BI9ogSA3wxoeSMTuOlT4MsCHVUY/cIG61wLoWG+yZMjq8
+	QeS8eGo9l0slYlMTxOtwVgpGxpl1K34I/M/PKANuqb8WCqbXUBUojwFJzdlsmAcuUkvnKWU16XQSo
+	LsFMvRPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfzHj-0000000AgYb-37M0;
-	Tue, 22 Dec 2026 12:48:07 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+	id 1xg2UH-0000000B1Iz-08GP;
+	Tue, 22 Dec 2026 16:13:17 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfzHh-0000000AgXw-0gp6
+	id 1xg2UF-0000000B1Ic-1Qd6
 	for linux-nvme@lists.infradead.org;
-	Tue, 22 Dec 2026 12:48:06 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f712c0186cso5117675ad.3
-        for <linux-nvme@lists.infradead.org>; Tue, 22 Dec 2026 04:48:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797943684; x=1798548484; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TTYtvIo/5bf8/3ap/Qw7gHJLECTA2bVJCCCVPnb9vpo=;
-        b=p0cprW2PjpXBWNfE/lVMqQKTTLg4iMTR9sK+FNAo+VTMyFdrrML0T+W0OIFa9oUgbF
-         AmyL8oVFsqTDJhYbajqhOAUqx02GXxK56+2X11sQYO+ORd4la9tJmHEY8yKIyP7xJXkm
-         n+oUt8ZJ7fpWeZtZBL+Au0n0JcRr+HK9q70Mq0k6u2dXPyoVvXYMVBM4+nz/f9gRr0tE
-         t7nRJXAQe+uERWUuWGwxGF9pg3+m8fw49rYQtp3wapsZejeGMuq1eVRQMYZzOZXl+jJQ
-         wjPcVGjYlfci+33UEPLf2+j3MfRUhwZugsZX7peEnstuFlDvlOokw+vvMmYclvhyFDzq
-         wv6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797943684; x=1798548484;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TTYtvIo/5bf8/3ap/Qw7gHJLECTA2bVJCCCVPnb9vpo=;
-        b=gkl7m9fua2yH7Zqw//ZZq3jVh2AA/l5ARH48f5zeriDSLerUhLmjWF2taOW9SsTzzH
-         ieYwrE7gMGbeHnwJ+e6D0ttkLp2hHw/wjnlJShyE6GKklSm/7pHdpMN7rrWNgS1Cp8uu
-         E0G7jM3l21nHv3xo3LzeIhTPjzp7OgB52FEBLxJnn4xzlyold45rC2oSHxQQ6vjpZhsB
-         KmGRgnPy+40v9qbwMAsA5k/+FI4GfgkFvIQchJ4vC9ymHc3/SMS6BrF6znjzVfQFlk7R
-         lABsjRdpXzifhLo6nEKY4lMRKuooZ+xGpV0BpJz5laqASZAVFGYQZZhUQl0stA3CVTsD
-         aCjA==
-X-Gm-Message-State: AB4q+uHevyrLoH9v0yMjVhqyBXykYXKvDg4YRSP+wlkkx/r1J7mxy5D+
-	AOyFKEIOv9BmwY6wNC3Vd1GLerYanVIUoY0Nd9hirhnJU2jrPS4naTkGJhQpBhF3gEWSGg==
-X-Gm-Gg: AZFdTZf/aIdrs6oyDKueYP6LNfKCoDm8p6naMR3+HtMxTFb43+tPsvE3VRHOXPVEQD4
-	km0ex1aCZjpAu5OgfFm5iZyUix+Lm4/UfnuUrnB2VQLPBePf7gbJPRqQHeyf5DSbfweAsJ3+Zn5
-	+Jl3pkLQ3qwsf1kCKtSgZn25/DKLiSHm4vRnielTRC2YLgfZ/6G3pWntZh4c/TLhZ8TP/x3y5eM
-	lHXOGRJhsV0ToEI7tQkdrGi8lWey0vsO1z3AZ0TYgaOJz48e4W9oEIE9llLp8F7rSJXX4j5PGSp
-	Nbmqs1TH6F4NlYxVQBSWv4SAnS3deE38baAnFcXyVlVoc72YPvkOJq4ZI2aMS/LH3YGVrGVvUpz
-	RAYX2O0Gf59Z3T8cruXxINdTXj/KZ8hmvDg6HdDQyuZ9ioy4PvJ3G8C390Zjbr1lghi84xVHTDS
-	6qmccsfosPCaPOa2h5MPqFUQ9c3BljkSi2Uk/CQzAgZpckaX+5iUJ/08ffnTaP1z3hPfc8qABdj
-	1d8AAFhyk2bEG1+Ofb0p0LIbXNnp56Jmgo2EmRxLfBNYWGayhrNrHjPQLCiMKzOUN2bt3Y3ltGJ
-	IomYC3eJqVmMjB8FwZwyh74t5Mr/yeAZprvayOWMAR7W4L5AZNXRNXpXym/TiGCIY02abz+7E/N
-	E8ySV2TA=
-X-Received: by 2002:a17:903:3c0c:b0:2ed:3057:4f79 with SMTP id d9443c01a7336-2f77228e46fmr17214745ad.20.1797943683777;
-        Tue, 22 Dec 2026 04:48:03 -0800 (PST)
-Received: from localhost.localdomain ([14.139.187.130])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm37908615ad.35.2026.12.22.04.48.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 04:48:03 -0800 (PST)
-From: Sabari L R M <camponotus76@gmail.com>
-To: linux-nvme@lists.infradead.org
-Cc: kbusch@kernel.org,
-	axboe@kernel.dk,
-	hch@lst.de,
-	sagi@grimberg.me,
-	nareshgottumukkala83@gmail.com,
-	paul.ely@broadcom.com,
-	linux-kernel@vger.kernel.org,
-	Sabari L R M <camponotus76@gmail.com>
-Subject: [PATCH] nvme-fc: fix kernel-doc member descriptions
-Date: Tue, 22 Dec 2026 18:17:39 +0530
-Message-ID: <20261222124739.55661-1-camponotus76@gmail.com>
+	Tue, 22 Dec 2026 16:13:15 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6D39762291;
+	Tue, 22 Dec 2026 16:13:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35EBB1F000D9;
+	Tue, 22 Dec 2026 16:13:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955994;
+	bh=7AfLH7Tx7w81xBx843CPPo/ybFs9Ki94+r2E99O7JuQ=;
+	h=From:To:Cc:Subject:Date;
+	b=V4zItpva3lu0yD6AybS/if3X9hmDOqO4/VHj7UjmZAMX8pMBSY0TdgRiPE20LIZLT
+	 gd6mI0SCeNQ8INroSfa+xFnurkOdhu4QhNNZsEn5pWNTz3tF0EMiq4OiM9LoLE1oiY
+	 NZglSsjlLralpdHnIeRNwZIX6A7nkuo3vIne2CpL1V0jfgeqtZ1wyDCi+zxWZ0nqGW
+	 JqxFERO5qoiJSj3bLsQsBSOpIduTnfCXqswKFvYnkBhjfDzjcXcdGhGN2wMYEi1/WE
+	 uo676+7gKqxjg0lEA1LPLni/hvUTVYE+FeNiQxOVC7DweDiv1oAlaSsjO10EJneO8V
+	 6CKtuCqODhysQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
+	Paul Ely <paul.ely@broadcom.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Keith Busch <kbusch@kernel.org>
+Cc: Daniel Wagner <wagi@kernel.org>,
+	James Smart <jsmart2021@gmail.com>,
+	linux-nvme@lists.infradead.org
+Subject: [PATCH] nvmet-fcloop: complete host LS requests from their own work item
+Date: Tue, 22 Dec 2026 11:13:12 -0500
+Message-ID: <20261222161312.3742985-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_044805_206577_1680D653 
-X-CRM114-Status: GOOD (  16.07  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,90 +71,192 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some descriptions in nvme-fc-driver.h do not match the structures
-they document:
+Deleting an nvme-fcloop remote port with an LS in flight can make
+fcloop lock freed memory or leave the connecting task in D state.
 
- - dev_loss_tmo is a member of nvme_fc_remote_port, not
-   nvme_fc_local_port.
- - map_queues is a member of nvme_fc_port_template, not
-   nvmet_fc_target_template.
- - poll_queue no longer exists.
+fcloop_rport_lsrqst_work() locks the rport again after done(), which
+for a Disconnect Association LS can drop the last rport reference.
+fcloop_h2t_xmt_ls_rsp() queues on the rport tport->remoteport names,
+which the LS may not pin, and drops the response if there is none.
 
-Move or remove them to fix the kernel-doc warnings. No functional
-change.
+Complete each host LS from a work item in its struct fcloop_lsreq that
+touches no port, and flush nvmet_wq in fcloop_exit().
 
-The mismatches were found with scripts/kernel-doc, and the fix was
-prepared with the help of an AI assistant (Claude).
+Since commit 772042dd38eeb ("nvmet-fcloop: allocate/free fcloop_lsreq
+directly") that struct is fcloop's own, so done() can no longer free
+the work item it runs from, as it could before commit 38803fcffb5b
+("nvme-fcloop: fix deallocation of working context"). Commit
+afd299ca99692 ("nvme-fcloop: Fix dropped LS's to removed target port")
+kept the drop for a removed remote port, but a synchronous LS waits
+for done() with no timeout and fcloop_h2t_ls_abort() is empty.
 
-Signed-off-by: Sabari L R M <camponotus76@gmail.com>
+Found while reviewing a fix for a report from slockdep.
+
+Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/nvme-fc-driver.h | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+This goes on top of the series "nvmet-fcloop: drop the last nport
+reference under fcloop_lock" (1/5 to 5/5):
 
-diff --git a/include/linux/nvme-fc-driver.h b/include/linux/nvme-fc-driver.h
-index 9f6acadfe..8a826fdb2 100644
---- a/include/linux/nvme-fc-driver.h
-+++ b/include/linux/nvme-fc-driver.h
-@@ -266,9 +266,6 @@ enum nvme_fc_obj_state {
-  *             The length of the buffer corresponds to the local_priv_sz
-  *             value specified in the nvme_fc_port_template supplied by
-  *             the LLDD.
-- * @dev_loss_tmo: maximum delay for reconnects to an association on
-- *             this device. To modify, lldd must call
-- *             nvme_fc_set_remoteport_devloss().
-  *
-  * Fields with dynamic values. Values may change base on link state. LLDD
-  * may reference fields directly to change them. Initialized by the
-@@ -311,6 +308,9 @@ struct nvme_fc_local_port {
-  *             The length of the buffer corresponds to the remote_priv_sz
-  *             value specified in the nvme_fc_port_template supplied by
-  *             the LLDD.
-+ * @dev_loss_tmo: maximum delay for reconnects to an association on
-+ *             this device. To modify, lldd must call
-+ *             nvme_fc_set_remoteport_devloss().
-  *
-  * Fields with dynamic values. Values may change base on link or login
-  * state. LLDD may reference fields directly to change them. Initialized by
-@@ -378,9 +378,6 @@ struct nvme_fc_remote_port {
-  *       hw queue should be torn down.
-  *       Entrypoint is Optional.
-  *
-- * @poll_queue:  Called to poll for the completion of an io on a blk queue.
-- *       Entrypoint is Optional.
-- *
-  * @ls_req:  Called to issue a FC-NVME FC-4 LS service request.
-  *       The nvme_fc_ls_req structure will fully describe the buffers for
-  *       the request payload and where to place the response payload. The
-@@ -427,6 +424,10 @@ struct nvme_fc_remote_port {
-  *       Entrypoint is mandatory if the LLDD calls the nvme_fc_rcv_ls_req()
-  *       entrypoint.
-  *
-+ * @map_queues: This function lets the driver expose the queue mapping
-+ *	 to the block layer.
-+ *       Entrypoint is Optional.
-+ *
-  * @max_hw_queues:  indicates the maximum number of hw queues the LLDD
-  *       supports for cpu affinitization.
-  *       Value is Mandatory. Must be at least 1.
-@@ -791,10 +792,6 @@ struct nvmet_fc_target_port {
-  *       LS received.
-  *       Entrypoint is Mandatory.
-  *
-- * @map_queues: This functions lets the driver expose the queue mapping
-- *	 to the block layer.
-- *       Entrypoint is Optional.
-- *
-  * @fcp_op:  Called to perform a data transfer or transmit a response.
-  *       The nvmefc_tgt_fcp_req structure is the same LLDD-supplied
-  *       exchange structure specified in the nvmet_fc_rcv_fcp_req() call
+  https://lore.kernel.org/all/20261221132113.1887818-1-sashal@kernel.org/
+
+blktests nvme over fc: sporadic failures as on mainline, nothing new.
+
+ drivers/nvme/target/fcloop.c | 66 +++++++-----------------------------
+ 1 file changed, 12 insertions(+), 54 deletions(-)
+
+diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
+index 18545ea94ba27..28a6d43bfda6e 100644
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -223,9 +223,6 @@ struct fcloop_rport {
+ 	struct nvmet_fc_target_port	*targetport;
+ 	struct fcloop_nport		*nport;
+ 	struct fcloop_lport		*lport;
+-	spinlock_t			lock;
+-	struct list_head		ls_list;
+-	struct work_struct		ls_work;
+ 	unsigned long			flags;
+ };
+ 
+@@ -256,7 +253,8 @@ struct fcloop_lsreq {
+ 	struct nvmefc_ls_req		*lsreq;
+ 	struct nvmefc_ls_rsp		ls_rsp;
+ 	int				status;
+-	struct list_head		ls_list; /* fcloop_rport->ls_list */
++	struct list_head		ls_list; /* fcloop_tport->ls_list */
++	struct work_struct		work;
+ };
+ 
+ struct fcloop_rscn {
+@@ -324,32 +322,13 @@ fcloop_delete_queue(struct nvme_fc_local_port *localport,
+ }
+ 
+ static void
+-fcloop_rport_lsrqst_work(struct work_struct *work)
++fcloop_h2t_lsrqst_work(struct work_struct *work)
+ {
+-	struct fcloop_rport *rport =
+-		container_of(work, struct fcloop_rport, ls_work);
+-	struct fcloop_lsreq *tls_req;
+-
+-	spin_lock(&rport->lock);
+-	for (;;) {
+-		tls_req = list_first_entry_or_null(&rport->ls_list,
+-				struct fcloop_lsreq, ls_list);
+-		if (!tls_req)
+-			break;
+-
+-		list_del(&tls_req->ls_list);
+-		spin_unlock(&rport->lock);
++	struct fcloop_lsreq *tls_req =
++		container_of(work, struct fcloop_lsreq, work);
+ 
+-		tls_req->lsreq->done(tls_req->lsreq, tls_req->status);
+-		/*
+-		 * callee may free memory containing tls_req.
+-		 * do not reference lsreq after this.
+-		 */
+-		kmem_cache_free(lsreq_cache, tls_req);
+-
+-		spin_lock(&rport->lock);
+-	}
+-	spin_unlock(&rport->lock);
++	tls_req->lsreq->done(tls_req->lsreq, tls_req->status);
++	kmem_cache_free(lsreq_cache, tls_req);
+ }
+ 
+ static int
+@@ -365,14 +344,11 @@ fcloop_h2t_ls_req(struct nvme_fc_local_port *localport,
+ 	if (!tls_req)
+ 		return -ENOMEM;
+ 	tls_req->lsreq = lsreq;
+-	INIT_LIST_HEAD(&tls_req->ls_list);
++	INIT_WORK(&tls_req->work, fcloop_h2t_lsrqst_work);
+ 
+ 	if (!rport->targetport) {
+ 		tls_req->status = -ECONNREFUSED;
+-		spin_lock(&rport->lock);
+-		list_add_tail(&tls_req->ls_list, &rport->ls_list);
+-		spin_unlock(&rport->lock);
+-		queue_work(nvmet_wq, &rport->ls_work);
++		queue_work(nvmet_wq, &tls_req->work);
+ 		return ret;
+ 	}
+ 
+@@ -392,9 +368,6 @@ fcloop_h2t_xmt_ls_rsp(struct nvmet_fc_target_port *targetport,
+ {
+ 	struct fcloop_lsreq *tls_req = ls_rsp_to_lsreq(lsrsp);
+ 	struct nvmefc_ls_req *lsreq = tls_req->lsreq;
+-	struct fcloop_tport *tport = targetport->private;
+-	struct nvme_fc_remote_port *remoteport = tport->remoteport;
+-	struct fcloop_rport *rport;
+ 
+ 	memcpy(lsreq->rspaddr, lsrsp->rspbuf,
+ 		((lsreq->rsplen < lsrsp->rsplen) ?
+@@ -402,16 +375,7 @@ fcloop_h2t_xmt_ls_rsp(struct nvmet_fc_target_port *targetport,
+ 
+ 	lsrsp->done(lsrsp);
+ 
+-	if (!remoteport) {
+-		kmem_cache_free(lsreq_cache, tls_req);
+-		return 0;
+-	}
+-
+-	rport = remoteport->private;
+-	spin_lock(&rport->lock);
+-	list_add_tail(&tls_req->ls_list, &rport->ls_list);
+-	spin_unlock(&rport->lock);
+-	queue_work(nvmet_wq, &rport->ls_work);
++	queue_work(nvmet_wq, &tls_req->work);
+ 
+ 	return 0;
+ }
+@@ -1111,17 +1075,13 @@ fcloop_remoteport_delete(struct nvme_fc_remote_port *remoteport)
+ 	bool put_port = false;
+ 	unsigned long flags;
+ 
+-	flush_work(&rport->ls_work);
+-
+ 	spin_lock_irqsave(&fcloop_lock, flags);
+ 	if (!test_and_set_bit(PORT_DELETED, &rport->flags))
+ 		put_port = true;
+ 	spin_unlock_irqrestore(&fcloop_lock, flags);
+ 
+-	if (put_port) {
+-		WARN_ON(!list_empty(&rport->ls_list));
++	if (put_port)
+ 		fcloop_nport_put(rport->nport);
+-	}
+ }
+ 
+ static void
+@@ -1479,9 +1439,6 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	rport->nport = nport;
+ 	rport->lport = nport->lport;
+ 	rport->flags = 0;
+-	spin_lock_init(&rport->lock);
+-	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
+-	INIT_LIST_HEAD(&rport->ls_list);
+ 
+ 	spin_lock_irqsave(&fcloop_lock, flags);
+ 	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
+@@ -1826,6 +1783,7 @@ static void __exit fcloop_exit(void)
+ 
+ 	device_destroy(&fcloop_class, MKDEV(0, 0));
+ 	class_unregister(&fcloop_class);
++	flush_workqueue(nvmet_wq);
+ 	kmem_cache_destroy(lsreq_cache);
+ }
+ 
 -- 
 2.53.0
 
