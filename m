@@ -2,202 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4B6606A31A
-	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 05:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1527606A31A
+	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 05:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tOZ1e+Ev;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sw/8Octw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uDO7qLyy;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scgADOnV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=; b=tOZ1e+EvyxgbL8XKjRTycvutFG
-	E2qzXpDhxFPm4f8vkBgzL9EKHeO8NBsKf9oFJw4iypFyiAnIKZUntMxnDWvD4cyUf2wbA7CQoENHp
-	9S8RNhGlDvlvFfgyVseyBmcPrW1raDd6rj4meCuMq/kYGL5vAbhg9I6HWKn8BGUAxo3FEYcFz0JB9
-	FT5zJsXPITMB3Ot9TRnQ5DWw/yNRgDXkrPhEJgQpoqMREXYBi7Oz/UjAe1cgxD6HsHBnJEjAXflD3
-	4grkLmaV2olRUo5uR95tyTfNkvS42cdLqgX41PedFDug+753zUiVG7xdOnoveRvJ5RBq11P89tSKN
-	5w4hfzwA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=FhuX5l2hE+88i/7WqBW44DHPfHar+BLCe0Nuz731Su8=; b=uDO7qLyyE5Ridz
+	cPMYazzHCCJlfLccytsMgmw0B3cZTkj6FTSmitNXe2qekRHe0CVK/P2nk2EJWgXLY5Z8g3xooWLuV
+	Q9yhS149JSlvCpGQZ1n2/mjfqY4BJpYd9hh3rPhKsFpNEt1N1rnj0BC7QYNvgr8xGIVsnx4eYqKhI
+	72h+TVRUQ8T8n6RLDSID4WcaxrfWHGYcnwCKWS395ZUB0OhUuHWU0BoQk49ZJN34XDqm1+F7FY1B3
+	BjspLHFEr6mRsf1M4EqPBHr8jBtn0Mpeyh5SYYS0PeCS9i8CkcOt7+P3bfIjsxSh46RuulvturNTm
+	XbTrF39qxw9mXn120TQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsEG-00000009jl0-2UfJ;
-	Tue, 22 Dec 2026 05:16:04 +0000
-Received: from mgamail.intel.com ([192.198.163.17])
+	id 1xfsRL-00000009kZ1-4BsN;
+	Tue, 22 Dec 2026 05:29:36 +0000
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsA4-00000009jQw-1nU8
+	id 1xfsRI-00000009kYh-31bG
 	for linux-nvme@lists.infradead.org;
-	Tue, 22 Dec 2026 05:11:48 +0000
+	Tue, 22 Dec 2026 05:29:34 +0000
+Received: by mail-dy1-x1333.google.com with SMTP id 5a478bee46e88-38a2a394335so571855eec.1
+        for <linux-nvme@lists.infradead.org>; Mon, 21 Dec 2026 21:29:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797916304; x=1829452304;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=;
-  b=Sw/8Octw+KzU7Iq7YEYjN0agHHGPfU7jLQVhrOBiR/Pd2RvfEE9ROQHl
-   iF4Z//iqdQBf4s5zv4z+BcURJrcdTdXbB2q2plA+E/0wBMjwxLennAWrp
-   SDYgnhsalhzn71o68gsScc+MsPiaOlDHINEpA5U2+k3fVU15hQDgFTIIJ
-   BG3OkTPxM1Ip6ELwBvSa5iws1hawPdQYKyvT3nv6uNzbCR9E4WtrachdI
-   tDc045dfHrfzmqyEurfzAZC2C3jMGKon6wx9h0B6YfkL2qBUBxBcD2ORR
-   d/Dzq9mvbLM+cfpNFD6Ydb9f1orubS/lSliaIVbU+bmd0OLZ+dK6tCstu
-   g==;
-X-CSE-ConnectionGUID: 0rR7xPXnSEiOdvS8CHVLZQ==
-X-CSE-MsgGUID: E7rvykrLQNm7fbjQ5d7XzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6617641"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6617641"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:11:42 -0800
-X-CSE-ConnectionGUID: UpS+urNES96xhZMm6oxGEQ==
-X-CSE-MsgGUID: zgWLH4qHQgS6RRTOKHJ93w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19042291"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:11:41 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 21:11:40 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 21:11:40 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.1) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 21:11:40 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K1Ijpr/fO5ci6/uFaef/F5a/Bvb3ZSxCbmY+25RiKoDyD3pES2ZHH5mNAQlsMTM1wPhMoKh+3N3Jj+tQ2p4eVSZX8euWg5ZvZRip7ZWWBY6PheYMSzvKGf01f42A6R+0qj4CqYzTQCQ83wrXaq9k0GM4j5C01iokhC+hyqbzW7n+DuzwXzedzoG1+t4CZzkk9XQFExqOcHb4uthVP1oVKZVLMX+MU1s+KGxbNDNY7sFWGMx+HzK5ijg9Pfjl6L+faAySOWIcQJ18qXoDKD4bS8L3qnzhr68VaE2w+SJ/qx4NyVtMklcEpfXBbEymSiVuDy3GMmNcZfoFrT08D4wtUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=;
- b=Kt64Z/wk1u78ZE5fQ809fuCkrC4wBYSQERFhPIECzpOP/x876O7C4mmTnos62bpubsKBsy1YR5BVoPBic7pk+8hq6w/FKLnJPZlWAZzd7K96lLOOhcHP1Bz+D+st4p0571wid/f5/nR5wLIMEtnZ3f14S4LidkgZR+zF2BfdM3WK1V8SRzCm8yUotCfBccifKgHmnx16p3gTwrSnb+TJFVrtRzYxYVYlxTO0udhzziiq/dwJEe9IQJOD79jloJ9jPLUVUoW/l6oy/kLFUxojA8gvrtIEuo/FVQAcT7ZzaobaCvpaUNIuprzERSnjclFDnrSDbyKd8UaDCXNKKlGQBQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- (2603:10b6:610:34d::22) by DS6PR11MB733940.namprd11.prod.outlook.com
- (2603:10b6:8:46a::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 22 Dec
- 2026 05:11:38 +0000
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584%2]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 05:11:38 +0000
-From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
-To: Richard Cheng <icheng@nvidia.com>, "bhelgaas@google.com"
-	<bhelgaas@google.com>, "dave@stgolabs.net" <dave@stgolabs.net>,
-	"jic23@kernel.org" <jic23@kernel.org>, "Jiang, Dave" <dave.jiang@intel.com>,
-	"Schofield, Alison" <alison.schofield@intel.com>, "Verma, Vishal L"
-	<vishal.l.verma@intel.com>, "djbw@kernel.org" <djbw@kernel.org>,
-	"karol.wachowski@linux.intel.com" <karol.wachowski@linux.intel.com>,
-	"andrzej.kacprowski@linux.intel.com" <andrzej.kacprowski@linux.intel.com>,
-	"ogabbay@kernel.org" <ogabbay@kernel.org>, "yangxingui@huawei.com"
-	<yangxingui@huawei.com>, "James.Bottomley@HansenPartnership.com"
-	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
-	"jeff.hugo@oss.qualcomm.com" <jeff.hugo@oss.qualcomm.com>
-CC: "iweiny@kernel.org" <iweiny@kernel.org>, "ming.li@zohomail.com"
-	<ming.li@zohomail.com>, "carl.vanderlip@oss.qualcomm.com"
-	<carl.vanderlip@oss.qualcomm.com>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-cxl@vger.kernel.org"
-	<linux-cxl@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-arm-msm@vger.kernel.org"
-	<linux-arm-msm@vger.kernel.org>, "mhi@lists.linux.dev" <mhi@lists.linux.dev>,
-	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>, qat-linux
-	<qat-linux@intel.com>, "dmaengine@vger.kernel.org"
-	<dmaengine@vger.kernel.org>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "intel-wired-lan@lists.osuosl.org"
-	<intel-wired-lan@lists.osuosl.org>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "linux-nvme@lists.infradead.org"
-	<linux-nvme@lists.infradead.org>, "linux-scsi@vger.kernel.org"
-	<linux-scsi@vger.kernel.org>, "linux-staging@lists.linux.dev"
-	<linux-staging@lists.linux.dev>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
-	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
-	"newtonl@nvidia.com" <newtonl@nvidia.com>, "kristinc@nvidia.com"
-	<kristinc@nvidia.com>, "kaihengf@nvidia.com" <kaihengf@nvidia.com>,
-	"kobak@nvidia.com" <kobak@nvidia.com>
-Subject: RE: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
- failure after reset
-Thread-Topic: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
- failure after reset
-Thread-Index: AQHdjlQz8goVUstIIEitu/W54BRxSrdoiPrA
-Date: Tue, 22 Dec 2026 05:11:37 +0000
-Message-ID: <CH3PR11MB566895F514E21C8EA7FA6378A1E558A@CH3PR11MB566895.namprd11.prod.outlook.com>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-7-icheng@nvidia.com>
-In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|DS6PR11MB733940:EE_
-x-ms-office365-filtering-correlation-id: b48aac95-89f8-449e-a343-08df5fea0e87
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|921020|261028144727099003|38070700021|10067099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261102123227099003|261026121527099003|261026140227099003|6133799003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info: tFissstcEhDyGcvQgsKGdSN86sHq0wi+DbjUMSIWdzJ3z6se7ur2mAJ5ca788EyShYZNbym/GowKnllh30IgwEZeC1BS1AaybysqGe6j75s+zAFFF+vmD+Dlrx5vpsn8KIxbKdCfhUV3uR7sDjMVVK6knQpwDVrMk9omsD5rskdck+kT6deid24+Q3jQeeax/ztnnwsgREESMIMmrZqSoZ68HwmkajyC2Do1ETxU4nQixUsuLuAbmi9yysBMjhDn7qP+iXwEPb/v9wkC/Of2n115QE7ZWAHgzjuO0rXLkfXJmlNLmXoRDyu4jONWln8Sb69OwFDlYIQhRI2iNAW/pu/hyel0E9hHeuDJ9TpnamnBUlInUpLLvuYRUyjMWLVyCaRAw0Z2zCsM8c3yLSvS1TwDc0be81p6UJOO7AVoVvNit7Q/hFhlNkEDSbi+bGhx0ERS736m874VgK66NlUDoqXvv7xxj530klvOOnKFfGEY0Z6Rl9J+jiumJ2jlA3bpNIyChcBxl+5HC/oDnzuJDxdo/35GaFWPHOQBnSXrmRf0tnPOSB9obzZCgQwEtqenldbpxhzrrxEIdqcAjKDeWh6px3q09ixyZ4w/n7TERzYX1RD2LkCbajDK5z2g5KCFeW2OjeiMzmL1sIcBiOcbtexqHJrXMNFajCbcZqZsn0CxbJkkNeBjL2pauvPl0fd1hi6+02pjkGHj3nHpoDSUWrmoss9Hqoal8qr8jnJNX/LJoQQXd2+QtwMPoJN3G3jf
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB566895.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(921020)(261028144727099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?43EQvWOiTCiqjmD3QgQd20w08dHhP4kAnGYn2trxXUdLW3SWO7O0xrNPGWnB?=
- =?us-ascii?Q?KJrKkqnV9zp54YmVu5zVRTwSyiS38wpvQoZSI1/35/9a4Idciyo1QL+NjXgW?=
- =?us-ascii?Q?PQELLIGW6ZTVDcMv/bavpBYo+DugJpiYF9uA7li7owREHBO8GENFV6WQbdls?=
- =?us-ascii?Q?0kwHDtGIkio6HaJMs8Y8cL7RHa3TAIB/q5AtupkbMGO33PzjY4FMzgIjOvF8?=
- =?us-ascii?Q?gW6vdmniCcIOmPFaBtouVMhr+xlzEYfq7oirU4CLsARA4YOlC5jMgOUWEjP1?=
- =?us-ascii?Q?luYLUnCkVSNBAkLZhSBccyH6CzqjKgb9+hBYCqn6rv9lAkOyl80tc3qAKws+?=
- =?us-ascii?Q?VBUsTR0WnwUbwAeswri7HinAuFzOwq6RHeL8a5uBBB/g3vG+EV7Uhoe7hpvQ?=
- =?us-ascii?Q?vXyoH5lQbX5yIVVrDk5BIpFPcp1f00w4+JKLHFPSOj3vdpzaYdygZjqH74So?=
- =?us-ascii?Q?rHmpI4cnrlKNd2mF3LkKn2RtU55nmqdqASfdC5JS1nYe3k/LEb9+BwX+pzhS?=
- =?us-ascii?Q?BpaqvheJRrcwyvPpSCk7A4hjp5z0frO4s8B5/n8M9f+IyGzfIb9EjdeW3Aqm?=
- =?us-ascii?Q?QlFbzGGzUH6TDSa3nhX4bJfgEywKgKWN+TPEkmIsMcUqrXY/nTnErkjWyl6p?=
- =?us-ascii?Q?dQnqjn+XRnF3Q6w3q9LdEKvNIuhregFTmW/a1yNBi0cCiDdNArFkgGuvrlt1?=
- =?us-ascii?Q?af2+s9JISGQqVaEW3XvqkdU5RFdSwbO891L1I+p+K8eX3n5glDmmir6pQsiY?=
- =?us-ascii?Q?EiWL+r93z2cWuZA8kwEp33orSsbMsIKgEV6jswbtccKH7EiTiVwit1zVSB8W?=
- =?us-ascii?Q?KS298ghuFzy7xzW1jrHmhFj3G3v4Kl4oJWUFR6RCjICTAxC2xMbrCNcJz+SR?=
- =?us-ascii?Q?vt46ZrUTSBjH7iLDbyRiTrZbDp5TFChiRy8pJZxR61xZuQ4T8q4fRUYV9ktV?=
- =?us-ascii?Q?W56hX5aQ4Eq1fBaE1wdvPToclngxxgSNzd1WBYowXID5p+MpKaOdsJzQGILq?=
- =?us-ascii?Q?vARfXn+vTFo1JwsQmjxfkzIf4IMCRGzNbMjE/0Bz8V6kWXsNQqIVZg4UljHd?=
- =?us-ascii?Q?ZB3/PCr1iD7w/pCqoZFQq45b0kxGYMOyem1K04uLs0rXF8FtZOv5hp6AIKex?=
- =?us-ascii?Q?YQYTX+XPMke+gsLCXvue9vg6/HCcAaaOuUmZT0KfFO/MWXe8r9qZnFec+xPz?=
- =?us-ascii?Q?fHUKj65AlMzU/L0lSyyTc9jvxUqTDYMZyargx/gwIe5tVc5wq7bJA8DVI3ka?=
- =?us-ascii?Q?E6Z7mXLBpzkGH9CntrTKAvJo6+5G286xB63QoMSqINCIYjaXmMdnOsE9zN64?=
- =?us-ascii?Q?ToByDKcX48/mMwwRT6JVLtsl9QTlFnLWysTuXFLyrzij1tCvI1sr6jpSBT5w?=
- =?us-ascii?Q?27Lf0nIvnK7RCxPN0XB3nWB2mSttwCSCbvIsYDPtt9TiFR7v1w42Z8VDX2jh?=
- =?us-ascii?Q?lTbYMJRuXITEKhq51U75/BTcm7O8tkXmjFHGarNO4iuhktlWqogjth5HwbIP?=
- =?us-ascii?Q?h3KFamfBJfb58D+qLNRjYCuRkUHAeD5j1rifCQOyCn9twUzv0YUM2Nu6BrG4?=
- =?us-ascii?Q?ZGCQApvDHP4ZOI6hv5fmQCaURejPIDIVcBJG7cjw5hAXiJMJSfHwfk2iT29D?=
- =?us-ascii?Q?7N2w6P8uRg8w5QBYSlqup6+wS73jTYe+wLAUcnbeDP9C+TVZcShMCbSomg27?=
- =?us-ascii?Q?tgdalvbWWl3XOnyrbDooeNFlqPhxAH4FF7AFMqetGKUHGk54s0wZcxH4yFZr?=
- =?us-ascii?Q?DBToHR5Aww=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+        d=gmail.com; s=20260707; t=1797917371; x=1798522171; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FhuX5l2hE+88i/7WqBW44DHPfHar+BLCe0Nuz731Su8=;
+        b=scgADOnVbsApid/+OmuJZUFq4SOK/15zWLy3iIwgPmvsKPHTF17MYw2dQONTtrrdbn
+         evvVA9AeMmJUJPtF89Ft26RjjFsTkCNjuuZlJuHrYjy7izcswkrB+qb7nWvPqI7uLdrv
+         33hvZtLph6M9WlBfwbEIKqGYyphhH5doQSj7+ftv0Ttd1nDVGUUxthoMJ6HmNTB6X8nq
+         FaOI/pd5viM0NlXuYRb9r+oZbmvy3SLtcn303OQzBIj/jTl3sNkOgMpgzY2EO80CQv3Y
+         53v+nqkJaJZ8xkDhSBpzCJz+dTsVVV9LuJo3Ew2xhA4smGrJNhZdRgv2dUy9rEZbEcsX
+         DtVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797917371; x=1798522171;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FhuX5l2hE+88i/7WqBW44DHPfHar+BLCe0Nuz731Su8=;
+        b=ppFhyXTsE7BxU45hzVhB9zuodC4IARanm0a25wS07fdHWZx+zAeB+AaOMjOgdV+JAP
+         /rx1CGK2lDu1NegRxllT8nq1i/yOUA9UYFFXHyVHqQndC/sE7s8u9Xj6sIpY19ILwG1D
+         q3w2s7DnKh4nOjbKkxeQPXeMtWeb4eh/AyDTcTympoENua7M7T3zMpN/DtOHDmLs4yU5
+         QPNCFlqx/7sOgmG99Z0KvY+JB1TaFKmHbraO8ooEsaI+O9sZVgbPqt93bGNHJ3xi41Rz
+         QdggpZj9hUmfmoYHBGW46OuZYxkcXIQGHrGHOGOLNZGIN6u3QURIu8xjws49eUEt1+Uu
+         RmeQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyyokeSJJNud/mNYp1Dpx7N4mP1fchrWISb8F6AZwCkYfzS/lnNzBzd5N7MeAOE3q4cSLo7Pkw6wA/@lists.infradead.org
+X-Gm-Message-State: AB4q+uHs09Bg5B3VvVSUgKLWSG39XonHklweommDTBCBeBCCv31ntTOP
+	N0v06k21sRcpGnxyYfepyRblm6LduOM0WGNdHQJ4i/lfY8lu856/jo9M
+X-Gm-Gg: AZFdTZcb7SB0JAHnqTHnpcSGfnIEveP1+DlFwqTMKUsX+q1SzuEO5zkB0fvSALKleQY
+	3CDXuXcxlVmpKnsmWPZuU58pZvishzaU6WZjG/sXj+A3qpaVt86dzaud5XY1Hs8MZKfNZMKdzSa
+	wLz7DR7otj0aXqzfv6kM8S+QvmowwFwSVC7UxbAHGED5QEO51FN1JPm4qexduIZ4YDNBGWfPo3l
+	pgqyp/qJIl572/zoekiVKmyiXx+pyv4G2DFD665bgTEjceK2Hz6c2pub6v06tc8yBVRCf4//G1L
+	cTgmg2p1Gcfips9BHlItJawYAQgcJJQpvhgxO6lpFbI3CUDE+O53ktj46JNSZYQO3xK0Gr8oHRE
+	GPeq6gYPt7PHETvLLf5BqNetfN7mBBCpC5iUn1NYD2WgE86JBR7HAGt4sP3CRedn8FOvyIoBp4h
+	LHvFo3meLwtt9rSHSRB72HXgBEFNmDGRvD2BnR2TV90r20aQ3wL63+0EzE4/SAE/lLdPzPg9lBJ
+	9ATIxL+E8ivWBy27IWW4mjKzT7861T6GuugtdEazdrSys9gFfdIC4UyuHeXQahnO7mNtG5hHJ3/
+	QIu2LtGR3P0lePWosqP4R2GKMrW7NRpfUqGXrMY2pnnNXbUDt9eyS/WvULOVTfjWX7HN5FeA9oY
+	s72mJRPhHtgjuqUyWViBSSplUX021Ct336IF9iHV7lJj3hFFQ7aFJ
+X-Received: by 2002:a05:693c:88c8:20b0:387:13e7:d0bf with SMTP id 5a478bee46e88-38b182a903fmr785060eec.12.1797917371368;
+        Mon, 21 Dec 2026 21:29:31 -0800 (PST)
+Received: from greatness.localdomain ([117.205.38.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm30135612eec.10.2026.12.21.21.29.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 21:29:30 -0800 (PST)
+From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+To: zwwe1f@gmail.com
+Cc: hch@lst.de,
+	kbusch@kernel.org,
+	kch@nvidia.com,
+	linux-nvme@lists.infradead.org,
+	mszeredi@redhat.com,
+	sagi@grimberg.me,
+	viro@zeniv.linux.org.uk,
+	Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Subject: Re: [PATCH v3] nvmet: use vfs_getattr_nosec() for the size and block size of file-ns
+Date: Tue, 22 Dec 2026 05:27:24 +0000
+Message-ID: <20261222052724.119127-1-soumyadipsaha1990@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221-nvmet-file-blksize-v3-1-zwwe1f@gmail.com>
+References: <20261221-nvmet-file-blksize-v3-1-zwwe1f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: COF2X4CXT6K0/Q0rSKlwbATEBbjZ/ObewjjIPM1nhvUM2Ly5CYZAPlDZJnqaoAaB3FsSSaCIIep8QmMdH6inodx0tWefdaAei2Ct654zwciDFtgu04xKxADHedDavUHVngfEBpfa6UqkWdZ0lwHlwQMVZdu9JCNcX1tyiuUvFEs84nmAjsS8x0luIpDaJF9XMhNGxg3EW+sYxJLX9G95QTKoRuZvUkKGGevu47Sh3j07q9EkoD1sVB3/b6X6Gx3zgpEU8LS4RscEdUoTQ9/BO8V8r97YPI1PpqBlz/5E+gLjqEH3WqH89INiFII/gQ/wLy/Ay2RRTi224c30RLPmcw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b48aac95-89f8-449e-a343-08df5fea0e87
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 05:11:37.9652
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: MDKNWimfjxu8bs1MYymg4581AgNMrEKy1FyfcKFQBGENzkh6bwP6TFGlocWRI0PwsO0hOFtXur+54HKo8yoWeYwd9TDZUjd0HlbhBHqPTNA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB733940
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_211144_509045_BCCAC488 
-X-CRM114-Status: GOOD (  16.80  )
-X-Spam-Score: -5.3 (-----)
-X-Mailman-Approved-At: Mon, 21 Dec 2026 21:16:03 -0800
+X-CRM114-CacheID: sfid-20261221_212932_765103_C7DDD0A4 
+X-CRM114-Status: UNSURE (   9.53  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -208,81 +107,37 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sun, Dec 21, 2026, Chung-Wei Lan wrote:
+> -       ns->blksize_shift = min_t(u8,
+> -                       file_inode(ns->file)->i_blkbits, 12);
+> +       ns->blksize_shift = min(blksize_bits(stat.blksize), 12U);
 
+I hit the same "invalid LBA data size 0" with a file on overlayfs and
+posted a similar fix [1]. Tested v3 on nvme-7.5 (aa83af9da4f6) in a
+virtme-ng guest with nvme-loop and a 64 MiB file on overlayfs over
+tmpfs: the namespace now shows up with a 4096-byte LBA format, and fio
+randrw with 4k O_DIRECT and crc32c verify passes.
 
-> -----Original Message-----
-> From: Richard Cheng <icheng@nvidia.com>
-> Sent: Thursday, December 17, 2026 10:16 AM
-> To: bhelgaas@google.com; dave@stgolabs.net; jic23@kernel.org; Jiang,
-> Dave <dave.jiang@intel.com>; Schofield, Alison
-> <alison.schofield@intel.com>; Verma, Vishal L
-> <vishal.l.verma@intel.com>; djbw@kernel.org;
-> karol.wachowski@linux.intel.com; andrzej.kacprowski@linux.intel.com;
-> ogabbay@kernel.org; yangxingui@huawei.com;
-> James.Bottomley@HansenPartnership.com; mkp@kernel.org;
-> jeff.hugo@oss.qualcomm.com
-> Cc: iweiny@kernel.org; ming.li@zohomail.com;
-> carl.vanderlip@oss.qualcomm.com; linux-pci@vger.kernel.org; linux-
-> kernel@vger.kernel.org; linux-cxl@vger.kernel.org; dri-
-> devel@lists.freedesktop.org; linux-arm-msm@vger.kernel.org;
-> mhi@lists.linux.dev; linux-crypto@vger.kernel.org; qat-linux <qat-
-> linux@intel.com>; dmaengine@vger.kernel.org; linux-
-> media@vger.kernel.org; netdev@vger.kernel.org; intel-wired-
-> lan@lists.osuosl.org; linux-wireless@vger.kernel.org; linux-
-> nvme@lists.infradead.org; linux-scsi@vger.kernel.org; linux-
-> staging@lists.linux.dev; kvm@vger.kernel.org;
-> virtualization@lists.linux.dev; intel-xe@lists.freedesktop.org;
-> newtonl@nvidia.com; kristinc@nvidia.com; kaihengf@nvidia.com;
-> kobak@nvidia.com; Richard Cheng <icheng@nvidia.com>
-> Subject: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
-> failure after reset
->=20
-> hisi_sas_reset_done_v3_hw() attempts to reinitialize the controller even
-> when PCI state restoration fails and the device may be inaccessible.
->=20
-> Skip controller initialization on restoration failure and reuse the
-> existing failure path to clear the reset flags, unblock SCSI requests
-> and release the semaphore acquired in hisi_sas_reset_prepare_v3_hw().
->=20
-> Signed-off-by: Richard Cheng <icheng@nvidia.com>
-> ---
->  drivers/scsi/hisi_sas/hisi_sas_v3_hw.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> index 15c8b75caa10..d455b43b6197 100644
-> --- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> +++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> @@ -5161,11 +5161,12 @@ static void hisi_sas_reset_done_v3_hw(struct
-> pci_dev *pdev, int restore_status)
->  	struct device *dev =3D hisi_hba->dev;
->  	int rc;
->=20
-> -	hisi_sas_init_mem(hisi_hba);
-> -
-> -	rc =3D hw_init_v3_hw(hisi_hba);
-> +	if (!restore_status) {
-> +		hisi_sas_init_mem(hisi_hba);
-> +		rc =3D hw_init_v3_hw(hisi_hba);
-> +	}
-UB: When restore_status !=3D 0, rc is uninitialized.
+One concern: as the table in the changelog shows, this also changes the
+LBA data size of namespaces that work today (vfat and exfat 9 -> 12,
+XFS with 1k blocks 10 -> 12, loop with buffered_io 12 -> 9). A host
+that already has data on such a namespace, e.g. a GPT at LBA 1, would
+see a different block size after a target kernel upgrade and no longer
+find it. Would it be safer to keep i_blkbits when it is non-zero and
+only fall back to the getattr block size when it is 0, so existing
+namespaces keep their format?
 
->  	if (rc) {
-> -		dev_err(dev, "FLR: hw init failed rc=3D%d\n", rc);
-> +		dev_err(dev, "FLR: recovery failed rc=3D%d\n", rc);
->  		clear_bit(HISI_SAS_REJECT_CMD_BIT, &hisi_hba->flags);
->  		scsi_unblock_requests(shost);
->  		clear_bit(HISI_SAS_RESETTING_BIT, &hisi_hba->flags);
-> --
-> 2.43.0
+For the overlayfs case:
 
+Tested-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+
+[1] https://lore.kernel.org/linux-nvme/?q=s%3A%22don%27t+export+a+zero+lba_shift%22
 
