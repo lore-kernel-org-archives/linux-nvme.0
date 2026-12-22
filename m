@@ -2,56 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBCF606A31A
-	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 08:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E216606A31A
+	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 08:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EBW9tM08
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0k2ttDYG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ty90K33m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VqlGDyOXoNKpsnbYpRt932YPx5qDbRJk892qX/H/5RI=; b=EBW9tM08InDSStCLULuAPyTcLH
-	kBh08G41ET4MthnUcyz0bB/ySE75uoDChvRmJ1Xh0omU+YjlG2SQtqZ0VusjRF5rqBSMAzDXJfmtF
-	TWvGOutiUqW2bEAIRglLOKH/sJcND48TXc+U4NIGxxKhbcNaFGMTVUEkV992oKDUC4TQkdOuu1pqq
-	ZNAcN+1xTQBqtoQgT8HnLgWDBCHD43tYd2iHT6uk2Bhppk2SSEc5czVuvFx3wW0NQRb1qcIPjtxVI
-	rweDUUhC5OnTevxxG6xw9zJWsJlIVeHxHC+jq1ucyLVjY3i6Eq+DBeN2KJFyPq5WDcZxob+bEt6/V
-	qbvAHKUQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=USS0NmHeMDYG8pGi7hLrhneHbgQUtLwM9SQUW4QuJi0=; b=0k2ttDYGa11UsR
+	0uZGemrLAtFLGKxP+3nfMt4H+SnTBLsN0+2cgHdiAttEUZyeCaTTlNXnTysLhuN956THo7Jmbbzy/
+	S3ed96Xw0EWAWuKAf+kkw51OzSdrEDGi4Jyh8VJC3i3QiYaQ8gT24iCOY3cYy3CCePh+DY7Uh6ec5
+	p1lpXJePVmHGGyrZQSZwwba6J2U1Ngg+UMVmyqc3/TEbTJzaKrWZ/7J0Nd0a+cC29V43rA/oLMbFA
+	dBVRzVviodE8VLcO9Kwh7j8iA6XJibW2bTG04Es4tGrV4aC52seGVJEjfRXY6zlT1nXlv2m2em/B6
+	9grgv7Dtj/P3XcTsYBFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvHK-0000000A5gH-3K1z;
-	Tue, 22 Dec 2026 08:31:26 +0000
-Received: from verein.lst.de ([213.95.11.211])
+	id 1xfvfQ-0000000AAC8-3TnT;
+	Tue, 22 Dec 2026 08:56:20 +0000
+Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvGo-0000000A5KP-0m3C
+	id 1xfvfO-0000000AABl-0XKK
 	for linux-nvme@lists.infradead.org;
-	Tue, 22 Dec 2026 08:30:55 +0000
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 052FD68D7F; Tue, 22 Dec 2026 09:30:47 +0100 (CET)
-Date: Tue, 22 Dec 2026 09:30:47 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Keith Busch <kbusch@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, Brandon Busacker <bbusacker@micron.com>,
-	Jens Axboe <axboe@kernel.dk>, Sagi Grimberg <sagi@grimberg.me>,
-	Weidong Zhu <weizhu@fiu.edu>, Chao Shi <coshi036@gmail.com>,
-	Sungwoo Kim <iam@sung-woo.kim>, Dave Tian <daveti@purdue.edu>,
-	"linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH] nvme: allow Host Behavior Support Set Features
- passthrough again
-Message-ID: <20261222083047.GA12956@lst.de>
-References: <20261215-nvme-hbs-passthru-v1-1-31c798fbf08e@micron.com> <20261216055909.GB19945@lst.de> <IA4PR08MB791158B094004D5F8B95357BC7D95E2@IA4PR08MB791158.namprd08.prod.outlook.com> <20261218082900.GA12640@lst.de> <ayVVDFmvzpiNP1pr@kbusch-mbp>
+	Tue, 22 Dec 2026 08:56:19 +0000
+Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1b546061d58so1243200c88.1
+        for <linux-nvme@lists.infradead.org>; Tue, 22 Dec 2026 00:56:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797929777; x=1798534577; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=USS0NmHeMDYG8pGi7hLrhneHbgQUtLwM9SQUW4QuJi0=;
+        b=ty90K33mbtTR9aCwq8OLf5+GdWZwrnaAD7uRwzavW8yQAz3Wdjfgs41quHu1zba9Iy
+         KUCMfZbYbrt2hyF3nJ5FECYFJnEC1oiQu9duwshs9817GXytPxI33fPf8CGf7JQIsVCE
+         BUJcPxsN6I49nRDj75uY3IYlh3/+DuGG6019mq5gGjaGA8ELjf+JQARv8qxxT7nJhUM+
+         m8lt3b6EBVLz9fGNKuLmlb6Z3PgD+braARHgsbdOc6jvN7X7twdNwq4w1YtXB+wHR8ig
+         g4pS4BpWxGCtMQax1+N0xS9sTLvuNGyKdH2UzKE8UOKeORNSSa56CeVyq/MKRVvMTvX+
+         wfNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797929777; x=1798534577;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=USS0NmHeMDYG8pGi7hLrhneHbgQUtLwM9SQUW4QuJi0=;
+        b=rBvFOP0/RXYpIDLOzptekU5/KrqwKT/Ld2KdxLPGhG3jX9oCY9tcNdSMwtJAupQ/TF
+         SXbgssvv2kH3TuFtLJser6pCmNljaPpJJGdcOIK0hsOWbjRRJ8m+Li/okmZWm0hloCZw
+         QjvUoawMfQl6j1u+Mq/RQ/b/FOCX5KQCv4XHDSbcSVvqeWc458ZMPlhROiqHQDC8omBT
+         HvkjfVxZ2dNPL0Y2Gr1C5EO6QVxdDL10AoUrTauga3NJwjZqrjwkYkf/BqmaVFCA6sfx
+         SjIIF49USucRC6Ppo6knkLj9BlW7hG6Cz5nsPcR2f7e32JixP1QIAV+u7aqB9hl2P3tw
+         hFaw==
+X-Forwarded-Encrypted: i=1; AL+hErHdJDNK9qUzUu5km/HW5p1XYdiuSGOPw+LmUGbJeNKEG4OjZkMiji80VzO4hAaZFszwURnp9LuszkbR@lists.infradead.org
+X-Gm-Message-State: AB4q+uFkef0XwxdQYcrLOcjaoyT40QFHJcdXvEtHT1ukwt8MGabwS7FL
+	OzpDZy8or3TuwfETTaP4AuBq1xJwCyAJ/wjyGrBf0vL4TeZsFh42QvXkU7GZ2wsj
+X-Gm-Gg: AZFdTZdD9z8+ouspv55w9K9pLaGcSnTAzGkhXMut3sFVD7L/aW2L5zhJd1fqw5LF75j
+	KzQNfl+NZ8xrffxZomMoLTK7VUCVGTpWsJUEL/P8CPpdvr3Zo8TQcVS5Rrrc1cRkisNhDFjVsJt
+	821Cfaxnqt4+hmzMsCdAxnFbuhSyeyk4o2GW9ZEGRwSoCzAr4P1IoLEapH+SiHsZ0arCrTM5wsD
+	P/4zyaY18M+Gq6rRgTtqTgDdcyiXa656nh3g/u+b/qjGgcHKAoaq6+tdflkJXIvGP92Ps5QCibT
+	JuvgkzoYkH+gL8wYnJDvciweKDhPxgSe8a4YnXdVTwkISbY4E8KINr1C6V2TfMYFfL1ZLIhaVRT
+	0lBb7325ltzoSQYsdnTX/CLRjWSt6EEf5p0DMOgGoXyYpiwBEuHy00IKvjLPrK21TH/KTQB6yVG
+	jZ0ZN2z7t2k72iyx8kp6SiWwLc/zqxmqdsrKnwE5xP46FGqIvSJ5QWxzOR6qXTeTASdtm9LUV+V
+	X4VIiv6pSf77gK9A+xqrZW70PJ7XoMy0Q4yWdVrJLus/dR++OvNVXxgJSKYczXDHKOyM4AP+sJB
+	E0rZQYyJ2AJkJVRqcchby9+bN7txSMBCosqIRhTaHl3oI19OaNQeBTLYDBmfEld7FL9aNWQV0KQ
+	NN3b5Wg42n8Moc9vw580BnWciYHxlSwvLx++4NvghTCOSK1ACxvhT
+X-Received: by 2002:a05:7022:b192:20b0:1b0:4272:4282 with SMTP id a92af1059eb24-1c9b7db2b97mr1366018c88.17.1797929776918;
+        Tue, 22 Dec 2026 00:56:16 -0800 (PST)
+Received: from greatness.localdomain ([117.205.38.25])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm30414587c88.13.2026.12.22.00.56.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 00:56:16 -0800 (PST)
+From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+To: hch@lst.de
+Cc: brauner@kernel.org,
+	kch@nvidia.com,
+	linux-nvme@lists.infradead.org,
+	sagi@grimberg.me,
+	soumyadipsaha1990@gmail.com
+Subject: Re: [PATCH v2] nvmet: don't export a zero lba_shift for file-backed namespaces
+Date: Tue, 22 Dec 2026 08:56:01 +0000
+Message-ID: <20261222085601.194014-1-soumyadipsaha1990@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222072410.GB8812@lst.de>
+References: <20261222072410.GB8812@lst.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayVVDFmvzpiNP1pr@kbusch-mbp>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_003054_395360_4247632D 
-X-CRM114-Status: GOOD (  22.26  )
+X-CRM114-CacheID: sfid-20261222_005618_168967_0068ADB5 
+X-CRM114-Status: UNSURE (   8.81  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -63,36 +104,19 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 08:45:16AM -0700, Keith Busch wrote:
-> > for a new enough nvme-cli.  I'm not really sure what the right way
-> > out is for this, as with containers we could even be mix and matching
-> > old and new nvme-cli.
-> 
-> Why not just always turn ETDAS on in the driver? I understand legacy
-> applications won't know to look at the new field to see where the log
-> really ends, but is that a problem? I think worst case is the device
-> wastes some time generating a log the host doesn't care about.
+On Tue, Dec 22, 2026 at 08:24:10AM +0100, Christoph Hellwig wrote:
+> Chung-Wei Lan posted a similar patch before, and is working on the
+> proper fix now.
 
-If that are all the issues always enabling it should be fine, but leaves
-me really puzzled why the heck the MI group even came up with this
-host behavior supported bit dance.
-
-> > For now the least bad would be to revert support for the new format
-> > in nvme-cli and go back to the NVMe-MI working group to come up
-> > with a non-broken version of this, which unfortunately will take
-> > a lot of time.  Better ideas welcome.
-> 
-> Oh, so the MI side can toggle this on/off from under us? Sounds racy. If
-> kernel owns the feature, we can prevent in-band races from different
-> user space programs, but nothing we can do about out-of-band.
-
-That's not what I meant, but now that you mention it, host behavior
-support vs out of band MI commands is a minefield.  Urgg.
+Thanks, I hadn't seen that series when I sent mine. Please drop this
+one. I've already tested Chung-Wei's v3 and will test the next version
+as well.
 
