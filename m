@@ -2,98 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AB2606A31F
-	for <linux-nvme@archiver.kernel.org>; Wed, 23 Dec 2026 13:05:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA2C606A31A
+	for <linux-nvme@archiver.kernel.org>; Wed, 23 Dec 2026 18:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kRqX5gKy;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLK+C3JH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RKNzQ1yw;
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=SZ/sC7fU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=; b=kRqX5gKyyiGq9lSaXDWHXcDsAf
-	V6OePWeJ7TTt1g8ishGsTqoiKVCrQRiI0HOXjwCg7XqIHB60lwLHByUWW3FIv6/WoW2tjN8QO563l
-	w1ufq2VWUg5y0EVScuK9qWftSGkvqQ4YvEgmEGYt8BcVLTcnTQKRGyFSEZSKA5/MajUct1CDJyHqw
-	ZzD3KWvcPvRSxCzVZZm0NIbFTHa6nQTT9tv6ih62S8n7I1VABiEPMNdndXUboXr3wUKlQ5Dw0WNPV
-	wZTkzfoCTal+HC9H6Y2es9IFrxrZp9M9rGlrTvXU3aE96dWuE3v3X+tFYzGtgY1L1oUkfSDeBNy5V
-	M/KkcEJg==;
+	bh=HeD5+1DgfbxaTyoZxFCcDndyk3VqFu2eI2l9mR2ZXKs=; b=RKNzQ1ywaExQGS4fR6VKlhz89c
+	BFRDx4LKBOrDfSX4PGFxzIF+p0RO9UMpORP/l4cf/TZ/wPrqcdiU74ncQ/l357GTBB5ehrlUNNJR0
+	P5/2KS8eAhaj4JVxuTHkNBz5OEy4I7idtix0PrRAp8aENqeMHWV8oPQRuXrLG4/YOBPsPhthZfaP/
+	dX8ioy2tE6WhhPLCrcC5b0zI5uE1DH/girOOKBXV+fVQGohDDAthj+89XPwyCm/0iS9wVH9poFd4i
+	sicB/EYZcVK2HHD55xM56b5Ckx8M49L11A0oo7/XLHL+1dNMvxHvXLSXc4pT7R0e8QrvVinYVt04s
+	8vasdI5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM1x-0000000DQdx-1WJf;
-	Wed, 23 Dec 2026 13:05:21 +0000
-Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532])
+	id 1xgQg3-0000000DyJf-3llY;
+	Wed, 23 Dec 2026 18:03:03 +0000
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM1q-0000000DQdQ-3VY3
+	id 1xgQfs-0000000DyIV-1oI8
 	for linux-nvme@lists.infradead.org;
-	Wed, 23 Dec 2026 13:05:18 +0000
-Received: by mail-pg1-x532.google.com with SMTP id 41be03b00d2f7-ce41378f809so1496537a12.1
-        for <linux-nvme@lists.infradead.org>; Wed, 23 Dec 2026 05:05:14 -0800 (PST)
+	Wed, 23 Dec 2026 18:02:54 +0000
+Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-15ea896ddc8so2601829c88.0
+        for <linux-nvme@lists.infradead.org>; Wed, 23 Dec 2026 10:02:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031114; x=1798635914; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=;
-        b=NLK+C3JH6iQHtFsF7ziSSWDs+Wy50XdXJ6RiJt8Gec0H/rrWH9IVr5Yc0onDqoh3d9
-         zPGihMmmw8gK+ldo8y4rKgQO8Nhcr5q8unqNdmj+uPkGOafQWe6jbjp//x3jv1FngUbg
-         pzvhrcjXpCdyPbph9F9SvRVRNgYLbOkJNF1tGxzEjSmAwDfILAQA7WSc0ss42TlxMZmY
-         DUxnThFYRblY0KWV+ujBVj+8v8XfytjfjdeMZKI8Axi+2ltb9Wx9sxGO6V1C2Z2sHZ6f
-         1QW85d2BgA9g6kfvZBeKaYvnCT/Xp1OoRrBrIuqB2BS/IFr1A6C6AomOoUE5au8UVu3f
-         D/Ug==
+        d=purestorage.com; s=google2022; t=1798048971; x=1798653771; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HeD5+1DgfbxaTyoZxFCcDndyk3VqFu2eI2l9mR2ZXKs=;
+        b=SZ/sC7fUFDIFAChqf4Y1of86nCnB5zR5m8Ij/EXVbrlhz3+wfbqSTg9sTjqQU3rWFD
+         4rB6DoweTGvSTi2VOJwmkpd1fmMJZ1xLchTsuQTk37v2iKYqVFlHlY7Mu2ftg0Fbg2ka
+         J8loZPdcIo4RUyoJ1gnfNsq3HxweeU4UEpuglAvc1Z0vd1INQlEbxTHTnFu6Skt5V0be
+         N8v/ExT+6b+lrjs5dZq1q4G5q7vJtvHh2ufM6NOXbO8TR7fKBaiNJI3twhibA6/bl34f
+         aU++3XzqiEpokDBFH47iL/tDaM8TfG9yOXzrx27mA2z3VuUsO9dx9Cc08iUhl0HJMYXy
+         OpJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031114; x=1798635914;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=;
-        b=qGdIAuybxO8OwJ+2j7qeNuGcwNXwoXCMmzh2YMpApnCZibRiV6uvJJPHsyV7EeRbMn
-         iArgYSCUe0DCbeOtfzi7gxEiZ1T5FNqVp8lhN7/9FXDzAeY+Dwfb3KdILGUGbaw/8/Gk
-         YbLBfMCFBpyo9jgHoTLId5MBvSNBnuAjMfhbwfQrJ1G4rwVjnH6s/bBdf/0FEmzVWonG
-         2yrDnxnNl/jV6veZIKvWpKSXFMfjj7/j3xCJq8i++F/iBJYd0om5aREY3HmG9mRWm/MS
-         g7GM7CCre9fhEwhkUAh1eQPHNd/o3HjFxO1vYXDxLljvK8F6+8p5+CQUVSvBdTdukQdz
-         RiAQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9ebiifIZdghYYnL1NLp7lbfbxUO+MF9vnaf8XrUGwXjsnlgW+sXcYdRnfA4mqm1faQDywVH7+e1+Y@lists.infradead.org
-X-Gm-Message-State: AB4q+uFl1kNWDZDizU9D2Pz0PwUtoLJ8xvzDyK9s9b/QqBNRWDfPYRHQ
-	84BdPou0jmAIpbyC8NnmBs3y6gIBdDdB9lkYA7m59Wqh/H6N8hjet7NH
-X-Gm-Gg: AZFdTZetHGPwhMlQxgn8K4qsb0ceD0G+HXoVHkdOzbHd3jFFn1a6+FXtCvz68fFRJSk
-	+D5ZHRQ0bxUI94f0BGuX4z7tm4Lx0fOlc2Lo9/P+CT5v9OCjarFArEwV9vdGlaTht0irgMk31Jq
-	w/ROyKuu67E3mpSfnOa4JqnB8yUrSvleGKZFPNCFZYma6H9NCj+/cQKf9iZ7nmT7O8+g/+O9nYM
-	ky8L/7nSqfvFblEl8av8MvjXZO3wsQu229mMX3Os6prUlaxlRvHJrr4s9S1aUdcOtVWIDdrWRgD
-	qpl0iBKc3ja1QZn0X9kSlA02+UmNtpaIqp7G+GygkU/podhCt2gmq7e/dwRAX66k5binjUGtnJB
-	DKIcruxzZOEou3PyaVeVfuxIjQ/P/pp070P5gphenYbCuTPN03YU/G/CStAygqyPGr9Zpgbg7Yo
-	0FaWLzoHp/8woLn4BBjL4EYe7lfsjkGGTTqBClCg6sJVSnSCx6qrLXgeZGKzi++NgspbCUUqWiy
-	S1UbwErD0s3Mqt1mYcmf2cE24iMHjq7+cC1qd/jp1sWDmx/3ZLQWqwZow/v9dDbDfkT5joNb7Ah
-	EJ+riRgzJZvfUuLCUdNeQQRDVd/6HmzIkYdiVGAL6R2gXqb+7rpNBrgdUcECvczLNwmpi3I9QSM
-	/csXwzTHziUXH/SAb/iubHHd8Qoux1domqkD/NktkC6ltQ89xjjV96BegV9+jAd8S3paA3XL/U2
-	d5YJo/nZNBI1tXN/MDifAfSt/EB9xW0Ug=
-X-Received: by 2002:a17:90b:3849:b0:3b9:582d:f5a7 with SMTP id 98e67ed59e1d1-3bbbb440e35mr5365767a91.17.1798031113630;
-        Wed, 23 Dec 2026 05:05:13 -0800 (PST)
-Received: from MSI ([182.10.71.65])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db32f32sm13295343a91.2.2026.12.23.05.05.10
+        d=1e100.net; s=20260707; t=1798048971; x=1798653771;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HeD5+1DgfbxaTyoZxFCcDndyk3VqFu2eI2l9mR2ZXKs=;
+        b=Owy5eJayBXgWoc7mMrYxHqodXLU64Gi/BKTbVbNYjn++sgwv/Emf/lqbXQHlYDq//p
+         foXLsVp9YD543NOzgcY9x7JjOTpUTTqZsVNrhrmBwjz6jBTEmNN0tUrgyjgE+vJlIzOn
+         DCbSaQ2YOPuSCXBA0fTZlG/2vhq76ayjOBmOgyPsGqBQ5QUKquSiXACGja/H01dFgw2c
+         EMS3U7n9oAbt/+fvF6gHQ8xRLH4+3VvIGDdx+mT45BZEybHpdILPeLJAfejtQNCMIX5k
+         wQ062MBRPupuSNhdfRJKQo18sKr4ppkxj8EcXo2rBJwSdmsHZv3suRajCilv59Tg5kGs
+         k4pg==
+X-Forwarded-Encrypted: i=1; AL+hErFUxbbpYAtHPBdpOoe155Z+VuiH1B5Wr5YMBcSqrcKr/fMGPzANDUvdXUsIoPzfW6TxYWcjR3nJFCGN@lists.infradead.org
+X-Gm-Message-State: AB4q+uHAekWd9R/q1UDSl1gwquk/cRk9d4E11yLx3EnuLrkflKK42ZFm
+	hHSVdqVx+iZe5DQTjknt1EleF9MGOLx2fhemPTISPkA+vdC41Z2uUCzh7ry71F2Ua1E=
+X-Gm-Gg: AZFdTZc8ICxK6F5jSsgD7w6FfC0Sq7/JNJtBgMoh9wzaHkAtsH9PLpRanOdXbplIocy
+	i5quetnaymzl/HvtWRHCmQs5/VgnvqmndV5PzWOqm4WHHFHzEX15fyhOno2lCofvk7Wa+scZ5u0
+	WqeaocBx+jLrk2Awg8WRENSyW+9WB6cdpRHBB37OPFvVU6+qjlNpRJzBgMYKInH/OuSWB3gZyW2
+	GXiXJg9nhNy6aPt2Q0WkRX6B8UrjV3MusiGe0OV02oG4mktZ4lowYnrHhV4lKoAzGYPrkxrMBEt
+	Vnb57C9UxXRpJU5XfNPOsprSKxsWPJw0TIRcYD7KWCqysUOO/Zpq6E81lMaTVFargHIi6+eNgkp
+	IGTZE2DHMa0YL/xsjtvYL9CLYR8sS+GPwH9S811lUfLYPMrJ8Z1rhwIpRcAbXDKyFRr5xkuAzQk
+	/14uqMdbZulRfNWcs3+6KzLPHrZZ7c/OYWz9Jkw0uBVU1LBauJiv7M7eIbcITZv3upF5TiIAEiV
+	3IWBxXAxQS6ura80P6iqNkEjZdakuzhj9vWrtDzUQFbhsstkeq41VFPiGmpnw57BBx6Dj/hoI0E
+	vRhQrFpTEhH6Z9yd4vV/J42EnqsfyP5qaPUOoYkm0Ifv6VfEBSt1N7REhOQV709ebWcEqZEGj9E
+	GY1rpnZNUsFtvZoCC
+X-Received: by 2002:a05:7300:6d95:b0:38a:45de:f6e0 with SMTP id 5a478bee46e88-38b18231d6bmr8019945eec.6.1798048971107;
+        Wed, 23 Dec 2026 10:02:51 -0800 (PST)
+Received: from medusa.lab.kspace.sh ([208.88.152.253])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm13399689eec.0.2026.12.23.10.02.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:05:13 -0800 (PST)
-From: Elvand Lie <elvandlie@gmail.com>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Elvand Lie <elvandlie@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] nvmet: make the DH-HMAC-CHAP keys in configfs readable by root only
-Date: Wed, 23 Dec 2026 20:05:02 +0700
-Message-ID: <20261223130502.1953-1-elvandlie@gmail.com>
-X-Mailer: git-send-email 2.50.0.windows.1
+        Wed, 23 Dec 2026 10:02:50 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:02:49 -0800
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
+To: Dmitry Bogdanov <d.bogdanov@yadro.com>
+Cc: Mohamed Khalfella <linux-nvme-bounces@lists.infradead.org>,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Justin Tee <justin.tee@broadcom.com>,
+	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
+	Paul Ely <paul.ely@broadcom.com>, Hannes Reinecke <hare@kernel.org>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	James Smart <jsmart833426@gmail.com>,
+	Randy Jennings <randyj@purestorage.com>,
+	Daniel Wagner <dwagner@suse.de>, linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Hannes Reinecke <hare@suse.de>
+Subject: Re: [PATCH v7 03/17] nvmet: Implement CCR nvme command
+Message-ID: <20261223180249.GH724369-mkhalfella@purestorage.com>
+References: <20261114030454.2836543-1-mkhalfella@purestorage.com>
+ <20261114030454.2836543-4-mkhalfella@purestorage.com>
+ <20261116084540.GA3655@yadro.com>
+ <20261117000348.GD1670230-mkhalfella@purestorage.com>
+ <20261117093819.GA15533@yadro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117093819.GA15533@yadro.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_050514_874711_9A942BFD 
-X-CRM114-Status: GOOD (  11.68  )
+X-CRM114-CacheID: sfid-20261223_100253_453388_B479A228 
+X-CRM114-Status: GOOD (  34.67  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,68 +115,103 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The dhchap_key and dhchap_ctrl_key attributes of a host have mode 0644
-and their show functions return the key. Any local user of the target
-can read the keys of all hosts, and use them to connect as one of the
-hosts or to pose as the target.
+On Tue 2026-11-17 12:38:19 +0300, Dmitry Bogdanov wrote:
+> On Mon, Nov 16, 2026 at 04:03:48PM -0800, Mohamed Khalfella wrote:
+> > On Mon 2026-11-16 11:45:40 +0300, Dmitry Bogdanov wrote:
+> > > On Fri, Nov 13, 2026 at 07:04:17PM -0800, Mohamed Khalfella wrote:
+> > > >
+> > > > Defined by TP8028 Rapid Path Failure Recovery, CCR (Cross-Controller
+> > > > Reset) command is an nvme command issued to source controller by
+> > > > initiator to reset impacted controller. Implement CCR command for linux
+> > > > nvme target.
+> > > >
+> > > > Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
+> > > > Reviewed-by: Hannes Reinecke <hare@suse.de>
+> > > > Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
+> > > > ---
+> > > >  drivers/nvme/target/admin-cmd.c | 76 ++++++++++++++++++++++++++++++
+> > > >  drivers/nvme/target/core.c      | 83 +++++++++++++++++++++++++++++++++
+> > > >  drivers/nvme/target/nvmet.h     | 13 ++++++
+> > > >  include/linux/nvme.h            | 23 +++++++++
+> > > >  4 files changed, 195 insertions(+)
+> > > >
+> > > > diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+> > > > index 5710ae53eb83..3df9db454db9 100644
+> > > > --- a/drivers/nvme/target/admin-cmd.c
+> > > > +++ b/drivers/nvme/target/admin-cmd.c
+> > > > @@ -378,6 +378,7 @@ static void nvmet_get_cmd_effects_admin(struct nvmet_ctrl *ctrl,
+> > > >         log->acs[nvme_admin_get_features] =
+> > > >         log->acs[nvme_admin_async_event] =
+> > > >         log->acs[nvme_admin_keep_alive] =
+> > > > +       log->acs[nvme_admin_cross_ctrl_reset] =
+> > > >                 cpu_to_le32(NVME_CMD_EFFECTS_CSUPP);
+> > > >  }
+> > > >
+> > > > @@ -1629,6 +1630,78 @@ void nvmet_execute_keep_alive(struct nvmet_req *req)
+> > > >         nvmet_req_complete(req, status);
+> > > >  }
+> > > >
+> > > > +void nvmet_execute_cross_ctrl_reset(struct nvmet_req *req)
+> > > > +{
+> > > > +       struct nvmet_ctrl *ictrl, *sctrl = req->sq->ctrl;
+> > > > +       struct nvme_command *cmd = req->cmd;
+> > > > +       struct nvmet_ccr *ccr, *new_ccr;
+> > > > +       int ccr_active, ccr_total;
+> > > > +       u16 cntlid, status = NVME_SC_SUCCESS;
+> > > > +
+> > > > +       if (!nvmet_check_transfer_len(req, 0))
+> > > > +               return;
+> > > > +
+> > > > +       cntlid = le16_to_cpu(cmd->ccr.icid);
+> > > > +       if (sctrl->cntlid == cntlid) {
+> > > > +               req->error_loc =
+> > > > +                       offsetof(struct nvme_cross_ctrl_reset_cmd, icid);
+> > > > +               status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
+> > > > +               goto out;
+> > > > +       }
+> > >
+> > > cntlid has to be validated against the configured range of the controller
+> > > ids (subsys->cntlid_min <= cntlid <= subsys->cntlid_max).
+> > > That will allow CCR to work correctly on a distributed target.
+> > >
+> > 
+> > Thanks for the review. nvmet_ctrl_find_get_ccr() below will verify
+> > ictrl->dntlid == cntlid before proceeding with the reset. Is this not
+> > enough?
+> 
+> No, I am talking about something completely different.
+> On a distributed subsystem the controller id is allocated within each
+> own range on its node. The controller on one node does not know about
+> controllers's state on other nodes, the host also does not know where which
+> controller, it just send CCR  on every live controller to get a positive
+> response. So the controller should fail CCR for the out of ranged impacted
+> controller id to make the host send other CCR to other controller which
+> probably know(knew) the impacted controller. Otherwise the host will
+> complete the outstanding IO too early.
 
-Use mode 0600. Writing the attributes was already limited to root and is
-not changed.
+Got it, thanks. I updated the check as suggested.
 
-Commit bbca7c312ab2 ("nvme: make the DH-HMAC-CHAP secret attributes
-readable by root only") did the same on the host side.
+> 
+> 
+> > Adding this check here means if either cntlid_min or cntlid_max change
+> > after ictrl has been created, CCR will fail saying the controller was not
+> > found. Why do we want to CCR to fail in this case when ictrl might
+> > actually be there?
+> 
+> Makes sense to forbid changing cntlid_min and cntlid_max for already discovered
+> subsystem. It is a static configruation. Or is there a scenario when
+> they may be changed?
 
-Tested in QEMU: without this patch uid 65534 can read both keys, with it
-only root can. dhchap_hash is still readable by everybody.
-
-An AI assistant (Claude Code) was used to assist in finding this and to
-write the patch.
-
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: <stable@vger.kernel.org> # 6.1.x: eae324ca6445: configfs: Add CONFIGFS_ATTR_PERM helper
-Cc: <stable@vger.kernel.org> # 6.1.x
-Signed-off-by: Elvand Lie <elvandlie@gmail.com>
----
-This also applies to nvme-7.5. Hannes' series "nvmet-auth: parse dhchap
-key from configfs attribute" (v12 10/11) changes the lines right above
-and keeps mode 0644, so whoever comes second has a small conflict.
-
- drivers/nvme/target/configfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index 0e69aa2fd8c6..255b186b16cb 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -2263,7 +2263,7 @@ static ssize_t nvmet_host_dhchap_key_store(struct config_item *item,
- 	return ret < 0 ? ret : count;
- }
- 
--CONFIGFS_ATTR(nvmet_host_, dhchap_key);
-+CONFIGFS_ATTR_PERM(nvmet_host_, dhchap_key, 0600);
- 
- static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
- 		char *page)
-@@ -2296,7 +2296,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_store(struct config_item *item,
- 	return ret < 0 ? ret : count;
- }
- 
--CONFIGFS_ATTR(nvmet_host_, dhchap_ctrl_key);
-+CONFIGFS_ATTR_PERM(nvmet_host_, dhchap_ctrl_key, 0600);
- 
- static ssize_t nvmet_host_dhchap_hash_show(struct config_item *item,
- 		char *page)
-
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
--- 
-2.43.0
-
+Agreed, there is no reason to change cntlid range of a live subsystem.
+That is said, I will not add code to forbid changing cntlid range part
+of this series. Such change could come later on or even before this
+series land.
 
