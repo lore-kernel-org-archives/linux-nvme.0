@@ -2,59 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D8F606A31A
-	for <linux-nvme@archiver.kernel.org>; Wed, 23 Dec 2026 09:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AB2606A31F
+	for <linux-nvme@archiver.kernel.org>; Wed, 23 Dec 2026 13:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jl7NNYYs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaWrtQ4L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kRqX5gKy;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLK+C3JH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
-	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=c9TQFgribHr33SEVb/aTa8uGlCJiRieZrG6M4LLF/c8=; b=jl7NNYYsaIGvCR
-	B1gCEf8jUp03w1MTY3/8PH0E+xgzEbPaqeEc5x3a7cKrxMlMB7m4BzX/oGjqVE02NTYnqHCRraTbi
-	mf1EybRR8oZ+OekKBc/DQdZo5EHNswWJa5eRjmOCc13SYy92EG1YP3CdbzXEGKd0vJOYiQiqKX4SV
-	mZx0pzed1gPMYtN8tuGDF2Vl151jnEzEJkh9VMHBMC7FjNyGFRdp7GJu06DUTsWKXm67DlmWmQcSw
-	Tl2W8t1XuKX41kBj3EawCDYCP+jH8laV1nLcc2g1ry5vf85SDqTfxZsalg3npQ5apfJ8C7GVFdjWD
-	Z5+tEREuJsgQvP1NzuIw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=; b=kRqX5gKyyiGq9lSaXDWHXcDsAf
+	V6OePWeJ7TTt1g8ishGsTqoiKVCrQRiI0HOXjwCg7XqIHB60lwLHByUWW3FIv6/WoW2tjN8QO563l
+	w1ufq2VWUg5y0EVScuK9qWftSGkvqQ4YvEgmEGYt8BcVLTcnTQKRGyFSEZSKA5/MajUct1CDJyHqw
+	ZzD3KWvcPvRSxCzVZZm0NIbFTHa6nQTT9tv6ih62S8n7I1VABiEPMNdndXUboXr3wUKlQ5Dw0WNPV
+	wZTkzfoCTal+HC9H6Y2es9IFrxrZp9M9rGlrTvXU3aE96dWuE3v3X+tFYzGtgY1L1oUkfSDeBNy5V
+	M/KkcEJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIPn-0000000CsUy-1uI6;
-	Wed, 23 Dec 2026 09:13:43 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgM1x-0000000DQdx-1WJf;
+	Wed, 23 Dec 2026 13:05:21 +0000
+Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIPl-0000000CsUl-0gQV
+	id 1xgM1q-0000000DQdQ-3VY3
 	for linux-nvme@lists.infradead.org;
-	Wed, 23 Dec 2026 09:13:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 511E161942;
-	Wed, 23 Dec 2026 09:13:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E54B01F000DB;
-	Wed, 23 Dec 2026 09:13:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017220;
-	bh=c9TQFgribHr33SEVb/aTa8uGlCJiRieZrG6M4LLF/c8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=aaWrtQ4L5SZV1XRLlfBtyz6NHu7v+2wDTsefq4MT8EX/o1AOjZG1wxkxPXksalwkI
-	 PFcAwyhD2TTMfau9WFKy0RnIwQyCrZ6pcvvc6vJhh7Oc6El9XVkwSYLidqkn9MIleJ
-	 YKElSg0y7V4VUmHRMOSLSmOuVN2MgPHfOGJlT6ai+PL4ju+J48kdXjOmc3FcF3z5cD
-	 R4vNGcmhGdnuUy/kbiYJ+4FRJV8MdIE6aLnh0W3IS7dbLR1I1DQqZL7w0mwf6bIjb/
-	 hGd90OMjG9FhBdseldzYcAZNfaf/3F/OFTNujh77D8LZTBC+bOr8rp1W6P0s0Nqxyv
-	 6oskcLczAo+FA==
-Message-ID: <sashiko-outbox-285855@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvme: reject an invalid NSID in the active namespace
- list
-To: shao.mingyin@zte.com.cn, linux-nvme@lists.infradead.org
-In-Reply-To: <20261223170409914RGKb6BdVwpLfnSn8Ld5P4@zte.com.cn>
-References: <20261223170409914RGKb6BdVwpLfnSn8Ld5P4@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Wed, 23 Dec 2026 13:05:18 +0000
+Received: by mail-pg1-x532.google.com with SMTP id 41be03b00d2f7-ce41378f809so1496537a12.1
+        for <linux-nvme@lists.infradead.org>; Wed, 23 Dec 2026 05:05:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798031114; x=1798635914; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=;
+        b=NLK+C3JH6iQHtFsF7ziSSWDs+Wy50XdXJ6RiJt8Gec0H/rrWH9IVr5Yc0onDqoh3d9
+         zPGihMmmw8gK+ldo8y4rKgQO8Nhcr5q8unqNdmj+uPkGOafQWe6jbjp//x3jv1FngUbg
+         pzvhrcjXpCdyPbph9F9SvRVRNgYLbOkJNF1tGxzEjSmAwDfILAQA7WSc0ss42TlxMZmY
+         DUxnThFYRblY0KWV+ujBVj+8v8XfytjfjdeMZKI8Axi+2ltb9Wx9sxGO6V1C2Z2sHZ6f
+         1QW85d2BgA9g6kfvZBeKaYvnCT/Xp1OoRrBrIuqB2BS/IFr1A6C6AomOoUE5au8UVu3f
+         D/Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798031114; x=1798635914;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o68EvH7CLi/bf4dj9icoB30qnj7lmCowAEev6I63dEw=;
+        b=qGdIAuybxO8OwJ+2j7qeNuGcwNXwoXCMmzh2YMpApnCZibRiV6uvJJPHsyV7EeRbMn
+         iArgYSCUe0DCbeOtfzi7gxEiZ1T5FNqVp8lhN7/9FXDzAeY+Dwfb3KdILGUGbaw/8/Gk
+         YbLBfMCFBpyo9jgHoTLId5MBvSNBnuAjMfhbwfQrJ1G4rwVjnH6s/bBdf/0FEmzVWonG
+         2yrDnxnNl/jV6veZIKvWpKSXFMfjj7/j3xCJq8i++F/iBJYd0om5aREY3HmG9mRWm/MS
+         g7GM7CCre9fhEwhkUAh1eQPHNd/o3HjFxO1vYXDxLljvK8F6+8p5+CQUVSvBdTdukQdz
+         RiAQ==
+X-Forwarded-Encrypted: i=1; AL+hErH9ebiifIZdghYYnL1NLp7lbfbxUO+MF9vnaf8XrUGwXjsnlgW+sXcYdRnfA4mqm1faQDywVH7+e1+Y@lists.infradead.org
+X-Gm-Message-State: AB4q+uFl1kNWDZDizU9D2Pz0PwUtoLJ8xvzDyK9s9b/QqBNRWDfPYRHQ
+	84BdPou0jmAIpbyC8NnmBs3y6gIBdDdB9lkYA7m59Wqh/H6N8hjet7NH
+X-Gm-Gg: AZFdTZetHGPwhMlQxgn8K4qsb0ceD0G+HXoVHkdOzbHd3jFFn1a6+FXtCvz68fFRJSk
+	+D5ZHRQ0bxUI94f0BGuX4z7tm4Lx0fOlc2Lo9/P+CT5v9OCjarFArEwV9vdGlaTht0irgMk31Jq
+	w/ROyKuu67E3mpSfnOa4JqnB8yUrSvleGKZFPNCFZYma6H9NCj+/cQKf9iZ7nmT7O8+g/+O9nYM
+	ky8L/7nSqfvFblEl8av8MvjXZO3wsQu229mMX3Os6prUlaxlRvHJrr4s9S1aUdcOtVWIDdrWRgD
+	qpl0iBKc3ja1QZn0X9kSlA02+UmNtpaIqp7G+GygkU/podhCt2gmq7e/dwRAX66k5binjUGtnJB
+	DKIcruxzZOEou3PyaVeVfuxIjQ/P/pp070P5gphenYbCuTPN03YU/G/CStAygqyPGr9Zpgbg7Yo
+	0FaWLzoHp/8woLn4BBjL4EYe7lfsjkGGTTqBClCg6sJVSnSCx6qrLXgeZGKzi++NgspbCUUqWiy
+	S1UbwErD0s3Mqt1mYcmf2cE24iMHjq7+cC1qd/jp1sWDmx/3ZLQWqwZow/v9dDbDfkT5joNb7Ah
+	EJ+riRgzJZvfUuLCUdNeQQRDVd/6HmzIkYdiVGAL6R2gXqb+7rpNBrgdUcECvczLNwmpi3I9QSM
+	/csXwzTHziUXH/SAb/iubHHd8Qoux1domqkD/NktkC6ltQ89xjjV96BegV9+jAd8S3paA3XL/U2
+	d5YJo/nZNBI1tXN/MDifAfSt/EB9xW0Ug=
+X-Received: by 2002:a17:90b:3849:b0:3b9:582d:f5a7 with SMTP id 98e67ed59e1d1-3bbbb440e35mr5365767a91.17.1798031113630;
+        Wed, 23 Dec 2026 05:05:13 -0800 (PST)
+Received: from MSI ([182.10.71.65])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db32f32sm13295343a91.2.2026.12.23.05.05.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:05:13 -0800 (PST)
+From: Elvand Lie <elvandlie@gmail.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Elvand Lie <elvandlie@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] nvmet: make the DH-HMAC-CHAP keys in configfs readable by root only
+Date: Wed, 23 Dec 2026 20:05:02 +0700
+Message-ID: <20261223130502.1953-1-elvandlie@gmail.com>
+X-Mailer: git-send-email 2.50.0.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 09:13:39 +0000
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_050514_874711_9A942BFD 
+X-CRM114-Status: GOOD (  11.68  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,106 +104,69 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] nvme: goto out on invalid NSID in nvme_scan_ns_list() removes
-  live namespaces
-- [Low] nvme: inaccurate Fixes tag and prev + 1 wraparound claim in
-  commit message
---
+The dhchap_key and dhchap_ctrl_key attributes of a host have mode 0644
+and their show functions return the key. Any local user of the target
+can read the keys of all hosts, and use them to connect as one of the
+hosts or to pose as the target.
 
-commit 58fbc70a9f988f572a5f0777008b00b8647ee3b0
-Author: Shao Mingyin <shao.mingyin@zte.com.cn>
+Use mode 0600. Writing the attributes was already limited to root and is
+not changed.
 
-> nvme: reject an invalid NSID in the active namespace list
->
-> nvme_scan_ns_list() trusts the NSID list returned by the target.  The
-> list is only required to be ascending, and the driver assumes it while
-> using each entry as the cursor for the next Identify:
->
->         if (prev + 1 < nsid)
->                 nvme_remove_nsid_range(ctrl, prev, nsid);
->         prev =3D max(prev + 1, nsid);
->
-> A target that reports 0xffffffff pins prev at 0xffffffff: prev + 1
-> wraps to 0, the range removal is skipped and the next Identify is
-> issued with the same NSID, so the loop never ends.  The first entry
-> also removes every namespace, and the scan holds ctrl->scan_lock for as
-> long as the loop runs, which blocks commands that need the lock and
-> makes controller teardown hang in flush_work(&ctrl->scan_work).
->
-> Reject the list as soon as an entry is not strictly greater than the
-> previous one, and never accept the broadcast NSID.  A conforming target
-> returns an ascending list of real NSIDs, so nothing changes for it.
-> Rejecting the list still runs the trailing stale-namespace removal, so
-> namespaces above the last valid NSID are not left behind.
->
-> Fixes: 4ed7f3d7d435 ("nvme: remove stale namespaces by NSID range during =
-scan")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Commit bbca7c312ab2 ("nvme: make the DH-HMAC-CHAP secret attributes
+readable by root only") did the same on the host side.
 
-[Severity: Low]
-Should the Fixes: tag point to 4005f28d25cb ("nvme: avoid an Identify
-Controller command for each namespace scan") instead of 4ed7f3d7d435
-("nvme: remove stale namespaces by NSID range during scan")?
+Tested in QEMU: without this patch uid 65534 can read both keys, with it
+only root can. dhchap_hash is still readable by everybody.
 
-4ed7f3d7d435 only replaced the per-NSID removal loop with
-nvme_remove_nsid_range().  The unbounded for (;;) loop that reuses prev
-without validating NSIDs came from 4005f28d25cb, and citing 4ed7f3d7d435
-can prevent older stable trees from picking up the fix.
+An AI assistant (Claude Code) was used to assist in finding this and to
+write the patch.
 
-Also, when prev and nsid are both 0xffffffff, u32 prev + 1 wraps to 0, so
-prev + 1 < nsid is true and nvme_remove_nsid_range() is called rather
-than skipped.
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Cc: <stable@vger.kernel.org> # 6.1.x: eae324ca6445: configfs: Add CONFIGFS_ATTR_PERM helper
+Cc: <stable@vger.kernel.org> # 6.1.x
+Signed-off-by: Elvand Lie <elvandlie@gmail.com>
+---
+This also applies to nvme-7.5. Hannes' series "nvmet-auth: parse dhchap
+key from configfs attribute" (v12 10/11) changes the lines right above
+and keeps mode 0644, so whoever comes second has a small conflict.
 
-> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-> index cb27737733981..549be0d880d33 100644
-> --- a/drivers/nvme/host/core.c
-> +++ b/drivers/nvme/host/core.c
-> @@ -4684,6 +4684,12 @@ static int nvme_scan_ns_list(struct nvme_ctrl *ctr=
-l)
-> =20
->  			if (!nsid)	/* end of the list? */
->  				goto out;
-> +			if (nsid =3D=3D NVME_NSID_ALL || nsid <=3D prev) {
-> +				dev_err(ctrl->device,
-> +					"invalid NSID %#x in NS list\n", nsid);
-> +				ret =3D -EINVAL;
-> +				goto out;
-> +			}
->  			async_schedule_domain(nvme_scan_ns_async, &scan_info,
->  						&domain);
->  			if (prev + 1 < nsid)
+ drivers/nvme/target/configfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[Severity: Medium]
-Should this jump to free instead of out so an invalid list does not remove
-live namespaces?
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index 0e69aa2fd8c6..255b186b16cb 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -2263,7 +2263,7 @@ static ssize_t nvmet_host_dhchap_key_store(struct config_item *item,
+ 	return ret < 0 ? ret : count;
+ }
+ 
+-CONFIGFS_ATTR(nvmet_host_, dhchap_key);
++CONFIGFS_ATTR_PERM(nvmet_host_, dhchap_key, 0600);
+ 
+ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 		char *page)
+@@ -2296,7 +2296,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_store(struct config_item *item,
+ 	return ret < 0 ? ret : count;
+ }
+ 
+-CONFIGFS_ATTR(nvmet_host_, dhchap_ctrl_key);
++CONFIGFS_ATTR_PERM(nvmet_host_, dhchap_ctrl_key, 0600);
+ 
+ static ssize_t nvmet_host_dhchap_hash_show(struct config_item *item,
+ 		char *page)
 
-Label out calls nvme_remove_nsid_range(ctrl, prev, UINT_MAX) before
-falling through to free.  When ns_list[0] is 0xffffffff, prev is still 0,
-so goto out still deletes every active namespace on the controller.
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
 
-On a corrupted rescan with a duplicate or out-of-order NSID mid-list, this
-deletes live namespaces above prev that previously survived.  Because
-nvme_scan_ns_list() returns -EINVAL, nvme_scan_work() does not fall back
-to nvme_scan_ns_sequential(), leaving those namespaces removed.
-
-Jumping to free matches the Identify failure path earlier in
-nvme_scan_ns_list(): it still drains scheduled async scans and frees
-ns_list while preserving existing namespaces.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223170409914RG=
-Kb6BdVwpLfnSn8Ld5P4@zte.com.cn?part=3D1
 
