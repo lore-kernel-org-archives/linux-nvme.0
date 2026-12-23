@@ -2,80 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA280606A31A
-	for <linux-nvme@archiver.kernel.org>; Wed, 23 Dec 2026 09:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D8F606A31A
+	for <linux-nvme@archiver.kernel.org>; Wed, 23 Dec 2026 09:13:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BKg0EG0S;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=1HpwoCBG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jl7NNYYs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaWrtQ4L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Subject:Cc:To:
-	From:Mime-Version:Date:Message-ID:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=AvAtJdaRL93INStRgk7o1d1MiNwneNUoNeMOYIgokno=; b=BKg0EG0SV+vUW3Ws3TIpGUpMnX
-	+ycIghzdES5cZXlKcrnakEPGcedTsvOsnefuXyRz97hpDs6k7b7CfiFbSJxSB+m+6Jq019uGSexzI
-	5iv7sY4kJWlDliZFV2ONCAqvqtIjtZ9EaSxmkJZHrPAwlsuw4Z01XjOH/ZB1BeN869VELP2YRDD8N
-	NnIB0ORFWZ5N5QD5BSjiZg1/Ku9P8qFEYi0UCKpOKD/r8XP8T+TWxAbqDcYw+xbXUyhwp29Ztgsq9
-	jXpEKpIckPJ0+Kn0j2Fty5NBgjt/c20kHSHcqWfzZ9UKW+XIAjNCEnI7H4YnrwJmbMrj0w9WfRgOZ
-	BiKuIM4A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
+	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=c9TQFgribHr33SEVb/aTa8uGlCJiRieZrG6M4LLF/c8=; b=jl7NNYYsaIGvCR
+	B1gCEf8jUp03w1MTY3/8PH0E+xgzEbPaqeEc5x3a7cKrxMlMB7m4BzX/oGjqVE02NTYnqHCRraTbi
+	mf1EybRR8oZ+OekKBc/DQdZo5EHNswWJa5eRjmOCc13SYy92EG1YP3CdbzXEGKd0vJOYiQiqKX4SV
+	mZx0pzed1gPMYtN8tuGDF2Vl151jnEzEJkh9VMHBMC7FjNyGFRdp7GJu06DUTsWKXm67DlmWmQcSw
+	Tl2W8t1XuKX41kBj3EawCDYCP+jH8laV1nLcc2g1ry5vf85SDqTfxZsalg3npQ5apfJ8C7GVFdjWD
+	Z5+tEREuJsgQvP1NzuIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIGl-0000000Crtm-1aI7;
-	Wed, 23 Dec 2026 09:04:23 +0000
-Received: from mxct.zte.com.cn ([183.62.165.209])
+	id 1xgIPn-0000000CsUy-1uI6;
+	Wed, 23 Dec 2026 09:13:43 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIGj-0000000Crss-3joC
+	id 1xgIPl-0000000CsUl-0gQV
 	for linux-nvme@lists.infradead.org;
-	Wed, 23 Dec 2026 09:04:23 +0000
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jvQzF47Nlz4xNtR;
-	Wed, 23 Dec 2026 17:04:09 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798016649;
-	bh=Z8YDcudUKjnSDO8XUmFLlENWjO/S3N5yEdbSdpv0SV8=;
-	h=Date:From:To:Cc:Subject;
-	b=1HpwoCBGMXNsWzWA2EUMgo/kKRH3fYaqRLMISMDCP9wYMctvV9BvGPrjw5b3oxW3T
-	 S3BmJNGOKLfiXjChERLnCCr21w32TO5smWxBnAgdNC+NkG5Zt7hWYGZJbT4/7S4PdM
-	 PcuFdCooXI+wdw5K9sjIuvNeKamvBhO/YVIiFp6/xPwcgA4+qUTuUtUDOYmz8sjYvT
-	 6KGO4soe4Hk36LOVF2VjpeeKVWe6uyjXnw4vBamWCe3NhOr4ABGuhvR/LJ4VUk7FH9
-	 dFULturoCeI57MHM5xX/GPSW9AN0gcuPuF9uQ9IF7BwDOHt4b4n6CvIznLuQ/7TtL1
-	 /XiX++1Ov2HSA==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl1.zte.com.cn with SMTP id 6BN947rn029214;
-	Wed, 23 Dec 2026 17:04:07 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Wed, 23 Dec 2026 17:04:09 +0800 (CST)
-X-Zmail-TransId: 2afc6b2b8e897d9-747dd
-X-Mailer: Zmail v1.0
-Message-ID: <20261223170409914RGKb6BdVwpLfnSn8Ld5P4@zte.com.cn>
-Date: Wed, 23 Dec 2026 17:04:09 +0800 (CST)
+	Wed, 23 Dec 2026 09:13:41 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 511E161942;
+	Wed, 23 Dec 2026 09:13:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E54B01F000DB;
+	Wed, 23 Dec 2026 09:13:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798017220;
+	bh=c9TQFgribHr33SEVb/aTa8uGlCJiRieZrG6M4LLF/c8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=aaWrtQ4L5SZV1XRLlfBtyz6NHu7v+2wDTsefq4MT8EX/o1AOjZG1wxkxPXksalwkI
+	 PFcAwyhD2TTMfau9WFKy0RnIwQyCrZ6pcvvc6vJhh7Oc6El9XVkwSYLidqkn9MIleJ
+	 YKElSg0y7V4VUmHRMOSLSmOuVN2MgPHfOGJlT6ai+PL4ju+J48kdXjOmc3FcF3z5cD
+	 R4vNGcmhGdnuUy/kbiYJ+4FRJV8MdIE6aLnh0W3IS7dbLR1I1DQqZL7w0mwf6bIjb/
+	 hGd90OMjG9FhBdseldzYcAZNfaf/3F/OFTNujh77D8LZTBC+bOr8rp1W6P0s0Nqxyv
+	 6oskcLczAo+FA==
+Message-ID: <sashiko-outbox-285855@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] nvme: reject an invalid NSID in the active namespace
+ list
+To: shao.mingyin@zte.com.cn, linux-nvme@lists.infradead.org
+In-Reply-To: <20261223170409914RGKb6BdVwpLfnSn8Ld5P4@zte.com.cn>
+References: <20261223170409914RGKb6BdVwpLfnSn8Ld5P4@zte.com.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
-        <linux-nvme@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBudm1lOiByZWplY3QgYW4gaW52YWxpZCBOU0lEIGluIHRoZSBhY3RpdmUgbmFtZXNwYWNlIGxpc3Q=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL: mse-fl1.zte.com.cn 6BN947rn029214
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Wed, 23 Dec 2026 17:04:09 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2B8E89.000/4jvQzF47Nlz4xNtR
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_010422_136351_53596BF1 
-X-CRM114-Status: GOOD (  12.96  )
-X-Spam-Score: -1.1 (-)
+MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 09:13:39 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,78 +64,106 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] nvme: goto out on invalid NSID in nvme_scan_ns_list() removes
+  live namespaces
+- [Low] nvme: inaccurate Fixes tag and prev + 1 wraparound claim in
+  commit message
+--
 
-nvme_scan_ns_list() trusts the NSID list returned by the target.  The
-list is only required to be ascending, and the driver assumes it while
-using each entry as the cursor for the next Identify:
+commit 58fbc70a9f988f572a5f0777008b00b8647ee3b0
+Author: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-	if (prev + 1 < nsid)
-		nvme_remove_nsid_range(ctrl, prev, nsid);
-	prev = max(prev + 1, nsid);
+> nvme: reject an invalid NSID in the active namespace list
+>
+> nvme_scan_ns_list() trusts the NSID list returned by the target.  The
+> list is only required to be ascending, and the driver assumes it while
+> using each entry as the cursor for the next Identify:
+>
+>         if (prev + 1 < nsid)
+>                 nvme_remove_nsid_range(ctrl, prev, nsid);
+>         prev =3D max(prev + 1, nsid);
+>
+> A target that reports 0xffffffff pins prev at 0xffffffff: prev + 1
+> wraps to 0, the range removal is skipped and the next Identify is
+> issued with the same NSID, so the loop never ends.  The first entry
+> also removes every namespace, and the scan holds ctrl->scan_lock for as
+> long as the loop runs, which blocks commands that need the lock and
+> makes controller teardown hang in flush_work(&ctrl->scan_work).
+>
+> Reject the list as soon as an entry is not strictly greater than the
+> previous one, and never accept the broadcast NSID.  A conforming target
+> returns an ascending list of real NSIDs, so nothing changes for it.
+> Rejecting the list still runs the trailing stale-namespace removal, so
+> namespaces above the last valid NSID are not left behind.
+>
+> Fixes: 4ed7f3d7d435 ("nvme: remove stale namespaces by NSID range during =
+scan")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-A target that reports 0xffffffff pins prev at 0xffffffff: prev + 1
-wraps to 0, the range removal is skipped and the next Identify is
-issued with the same NSID, so the loop never ends.  The first entry
-also removes every namespace, and the scan holds ctrl->scan_lock for as
-long as the loop runs, which blocks commands that need the lock and
-makes controller teardown hang in flush_work(&ctrl->scan_work).
+[Severity: Low]
+Should the Fixes: tag point to 4005f28d25cb ("nvme: avoid an Identify
+Controller command for each namespace scan") instead of 4ed7f3d7d435
+("nvme: remove stale namespaces by NSID range during scan")?
 
-Reject the list as soon as an entry is not strictly greater than the
-previous one, and never accept the broadcast NSID.  A conforming target
-returns an ascending list of real NSIDs, so nothing changes for it.
-Rejecting the list still runs the trailing stale-namespace removal, so
-namespaces above the last valid NSID are not left behind.
+4ed7f3d7d435 only replaced the per-NSID removal loop with
+nvme_remove_nsid_range().  The unbounded for (;;) loop that reuses prev
+without validating NSIDs came from 4005f28d25cb, and citing 4ed7f3d7d435
+can prevent older stable trees from picking up the fix.
 
-Fixes: 4ed7f3d7d435 ("nvme: remove stale namespaces by NSID range during scan")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Tested on 7.4.0-rc5-next-20261130 (QEMU/TCG guest) with an nvmet-loop
-target whose Identify Namespace List handler returns NVME_NSID_ALL for
-every entry.
+Also, when prev and nsid are both 0xffffffff, u32 prev + 1 wraps to 0, so
+prev + 1 < nsid is true and nvme_remove_nsid_range() is called rather
+than skipped.
 
-The guest connects and counts the Identify commands issued within 3
-seconds and the number of invalid NSIDs it reported:
+> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+> index cb27737733981..549be0d880d33 100644
+> --- a/drivers/nvme/host/core.c
+> +++ b/drivers/nvme/host/core.c
+> @@ -4684,6 +4684,12 @@ static int nvme_scan_ns_list(struct nvme_ctrl *ctr=
+l)
+> =20
+>  			if (!nsid)	/* end of the list? */
+>  				goto out;
+> +			if (nsid =3D=3D NVME_NSID_ALL || nsid <=3D prev) {
+> +				dev_err(ctrl->device,
+> +					"invalid NSID %#x in NS list\n", nsid);
+> +				ret =3D -EINVAL;
+> +				goto out;
+> +			}
+>  			async_schedule_domain(nvme_scan_ns_async, &scan_info,
+>  						&domain);
+>  			if (prev + 1 < nsid)
 
-  unpatched                            patched
-  identify_calls=2 invalid_nsid=0      identify_calls=1 invalid_nsid=1
+[Severity: Medium]
+Should this jump to free instead of out so an invalid list does not remove
+live namespaces?
 
-The unpatched host never rejects the list and keeps issuing Identify
-with min_nsid=0xffffffff; the patched host stops at the first entry.
-The invalid list is injected by a test-only hook; a controller returning
-it is not expected in practice, but the list is not validated today.
----
- drivers/nvme/host/core.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Label out calls nvme_remove_nsid_range(ctrl, prev, UINT_MAX) before
+falling through to free.  When ns_list[0] is 0xffffffff, prev is still 0,
+so goto out still deletes every active namespace on the controller.
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index cb2773773398..549be0d880d3 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4684,6 +4684,12 @@ static int nvme_scan_ns_list(struct nvme_ctrl *ctrl)
- 
- 			if (!nsid)	/* end of the list? */
- 				goto out;
-+			if (nsid == NVME_NSID_ALL || nsid <= prev) {
-+				dev_err(ctrl->device,
-+					"invalid NSID %#x in NS list\n", nsid);
-+				ret = -EINVAL;
-+				goto out;
-+			}
- 			async_schedule_domain(nvme_scan_ns_async, &scan_info,
- 						&domain);
- 			if (prev + 1 < nsid)
+On a corrupted rescan with a duplicate or out-of-order NSID mid-list, this
+deletes live namespaces above prev that previously survived.  Because
+nvme_scan_ns_list() returns -EINVAL, nvme_scan_work() does not fall back
+to nvme_scan_ns_sequential(), leaving those namespaces removed.
 
--- 
-2.34.1
+Jumping to free matches the Identify failure path earlier in
+nvme_scan_ns_list(): it still drains scheduled async scans and frees
+ns_list while preserving existing namespaces.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223170409914RG=
+Kb6BdVwpLfnSn8Ld5P4@zte.com.cn?part=3D1
 
