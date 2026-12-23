@@ -2,106 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927AF606A333
-	for <linux-nvme@archiver.kernel.org>; Tue, 22 Dec 2026 23:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3B2606A31A
+	for <linux-nvme@archiver.kernel.org>; Wed, 23 Dec 2026 00:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DlSOx2LL;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IlYyB3bX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BJRynp+/;
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GPNFvRwA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iOOsLiRSSS2Qs48lwepFps9z2LZXvpbKf3So2DbdmGo=; b=DlSOx2LLBvauZMBJYW946fg5oQ
-	qi44UNLi9HAz0Oe7aIHXFrQLi6UlrZgHX4F+zJzcMET9gehtYn9TX2Y1ZmJYK1uQZSSB2hMAypbFQ
-	t56PPvzx0TXMT91wuShMDhqHfP+7YjIB1if15gQ+BNwAY3FjsTe1CaQ+uXTkZONYRWSdjVQ/wSnhU
-	LQIrj+/8kQBmD4+P1XvE0R3FFneIU40kW52sO5n6G4du/zrrSILVw9dvkyCtD37rW7tbJ3F5nLK8q
-	30pTQ4ohOjNxV6KHjLRPf5ZWgbIZvg0b/vS+zkeAmOBF1R1LnZ2RhhGV5CB0AsRKUOosLHJ0qZEyr
-	lU6uTaOw==;
+	bh=cOPXudeZjudGTaeUTHqmX0B522NygzuCGheQYPEpxDU=; b=BJRynp+/wZ5848CCtUwiu+Ll6K
+	LFC34N46er7rZOzNseBeMh/KCgs0MsVZtO+K/Zhs4GbIPUa8HPtEWsW4k9V6gyWCB7aIQd50JJD5Y
+	LSiwTVp4RlNYxELKSrSUiQzQ/M3iJ6tz7/p1HDRyDZFf4wiYBXVMiNeAocr55l4alh6+0ebqid2iX
+	1IOBv5SM2y3z6zhPWbkCSPYMWbxrodBeJ6xmFWKAolhhdkIC80KblhJESI7y6BREVikwWO6PsFj5b
+	Wd2lJvRIrXy7zM4dn5rem7YfQDJU9WcH8VH8gZp/Z8K0wcuvsyh5uKOwkacQLGhAevuJSNZzeiNhH
+	EFx17tlg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg9Ai-0000000Bm6l-1emU;
-	Tue, 22 Dec 2026 23:21:32 +0000
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
+	id 1xgA2l-0000000Bolh-2wr1;
+	Wed, 23 Dec 2026 00:17:23 +0000
+Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg9Ae-0000000Bm66-2kpe
+	id 1xgA2i-0000000Bokp-3yIR
 	for linux-nvme@lists.infradead.org;
-	Tue, 22 Dec 2026 23:21:30 +0000
-Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-38ab8092b33so2094288eec.1
-        for <linux-nvme@lists.infradead.org>; Tue, 22 Dec 2026 15:21:27 -0800 (PST)
+	Wed, 23 Dec 2026 00:17:22 +0000
+Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-33fb4680717so3190319eec.1
+        for <linux-nvme@lists.infradead.org>; Tue, 22 Dec 2026 16:17:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797981687; x=1798586487; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iOOsLiRSSS2Qs48lwepFps9z2LZXvpbKf3So2DbdmGo=;
-        b=IlYyB3bX/46BrZgeARUIMiZpAy7cG/HClIdNwWYqSE3qfqs2sT13LBt1syMtu8Boeq
-         47wj72o/G5r/WNbYpc+9cTan+6t6OTojcCdY1T1f+nw1wjEvFeVl9jrscVznj/cmSORc
-         iKmu1KPdW0npMIghAIN7GZS71r5Zvo/hB+kbekBSP1yUn9+1LASVv4V5vVdNO03zVd9W
-         xtHhnficDbnpZZTtg+wuoXku8WnEHCO+cWl1LPdPgE8/oPr7+K6xVXDQ3krDZF3yUO6z
-         FZ9YdM5DXMmYillXHyp+puw2KPlKUa6ew7v7se4G6oDSKpC2NBwX9LXxswHymj05iMO4
-         aXJg==
+        d=purestorage.com; s=google2022; t=1797985040; x=1798589840; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cOPXudeZjudGTaeUTHqmX0B522NygzuCGheQYPEpxDU=;
+        b=GPNFvRwAOR8gxO63R/dcyEsioaOgzJNSgv36JQ4CEww1t1gm3RtKMAEusCd2Agmcjq
+         ZNcz6EMGqqOE4DQ9RBz/Aencl0JAfZ38CVHjVBPyCBXWIxyXm56OK5qN1MCpk6xxXQY6
+         8zCEptgc0XtKaPjxwacYQDwBzHHjmZmnzoH5hkKSNGQshUn2ZibAIPp+9WaLTkS4o7fR
+         ZFOoaT7QijJc6FvimdybLEW+3Tje+rorktwMwH5Tkx6YqZnkMrWkrugDVdp51VJM35gd
+         RQ1/7c59cnumOhL5MdRv2xHnfNfeonOiOPgjKu5WxRA/PAlUzsNhDDBWs78HW86H4Coh
+         O8HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797981687; x=1798586487;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iOOsLiRSSS2Qs48lwepFps9z2LZXvpbKf3So2DbdmGo=;
-        b=DLKqyAJ9w3vqrc9o1R0WVxM5hi6IoH9xP54J/Lf4Z6mL/NLgVzhTR1b4SnM74wHGfZ
-         8bTJ3bRgJrl+glm1pbXS/4G3Edl0Knz6iRVMfyIF5qn1MNatUJ2lMfiDlEeyEPQZkjm0
-         2G8JQiysFbXRSfO6Dld+IWAV7LcZKKUYlXFmT3xqvYT/RQRL67k8NbMdIWNopuTqbhve
-         ICDJQZ/QaObo/laMrHA7JLyjT8SHEx/T5Oms4ZPYnZnZepjxnWLpNRucMLxSEThhe7D4
-         hsPY00NJUy/G9937J79pNxhyXWxaqpAy7s/wU8+IZCwYURAYbr6UeC4Tbx4TvrFxkrzR
-         K+Ug==
-X-Forwarded-Encrypted: i=1; AL+hErH+c6ki2YC7I+3yhRebkymhpiiM2U3Midj9VP5CGXlf3WmPrX42GVFJs3NlQyAFM996oP4qSPT9k0pM@lists.infradead.org
-X-Gm-Message-State: AB4q+uEiP1MisxTBV+uZOOegmFh36y7aFpY259F3YAlszEfpCunRtGQe
-	jOY0dqFyLeC2Es1cHSbcPypcaCEX1bjTiNeCSctA0k/g6neKXGOJcJiYEPKAGu5j4ds=
-X-Gm-Gg: AZFdTZfafBwS1+zO6UVHjbEoUPcWWyWrTAstylXL8nzF/xKCiF2vP6XFoBb44IxnoOY
-	fvU5+SG8Jk3erzl0+XOpb7aNNjWk/LJ16CaGTDgboWPc3Sz2izmAyeWrmMnu3ij9PiIWuFon8zi
-	tqQmGWJ13mFcqnok2GMAlFN1TFw4ei18Bl+w+RWYzI9sJBpNFNvRFQ4KtNlMUCxnkyAjF1J2csL
-	xYXsubsD6aFnjmnosVwPllo05pZ2PEpQy6g4Yb254hfyq2C3nEiZJ21DQ1K2vLjn/0yY7F4laBr
-	pnjQ+taht5DSOHZIODK1fjGq+/JMu3IL7wxKiE98lbuDm8cWoCyKI6JzNx/KIKPtrxbC4njBrb+
-	+XbrlO0RVl+4vlC8fCJYigv0IeBZgMCO+e/pxw6dURWr9IHtaR82UovdIwHRTlUUe/+k3mlEeIz
-	Ynu0rFFDx7+jLZCC3/gnSw64OAQPJqga5k7ITjUEiW9ywR1uHexBSk35mEOXfc98f+i7t8UTU9g
-	gE1Zg9qBmHt7039yWGUKEIlC5G78DQmBPsjTEDa0tMW3iz0dyy6FsiM7fm72G8VmN6BdMVwI7pP
-	K871kZRFOu1oTPhL9WpIj/vtWBc0NHRfbz6J5X0zBlUrSA/FDKWkS6QpdM+Xpz5I2tbz5EM=
-X-Received: by 2002:a05:7300:6da4:b0:38a:7abd:3c72 with SMTP id 5a478bee46e88-38b278b27b6mr4810095eec.13.1797981686532;
-        Tue, 22 Dec 2026 15:21:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797985040; x=1798589840;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cOPXudeZjudGTaeUTHqmX0B522NygzuCGheQYPEpxDU=;
+        b=J63W1NQOX/Z4C3C/RMQvMkfZdjcUHS4Ufre5j0awIKelJ29rRZlXjCQlULKXGgbSSa
+         I52+WZTuomBB2eyO1Z+q4nr+vvLKW1HUXw/YAdHteoAK6JTSwRw1qn7plbIxhQwQKZAG
+         LE60eXNzIWSKkl74OEcRTwVIWkMXNMYreAM6ckkANU/9APXvY6Bvj5bXawLxT9lOfvDL
+         7cJo8Q2xmpYo0zEQsUOBF93RJaIXIRlg5lTIMLm7GEeUPvGp/Zt0AjQ7Rqeor29J41Rm
+         Zd9+ixzY3HICaFixqJ/NkBOVXMOG7uehAcr4qcP8J7VTjc/2lakury+Bp+hbuaQB3txj
+         zzAw==
+X-Gm-Message-State: AB4q+uFVk01F64PTl36D8/jOJjwzJ0P3nSOz75oe81tOItwpkdzRvAfY
+	/oHPQMmimM81EwKzEMN0TMtakmHdInV8SG4PD4kh7JV66a7gr06e0Fi0eNgCyaqcDbBYc+7nd1V
+	aKI8u
+X-Gm-Gg: AZFdTZeVypLwoLJWLSR4ltuXPMLqC5wZcsLOCUKo9yBHSGB7Wz8iNj5upWJWCpcMVva
+	hf7GK2IwO3YtDPfIttFyaki5buTAITsyhfuk8ocERltZx8U959txKEhxj+4kC1EuKoXNgsJ04ti
+	96guiENzOgnrelzA7rMd1p7aeU0TkqqyQ19SVOk8uhNk1zpUL7KrEqR9PVPdt5gzXus9qVMThO+
+	Avll9MGMLlOX4dtAoF7M7hI3WoJyJTy+JkRVkmyib8BRdIvXGT4HeWfiKJAx5j0+dlG0wmPQJ3/
+	dqrKl4i4FmPQycQtooW5QAs4OxjXCQvNVqNQEIvC0VsNtp1arI4D2JVyBjPv9t5VdyceEDQikDY
+	tc+WX2UcgOQBVrdwxtyR3sV/4skXDpPYveUJ6XmwmGvfRq7BtDe3ElBZ2Vs9MX6OfQ9gkjW4iJy
+	RWTXhEoLbqRoKTanbNy8WqhwbFB+jGeZqWMxVnp2gC27mRSLcd89bjIvHdanXhN3z1F38wHOYnh
+	YR2EP7AovdFYKL82s3CerkEJf6cctDY1ONTl//ml6ieR864BJmGS2+AKnIPZ1XT2OGauzdWvQQE
+	5nEnKaDc6F+PNK/nUEW4ZykF7jRfZiZMQqnrmJRTIhjWrSscMJa/pGCpwb3zPl+a0cOIQAE=
+X-Received: by 2002:a05:7300:50a:b0:385:ce95:2e14 with SMTP id 5a478bee46e88-38b27b0042amr5158871eec.30.1797985039414;
+        Tue, 22 Dec 2026 16:17:19 -0800 (PST)
 Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm30678320eec.4.2026.12.22.15.21.25
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm31054318eec.4.2026.12.22.16.17.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 15:21:25 -0800 (PST)
-Date: Tue, 22 Dec 2026 15:21:24 -0800
+        Tue, 22 Dec 2026 16:17:18 -0800 (PST)
+Date: Tue, 22 Dec 2026 16:17:17 -0800
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
-To: Hannes Reinecke <hare@suse.de>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Justin Tee <justin.tee@broadcom.com>,
-	Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
-	Paul Ely <paul.ely@broadcom.com>, Hannes Reinecke <hare@kernel.org>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	James Smart <jsmart833426@gmail.com>,
-	Randy Jennings <randyj@purestorage.com>,
-	Daniel Wagner <dwagner@suse.de>, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org
 Subject: Re: [PATCH v7 15/17] nvme-fc: Hold inflight requests while in
  FENCING state
-Message-ID: <20261222232124.GF724369-mkhalfella@purestorage.com>
+Message-ID: <20261223001717.GG724369-mkhalfella@purestorage.com>
 References: <20261114030454.2836543-1-mkhalfella@purestorage.com>
  <20261114030454.2836543-16-mkhalfella@purestorage.com>
- <508eed68-2633-45dd-b503-65c62b5fe16c@suse.de>
+ <sashiko-outbox-214135@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <508eed68-2633-45dd-b503-65c62b5fe16c@suse.de>
+In-Reply-To: <sashiko-outbox-214135@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_152128_934615_285C70AC 
-X-CRM114-Status: GOOD (  57.92  )
+X-CRM114-CacheID: sfid-20261222_161721_017525_6235A4BE 
+X-CRM114-Status: GOOD (  46.00  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,203 +103,40 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon 2026-11-16 08:52:37 +0100, Hannes Reinecke wrote:
-> On 11/14/26 4:04 AM, Mohamed Khalfella wrote:
-> > When a controller enters FENCING, its inflight requests must not be
-> > completed until CCR or CQT guarantees that the target can no longer
-> > execute them. Completing them earlier lets multipath resubmit them on
-> > another path while the original command may still run on this one.
-> > 
-> > nvme-fc currently cannot hold requests across the fence.
-> > nvme_fc_fencing_work() tears the association down first, so the LLDD
-> > can finish unregistering the remoteport/localport, and
-> > nvme_fc_delete_association() completes all requests as part of the
-> > teardown. nvme_fc_fcpio_done() also completes requests that finish with
-> > an error, which happens to every request aborted by the teardown.
-> > 
-> > Split nvme_fc_delete_association() in two:
-> > 
-> >   - __nvme_fc_teardown_association() aborts outstanding ios, waits for
-> >     the aborts to drain, sends Disconnect, deletes the hw queues and
-> >     marks the controller inactive on the rport. It completes no
-> >     requests.
-> > 
-> >   - nvme_fc_flush_held_requests() completes the held requests and
-> >     unquiesces the queues.
-> > 
-> > nvme_fc_delete_association() calls both, as before.
-> > nvme_fc_fencing_work() calls the teardown up front and the flush only
-> > after nvme_fence_ctrl() returns, before moving to FENCED. The queues
-> > stay quiesced in between, so nothing new reaches the dead association.
-> > 
-> > In nvme_fc_fcpio_done(), start recovery first and hold the request
-> > only if the controller is FENCING afterwards, since a held request is
-> > completed only by the flush that fencing_work runs. If the claim fails
-> > because a reset, a delete, or a connect in progress owns the controller,
-> > the request is completed at once and that owner finishes the teardown.
-> > A held request cannot be completed behind the fence's back because
-> > nvme_fc_timeout() returns BLK_EH_RESET_TIMER while FENCING, and
-> > nvme_fc_start_ioerr_recovery() does nothing in FENCING.
-> > 
-> > Track held requests explicitly in op->state with a new
-> > FCPOP_STATE_HELD, and have the flush complete only those. An op enters
-> > HELD only through cmpxchg(COMPLETE -> HELD) in nvme_fc_fcpio_done().
-> > For each busy request, the flush does cmpxchg(COMPLETE -> IDLE) and
-> > cancels the request only if it saw HELD. This settles the race with an
-> > nvme_fc_fcpio_done() that has already moved its op to COMPLETE but has
-> > not yet decided whether to hold it. Teardown does not wait for such an
-> > op, since it was no longer ACTIVE when the aborts were issued:
-> > 
-> >   - nvme_fc_fcpio_done() wins: the op is HELD and the flush cancels it.
-> >   - The flush wins: the op is IDLE, the hold cmpxchg fails and
-> >     nvme_fc_fcpio_done() completes the request itself.
-> > 
-> > The flush must use a single cmpxchg. Reading the state and then acting
-> > on it would let the op become HELD in between and leave the request
-> > with nothing to complete it.
-> > 
-> > Both cases rely on the flush being the only thing that can move an op
-> > out of COMPLETE behind nvme_fc_fcpio_done(), so make
-> > __nvme_fc_abort_op() use cmpxchg(ACTIVE -> ABORTED). It used
-> > xchg(ABORTED) and then restored the old value if the op was not ACTIVE,
-> > so for a moment such an op read as ABORTED. A hold cmpxchg that ran in
-> > that moment would fail and complete the request in the middle of the
-> > fence.
-> > 
-> > Count an aborted op down only after nvme_fc_fcpio_done() has completed
-> > or held its request, so that teardown, once it stops waiting, knows
-> > every aborted request has been decided. The count-down now runs outside
-> > ctrl->lock, so make ctrl->iocnt an atomic_t and wait for it with
-> > wait_event().
-> > 
-> > Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
-> > ---
-> >   drivers/nvme/host/fc.c | 171 +++++++++++++++++++++++++++++++++--------
-> >   1 file changed, 139 insertions(+), 32 deletions(-)
-> > 
+On Sat 2026-11-14 04:06:48 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] nvme-fc: use-after-free on ctrl in nvme_fc_fcpio_done() after
+>   completing rq
+> - [High] nvme-fc: missing drain of completing ops in
+>   nvme_fc_fcpio_done()
+> --
+> 
+> commit 37b80917265ea84d22dcb27e9731ac42994f67a4
+> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
+> 
+> nvme-fc: Hold inflight requests while in FENCING state
+> 
+> This commit splits nvme_fc_delete_association() into teardown and request
+> flushing helpers, tracks held requests with FCPOP_STATE_HELD, and delays
+> completing in-flight requests until controller fencing finishes.
+> 
 > > diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> > index 095adc9011cc..5e8977ad51cf 100644
+> > index 095adc9011ccd..5e8977ad51cf8 100644
 > > --- a/drivers/nvme/host/fc.c
 > > +++ b/drivers/nvme/host/fc.c
-> > @@ -83,6 +83,7 @@ enum nvme_fcpop_state {
-> >   	FCPOP_STATE_ACTIVE	= 2,
-> >   	FCPOP_STATE_ABORTED	= 3,
-> >   	FCPOP_STATE_COMPLETE	= 4,
-> > +	FCPOP_STATE_HELD	= 5,
-> >   };
-> >   
-> >   struct nvme_fc_fcp_op {
-> > @@ -172,7 +173,7 @@ struct nvme_fc_ctrl {
-> >   
-> >   	struct kref		ref;
-> >   	unsigned long		flags;
-> > -	u32			iocnt;
-> > +	atomic_t		iocnt;
-> >   	wait_queue_head_t	ioabort_wait;
-> >   
-> >   	struct nvme_fc_fcp_op	aen_ops[NVME_NR_AEN_COMMANDS];
-> > @@ -990,6 +991,8 @@ fc_dma_unmap_sg(struct device *dev, struct scatterlist *sg, int nents,
-> >   static void nvme_fc_ctrl_put(struct nvme_fc_ctrl *);
-> >   static int nvme_fc_ctrl_get(struct nvme_fc_ctrl *);
-> >   
-> > +static void __nvme_fc_teardown_association(struct nvme_fc_ctrl *ctrl);
-> > +static void nvme_fc_flush_held_requests(struct nvme_fc_ctrl *ctrl);
-> >   static void nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl);
-> >   static void nvme_fc_reconnect_or_delete(struct nvme_fc_ctrl *ctrl, int status);
-> >   
-> > @@ -1828,12 +1831,11 @@ __nvme_fc_abort_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_fcp_op *op)
-> >   	 * path, must not still be in progress in the LLDD then.
-> >   	 */
-> >   	spin_lock_irqsave(&ctrl->lock, flags);
-> > -	opstate = atomic_xchg(&op->state, FCPOP_STATE_ABORTED);
-> > -	if (opstate != FCPOP_STATE_ACTIVE) {
-> > -		atomic_set(&op->state, opstate);
-> > -	} else {
-> > +	opstate = atomic_cmpxchg(&op->state, FCPOP_STATE_ACTIVE,
-> > +				 FCPOP_STATE_ABORTED);
-> > +	if (opstate == FCPOP_STATE_ACTIVE) {
-> >   		op->flags |= FCOP_FLAGS_TERMIO;
-> > -		ctrl->iocnt++;
-> > +		atomic_inc(&ctrl->iocnt);
-> >   	}
-> >   	spin_unlock_irqrestore(&ctrl->lock, flags);
-> >   
-> 
-> Nit: You could've moved the change from atomic_xchg() to 
-> atomic_cmpxchg() to patch 12, to keep this change cleaner.
-
-Good point. It makes the changes clearer like suggested, I moved it.
-
-> 
-> > @@ -1863,19 +1865,27 @@ nvme_fc_abort_aen_ops(struct nvme_fc_ctrl *ctrl)
-> >   }
-> >   
-> >   static inline void
-> > +__nvme_fc_fcpop_count_one_down(struct nvme_fc_ctrl *ctrl)
-> > +{
-> > +	if (atomic_dec_return(&ctrl->iocnt) == 0)
-> > +		wake_up(&ctrl->ioabort_wait);
-> > +}
-> > +
-> > +static inline bool
-> >   __nvme_fc_fcpop_chk_teardowns(struct nvme_fc_ctrl *ctrl,
-> >   		struct nvme_fc_fcp_op *op, int opstate)
-> >   {
-> >   	unsigned long flags;
-> > +	bool ret = false;
-> >   
-> >   	if (opstate == FCPOP_STATE_ABORTED) {
-> >   		spin_lock_irqsave(&ctrl->lock, flags);
-> > -		if (op->flags & FCOP_FLAGS_TERMIO) {
-> > -			if (!--ctrl->iocnt)
-> > -				wake_up(&ctrl->ioabort_wait);
-> > -		}
-> > +		if (op->flags & FCOP_FLAGS_TERMIO)
-> > +			ret = true;
-> >   		spin_unlock_irqrestore(&ctrl->lock, flags);
-> >   	}
-> > +
-> > +	return ret;
-> >   }
-> >   
-> >   static void nvme_fc_fencing_work(struct work_struct *work)
-> > @@ -1894,12 +1904,14 @@ static void nvme_fc_fencing_work(struct work_struct *work)
-> >   	 */
-> >   	nvme_stop_keep_alive(ctrl);
-> >   	cancel_work_sync(&ctrl->async_event_work);
-> > -	nvme_fc_delete_association(fc_ctrl);
-> > +	if (test_and_clear_bit(ASSOC_ACTIVE, &fc_ctrl->flags))
-> > +		__nvme_fc_teardown_association(fc_ctrl);
-> >   
-> >   	rem = nvme_fence_ctrl(ctrl);
-> >   	if (rem)
-> >   		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
-> >   
-> > +	nvme_fc_flush_held_requests(fc_ctrl);
-> >   	nvme_change_ctrl_state(ctrl, NVME_CTRL_FENCED);
-> >   	if (nvme_change_ctrl_state(ctrl, NVME_CTRL_RESETTING))
-> >   		queue_work(nvme_reset_wq, &fc_ctrl->ioerr_work);
-> > @@ -1982,7 +1994,7 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
-> >   	struct nvme_command *sqe = &op->cmd_iu.sqe;
-> >   	__le16 status = cpu_to_le16(NVME_SC_SUCCESS << 1);
-> >   	union nvme_result result;
-> > -	bool terminate_assoc = true;
-> > +	bool op_term, hold = false, terminate_assoc = true;
-> >   	int opstate;
-> >   
-> >   	/*
+> [ ... ]
 > > @@ -2113,22 +2125,58 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
-> >   	terminate_assoc = false;
-> >   
-> >   done:
+> >  	terminate_assoc = false;
+> >  
+> >  done:
 > > +	/*
 > > +	 * Start recovery before completing or holding anything. A held
 > > +	 * request is only completed by nvme_fc_flush_held_requests(), which
@@ -324,18 +151,18 @@ Good point. It makes the changes clearer like suggested, I moved it.
 > > +		hold = nvme_ctrl_state(&ctrl->ctrl) == NVME_CTRL_FENCING;
 > > +	}
 > > +
-> >   	if (op->flags & FCOP_FLAGS_AEN) {
-> >   		nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
+> >  	if (op->flags & FCOP_FLAGS_AEN) {
+> >  		nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
 > > -		__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
 > > +		if (__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate))
 > > +			__nvme_fc_fcpop_count_one_down(ctrl);
-> >   		atomic_set(&op->state, FCPOP_STATE_IDLE);
-> >   		op->flags = FCOP_FLAGS_AEN;	/* clear other flags */
-> >   		nvme_fc_ctrl_put(ctrl);
+> >  		atomic_set(&op->state, FCPOP_STATE_IDLE);
+> >  		op->flags = FCOP_FLAGS_AEN;	/* clear other flags */
+> >  		nvme_fc_ctrl_put(ctrl);
 > > -		goto check_error;
 > > +		return;
-> >   	}
-> >   
+> >  	}
+> >  
 > > -	__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
 > > +	/*
 > > +	 * We can not access op after the request is completed because it can
@@ -359,98 +186,96 @@ Good point. It makes the changes clearer like suggested, I moved it.
 > > +				   FCPOP_STATE_HELD) == FCPOP_STATE_COMPLETE)
 > > +		goto check_op_term;
 > > +
-> >   	if (!nvme_try_complete_req(rq, status, result))
-> >   		nvme_fc_complete_rq(rq);
-> >   
+> >  	if (!nvme_try_complete_req(rq, status, result))
+> >  		nvme_fc_complete_rq(rq);
+> >  
 > > -check_error:
 > > -	if (terminate_assoc)
 > > -		nvme_fc_start_ioerr_recovery(ctrl, "io error");
 > > +check_op_term:
 > > +	if (op_term)
 > > +		__nvme_fc_fcpop_count_one_down(ctrl);
-> >   }
-> >   
-> >   static int
-> > @@ -2803,7 +2851,8 @@ nvme_fc_start_fcp_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_queue *queue,
-> >   		 * cmd with the csn was supposed to arrive.
-> >   		 */
-> >   		opstate = atomic_xchg(&op->state, FCPOP_STATE_COMPLETE);
-> > -		__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> > +		if (__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate))
-> > +			__nvme_fc_fcpop_count_one_down(ctrl);
-> >   
-> >   		if (!(op->flags & FCOP_FLAGS_AEN)) {
-> >   			nvme_fc_unmap_data(ctrl, op->rq, op);
-> > @@ -3261,22 +3310,22 @@ nvme_fc_create_association(struct nvme_fc_ctrl *ctrl)
-> >   	return ret;
-> >   }
-> >   
-> > -
-> >   /*
-> > - * This routine stops operation of the controller on the host side.
-> > - * On the host os stack side: Admin and IO queues are stopped,
-> > - *   outstanding ios on them terminated via FC ABTS.
-> > - * On the link side: the association is terminated.
-> > + * This routine tears down the association on the link side and releases
-> > + * all LLDD resources: outstanding ios are terminated via FC ABTS, hw
-> > + * queues are deleted and the controller is marked inactive on the
-> > + * rport. Requests that nvme_fc_fcpio_done() decided to hold are NOT
-> > + * completed here, the caller must follow up with
-> > + * nvme_fc_flush_held_requests() once it is safe to release them.
-> > + *
-> > + * The caller must own the ASSOC_ACTIVE bit (test_and_clear_bit()).
-> >    */
-> >   static void
-> > -nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl)
-> > +__nvme_fc_teardown_association(struct nvme_fc_ctrl *ctrl)
-> >   {
-> >   	struct nvmefc_ls_rcv_op *disls = NULL;
-> >   	unsigned long flags;
-> >   
-> > -	if (!test_and_clear_bit(ASSOC_ACTIVE, &ctrl->flags))
-> > -		return;
-> > -
-> >   	spin_lock_irqsave(&ctrl->lock, flags);
-> >   	set_bit(FCCTRL_TERMIO, &ctrl->flags);
-> >   	spin_unlock_irqrestore(&ctrl->lock, flags);
-> > @@ -3287,8 +3336,8 @@ nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl)
-> >   	nvme_fc_abort_aen_ops(ctrl);
-> >   
-> >   	/* wait for all io that had to be aborted */
-> > +	wait_event(ctrl->ioabort_wait, atomic_read(&ctrl->iocnt) == 0);
-> >   	spin_lock_irq(&ctrl->lock);
-> > -	wait_event_lock_irq(ctrl->ioabort_wait, ctrl->iocnt == 0, ctrl->lock);
-> >   	clear_bit(FCCTRL_TERMIO, &ctrl->flags);
-> >   	spin_unlock_irq(&ctrl->lock);
-> >   
+> >  }
 > 
-> But this makes the spin_lock() here a bit pointless, protecting as it is
-> only a single 'flags' value.
+> [Severity: High]
+> Can __nvme_fc_fcpop_count_one_down(ctrl) cause a use-after-free on ctrl
+> when a non-held aborted request completes?
+> 
+> nvme_fc_complete_rq(rq) drops the FCP op's reference via
+> nvme_fc_ctrl_put(ctrl) before check_op_term runs.  When
+> __nvme_fc_fcpop_count_one_down() then decrements ctrl->iocnt to 0, a
+> concurrent controller deletion can finish teardown and free ctrl before
+> wake_up(&ctrl->ioabort_wait) runs:
+> 
+> CPU0                                  CPU1
+> nvme_fc_fcpio_done()                  nvme_do_delete_ctrl()
+>   nvme_fc_complete_rq(rq)               nvme_fc_delete_ctrl()
+>     nvme_fc_ctrl_put(ctrl)                ...
+>   __nvme_fc_fcpop_count_one_down()          wait_event(..., iocnt == 0)
+>     atomic_dec_return(&ctrl->iocnt)
+>                                           ...
+>                                         nvme_uninit_ctrl()
+>                                         nvme_put_ctrl()
+>                                           ...
+>                                             kfree(ctrl)
+>     wake_up(&ctrl->ioabort_wait)  <-- use-after-free
+> 
+> Acquiring an extra reference on ctrl around
+> __nvme_fc_fcpop_count_one_down(ctrl), or dropping the op's ctrl reference
+> only after check_op_term when the request is completed, would keep ctrl
+> alive across the wakeup.
 
-Yep. Looking at it closer, FCCTRL_TERMIO is no longer needed.
+ CPU0                                            CPU1
+  nvme_fc_fcpio_done(admin op)
+    __nvme_fc_fcpop_chk_teardowns()
+      --iocnt == 0 -> wake_up                     wait returns, teardown continues
+    nvme_try_complete_req() == false
+    nvme_fc_complete_rq(rq)
+      nvme_complete_rq(rq)  -> request freed      (admin queue teardown no longer waits
+      nvme_fc_ctrl_put(ctrl) <- op ref gone        for this request)
+    ~~~ stall ~~~                                 ... tag sets removed, uninit, kfree(ctrl)
+  check_error:
+    nvme_ctrl_state(&ctrl->ctrl)  <- use-after-free
 
-- FCCTRL_TERMIO is set and cleared in __nvme_fc_teardown_association()
-  which does not run in LIVE state.
-- nvme_async_event_work() does not call submit_async_event() if the
-  controller is not in LIVE state.
-- All codepath that transition the controller out of LIVE state flush
-  async_event_work.
-  - nvme_fc_ctrl_ioerr_work() runs in RESETTING state and it does
-    flush(&ctrl->ctrl.async_event_work)
-  - nvme_fc_fencing_work() runs in FENCING state has
-    cancel_work_sync(&ctrl->async_event_work)
-  - nvme_fc_reset_ctrl_work() in RESETTING state has nvme_stop_ctrl()
-    which has flush_work(&ctrl->async_event_work)
-  - nvme_do_delete_ctrl() in DELETING state has nvme_stop_ctrl()
-    which calls flush_work(&ctrl->async_event_work).
+This is a pre-existing issue. Similar use-after-free can be hit by
+execution paths above. This is rare to hit because it takes long delay
+on nvme_fc_fcpio_done() for the controller to be freed. I think the
+proper fix need to come from LLDD by implementing something to drain
+inflight ops, similar to ib_drain_qp() in RDMA. For this series, since I
+will take the easy path and keep maintain a reference of the controller
+in case we know that we are about to terminate this op.
 
-I went a head and deleted FCCTRL_TERMIO altogether.
++++ b/drivers/nvme/host/fc.c
+@@ -2181,6 +2181,8 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
+         * and we want to avoid request completion racing with cancellation.
+         */
+        op_term = __nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
++       if (op_term)
++               nvme_fc_ctrl_get(ctrl);
 
+        /*
+         * If the controller is FENCING, do not complete this request now.
+@@ -2199,8 +2201,10 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
+                nvme_fc_complete_rq(rq);
+
+ check_op_term:
+-       if (op_term)
++       if (op_term) {
+                __nvme_fc_fcpop_count_one_down(ctrl);
++               nvme_fc_ctrl_put(ctrl);
++       }
+ }
+
+The diff above should fix the issue for now.
+
+
+> 
+> [ ... ]
 > 
 > > @@ -3323,13 +3372,71 @@ nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl)
-> >   	__nvme_fc_delete_hw_queue(ctrl, &ctrl->queues[0], 0);
-> >   	nvme_fc_free_queue(&ctrl->queues[0]);
-> >   
+> >  	__nvme_fc_delete_hw_queue(ctrl, &ctrl->queues[0], 0);
+> >  	nvme_fc_free_queue(&ctrl->queues[0]);
+> >  
 > > +	nvme_fc_ctlr_inactive_on_rport(ctrl);
 > > +}
 > > +
@@ -472,43 +297,6 @@ I went a head and deleted FCCTRL_TERMIO altogether.
 > > +	if (atomic_cmpxchg(&op->state, FCPOP_STATE_COMPLETE,
 > > +			   FCPOP_STATE_IDLE) == FCPOP_STATE_HELD)
 > > +		nvme_cancel_request(req, ctrl);
-> 
-> That is _soo_ odd. So you're doing a compare-exchange, but decode to act 
-> on it only if the compare-exchange fails for one specific reason.
-> What happens if 'op-state' has any other value?
-> Is it still okay to move on?
-
-Agreed, this is not common cmpxch() pattern where we act when it
-succeeds. @req is a request we want to cancel, but we do not want to
-race with nvme_fc_fcpio_done() that could be completing the request at
-the same time. We could have missed aborting this request because it
-op->state has been changed to COMPLETED before we aborted all ACTIVE
-ops. [v6] had synchronize_rcu() which made sure we do not race with
-cancellation code.
-
-Here we care about two op states:
-
-- COMPLETE: It tells us that nvme_fc_fcpio_done() might be working on
-  the request now. Attempt moving op->state to IDLE, if that succeeds
-  then nvme_fc_fcpio_done() will see it and complete the request now.
-- HELD: cmpxch() failed because the op is held. It is on this codepath
-  to cancel it so we go ahead and do that. It is likely this is a
-  request we ABORTED earlier or the first request that triggered error
-  recovery from LIVE state.
-
-Other states:
-
-- UNINIT: Do not care about.
-- IDLE: Here the @req->state is in MQ_RQ_IN_FLIGHT. op->state of IDLE
-  tells us request has been completed and we no longer care about it.
-- ABORTED: We should not see this state. We already accounted and waited
-  for this op to be completed.
-- ACTIVE: We should not see this because we must have aborted all active
-  requests earlier.
-
-v6 - https://lore.kernel.org/all/20260920182936.2317916-16-mkhalfella@purestorage.com/
-
-> 
 > > +
 > > +	return true;
 > > +}
@@ -522,50 +310,81 @@ v6 - https://lore.kernel.org/all/20260920182936.2317916-16-mkhalfella@purestorag
 > > +	blk_mq_tagset_busy_iter(set, nvme_fc_cancel_held_request, ctrl);
 > > +	blk_mq_tagset_wait_completed_request(set);
 > > +}
-> > +
-> > +/* Complete the requests nvme_fc_fcpio_done() held during the fence */
-> > +static void
-> > +nvme_fc_flush_held_requests(struct nvme_fc_ctrl *fc_ctrl)
-> > +{
-> > +	struct nvme_ctrl *ctrl = &fc_ctrl->ctrl;
-> > +
-> > +	nvme_fc_cancel_held_requests(ctrl, ctrl->tagset);
-> > +	nvme_fc_cancel_held_requests(ctrl, ctrl->admin_tagset);
-> > +
-> >   	/* re-enable the admin_q so anything new can fast fail */
-> > -	nvme_unquiesce_admin_queue(&ctrl->ctrl);
-> > +	nvme_unquiesce_admin_queue(ctrl);
-> >   
-> >   	/* resume the io queues so that things will fast fail */
-> > -	nvme_unquiesce_io_queues(&ctrl->ctrl);
-> > +	nvme_unquiesce_io_queues(ctrl);
-> > +}
-> >   
-> > -	nvme_fc_ctlr_inactive_on_rport(ctrl);
-> > +/*
-> > + * This routine stops operation of the controller on the host side.
-> > + * On the host os stack side: Admin and IO queues are stopped,
-> > + *   outstanding ios on them terminated via FC ABTS.
-> > + * On the link side: the association is terminated.
-> > + */
-> > +static void
-> > +nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl)
-> > +{
-> > +	if (!test_and_clear_bit(ASSOC_ACTIVE, &ctrl->flags))
-> > +		return;
-> > +
-> > +	__nvme_fc_teardown_association(ctrl);
-> > +	nvme_fc_flush_held_requests(ctrl);
-> >   }
-> >   
-> >   static void
 > 
-> Cheers,
+> [Severity: High]
+> Does nvme_fc_cancel_held_requests() return without waiting when it wins
+> the cmpxchg against an in-progress nvme_fc_fcpio_done()?
 > 
-> Hannes
-> -- 
-> Dr. Hannes Reinecke                  Kernel Storage Architect
-> hare@suse.de                                +49 911 74053 688
-> SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-> HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+> When nvme_fc_fcpio_done() exchanges op->state to FCPOP_STATE_COMPLETE
+> before __nvme_fc_abort_op() runs, ctrl->iocnt is not incremented for that
+> op.  If nvme_fc_cancel_held_request() then runs before nvme_fc_fcpio_done()
+> reaches the hold cmpxchg, it moves op->state from FCPOP_STATE_COMPLETE to
+> FCPOP_STATE_IDLE without calling nvme_cancel_request().  Because
+> blk_mq_tagset_wait_completed_request() only waits for requests in
+> MQ_RQ_COMPLETE state, and rq is still MQ_RQ_IN_FLIGHT until
+> nvme_fc_fcpio_done() calls nvme_try_complete_req(), the flush and fence
+> can finish while nvme_fc_fcpio_done() is still executing:
+> 
+> CPU0                                  CPU1
+> nvme_fc_fcpio_done()
+>   atomic_xchg(&op->state, COMPLETE)
+>   dev_info(...)
+>                                       nvme_fc_fencing_work()
+>                                         __nvme_fc_teardown_association()
+>                                         nvme_fence_ctrl()
+>                                         nvme_fc_flush_held_requests()
+>                                           nvme_fc_cancel_held_request()
+>                                             cmpxchg(COMPLETE -> IDLE)
+>                                           blk_mq_tagset_wait_completed_request()
+>                                         ...
+>                                         /* reconnects to NVME_CTRL_LIVE */
+>   nvme_fc_start_ioerr_recovery()
+>     /* enters NVME_CTRL_FENCING */
+>   cmpxchg(COMPLETE -> HELD) /* fails */
+>   nvme_try_complete_req(rq, ...)  <-- completes rq during FENCING
+> 
+> A late nvme_fc_fcpio_done() from the old association can then trigger
+> nvme_fc_start_ioerr_recovery() on the new association and complete rq
+> immediately while in NVME_CTRL_FENCING because op->state is already
+> FCPOP_STATE_IDLE.
+
+An nvme_fc_fcpio_done() that has already moved the op to COMPLETE is not
+counted and not waited for, but that is not new. The old teardown had
+the same gap like shown above. A late completion queued ioerr_Work on
+the next association just as it would now start error recovery.
+Completing such request while the next association in FENCING is safe
+because it belongs to the old association, which has already been
+fenced, and the command is not expected to still be running on the
+target.
+
+> 
+> In addition, for AEN ops in nvme_fc_fcpio_done(), calling
+> __nvme_fc_fcpop_count_one_down() before resetting op->state and op->flags
+> lets __nvme_fc_teardown_association() proceed to nvme_fc_term_aen_ops() ->
+> __nvme_fc_exit_request() (which unmaps DMA and sets FCPOP_STATE_UNINIT)
+> while nvme_fc_fcpio_done() is still accessing the AEN op and subsequently
+> overwrites op->state back to FCPOP_STATE_IDLE.
+
+__nvme_fc_fcpop_chk_teardowns() before this series decremented iocnt and
+woke the waiter before op->state and op->flags were reset. This is a
+pre-existing issue. The fix is easy though. Use op_term for AEN ops just
+like we do for requests.
+
++++ b/drivers/nvme/host/fc.c
+@@ -2165,10 +2165,11 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
+
+        if (op->flags & FCOP_FLAGS_AEN) {
+                nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
+-               if (__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate))
+-                       __nvme_fc_fcpop_count_one_down(ctrl);
++               op_term = __nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
+                atomic_set(&op->state, FCPOP_STATE_IDLE);
+                op->flags = FCOP_FLAGS_AEN;     /* clear other flags */
++               if (op_term)
++                       __nvme_fc_fcpop_count_one_down(ctrl);
+                nvme_fc_ctrl_put(ctrl);
+                return;
+        }
+
+The diff above should address the issue
 
