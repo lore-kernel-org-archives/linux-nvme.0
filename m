@@ -2,61 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA01606A333
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307D606A31A
+	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 07:26:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J2+f4wzH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJeN34EQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qpr+Eauv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VZtlEaGzKMNJYSKwEP5XGePRwZwsDwCsDecZCylvQCg=; b=J2+f4wzHE+Uz4M
-	W5iV01h1UA/hGYhyyWlPe480Wts5Qz8vN7tz9ho61qzGSaYCA0CqskrGuOWlcDWLKHlK9JoFwTixb
-	TlEbXaZ4qnSChml8cxZSGBbFSRzaHR5gyCnw373Q9KigTfrXaw6wXP3UarF8q6UMzP8v5PpkGN4gv
-	5Qhtj07yDMDIBsHxRhToZPuCqvyr9fQXdXwMQizWsxSyZ4dujX2cR96KoWDCDcwRrEbZoxRJ5m9Nt
-	PPuRRvgcD38b9juzGvFomjWzqg04jsxO4bduDWvnn60PuB4vEaB+A5/ZKDI8a8THMfdjpKBNEKtN4
-	b1D/Ou/oPSLAiRn6H38g==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:To:From:Subject
+	:Message-ID:Date:MIME-Version:Reply-To:Cc:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HQ3ThWQPzdUEVc/ec2o24wceT2t3VpYH4KFrbljSPIc=; b=Qpr+Eauv64Vq5cXmMp45pRn6LH
+	c26z5MBwbdSEvs8vlAIxaW8orNyXDZpXh+ECMtxaClbrXPS9PGgSSP+u2kC+vd2KaYKv2JvxY13Q2
+	vxyOQoy+5RjeArjd1rAU1vgeMzTIKRdldrywicnSioRF9kJm2UUal5SSV+gtHG3AYTF4+MdnkIkfK
+	kGE5dQdlA4GLSPfPlSl1r8PIJq78di1kxAevxS1ef0teE6msyeHvrNTJJ4dWH/YJOSpT9nS7G6eUK
+	ICON4KEi+umenRG2C6ga+IZFktiVI+QAbYAJHf8n3dBQnp5huxSD2ewgCtN1rzNot+1RL+1Yh/1/T
+	IMvbAERA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgal4-0000000EV2N-0Mbz;
-	Thu, 24 Dec 2026 04:48:54 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgdDj-0000000Ebyy-0H64;
+	Thu, 24 Dec 2026 07:26:39 +0000
+Received: from mail-oi2-f8.google.com ([74.125.231.200])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgal2-0000000EV23-1aaW
+	id 1xgdDf-0000000EbyL-2krd
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 04:48:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DA739447A8;
-	Thu, 24 Dec 2026 04:48:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA24E1F000D9;
-	Thu, 24 Dec 2026 04:48:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798087731;
-	bh=VZtlEaGzKMNJYSKwEP5XGePRwZwsDwCsDecZCylvQCg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oJeN34EQNpGycK1WEY7NUCN7NU3jrHFZOGQB8H6OhYkRwcipUjFs+4ZmUGL32ZGwc
-	 kgd5vjw/8FyfcVjGm/73CHaWx+2Vlp10dg8sJ+HudK3/9dtT0nXFGSY1A9bUODq41E
-	 460idOoKi0iFOvJKPs5m+yOTiI3AbWKaGErwQJfjV/6EySbkG8LE80HX4JVxYU2qaA
-	 Wlcov67mMKIoZZ5E1riRwmPmd9bw37TwG9vWxlCCEnhlCHx7paMsac0QqDDRvENQS4
-	 KNxsWf7rOXZ1VNaPg02BgQruNQp+QhZAxcFYDv76y2iaNqFbutTr2X8L8ubjnp7r2H
-	 mAYcVVsj9bbEw==
-Message-ID: <sashiko-outbox-286879@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 15/17] nvme-fc: Hold inflight requests while in
- FENCING state
-To: "Mohamed Khalfella" <mkhalfella@purestorage.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261224041350.4091690-16-mkhalfella@purestorage.com>
-References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-16-mkhalfella@purestorage.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Thu, 24 Dec 2026 07:26:37 +0000
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-586319a7a83so1119142b6e.0
+        for <linux-nvme@lists.infradead.org>; Wed, 23 Dec 2026 23:26:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798097194; x=1798701994;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HQ3ThWQPzdUEVc/ec2o24wceT2t3VpYH4KFrbljSPIc=;
+        b=gPeGLOYUxyiML2JRfRDOJd2wO2muV8lxPNSq2cs5TXoaJa76HyWPaAcjwHOJxK4vT6
+         1IpBsFHZNcwLFgsgkU/8uG3SuY6lQ2bOlnt6W+R/N90CmY/BfhFr3eYDGlbm2QogOmz/
+         MynWC+ImQS8xJBHQ6uT8raPS8PpE7x7YCAFTpXCzeuNSu7TLsk6IY8L9bbSkUVrtIpJQ
+         POpDpicfXD/QtV0VL5tQ8U70WTZh+EFRBS2X+l7tsRWefnpfD6ZL8b0PeRPRooWo/b/S
+         /RMw5zNGI3BQ2me4E1Y+M8ISNAb9doRcLu/7huOWSXQpIcfg0RTHbgZbwHdKUUjpAnOH
+         K2CQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtnKlqZ32mErl6R/l5qbC6cLXUB5lVikHASdFQKWQPB7PxriWDO0PkDRPMEsFfL5cypQHqgPQThIQJ@lists.infradead.org
+X-Gm-Message-State: AB4q+uHsFXhHru+7lu+8ffdwroBZRS+j7RfTehGiqCRFrTxu6L2htFKI
+	8aeKubWfHzbaSzbrjs/4LSCVRoDOEjqI4/TpWpvj6KsFiPcemy6tRxQtajyt28B6LvHcciUgncs
+	1ymUeB0deOCYJwrjRyXH6AOTiffIDpBWuAR45QFFxilPm/gYvxURBzJRiF9s=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:48:51 +0000
+X-Received: by 2002:a05:6808:1905:b0:57f:446f:836d with SMTP id
+ 5614622812f47-589a2d3c51bmr6914867b6e.27.1798097193997; Wed, 23 Dec 2026
+ 23:26:33 -0800 (PST)
+Date: Wed, 23 Dec 2026 23:26:33 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2cc929.649a30c8.2d8e6e.055b.GAE@google.com>
+Subject: [syzbot] [nvme?] [integrity?] [lsm?] possible deadlock in
+ process_measurement (7)
+From: syzbot <syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com>
+To: chaitanya.kulkarni@wdc.com, hch@lst.de, kch@nvidia.com, 
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, 
+	sagi@grimberg.me, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_232635_731980_69CAF6FA 
+X-CRM114-Status: GOOD (  10.72  )
+X-Spam-Score: 1.5 (+)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,202 +76,248 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] nvme-fc: fencing_work races with delete causing UAF and double
-  completion
-- [Medium] nvme-fc: AEN error races with teardown and reinit in
-  nvme_fc_fcpio_done()
-- [Medium] nvme-fc: held requests keep streaming DMA mappings past
-  localport_delete()
-- [Medium] nvme-fc: nvme_fc_fencing_work() runs nvme_fence_ctrl() after
-  ctrl deletion
---
+Hello,
 
-commit 57ff698482f19a264e4e7e0e2f7f930004cf145c
-Author: Mohamed Khalfella <mkhalfella@purestorage.com>
+syzbot found the following issue on:
 
-nvme-fc: Hold inflight requests while in FENCING state
+HEAD commit:    f0457033b41d Merge tag 'wq-for-7.5' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=107eaa87580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=dd37a710e817b5b9
+dashboard link: https://syzkaller.appspot.com/bug?extid=b1fbeeb94ad1e9725112
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
 
-This commit splits nvme_fc_delete_association() into association teardown a=
-nd
-a separate flush of held requests so that inflight requests failing while t=
-he
-controller is in NVME_CTRL_FENCING are held in FCPOP_STATE_HELD until
-nvme_fence_ctrl() finishes.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-> diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> index dba0dbb062c9d..e2174eb45607b 100644
-> --- a/drivers/nvme/host/fc.c
-> +++ b/drivers/nvme/host/fc.c
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-f0457033.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/db15058cc78f/vmlinux-f0457033.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/ebc50b753a0d/bzImage-f0457033.xz
 
-[ ... ]
+The issue was bisected by AI to:
 
-> @@ -1890,12 +1900,14 @@ static void nvme_fc_fencing_work(struct work_stru=
-ct *work)
->  	 */
->  	nvme_stop_keep_alive(ctrl);
->  	cancel_work_sync(&ctrl->async_event_work);
-> -	nvme_fc_delete_association(fc_ctrl);
-> +	if (test_and_clear_bit(ASSOC_ACTIVE, &fc_ctrl->flags))
-> +		__nvme_fc_teardown_association(fc_ctrl);
-> =20
->  	rem =3D nvme_fence_ctrl(ctrl);
->  	if (rem)
->  		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
+commit d5eff33ee6f80864d889d64fd3f6ea7b78dd1b24
+Author: Chaitanya Kulkarni <chaitanya.kulkarni@wdc.com>
+Date:   Wed May 23 04:34:39 2018 +0000
 
-[Severity: Medium]
-Should nvme_fc_fencing_work() skip nvme_fence_ctrl() if the controller has
-already moved out of NVME_CTRL_FENCING?
+    nvmet: add simple file backed ns support
 
-If nvme_delete_ctrl() (for instance from nvme_fc_unregister_remoteport()
-with dev_loss_tmo =3D=3D 0) transitions the controller to NVME_CTRL_DELETING
-while __nvme_fc_teardown_association() is waiting on ioabort_wait,
-nvme_fence_ctrl() still runs.  That stalls earlier-held requests, leaves
-queues quiesced, and blocks nvme_do_delete_ctrl() in nvme_fc_stop_ctrl()
-for up to the full CCR/CQT timeout.
+reasoning:      https://syzkaller.appspot.com/ai_job?id=96e9dc7a-00f8-4679-a4bc-af90e19979d7
 
-Checking nvme_ctrl_state(ctrl) !=3D NVME_CTRL_FENCING after teardown and
-jumping straight to nvme_fc_flush_held_requests() would avoid the stall
-and align with nvme_tcp_fencing_work() and nvme_rdma_fencing_work().
+AI-generated root cause summary:
+A circular locking dependency exists among &ima_iint_mutex_key[depth]
+(iint->mutex), &p->frag_sem (configfs_fragment->frag_sem), and &subsys->lock
+(nvmet_subsys->lock) when a custom IMA policy measures configfs files.
+nvmet_ns_enable() holds subsys->lock (and is invoked from
+nvmet_ns_enable_store() holding down_read(&frag->frag_sem) and
+down_write(&nvmet_config_sem)) across nvmet_file_ns_enable() ->
+filp_open(ns->device_path, ...), which triggers ima_file_check() ->
+process_measurement() and locks iint->mutex before file_check_backing()
+validates the file type. Meanwhile, when a non-readable configfs file is opened,
+process_measurement() holds iint->mutex while ima_calc_file_hash() calls
+dentry_open(..., O_RDONLY) -> __configfs_open_file() ->
+down_read(&frag->frag_sem), and nvmet_ns_device_path_store() acquires
+subsys->lock under down_read(&frag->frag_sem). With a waiting
+down_write(&frag->frag_sem) from configfs_rmdir() or
+configfs_unregister_group(), the same frag_sem and iint->mutex instances can
+form a real 3-way deadlock.
 
-> =20
-> +	nvme_fc_flush_held_requests(fc_ctrl);
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b1fbeeb94ad1e9725112
 
-[Severity: High]
-Can nvme_fc_fencing_work() race with controller deletion and cause a
-use-after-free of fc_ctrl and its tagsets, or double-complete held
-requests?
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com
 
-nvme_fc_start_ioerr_recovery() transitions to NVME_CTRL_FENCING, logs
-dev_warn(), and only then queues fencing_work without pinning a
-controller reference.  Because NVME_CTRL_FENCING -> NVME_CTRL_DELETING is
-allowed, a concurrent delete can flush fencing_work before it is queued,
-and nvme_fc_delete_ctrl() never calls cancel_work_sync(&ctrl->fencing_work):
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
 
-CPU0                                CPU1
-nvme_fc_start_ioerr_recovery()
-  nvme_change_ctrl_state(FENCING)
-  dev_warn(...)
-                                    nvme_delete_ctrl() -> DELETING
-                                    nvme_do_delete_ctrl()
-                                      nvme_fc_stop_ctrl()
-                                        flush_work(&fencing_work)
-                                      nvme_fc_delete_ctrl()
-                                        nvme_fc_delete_association()
-                                        nvme_remove_io_tag_set()
-                                        nvme_remove_admin_tag_set()
-                                      nvme_uninit_ctrl() / put_ctrl()
-  queue_work(..., &fencing_work)
-  nvme_fc_ctrl_put(ctrl)            <-- ctrl freed
-                                    nvme_fc_fencing_work()
-                                      nvme_fc_flush_held_requests()
-                                        <-- use-after-free
+bridge0: port 2(bridge_slave_1) entered disabled state
+bridge0: port 1(bridge_slave_0) entered disabled state
+nvmet: adding nsid 1 to subsystem testsubsys
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Tainted: G             L     
+------------------------------------------------------
+syz.5.324/7437 is trying to acquire lock:
+ffff888026af6270 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
 
-Even if fc_ctrl stays alive (e.g. an open char device),
-nvme_remove_io_tag_set() and nvme_remove_admin_tag_set() free the tagsets
-and destroy admin_q without clearing ctrl->tagset or ctrl->admin_tagset,
-so the unconditional nvme_fc_flush_held_requests() still dereferences freed
-structures.
+but task is already holding lock:
+ffff88804cc49868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x660 drivers/nvme/target/core.c:592
 
-If fencing_work instead runs concurrently with nvme_fc_delete_association(),
-it skips teardown, unquiesces queues mid-teardown, and races
-nvme_fc_cancel_held_request() on FCPOP_STATE_HELD ops: the cmpxchg from
-COMPLETE to IDLE leaves op->state as FCPOP_STATE_HELD, so both threads can
-call nvme_cancel_request() on the same request.
+which lock already depends on the new lock.
 
-[ ... ]
 
-> @@ -2104,22 +2116,63 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
->  	terminate_assoc =3D false;
-> =20
->  done:
-> +	/*
-> +	 * Start recovery before completing or holding anything. A held
-> +	 * request is only completed by nvme_fc_flush_held_requests(), which
-> +	 * fencing_work runs once the fence is over, so a request may only be
-> +	 * held once FENCING has been claimed and fencing_work is guaranteed
-> +	 * to run. If the claim fails because a reset or a delete already owns
-> +	 * the controller, the request is completed below and that owner
-> +	 * tears the association down.
-> +	 */
-> +	if (terminate_assoc) {
-> +		nvme_fc_start_ioerr_recovery(ctrl, "io error");
-> +		hold =3D nvme_ctrl_state(&ctrl->ctrl) =3D=3D NVME_CTRL_FENCING;
-> +	}
-> +
->  	if (op->flags & FCOP_FLAGS_AEN) {
->  		nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
-> -		__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> +		op_term =3D __nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
->  		atomic_set(&op->state, FCPOP_STATE_IDLE);
->  		op->flags =3D FCOP_FLAGS_AEN;	/* clear other flags */
-> +		if (op_term)
-> +			__nvme_fc_fcpop_count_one_down(ctrl);
->  		nvme_fc_ctrl_put(ctrl);
-> -		goto check_error;
-> +		return;
->  	}
+the existing dependency chain (in reverse order) is:
 
-[Severity: Medium]
-Can starting error recovery before the FCOP_FLAGS_AEN check race with
-teardown and reinitialization of aen_op?
+-> #2 (&subsys->lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       nvmet_ns_device_path_store+0x53/0x1b0 drivers/nvme/target/configfs.c:547
+       flush_write_buffer fs/configfs/file.c:207 [inline]
+       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
+       new_sync_write fs/read_write.c:580 [inline]
+       vfs_write+0x6af/0x1040 fs/read_write.c:672
+       ksys_write+0x12a/0x250 fs/read_write.c:724
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-For a non-aborted AEN transport error, op->state was already exchanged to
-FCPOP_STATE_COMPLETE at entry, so nvme_fc_abort_aen_ops() does not
-increment ctrl->iocnt and teardown does not wait for nvme_fc_fcpio_done():
+-> #1 (&p->frag_sem){.+.+}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       down_read+0x94/0x4c0 kernel/locking/rwsem.c:1584
+       __configfs_open_file+0xe8/0x9c0 fs/configfs/file.c:304
+       do_dentry_open+0x674/0x1470 fs/open.c:1010
+       vfs_open+0x8a/0x400 fs/open.c:1117
+       dentry_open+0x71/0xd0 fs/open.c:1159
+       ima_calc_file_hash+0xe1/0x380 security/integrity/ima/ima_crypto.c:269
+       ima_collect_measurement+0xa8b/0xcd0 security/integrity/ima/ima_api.c:309
+       process_measurement+0xea8/0x23c0 security/integrity/ima/ima_main.c:427
+       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
+       security_file_post_open+0xc4/0x210 security/security.c:2785
+       do_open fs/namei.c:4975 [inline]
+       path_openat+0x16af/0x2640 fs/namei.c:5138
+       do_file_open+0x20e/0x430 fs/namei.c:5167
+       do_sys_openat2+0x163/0x1d0 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x12d/0x210 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-CPU0                                CPU1
-nvme_fc_fcpio_done(aen_op)
-  atomic_xchg(&op->state, COMPLETE)
-  nvme_fc_start_ioerr_recovery()
-                                    nvme_fc_fencing_work()
-                                      __nvme_fc_teardown_association()
-                                        nvme_fc_abort_aen_ops()
-                                          (state !=3D ACTIVE, not waited)
-                                        nvme_fc_term_aen_ops()
-                                      ... -> nvme_fc_create_association()
-                                        nvme_fc_init_aen_ops()
-                                          memset(op, 0, sizeof(*op))
-  if (op->flags & FCOP_FLAGS_AEN)
-    (false; falls through)
-  nvme_try_complete_req(NULL, ...)  <-- NULL pointer dereference
+-> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
+       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
+       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
+       security_file_post_open+0xc4/0x210 security/security.c:2785
+       do_open fs/namei.c:4975 [inline]
+       path_openat+0x16af/0x2640 fs/namei.c:5138
+       do_file_open+0x20e/0x430 fs/namei.c:5167
+       file_open_name+0x1eb/0x490 fs/open.c:1459
+       filp_open+0x2e/0x50 fs/open.c:1476
+       nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
+       nvmet_ns_enable+0x44e/0x660 drivers/nvme/target/core.c:610
+       nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:748
+       flush_write_buffer fs/configfs/file.c:207 [inline]
+       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
+       new_sync_write fs/read_write.c:580 [inline]
+       vfs_write+0x6af/0x1040 fs/read_write.c:672
+       ksys_write+0x12a/0x250 fs/read_write.c:724
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-If CPU0 resumes after a new AEN is submitted, setting op->state to
-FCPOP_STATE_IDLE overwrites FCPOP_STATE_ACTIVE, letting a later teardown
-free aen_op->fcp_req.private while the LLDD still owns it.  Since AEN ops
-are never held, starting recovery after handling FCOP_FLAGS_AEN avoids this.
+other info that might help us debug this:
 
-[ ... ]
+Chain exists of:
+  &ima_iint_mutex_key[depth] --> &p->frag_sem --> &subsys->lock
 
-> +	if (hold && atomic_cmpxchg(&op->state, FCPOP_STATE_COMPLETE,
-> +				   FCPOP_STATE_HELD) =3D=3D FCPOP_STATE_COMPLETE)
-> +		goto check_op_term;
+ Possible unsafe locking scenario:
 
-[Severity: Medium]
-Does jumping straight to check_op_term leave streaming DMA mappings active
-past localport_delete()?
+       CPU0                    CPU1
+       ----                    ----
+  lock(&subsys->lock);
+                               lock(&p->frag_sem);
+                               lock(&subsys->lock);
+  lock(&ima_iint_mutex_key[depth]);
 
-Skipping nvme_fc_complete_rq() defers nvme_fc_unmap_data() until
-nvme_fc_flush_held_requests() runs after fencing, while decrementing
-ctrl->iocnt lets __nvme_fc_teardown_association() invoke
-nvme_fc_ctlr_inactive_on_rport() and localport_delete() immediately.
+ *** DEADLOCK ***
 
-If the HBA unbinds or is hot-removed once localport_delete() completes,
-DMA-API debug flags pending mappings and PCI removal can release the IOMMU
-domain before fc_dma_unmap_sg() runs.  Calling nvme_fc_unmap_data() before
-holding the op avoids keeping DMA mappings past teardown.
+locks held by syz.5.324/7437: 6, on CPU#3:
+ #0: ffff88803a1360f0 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x2aa/0x380 fs/file.c:1435
+ #1: ffff888025e7a478 (sb_writers#24){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:724
+ #2: ffff88803cdb2280 (&buffer->mutex#2){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
+ #3: ffff88803ee55e70 (&p->frag_sem){.+.+}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
+ #3: ffff88803ee55e70 (&p->frag_sem){.+.+}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
+ #4: ffffffff91192188 (nvmet_config_sem){+.+.}-{4:4}, at: nvmet_ns_enable_store+0xa5/0x160 drivers/nvme/target/configfs.c:746
+ #5: ffff88804cc49868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x660 drivers/nvme/target/core.c:592
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224041350.4091=
-690-1-mkhalfella@purestorage.com?part=3D15
+stack backtrace:
+CPU: 3 UID: 0 PID: 7437 Comm: syz.5.324 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
+ check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
+ check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
+ lock_acquire kernel/locking/lockdep.c:5942 [inline]
+ lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+ __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+ __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+ process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
+ ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
+ security_file_post_open+0xc4/0x210 security/security.c:2785
+ do_open fs/namei.c:4975 [inline]
+ path_openat+0x16af/0x2640 fs/namei.c:5138
+ do_file_open+0x20e/0x430 fs/namei.c:5167
+ file_open_name+0x1eb/0x490 fs/open.c:1459
+ filp_open+0x2e/0x50 fs/open.c:1476
+ nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
+ nvmet_ns_enable+0x44e/0x660 drivers/nvme/target/core.c:610
+ nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:748
+ flush_write_buffer fs/configfs/file.c:207 [inline]
+ configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7feb46fa9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007feb47ebe028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007feb47235fa0 RCX: 00007feb46fa9c99
+RDX: 0000000000000001 RSI: 00002000000003c0 RDI: 0000000000000007
+RBP: 00007feb4703d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007feb47236038 R14: 00007feb47235fa0 R15: 00007fff4ca57538
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
 
