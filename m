@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B1E8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815AE606A336
 	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:14:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kKM8xa51;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=KP7N78Jb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WDbsnjv4;
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=gFsZYNaB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vyHRDyr58YDi67gWXaHRDUcVcP8L7a8c+u5rKBfavhA=; b=kKM8xa51OaJv1D
-	k0p2KA9Dg3ocS/W1Ayhxzqjp+qJhxs4YiKMAjWZPHY6Gr6ed+R5yySw+oGS3d25gGCvTy6E0HMTaE
-	iB3zQ6fTuxn0cfOJ0h/QowKOQFxC8qfyH5vjwyXuZb8cE1GsOiEzo0X+YZaN60u1df/4gtIkNZZkS
-	BFzkkkEpcK3FsUFWN4CpI86Pio5wYujaQPysfUHpC+l5p3o6YCI4xjsqgiekZ6wajuBlfQBdbyCXc
-	ibHUHggJOlMzZIah9x9blD559BxJ+bonnYp3Fmt9CvYStmHHTFKAmPHWnGrs52pmyUqLhYs5NxtLi
-	M++p5I18F6ffY8BpmXlw==;
+	List-Owner; bh=3VvuMO4u+kr2LaJj8AzqPyPGkySl4xfBzWRb2LMdhfw=; b=WDbsnjv4JmPJCv
+	3G/Bx7nb5uY+EmprA+gwF9FGCV00hnDD9k6cJ8i3V05ItSoDOagKVcRHFZjc2dFcYg6zCBsGLweI9
+	RrbRO6mVaRpPiW8Cc/VMm3vkB8K03uXKvJgDimylWbvZcdYd/S13rm8C9jWF6zA0lioKCihia6oZV
+	95/XNGxUBVR2uc4zu/mlSBOKnh00yVVZ+T0zkUWWwXnKAl8rvEKmiuXjnPYk6pOC/QS+Ua8LXAVBl
+	l6jEwjvyUu1Q71QmzyvNtPM4aUYOQ1MQVH2AZBNEnGiMgV5lxIOK1jMpVnfr4N+4K/88otX1xGGv8
+	BdzpujmoUvq1n+RRQXZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaDv-0000000EPuT-36UQ;
-	Thu, 24 Dec 2026 04:14:39 +0000
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+	id 1xgaDw-0000000EPv6-0EeN;
+	Thu, 24 Dec 2026 04:14:40 +0000
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaDk-0000000EPdd-0YFO
+	id 1xgaDj-0000000EPcr-0sJL
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 04:14:32 +0000
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38abd922fc3so3910651eec.0
-        for <linux-nvme@lists.infradead.org>; Wed, 23 Dec 2026 20:14:28 -0800 (PST)
+	Thu, 24 Dec 2026 04:14:30 +0000
+Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-38d03109f4cso4284805eec.0
+        for <linux-nvme@lists.infradead.org>; Wed, 23 Dec 2026 20:14:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=purestorage.com; s=google2022; t=1798085667; x=1798690467; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vyHRDyr58YDi67gWXaHRDUcVcP8L7a8c+u5rKBfavhA=;
-        b=KP7N78Jb38PHfYNWFee345AD32t16NU9KFrJIGqMtAbzvuHZKRNNAQ57BkpPjQohbY
-         6ZmAFsTznkb32NX2D2J1/IVasw/EBsVEqbVAm+XyDwQUwZad+wzPQpHO+9cQu5b7Himu
-         t23TIx5281MuNtx/q8n7LvyiyJwN1rEO6JXELuUntt+7zHgsNwUolZc9tMpiIO7/HZIz
-         teprvYhkv6Ja8J4yhrinPgxPAyBtQDbTfavRDYmJdnJ0nGizJrMnAXFsSy/GghXyBnWP
-         ZG+RJOypRs6Dom6ojEV9utXxNJxdCUppwOm3mLGcKNnaskdDjOGzfNOzt+D/j7uy1KZt
-         43dg==
+        bh=3VvuMO4u+kr2LaJj8AzqPyPGkySl4xfBzWRb2LMdhfw=;
+        b=gFsZYNaBHjQyrBv/kHiYrD62PGlZK3xFS8ugaQT843+8oL004hWlfK9svYh7M3cHD6
+         H7G/vaxwe/8xpi1lstD57sjkIyWE/VrymGudyMH4yleNe2HgRn90tS6MDZAoPkE/MkeF
+         E4Fw0c88gB8iFFVdgsjeTfrPi4oYhUSt6pcAa/VnglQZYwakGHCicWoOD/TdhWy4X/Qa
+         KPPBWn+wpKUIyIzZwKdKXuxT+u3l5zSPIzmm44+CqGzVLCfwthN38O68H502ppRWVZvZ
+         GzJQib4iutPdDxN0Y4J4pAdoFVQLgMxpZyVuPaTanrohG2wUasZADWphmViejyxwYOJZ
+         jgEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798085667; x=1798690467;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vyHRDyr58YDi67gWXaHRDUcVcP8L7a8c+u5rKBfavhA=;
-        b=OZJ33n4dONzFUwJqs4ejW4qEAVQ8KY6DEzhCZcuff1ktcA5NrNntZ2r4/Btdc7UPS7
-         6v53h6R0S8YhU2ahN8vShLmWzXSASvjOQTrCSRL1H7QvRoIWGyozH9GPsxAHvCrO5Mlm
-         i27HvuF+XKR4RkfKmJeAEWJboDrg6C+CH2zc/BI93WvWcfbd32/2WXhAXmHUFuuqRRN2
-         giXF7H3nkhRElahJNLwx/Cjj5uq2ZuFhMsDBL9cD7G5CDxSlGhh9PGxXsPIfjG5fXNE+
-         jBeJJGW4vpWbnF3pQwsUrWeMezlUWOTvYE33pbKqw4KqRIsCtCybR3WwHj4qXOUcbuvT
-         eDog==
-X-Forwarded-Encrypted: i=1; AL+hErFvBYk26mvyaCsPA6hi+4J1X9Bprdz5bMEVt+C1RnVRj/EDlq3pYJboc5qZyHamIBYY/WwiamjIFc8q@lists.infradead.org
-X-Gm-Message-State: AB4q+uFP1Cc0wYV+WfynRi6dqy+/WMCNLgY2Qoozrw3SMWO/xJX5pQiq
-	XS4ovpYDc97ojj468KF4h/nxhlP3vjBgOYjIV3iDJKfdoNQdn7IxOTECpYEm8NI/xk4=
-X-Gm-Gg: AZFdTZducUTenTyPSeAjnitw8Zpex9rSObXACSJXhESuixeiRePyJUBY6/lRhPkwCaT
-	Kcef7e+sloA8oygNNiyUws/3HdTJajmkIHD9XTvLJW4EtEm3FQssl0QFOIoK+A+vnMXbh5mHEHv
-	kbhKXlqGeYrLNnUuRtGTsf3eZtSkWwbXopoKu7ZFlgUojyQuPXtbRyP5D1K2a1C3OOcTIpUH0WZ
-	VsDTpn9TzEpMMyRTGMz7dDf4P5WHjk4b6B9IvUyNOMDUOlTV6I0CrOE9Zx1nD3MssQtlt/WFtW4
-	72Z/rlPj5jc4qGjYdSLFtorHa+ZgHoY0KQO/GdVChSivcyTYIXFP03Cpih908448WyDwYvmRcR7
-	56fQsekcEgl3u4XYm6arZa1sbmkKJ6NWdjj7MepvmbrSgqtvum/Db/1n5ClTD33n5sYqWHqh5NI
-	KvR1GqPgGDlYPVwNFMZPjVckZbS4euKpfirh/vsDiUM7cIV0gx6eh3tQKbtHBrGCTQYmuV3J9py
-	r+CKPEokL8mjdsNaiuy5ST+isETgLpLYtPRUf389zyGcBEjGcCK6cZ6ddtx/1RSJbr8nfMqboOD
-	MVzZOI96SSiYU1ZvLCaiHVp1XEJrGPGa1kp92cldxC47qU21JUIdhlSCD3D7Yn6LumYfcBzDH9X
-	otIw=
-X-Received: by 2002:a05:7300:dc11:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-38b181e7552mr10789548eec.3.1798085667146;
-        Wed, 23 Dec 2026 20:14:27 -0800 (PST)
-Received: from dev-mkhalfella.dev.purestorage.com ([2620:125:9007:640:ffff::b3f5])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        bh=3VvuMO4u+kr2LaJj8AzqPyPGkySl4xfBzWRb2LMdhfw=;
+        b=1IEL8+mCW6zqfvBEaG8IwgQ3OKoqh5znwAW1poR9JAxtKyqYfSMLKNG2+IxvXILV8x
+         YsXAZ84qTaMGYyC9XRM+0URQLVO2wDMh0svHUNfvFbN6w8RZ1cHKgUrAswH0/fhvn5Wy
+         D8sW0/yhtbDtBSnx9HyUYynIAWiXpJHIqNrWZ08ugi25tmQuLy0Xy0aNsdJwJ+e7VQr0
+         lo0zmqPeiNnkzpCrjC3preIQAsg/SCn4vH7HjiRzUXrhlq987n7wB8quBeobXU/ivexX
+         6SkDnwRUd9AXVwv1SAt1FziTnBx5bx1cgS/9LAzexfSVeIwRBbpYHNf7l6y9Gmqv8IYi
+         AuEA==
+X-Forwarded-Encrypted: i=1; AL+hErGTPTNimMHM6s+rq4xiEv5uqwptlY6svigsRjV7riXcZ1zePAzrO1PFJKKlsQO0ZPcjs9LFTxtKLw3L@lists.infradead.org
+X-Gm-Message-State: AB4q+uFM3My/aFwZV2RwTQl8hzx/Z8CyvM3qJ0kHz1eIg+HnjodG8qMZ
+	kQjV6lNaYbvqwr3rGOF46jilV06SLkxpniMwjWuS6P24uZEtv7pdWt+MnvReIWgDVyc=
+X-Gm-Gg: AZFdTZfwDaOsAWu97BnzF3dwQqTXdAuPM3+e2Hd/FiRiqIIPJ7AryubXm+Ug1PTEPFU
+	/ftHQKkFoPJ0T9hojqCzjD4Qyhj5QGUweg0Pk9LEQ2ULwHLGAMjsUmI4F4hgJlsIWb1UENw0eWn
+	QYTNMCQA3eFtwt6OcvNvPmPq0m5/vTuA4ErDhdJWhjm3NK/AzMIVoWKE0tmnBkIRNvcaeHHhQ3d
+	TyBAxyIqp0xzhqMszxidmmuwE5LgWrQEwimlLi8SfyQ7ib5eKWxgmZvEKPq0VVRBSRaXl2b42NC
+	UelIhF9MYJXcHqzPYZ+rd5Wd0pZAjC10jruWtoPjZlnZ51EbkKcPKtNsBslE79tDIvs3WxFeCIy
+	cCWO/QsUBTPYM1eZVuo6PergERhRntTL7rn8Ujk4ZqaP9czJKB8EON7rK2SDTFKkkdYMyAe5rU9
+	l1VuSFFm3LsDcqizx0L8hHy4y7vbvouzea/yoLia8wtkP1fYgJE7EHz7dgAnoKBkB9kRJR7C8kn
+	Xg10wWh3R7YycnBBcMPUW+rEgKYPjZpl0zJCUVn+4k2h0HOoItoMxkD7TNKy9UxmGRGzs+EnLAp
+	ZGTDAfYSECHK7k6S3C3nDSh1K7HfYzlx3v6+Z/NPE83jRRmIqIy16bDsPbmCoJLiKNz9NbRJO6g
+	m6x4=
+X-Received: by 2002:a05:7300:5403:b0:38a:d4f1:80a1 with SMTP id 5a478bee46e88-38b148088c5mr10890634eec.3.1798085666301;
         Wed, 23 Dec 2026 20:14:26 -0800 (PST)
+Received: from dev-mkhalfella.dev.purestorage.com ([2620:125:9007:640:ffff::b3f5])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 20:14:25 -0800 (PST)
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -91,9 +91,9 @@ Cc: Justin Tee <justin.tee@broadcom.com>,
 	Daniel Wagner <dwagner@suse.de>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 13/17] nvme-fc: perform error recovery directly from ioerr_work
-Date: Wed, 23 Dec 2026 21:13:00 -0700
-Message-ID: <20261224041350.4091690-14-mkhalfella@purestorage.com>
+Subject: [PATCH v8 12/17] nvme-fc: start error recovery instead of aborting timed out IOs
+Date: Wed, 23 Dec 2026 21:12:59 -0700
+Message-ID: <20261224041350.4091690-13-mkhalfella@purestorage.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224041350.4091690-1-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
@@ -101,8 +101,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_201428_370292_DB41426B 
-X-CRM114-Status: GOOD (  25.29  )
+X-CRM114-CacheID: sfid-20261223_201427_267010_EF4C8B81 
+X-CRM114-Status: GOOD (  30.70  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,148 +122,254 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that nvme_fc_start_ioerr_recovery() moves the controller to
-RESETTING before queueing ioerr_work, the nvme_reset_ctrl() call in
-nvme_fc_error_recovery() fails with -EBUSY and no recovery runs.
+Aborts issued from the timeout handler run outside the FCCTRL_TERMIO
+window, so they are not counted in ctrl->iocnt and
+nvme_fc_delete_association() does not wait for them. The association
+can be torn down while the LLDD is still working on the abort.
 
-Do the recovery in the work itself instead: stop the keep-alive and
-the AEN submission, tear down the association so that any command a
-core work item is waiting on is aborted at once, move to CONNECTING
-and schedule a reconnect. If the CONNECTING transition fails the
-controller is being deleted; the failure is logged and the delete path
-finishes the job. This is how rdma and tcp structure their error
-recovery too.
+Instead of aborting the timed out command, reset the controller like
+the other fabrics transports do. The association teardown aborts the
+outstanding IOs, counts the aborts and waits for them to complete.
 
-The work is only ever queued right after a successful transition to
-RESETTING, so when it runs it owns the controller: a reset or a
-firmware activation holding RESETTING cannot be in progress at the
-same time, and the work does not need to re-check the state.
+Count every abort in ctrl->iocnt, not only the ones issued while
+FCCTRL_TERMIO is set, and do not reset the count when the teardown
+starts. An abort issued before the teardown is then waited for as well.
+__nvme_fc_abort_op() now claims an op with a single
+cmpxchg(ACTIVE -> ABORTED) instead of exchanging in ABORTED and
+restoring the old state when the op was not ACTIVE, so an op that is
+not being aborted never reads as ABORTED.
 
-The reset used to run in reset_work, which nvme_do_delete_ctrl()
-flushes before it tears the controller down. ioerr_work is not covered
-by that, so add a ->stop_ctrl that flushes ioerr_work and then cancels
-connect_work, as rdma and tcp do. nvme_stop_ctrl() runs before the
-namespaces are removed, so a delete waits for the recovery to finish,
-and a reconnect queued by it cannot run on a controller that is being
-torn down. ioerr_work does not call nvme_stop_ctrl() itself, as that
-would now make it flush itself; like the rdma and tcp error recovery
-work it only stops the keep-alive and the AEN work.
+Only a LIVE controller starts error recovery. In every other state the
+association is being set up, being torn down or already gone, so abort
+the timed out command from the timeout handler instead and return
+BLK_EH_DONE. The command completes through nvme_fc_fcpio_done() once
+the LLDD has finished the abort, and the abort is counted so a teardown
+that follows waits for it. This matters for a controller being deleted.
+The delete path drains the IOs itself and tears the association down in
+nvme_fc_delete_ctrl() once the drain is done, and DELETING cannot move
+to RESETTING, so without the abort a timed out IO would hang the drain
+against a dead target.
 
+A command aborted this way completes with NVME_SC_HOST_ABORTED_CMD,
+which some synchronous callers do not treat as fatal:
+nvme_set_queue_count() would let the controller go LIVE without I/O
+queues. Set NVME_REQ_CANCELLED on every request __nvme_fc_abort_op()
+aborts, so such a caller gets -EINTR instead.
+
+The new nvme_fc_start_ioerr_recovery() is the common entry point for IO
+timeouts, transport errors reported by nvme_fc_fcpio_done(), Disconnect
+LS and connectivity loss. It moves the controller to RESETTING and
+queues ioerr_work only if that succeeds, so nothing is ever queued on a
+controller that is CONNECTING or being deleted. A Disconnect LS or a
+transport error received while CONNECTING is resolved when the inflight
+request fails, or times out and is aborted.
+
+Errors while CONNECTING therefore no longer abort the other outstanding
+requests, so the nvme_fc_create_association() error path now aborts
+them itself and waits for ctrl->iocnt to drop to zero before it sends
+the Disconnect Association LS and deletes the hardware queues, as the
+association teardown does. A request such as a keep-alive that is still
+in the LLDD then cannot outlive the failed association.
+
+ioerr_work still calls nvme_fc_error_recovery(), which returns without
+doing anything for a controller that is not LIVE. With the controller
+already in RESETTING when the work runs, no recovery takes place yet
+and the controller stays in RESETTING. The next patch moves the
+recovery into ioerr_work itself and completes the change.
+
+Fixes: 52793d62a696 ("nvme-fc: fix io timeout to abort I/O")
+Link: https://lore.kernel.org/all/20250529214928.2112990-1-mkhalfella@purestorage.com/
 Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 ---
- drivers/nvme/host/fc.c | 64 ++++++++++++++++++------------------------
- 1 file changed, 28 insertions(+), 36 deletions(-)
+ drivers/nvme/host/fc.c | 85 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 60 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index 2f2bd6371b3c..002a0f8d46a6 100644
+index 0b9ff50d26ff..2f2bd6371b3c 100644
 --- a/drivers/nvme/host/fc.c
 +++ b/drivers/nvme/host/fc.c
-@@ -987,7 +987,8 @@ fc_dma_unmap_sg(struct device *dev, struct scatterlist *sg, int nents,
- static void nvme_fc_ctrl_put(struct nvme_fc_ctrl *);
- static int nvme_fc_ctrl_get(struct nvme_fc_ctrl *);
+@@ -227,6 +227,8 @@ static DEFINE_IDA(nvme_fc_ctrl_cnt);
+ static struct device *fc_udev_device;
  
--static void nvme_fc_error_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg);
-+static void nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl);
-+static void nvme_fc_reconnect_or_delete(struct nvme_fc_ctrl *ctrl, int status);
+ static void nvme_fc_complete_rq(struct request *rq);
++static void nvme_fc_start_ioerr_recovery(struct nvme_fc_ctrl *ctrl,
++					 char *errmsg);
+ 
+ /* *********************** FC-NVME Port Management ************************ */
+ 
+@@ -788,7 +790,7 @@ nvme_fc_ctrl_connectivity_loss(struct nvme_fc_ctrl *ctrl)
+ 		"Reconnect", ctrl->cnum);
+ 
+ 	set_bit(ASSOC_FAILED, &ctrl->flags);
+-	nvme_reset_ctrl(&ctrl->ctrl);
++	nvme_fc_start_ioerr_recovery(ctrl, "Connectivity Loss");
+ }
+ 
+ /**
+@@ -1569,7 +1571,8 @@ nvme_fc_ls_disconnect_assoc(struct nvmefc_ls_rcv_op *lsop)
+ 	 */
+ 
+ 	/* fail the association */
+-	nvme_fc_error_recovery(ctrl, "Disconnect Association LS received");
++	nvme_fc_start_ioerr_recovery(ctrl,
++				     "Disconnect Association LS received");
+ 
+ 	/* release the reference taken by nvme_fc_match_disconn_ls() */
+ 	nvme_fc_ctrl_put(ctrl);
+@@ -1807,31 +1810,36 @@ nvme_fc_exit_request(struct blk_mq_tag_set *set, struct request *rq,
+ 	return __nvme_fc_exit_request(to_fc_ctrl(set->driver_data), op);
+ }
+ 
+-static int
++static void
+ __nvme_fc_abort_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_fcp_op *op)
+ {
+ 	unsigned long flags;
+ 	int opstate;
+ 
++	/*
++	 * Every abort is counted, not only those issued by the association
++	 * teardown: the teardown waits for iocnt to drop to zero before it
++	 * deletes the hw queues, and an abort issued earlier, by
++	 * nvme_fc_timeout() while deleting or by the CONNECTING recovery
++	 * path, must not still be in progress in the LLDD then.
++	 */
+ 	spin_lock_irqsave(&ctrl->lock, flags);
+-	opstate = atomic_xchg(&op->state, FCPOP_STATE_ABORTED);
+-	if (opstate != FCPOP_STATE_ACTIVE)
+-		atomic_set(&op->state, opstate);
+-	else if (test_bit(FCCTRL_TERMIO, &ctrl->flags)) {
++	opstate = atomic_cmpxchg(&op->state, FCPOP_STATE_ACTIVE,
++				 FCPOP_STATE_ABORTED);
++	if (opstate == FCPOP_STATE_ACTIVE) {
+ 		op->flags |= FCOP_FLAGS_TERMIO;
++		op->nreq.flags |= NVME_REQ_CANCELLED;
+ 		ctrl->iocnt++;
+ 	}
+ 	spin_unlock_irqrestore(&ctrl->lock, flags);
+ 
+ 	if (opstate != FCPOP_STATE_ACTIVE)
+-		return -ECANCELED;
++		return;
+ 
+ 	ctrl->lport->ops->fcp_abort(&ctrl->lport->localport,
+ 					&ctrl->rport->remoteport,
+ 					op->queue->lldd_handle,
+ 					&op->fcp_req);
+-
+-	return 0;
+ }
  
  static void
- __nvme_fc_finish_ls_req(struct nvmefc_ls_req_op *lsop)
-@@ -1878,7 +1879,24 @@ nvme_fc_ctrl_ioerr_work(struct work_struct *work)
- 	struct nvme_fc_ctrl *ctrl =
- 			container_of(work, struct nvme_fc_ctrl, ioerr_work);
+@@ -1856,8 +1864,7 @@ __nvme_fc_fcpop_chk_teardowns(struct nvme_fc_ctrl *ctrl,
  
--	nvme_fc_error_recovery(ctrl, "transport detected io error");
-+	nvme_stop_keep_alive(&ctrl->ctrl);
-+	flush_work(&ctrl->ctrl.async_event_work);
-+
-+	/* will block while waiting for io to terminate */
-+	nvme_fc_delete_association(ctrl);
-+
-+	/* Do not reconnect if controller is being deleted */
-+	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_CONNECTING)) {
-+		dev_err(ctrl->ctrl.device,
-+			"NVME-FC{%d}: error_recovery: Couldn't change state "
-+			"to CONNECTING\n", ctrl->cnum);
-+		return;
-+	}
-+
-+	if (ctrl->rport->remoteport.port_state == FC_OBJSTATE_ONLINE)
-+		queue_delayed_work(nvme_wq, &ctrl->connect_work, 0);
-+	else
-+		nvme_fc_reconnect_or_delete(ctrl, -ENOTCONN);
+ 	if (opstate == FCPOP_STATE_ABORTED) {
+ 		spin_lock_irqsave(&ctrl->lock, flags);
+-		if (test_bit(FCCTRL_TERMIO, &ctrl->flags) &&
+-		    op->flags & FCOP_FLAGS_TERMIO) {
++		if (op->flags & FCOP_FLAGS_TERMIO) {
+ 			if (!--ctrl->iocnt)
+ 				wake_up(&ctrl->ioabort_wait);
+ 		}
+@@ -1892,6 +1899,19 @@ char *nvme_fc_io_getuuid(struct nvmefc_fcp_req *req)
  }
+ EXPORT_SYMBOL_GPL(nvme_fc_io_getuuid);
  
- /*
-@@ -2418,6 +2436,13 @@ nvme_fc_ctrl_get(struct nvme_fc_ctrl *ctrl)
- 	return kref_get_unless_zero(&ctrl->ref);
- }
- 
++/*
++ * Start recovery only if this caller can claim it with a state change.
++ */
 +static void
-+nvme_fc_stop_ctrl(struct nvme_ctrl *nctrl)
++nvme_fc_start_ioerr_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
 +{
-+	flush_work(&to_fc_ctrl(nctrl)->ioerr_work);
-+	cancel_delayed_work_sync(&to_fc_ctrl(nctrl)->connect_work);
++	if (nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_RESETTING)) {
++		dev_warn(ctrl->ctrl.device, "NVME-FC{%d}: starting error recovery %s\n",
++			 ctrl->cnum, errmsg);
++		queue_work(nvme_reset_wq, &ctrl->ioerr_work);
++	}
 +}
 +
- /*
-  * All accesses from nvme core layer done - can now free the
-  * controller. Called after last nvme_put_ctrl() call
-@@ -2526,39 +2551,6 @@ __nvme_fc_abort_outstanding_ios(struct nvme_fc_ctrl *ctrl, bool start_queues)
- 		nvme_unquiesce_admin_queue(&ctrl->ctrl);
- }
- 
--static void
--nvme_fc_error_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
--{
--	enum nvme_ctrl_state state = nvme_ctrl_state(&ctrl->ctrl);
--
--	/*
--	 * if an error (io timeout, etc) while (re)connecting, the remote
--	 * port requested terminating of the association (disconnect_ls)
--	 * or an error (timeout or abort) occurred on an io while creating
--	 * the controller.  Abort any ios on the association and let the
--	 * create_association error path resolve things.
--	 */
--	if (state == NVME_CTRL_CONNECTING) {
--		__nvme_fc_abort_outstanding_ios(ctrl, true);
--		dev_warn(ctrl->ctrl.device,
--			"NVME-FC{%d}: transport error during (re)connect\n",
--			ctrl->cnum);
--		return;
--	}
--
--	/* Otherwise, only proceed if in LIVE state - e.g. on first error */
--	if (state != NVME_CTRL_LIVE)
--		return;
--
--	dev_warn(ctrl->ctrl.device,
--		"NVME-FC{%d}: transport association event: %s\n",
--		ctrl->cnum, errmsg);
--	dev_warn(ctrl->ctrl.device,
--		"NVME-FC{%d}: resetting controller\n", ctrl->cnum);
--
--	nvme_reset_ctrl(&ctrl->ctrl);
--}
--
- static enum blk_eh_timer_return nvme_fc_timeout(struct request *rq)
+ static void
+ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
  {
- 	struct nvme_fc_fcp_op *op = blk_mq_rq_to_pdu(rq);
-@@ -3406,7 +3398,6 @@ nvme_fc_reset_ctrl_work(struct work_struct *work)
- 	}
+@@ -2049,9 +2069,8 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
+ 		nvme_fc_complete_rq(rq);
+ 
+ check_error:
+-	if (terminate_assoc &&
+-	    nvme_ctrl_state(&ctrl->ctrl) != NVME_CTRL_RESETTING)
+-		queue_work(nvme_reset_wq, &ctrl->ioerr_work);
++	if (terminate_assoc)
++		nvme_fc_start_ioerr_recovery(ctrl, "io error");
  }
  
--
- static const struct nvme_ctrl_ops nvme_fc_ctrl_ops = {
- 	.name			= "fc",
- 	.module			= THIS_MODULE,
-@@ -3419,6 +3410,7 @@ static const struct nvme_ctrl_ops nvme_fc_ctrl_ops = {
- 	.submit_async_event	= nvme_fc_submit_async_event,
- 	.delete_ctrl		= nvme_fc_delete_ctrl,
- 	.get_address		= nvmf_get_address,
-+	.stop_ctrl		= nvme_fc_stop_ctrl,
- 	.get_virt_boundary	= nvmf_get_virt_boundary,
- };
+ static int
+@@ -2548,24 +2567,32 @@ static enum blk_eh_timer_return nvme_fc_timeout(struct request *rq)
+ 	struct nvme_fc_cmd_iu *cmdiu = &op->cmd_iu;
+ 	struct nvme_command *sqe = &cmdiu->sqe;
  
+-	/*
+-	 * Attempt to abort the offending command. Command completion
+-	 * will detect the aborted io and will fail the connection.
+-	 */
+ 	dev_info(ctrl->ctrl.device,
+ 		"NVME-FC{%d.%d}: io timeout: opcode %d fctype %d (%s) w10/11: "
+ 		"x%08x/x%08x\n",
+ 		ctrl->cnum, qnum, sqe->common.opcode, sqe->fabrics.fctype,
+ 		nvme_fabrics_opcode_str(qnum, sqe),
+ 		sqe->common.cdw10, sqe->common.cdw11);
+-	if (__nvme_fc_abort_op(ctrl, op))
+-		nvme_fc_error_recovery(ctrl, "io timeout abort failed");
++
++	if (nvme_ctrl_state(&ctrl->ctrl) != NVME_CTRL_LIVE) {
++		/*
++		 * The association is being set up, being torn down or is
++		 * already gone, so recovery cannot be started from here.
++		 * Abort the command so the connect or teardown it would
++		 * block can make progress. It completes through
++		 * nvme_fc_fcpio_done() once the LLDD has finished the
++		 * abort, and the abort is counted so a teardown that
++		 * follows waits for it.
++		 */
++		__nvme_fc_abort_op(ctrl, op);
++		return BLK_EH_DONE;
++	}
+ 
+ 	/*
+-	 * the io abort has been initiated. Have the reset timer
+-	 * restarted and the abort completion will complete the io
+-	 * shortly. Avoids a synchronous wait while the abort finishes.
++	 * A LIVE controller starts error recovery, which tears the
++	 * association down and completes this request.
+ 	 */
++	nvme_fc_start_ioerr_recovery(ctrl, "io timeout");
+ 	return BLK_EH_RESET_TIMER;
+ }
+ 
+@@ -3180,6 +3207,15 @@ nvme_fc_create_association(struct nvme_fc_ctrl *ctrl)
+ 	dev_warn(ctrl->ctrl.device,
+ 		"NVME-FC{%d}: create_assoc failed, assoc_id %llx ret %d\n",
+ 		ctrl->cnum, ctrl->association_id, ret);
++	/*
++	 * A failed connect step has already completed its request, but
++	 * other requests, such as keep-alive, may still be outstanding in
++	 * LLDD. Abort these requests and wait for them.
++	 */
++	__nvme_fc_abort_outstanding_ios(ctrl, true);
++	spin_lock_irq(&ctrl->lock);
++	wait_event_lock_irq(ctrl->ioabort_wait, ctrl->iocnt == 0, ctrl->lock);
++	spin_unlock_irq(&ctrl->lock);
+ 	/* send a Disconnect(association) LS to fc-nvme target */
+ 	nvme_fc_xmt_disconnect_assoc(ctrl);
+ 	spin_lock_irqsave(&ctrl->lock, flags);
+@@ -3217,7 +3253,6 @@ nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl)
+ 
+ 	spin_lock_irqsave(&ctrl->lock, flags);
+ 	set_bit(FCCTRL_TERMIO, &ctrl->flags);
+-	ctrl->iocnt = 0;
+ 	spin_unlock_irqrestore(&ctrl->lock, flags);
+ 
+ 	__nvme_fc_abort_outstanding_ios(ctrl, false);
 -- 
 2.56.1
 
