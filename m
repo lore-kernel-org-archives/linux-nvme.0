@@ -2,71 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307D606A31A
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 07:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5C1606A31F
+	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 07:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qpr+Eauv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X2YYkrjo;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dzt4d2wE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:To:From:Subject
-	:Message-ID:Date:MIME-Version:Reply-To:Cc:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=HQ3ThWQPzdUEVc/ec2o24wceT2t3VpYH4KFrbljSPIc=; b=Qpr+Eauv64Vq5cXmMp45pRn6LH
-	c26z5MBwbdSEvs8vlAIxaW8orNyXDZpXh+ECMtxaClbrXPS9PGgSSP+u2kC+vd2KaYKv2JvxY13Q2
-	vxyOQoy+5RjeArjd1rAU1vgeMzTIKRdldrywicnSioRF9kJm2UUal5SSV+gtHG3AYTF4+MdnkIkfK
-	kGE5dQdlA4GLSPfPlSl1r8PIJq78di1kxAevxS1ef0teE6msyeHvrNTJJ4dWH/YJOSpT9nS7G6eUK
-	ICON4KEi+umenRG2C6ga+IZFktiVI+QAbYAJHf8n3dBQnp5huxSD2ewgCtN1rzNot+1RL+1Yh/1/T
-	IMvbAERA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=drX2yN156HvmsU8kb2HwOuCRLOjhpJHeCipI7AUXdHo=; b=X2YYkrjoIlylbP
+	iykyhLUaXEn2nKa5mnA3lIU1PRi8r24XEPT3EpeVB7HS9CcULQIMPFc+ub6WKxxH4xc9QNg6A3Jd/
+	dDIpwgZBDjhoackfVmcZh/utAWmk+0AXp7E1AUK18r93ucSmxZ8rFHbboCLoQjRiZu779Ln7jvqLY
+	lVy4YydDaZvuEhPHvq7WZmnbj3UyMg/BryTNb3tgM2enHkLVDZHpcNBpZKF/MRDqywjavma2lGJg7
+	7wfeTBiy9ellOF5QVoIBE54vwY+5dZVgyCknZZbVEgLRZ7B82FRLFNL7fHHfVDB3F4dQqnJwZglKQ
+	kfZRYfP2G2Ze4yXAhM2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdDj-0000000Ebyy-0H64;
-	Thu, 24 Dec 2026 07:26:39 +0000
-Received: from mail-oi2-f8.google.com ([74.125.231.200])
+	id 1xgdZr-0000000Ee0P-2LGL;
+	Thu, 24 Dec 2026 07:49:31 +0000
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdDf-0000000EbyL-2krd
+	id 1xgdZo-0000000Ee00-1x9m
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 07:26:37 +0000
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-586319a7a83so1119142b6e.0
-        for <linux-nvme@lists.infradead.org>; Wed, 23 Dec 2026 23:26:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097194; x=1798701994;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HQ3ThWQPzdUEVc/ec2o24wceT2t3VpYH4KFrbljSPIc=;
-        b=gPeGLOYUxyiML2JRfRDOJd2wO2muV8lxPNSq2cs5TXoaJa76HyWPaAcjwHOJxK4vT6
-         1IpBsFHZNcwLFgsgkU/8uG3SuY6lQ2bOlnt6W+R/N90CmY/BfhFr3eYDGlbm2QogOmz/
-         MynWC+ImQS8xJBHQ6uT8raPS8PpE7x7YCAFTpXCzeuNSu7TLsk6IY8L9bbSkUVrtIpJQ
-         POpDpicfXD/QtV0VL5tQ8U70WTZh+EFRBS2X+l7tsRWefnpfD6ZL8b0PeRPRooWo/b/S
-         /RMw5zNGI3BQ2me4E1Y+M8ISNAb9doRcLu/7huOWSXQpIcfg0RTHbgZbwHdKUUjpAnOH
-         K2CQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtnKlqZ32mErl6R/l5qbC6cLXUB5lVikHASdFQKWQPB7PxriWDO0PkDRPMEsFfL5cypQHqgPQThIQJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uHsFXhHru+7lu+8ffdwroBZRS+j7RfTehGiqCRFrTxu6L2htFKI
-	8aeKubWfHzbaSzbrjs/4LSCVRoDOEjqI4/TpWpvj6KsFiPcemy6tRxQtajyt28B6LvHcciUgncs
-	1ymUeB0deOCYJwrjRyXH6AOTiffIDpBWuAR45QFFxilPm/gYvxURBzJRiF9s=
+	Thu, 24 Dec 2026 07:49:29 +0000
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5UIUQ188137;
+	Thu, 24 Dec 2026 07:49:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=drX2yN
+	156HvmsU8kb2HwOuCRLOjhpJHeCipI7AUXdHo=; b=dzt4d2wEsocBl9/53pqmib
+	pwZEPQ5bnVf2JfEznQb78BGvao+Sta/Pdatua8vIxRDw87cPvgO4jhWe4524TrLX
+	aCGtzxkICFXzaaftqcPsu0VLLB6WO3vFo1a6vxcs355yOqWxmaCHcUtHqhCkvXCC
+	dX35lf+mAXTGIS0pUDX6UAxeHS6epS8megDOqRo+3ZBKRynorTMrQsMnVchiwgdx
+	XVffhFKH9NsKXMb8BpTdZ+/i06kzXnWQg9mZrQARAzN9GgrGg0R35i8PIotl6c10
+	gV/kJugNKheqYu4AqzfMLiKdsxIBM8KLD5c87cYLhBbjBSGOHtZfWTJBC/8D1ERg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sg2f4h-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 07:49:14 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YN33687877;
+	Thu, 24 Dec 2026 07:49:13 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jqs19prec-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 07:49:13 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO7nDgo32309968
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 24 Dec 2026 07:49:13 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F08A458065;
+	Thu, 24 Dec 2026 07:49:12 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A502E5805D;
+	Thu, 24 Dec 2026 07:49:10 +0000 (GMT)
+Received: from [9.61.143.108] (unknown [9.61.143.108])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 24 Dec 2026 07:49:10 +0000 (GMT)
+Message-ID: <ea2d5112-808e-4c7c-9fd3-bdc4454850e1@linux.ibm.com>
+Date: Thu, 24 Dec 2026 13:19:09 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1905:b0:57f:446f:836d with SMTP id
- 5614622812f47-589a2d3c51bmr6914867b6e.27.1798097193997; Wed, 23 Dec 2026
- 23:26:33 -0800 (PST)
-Date: Wed, 23 Dec 2026 23:26:33 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cc929.649a30c8.2d8e6e.055b.GAE@google.com>
-Subject: [syzbot] [nvme?] [integrity?] [lsm?] possible deadlock in
- process_measurement (7)
-From: syzbot <syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com>
-To: chaitanya.kulkarni@wdc.com, hch@lst.de, kch@nvidia.com, 
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, 
-	sagi@grimberg.me, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] nvme: multipath: serialize the ANA state update of a
+ namespace path
+To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
+        Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi Grimberg <sagi@grimberg.me>, Daniel Wagner <dwagner@suse.de>,
+        Hannes Reinecke <hare@suse.de>
+Cc: linux-nvme@lists.infradead.org
+References: <20261223024717.2059863-1-kanie@linux.alibaba.com>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261223024717.2059863-1-kanie@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: z-Hr5k5myVZ4MO27wpidC9fi26uxGK1B
+X-Proofpoint-GUID: NBOjurV0E6mLU3HnAu5KeIX0oWFyAUN9
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2cce7a cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=0k-A6G_em6XRV8la1RoA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyOSBTYWx0ZWRfX+XEask7imLRY
+ cJjbnf3U42NjWA3WLgV6FuNhFJ0AD+aTPO9yQhlnbDpe1SThPusFjUDCWWu7pu/iUGjO1XAQpl1
+ YpjXyhZj1Dd1KNebDDcSqBk2j2lG/fM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyOSBTYWx0ZWRfX/cRfci+XALM/
+ uNjN1eHbYwIpCpRaKZ5yExGi9l1/55IlXIbdzhbFFHyWXwluqzRAOGyq8la5bIcVhwD1yATFgWg
+ PkQGD5WOo5VsXJqyGyIVtJsc1fpLEJ68g/c/3DlFqQTOtqLrhqduQwRpL3girVibXF9XGR01D+3
+ Q7x71oLib/QOR14asIzW/al/ukODi03DMjUaQYTaVzA+GxE4Df1JKiuFe0s/vxqLWHdTQna80/9
+ fvramBDkaCOFpYIA7yoLHqAMniQMFxcdt/cYEchouVVd5EOd9OPLMuKh92zCZZVUpaOEbaArMvF
+ 9p42L1p7a3U7pE409Pj/bxsabDWa/oRm6THWzq6V1n+F7LpDXMM4Bd3IZDXmHaoPzWt3YaEKnLi
+ phy2ceJ5QUNaEFrkrlWeflDrZ+GU7IBqKU3muzpRgvJ/j3zB8FeOt/BRvqAQxdy3wyHJ8hOF7Lr
+ kim8OhFNuXwQDN0bQdw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240029
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_232635_731980_69CAF6FA 
-X-CRM114-Status: GOOD (  10.72  )
-X-Spam-Score: 1.5 (+)
+X-CRM114-CacheID: sfid-20261223_234928_637881_0FEF4FD9 
+X-CRM114-Status: GOOD (  32.99  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,247 +126,216 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+On 12/23/26 8:17 AM, Guixin Liu wrote:
+> @@ -1518,24 +1533,43 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
+>   			.state = 0,
+>   		};
+>   		int ret;
+> +		bool assigned, pending;
+>   
+>   		mutex_lock(&ns->ctrl->ana_lock);
+> -		ns->ana_grpid = le32_to_cpu(anagrpid);
+>   		ret = nvme_parse_ana_log(ns->ctrl, &desc,
+>   					 nvme_lookup_ana_group_desc);
+> -		mutex_unlock(&ns->ctrl->ana_lock);
+>   		if (ret == -ENOENT) {
+>   			/* ANA log buffer gone: fall back to non-ANA */
+> -			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
+> +			ns->ana_grpid = le32_to_cpu(anagrpid);
+>   			ns->ana_state = NVME_ANA_OPTIMIZED;
+> -			nvme_mpath_set_live(ns);
+> -		} else if (desc.state) {
+> -			/* found the group desc: update */
+> -			nvme_update_ns_ana_state(&desc, ns);
+> -		} else {
+> +			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
+> +		} else if (!ns->ana_state) {
+> +			/*
+> +			 * The path is linked into the controller before we get
+> +			 * here, so an ANA log update may have assigned its state
+> +			 * already, from a log newer than anagrpid.  Keep that
+> +			 * state and the NVME_NS_ANA_PENDING flag; only the log
+> +			 * update clears it.
+> +			 */
+> +			ns->ana_grpid = le32_to_cpu(anagrpid);
+> +			if (desc.state)
+> +				nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
+> +		}
+> +		assigned = ns->ana_state != 0;
+> +		if (ret != -ENOENT && !desc.state) {
+>   			/* group desc not found: trigger a re-read */
+>   			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
+> +		}
+> +		pending = test_bit(NVME_NS_ANA_PENDING, &ns->flags);
+> +		mutex_unlock(&ns->ctrl->ana_lock);
+> +		if (ret == -ENOENT) {
+> +			nvme_mpath_set_live(ns);
+> +		} else if (pending) {
+> +			/* the log update clears the flag and sets up the path */
+>   			queue_work(nvme_wq, &ns->ctrl->ana_work);
+> +		} else if (assigned) {
+> +			/* state assigned: finish setting up the path */
+> +			nvme_finish_ns_ana_state(ns);
+>   		}
+>   	} else {
+>   		ns->ana_state = NVME_ANA_OPTIMIZED;
 
-syzbot found the following issue on:
+The changes are good but I think nvme_mpath_add_disk() has become overly complex.
+So I'd reformat it a bit to make it easier to read and reason about.
 
-HEAD commit:    f0457033b41d Merge tag 'wq-for-7.5' of git://git.kernel.or..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=107eaa87580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=dd37a710e817b5b9
-dashboard link: https://syzkaller.appspot.com/bug?extid=b1fbeeb94ad1e9725112
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+I'd also updated nvme_set_ns_ana_state() and retain
+clear_bit(NVME_NS_ANA_PENDING, &ns->flags) so that from the two call sites from
+where it is called, we don't need to explicitly clear NVME_NS_ANA_PENDING.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+And at last, I'd update nvme_finish_ns_ana_state() to accept ana_state as an
+additional argument because calling it from path where ->ana_lock is not held,
+it's not safe to directly access ns->ana_state. So instead we'd take a
+snapshot of ana_state while running under ->ana_lock and then pass that snapshot
+to nvme_finish_ns_ana_state() (when invoked from  nvme_mpath_add_disk()).
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-f0457033.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/db15058cc78f/vmlinux-f0457033.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/ebc50b753a0d/bzImage-f0457033.xz
+Find below a sample code demonstrating above changes:
 
-The issue was bisected by AI to:
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index e2ded689323e..b3f3cfc3d162 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -927,12 +927,25 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl, void *data,
+  	return 0;
+  }
 
-commit d5eff33ee6f80864d889d64fd3f6ea7b78dd1b24
-Author: Chaitanya Kulkarni <chaitanya.kulkarni@wdc.com>
-Date:   Wed May 23 04:34:39 2018 +0000
+-static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
+-		struct nvme_ns *ns)
++/*
++ * Called with ctrl->ana_lock held: nvme_mpath_add_disk() takes the same
++ * lock to decide whether the state of the path has been assigned.
++ */
++static void nvme_set_ns_ana_state(struct nvme_ctrl *ctrl,
++				  struct nvme_ana_group_desc *desc,
++				  struct nvme_ns *ns)
++	__must_hold(&ctrl->ana_lock)
+  {
++	lockdep_assert_held(&ctrl->ana_lock);
++
+  	ns->ana_grpid = le32_to_cpu(desc->grpid);
+  	ns->ana_state = desc->state;
+  	clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
++}
++
++static void nvme_finish_ns_ana_state(struct nvme_ns *ns,
++		enum nvme_ana_state ana_state)
++{
+  	/*
+  	 * nvme_mpath_set_live() will trigger I/O to the multipath path device
+  	 * and in turn to this path device.  However we cannot accept this I/O
+@@ -942,7 +955,7 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
+  	 * will reprocess the ANA log page in nvme_mpath_update() once the
+  	 * controller is ready.
+  	 */
+-	if (nvme_state_is_live(ns->ana_state) &&
++	if (nvme_state_is_live(ana_state) &&
+  	    nvme_ctrl_state(ns->ctrl) == NVME_CTRL_LIVE)
+  		nvme_mpath_set_live(ns);
+  	else {
+@@ -970,6 +983,7 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
 
-    nvmet: add simple file backed ns support
+  static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
+  		struct nvme_ana_group_desc *desc, void *data)
++	__must_hold(&ctrl->ana_lock)
+  {
+  	u32 nr_nsids = le32_to_cpu(desc->nnsids), n = 0;
+  	unsigned *nr_change_groups = data;
+@@ -994,8 +1008,10 @@ static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
+  		nsid = le32_to_cpu(desc->nsids[n]);
+  		if (ns->head->ns_id < nsid)
+  			continue;
+-		if (ns->head->ns_id == nsid)
+-			nvme_update_ns_ana_state(desc, ns);
++		if (ns->head->ns_id == nsid) {
++			nvme_set_ns_ana_state(ctrl, desc, ns);
++			nvme_finish_ns_ana_state(ns, ns->ana_state);
++		}
+  		if (++n == nr_nsids)
+  			break;
+  		if (ns->head->ns_id > nsid)
+@@ -1512,35 +1528,51 @@ void nvme_mpath_remove_sysfs_link(struct nvme_ns *ns)
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=96e9dc7a-00f8-4679-a4bc-af90e19979d7
+  void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
+  {
+-	if (nvme_ctrl_use_ana(ns->ctrl)) {
+-		struct nvme_ana_group_desc desc = {
+-			.grpid = anagrpid,
+-			.state = 0,
+-		};
+-		int ret;
++	struct nvme_ana_group_desc desc = {
++		.grpid = anagrpid,
++		.state = 0,
++	};
++	int ret = 0;
++
++	if (!nvme_ctrl_use_ana(ns->ctrl)) {
++		ns->ana_state = NVME_ANA_OPTIMIZED;
++		nvme_mpath_set_live(ns);
++		return;
++	}
 
-AI-generated root cause summary:
-A circular locking dependency exists among &ima_iint_mutex_key[depth]
-(iint->mutex), &p->frag_sem (configfs_fragment->frag_sem), and &subsys->lock
-(nvmet_subsys->lock) when a custom IMA policy measures configfs files.
-nvmet_ns_enable() holds subsys->lock (and is invoked from
-nvmet_ns_enable_store() holding down_read(&frag->frag_sem) and
-down_write(&nvmet_config_sem)) across nvmet_file_ns_enable() ->
-filp_open(ns->device_path, ...), which triggers ima_file_check() ->
-process_measurement() and locks iint->mutex before file_check_backing()
-validates the file type. Meanwhile, when a non-readable configfs file is opened,
-process_measurement() holds iint->mutex while ima_calc_file_hash() calls
-dentry_open(..., O_RDONLY) -> __configfs_open_file() ->
-down_read(&frag->frag_sem), and nvmet_ns_device_path_store() acquires
-subsys->lock under down_read(&frag->frag_sem). With a waiting
-down_write(&frag->frag_sem) from configfs_rmdir() or
-configfs_unregister_group(), the same frag_sem and iint->mutex instances can
-form a real 3-way deadlock.
+-		mutex_lock(&ns->ctrl->ana_lock);
++	mutex_lock(&ns->ctrl->ana_lock);
++	if (ns->ana_state) {
++		/*
++		 * The path is linked into the controller before we get here,
++		 * so an ANA log update may have set it up already, from a log
++		 * newer than anagrpid. Leave it alone.
++		 */
++		desc.state = ns->ana_state;
++	} else {
+  		ns->ana_grpid = le32_to_cpu(anagrpid);
+  		ret = nvme_parse_ana_log(ns->ctrl, &desc,
+-					 nvme_lookup_ana_group_desc);
+-		mutex_unlock(&ns->ctrl->ana_lock);
++				nvme_lookup_ana_group_desc);
+  		if (ret == -ENOENT) {
+  			/* ANA log buffer gone: fall back to non-ANA */
+-			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
+  			ns->ana_state = NVME_ANA_OPTIMIZED;
+-			nvme_mpath_set_live(ns);
++			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
+  		} else if (desc.state) {
+  			/* found the group desc: update */
+-			nvme_update_ns_ana_state(&desc, ns);
++			nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
+  		} else {
+  			/* group desc not found: trigger a re-read */
+  			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
+-			queue_work(nvme_wq, &ns->ctrl->ana_work);
+  		}
+-	} else {
+-		ns->ana_state = NVME_ANA_OPTIMIZED;
+-		nvme_mpath_set_live(ns);
+  	}
++	mutex_unlock(&ns->ctrl->ana_lock);
++
++	/* anything that can issue I/O must run without ana_lock */
++	if (ret == -ENOENT)
++		nvme_mpath_set_live(ns);
++	else if (desc.state)
++		nvme_finish_ns_ana_state(ns, desc.state);
++	else
++		queue_work(nvme_wq, &ns->ctrl->ana_work);
+  }
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b1fbeeb94ad1e9725112
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
-
-bridge0: port 2(bridge_slave_1) entered disabled state
-bridge0: port 1(bridge_slave_0) entered disabled state
-nvmet: adding nsid 1 to subsystem testsubsys
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L     
-------------------------------------------------------
-syz.5.324/7437 is trying to acquire lock:
-ffff888026af6270 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
-
-but task is already holding lock:
-ffff88804cc49868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x660 drivers/nvme/target/core.c:592
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #2 (&subsys->lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       nvmet_ns_device_path_store+0x53/0x1b0 drivers/nvme/target/configfs.c:547
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:672
-       ksys_write+0x12a/0x250 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (&p->frag_sem){.+.+}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_read+0x94/0x4c0 kernel/locking/rwsem.c:1584
-       __configfs_open_file+0xe8/0x9c0 fs/configfs/file.c:304
-       do_dentry_open+0x674/0x1470 fs/open.c:1010
-       vfs_open+0x8a/0x400 fs/open.c:1117
-       dentry_open+0x71/0xd0 fs/open.c:1159
-       ima_calc_file_hash+0xe1/0x380 security/integrity/ima/ima_crypto.c:269
-       ima_collect_measurement+0xa8b/0xcd0 security/integrity/ima/ima_api.c:309
-       process_measurement+0xea8/0x23c0 security/integrity/ima/ima_main.c:427
-       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2785
-       do_open fs/namei.c:4975 [inline]
-       path_openat+0x16af/0x2640 fs/namei.c:5138
-       do_file_open+0x20e/0x430 fs/namei.c:5167
-       do_sys_openat2+0x163/0x1d0 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x12d/0x210 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
-       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2785
-       do_open fs/namei.c:4975 [inline]
-       path_openat+0x16af/0x2640 fs/namei.c:5138
-       do_file_open+0x20e/0x430 fs/namei.c:5167
-       file_open_name+0x1eb/0x490 fs/open.c:1459
-       filp_open+0x2e/0x50 fs/open.c:1476
-       nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
-       nvmet_ns_enable+0x44e/0x660 drivers/nvme/target/core.c:610
-       nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:748
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:672
-       ksys_write+0x12a/0x250 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  &ima_iint_mutex_key[depth] --> &p->frag_sem --> &subsys->lock
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&subsys->lock);
-                               lock(&p->frag_sem);
-                               lock(&subsys->lock);
-  lock(&ima_iint_mutex_key[depth]);
-
- *** DEADLOCK ***
-
-locks held by syz.5.324/7437: 6, on CPU#3:
- #0: ffff88803a1360f0 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x2aa/0x380 fs/file.c:1435
- #1: ffff888025e7a478 (sb_writers#24){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:724
- #2: ffff88803cdb2280 (&buffer->mutex#2){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
- #3: ffff88803ee55e70 (&p->frag_sem){.+.+}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
- #3: ffff88803ee55e70 (&p->frag_sem){.+.+}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
- #4: ffffffff91192188 (nvmet_config_sem){+.+.}-{4:4}, at: nvmet_ns_enable_store+0xa5/0x160 drivers/nvme/target/configfs.c:746
- #5: ffff88804cc49868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x660 drivers/nvme/target/core.c:592
-
-stack backtrace:
-CPU: 3 UID: 0 PID: 7437 Comm: syz.5.324 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
- lock_acquire kernel/locking/lockdep.c:5942 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
- process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
- ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
- security_file_post_open+0xc4/0x210 security/security.c:2785
- do_open fs/namei.c:4975 [inline]
- path_openat+0x16af/0x2640 fs/namei.c:5138
- do_file_open+0x20e/0x430 fs/namei.c:5167
- file_open_name+0x1eb/0x490 fs/open.c:1459
- filp_open+0x2e/0x50 fs/open.c:1476
- nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
- nvmet_ns_enable+0x44e/0x660 drivers/nvme/target/core.c:610
- nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:748
- flush_write_buffer fs/configfs/file.c:207 [inline]
- configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:672
- ksys_write+0x12a/0x250 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7feb46fa9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007feb47ebe028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007feb47235fa0 RCX: 00007feb46fa9c99
-RDX: 0000000000000001 RSI: 00002000000003c0 RDI: 0000000000000007
-RBP: 00007feb4703d203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007feb47236038 R14: 00007feb47235fa0 R15: 00007fff4ca57538
- </TASK>
+  void nvme_mpath_remove_disk(struct nvme_ns_head *head)
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Thanks,
+--Nilay
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
 
