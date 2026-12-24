@@ -2,60 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD89F606A31A
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:28:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F4E606A333
+	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:28:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nGE+nVYA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=liWZ8jDT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y0P5LO9/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHeHhfaS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=sZgztqeHvNF6cAgfGMGB/WDO2FNh582sdjhHPomrD30=; b=nGE+nVYAxESA65
-	yOGvdcBXypWEzPJn04ON5k9J3QcxOjQJu42KqD+MNAsPviPJVawfQkd5W0arIe7HhsJxJmp4eaiP6
-	IE6QtaxBnxuuwQB+icOXbbo8IhC+1rBS0LC8JLevcgDdAG4kLAThRqfiEvEgRG0vUSbkuWtIf/R+6
-	ciWlMPUdwj/tL8wLWPkIF/qYdIO0MNNcj2h/qQ5BHcqWdQDxz/W60lTJPB1yuYBzafaHJReuILmTh
-	XSq+MJn3Sruk48zrM/ue1j7I4bXPiA+cEEkskly/1LqhNwg5qngv2FwPWfRyNYkr1koOneAhoqzez
-	DfypFTrGtDqPAE9SLk0g==;
+	List-Owner; bh=NRwUIn9D9FrJlMCiSgEsB74H3TtJjaUHlDZ+DBKQd/0=; b=y0P5LO9/C54kLN
+	ebLEsvWFitvQnQn+av2/grCZVVRLB7RBfcFugQSeXfnM9WQs7Sv/4+of6Qd9OylS4G7OHIZzNjynY
+	fu0rhFxua2p8VtOorr1903kmAyE9rvXwjgekDzIvxuQvkSMQxXFJXHwKsqrdWjwabG1Mcj+Wb6E//
+	JUwBDLTcrzb/J2csUtDI9ckvki6dfOp2X2NYw+vVZ4fY5JQk8lYZImpxtPR7xfLbIr1gBF1unV9a5
+	ygRFe5DlbTcBiBQ54ezr0g0bnYKYE5rI9by59BmysPJN4KMf1sSZyrMSwr31yy0J+DNvPljgLi4L+
+	Xo4Z/bUmg14Kt6t08D9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaR3-0000000ERrx-2746;
-	Thu, 24 Dec 2026 04:28:13 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xgaRG-0000000ERw7-0F1b;
+	Thu, 24 Dec 2026 04:28:26 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaR0-0000000ERrZ-0QBF
+	id 1xgaRF-0000000ERvc-1sUD
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 04:28:10 +0000
+	Thu, 24 Dec 2026 04:28:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 564606062A;
-	Thu, 24 Dec 2026 04:28:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE45D1F000D9;
-	Thu, 24 Dec 2026 04:28:08 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E385C6062C;
+	Thu, 24 Dec 2026 04:28:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D4F1F000DA;
+	Thu, 24 Dec 2026 04:28:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798086489;
-	bh=sZgztqeHvNF6cAgfGMGB/WDO2FNh582sdjhHPomrD30=;
+	s=k20260515; t=1798086504;
+	bh=NRwUIn9D9FrJlMCiSgEsB74H3TtJjaUHlDZ+DBKQd/0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=liWZ8jDT5aUOCMGwF55Vqffavnrxzd4QFcXjRY9TEgpyqQm4/eAAtqgywk9nUIWhc
-	 /dVKI/ozw5Oij3/0dVu45i5EkqiGvnAWqjsoi9g5TRsoCDcOGKv4QSu7Q/TZibgHS6
-	 9deHlqwrhFhzHRuEZugK6ZAXREevMt0BRinatKSNSIn/tZnZdMWGFcc8PI1ePT8wJA
-	 fxGYX5JGapTu2OlqBvtSYsPz3b/mpBit2u8qvT+5hk4QuPQ0fOnxjdMfFLwQKK+utl
-	 e7nxD+cwY/DORgSr/tDqEW3nSeunPQKmlVsb9OgAKmoV28IDXkxtU80wvMRBlkxJ8r
-	 uDoWK0feQwEzA==
-Message-ID: <sashiko-outbox-286858@kernel.org>
+	b=ZHeHhfaSgAlpvfDXgbDRB1IMOuP6NibvMCmxNF/ndrfYSmd/N8jMiPoKr939ZZkJd
+	 9ITpGJe4z8P/ZG1NtkOduSCvBvC9bDg4ZaLX2EdPuG2csmEpT6qQRwmhPUJY8rCyZf
+	 EpmEWPf9CM5MXHkAw3tjPMCSNn47Y7IdxAHdaptHhtKQxeoht69bPpnXArLnrZ0Gnd
+	 A67eEGEHCYIr8YH7KoOMJruLq3YUTluFQuSMaLhgAs1FhabsZnDOHnLicp3ZlXX3Kc
+	 1HV9vAkoD4w8eTORq/EWwLqweIZd0vJ48DTJjhwGWdrYZ34fPEtgZKUULj+YMRz7Ea
+	 PIviKNAoykP2A==
+Message-ID: <sashiko-outbox-286859@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 05/17] nvmet: Send an AEN on CCR completion
+Subject: Re: [PATCH v8 11/17] nvme-rdma: Use CCR to recover controller that
+ hits an error
 To: "Mohamed Khalfella" <mkhalfella@purestorage.com>
 Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261224041350.4091690-6-mkhalfella@purestorage.com>
+In-Reply-To: <20261224041350.4091690-12-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-6-mkhalfella@purestorage.com>
+ <20261224041350.4091690-12-mkhalfella@purestorage.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:28:08 +0000
+Date: Thu, 24 Dec 2026 04:28:24 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,143 +75,227 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] nvmet: unbounded ctrl->async_events growth via repeated CCR
-  completions
-- [Medium] nvmet: stuck CCR AEN mask bit on
-  nvmet_add_async_event_locked() OOM
-- [Low] nvmet: missing NVME_AER_NOTICE_CCR_COMPLETED in
-  nvmet_async_event tracepoint
-- [Low] nvmet: passthru controllers do not mask CCR AEN in oaes or AEN
-  features
+- [High] nvme-rdma: nvme_rdma_timeout() completes I/O during fencing if
+  deleted
+- [Medium] nvme: nvme_find_ctrl_ccr() skips lower-cntlid controllers in
+  unsorted list
+- [Medium] nvme: missing try_module_get() in nvme_find_ctrl_ccr() allows
+  UAF on unload
+- [Medium] nvme-rdma: fencing_work on nvme_wq stalls ccr_work under
+  reclaim/load
+- [Low] nvme: 32-bit overflow in nvme_fence_timeout_ms() and
+  msecs_to_jiffies()
 --
 
-commit ce66398147e7dcc4cef135f7fff8d100573b6363
+commit e18e4e4fd37845a3e819de1d0836fb08b7bbfcb0
 Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 
-nvmet: Send an AEN on CCR completion
+nvme-rdma: Use CCR to recover controller that hits an error
 
-This commit splits nvmet_add_async_event() into a locked helper and queues a
-CCR completion AEN to source controllers when a targeted controller is torn
-down.  It also enables NVME_AEN_CFG_CCR_COMPLETE in NVMET_AEN_CFG_OPTIONAL
-and clears the CCR AEN mask bit when the CCR log page is read.
+This commit transitions a live nvme-rdma controller to NVME_CTRL_FENCING on
+error and runs nvme_fence_ctrl() from ctrl->fencing_work before starting
+error recovery.  It also rearms timed-out requests while in
+NVME_CTRL_FENCING and flushes fencing_work in nvme_rdma_stop_ctrl().
 
-> diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-=
-cmd.c
-> index b18a49a962b45..1917e93d1726a 100644
-> --- a/drivers/nvme/target/admin-cmd.c
-> +++ b/drivers/nvme/target/admin-cmd.c
-> @@ -654,6 +654,7 @@ static void nvmet_execute_get_log_page_ccr(struct nvm=
-et_req *req)
->  	/* Cleanup completed CCRs if requested */
->  	if (req->cmd->get_log_page.lsp & 0x1)
->  		nvmet_ctrl_cleanup_ccrs(ctrl, false);
-> +	nvmet_clear_aen_bit(req, NVME_AEN_BIT_CCR_COMPLETE);
->  	mutex_unlock(&ctrl->lock);
-
-[Severity: High]
-Can repeated CCR completions cause unbounded growth of ctrl->async_events?
-
-If a remote host connects a source controller without submitting any
-Asynchronous Event Request commands, each CCR completion allocates a
-struct nvmet_async_event in nvmet_add_async_event_locked() and leaves it
-queued on ctrl->async_events.  Issuing Get Log Page for NVME_LOG_CCR with
-lsp bit 0 set and RAE=3D0 cleans up completed CCRs and clears
-NVME_AEN_BIT_CCR_COMPLETE in ctrl->aen_masked without removing or
-deduplicating the already-queued CCR AEN.
-
-Repeating controller connect, CCR, and Get Log Page cycles lets a remote
-NVMe-oF peer accumulate an unbounded number of struct nvmet_async_event
-allocations on ctrl->async_events for the lifetime of the source controller,
-eventually exhausting target memory.
-
-> diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-> index dff94e625597e..b313009182bb1 100644
-> --- a/drivers/nvme/target/core.c
-> +++ b/drivers/nvme/target/core.c
+> diff --git a/drivers/nvme/host/rdma.c b/drivers/nvme/host/rdma.c
+> index c45e45dec2878..66988c17755c4 100644
+> --- a/drivers/nvme/host/rdma.c
+> +++ b/drivers/nvme/host/rdma.c
 
 [ ... ]
 
-> @@ -2034,6 +2042,18 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_a=
-lloc_ctrl_args *args)
+> @@ -1147,6 +1149,26 @@ static void nvme_rdma_reconnect_ctrl_work(struct w=
+ork_struct *work)
+>  	nvme_rdma_reconnect_or_remove(ctrl, ret);
 >  }
->  EXPORT_SYMBOL_GPL(nvmet_alloc_ctrl);
 > =20
-> +static void nvmet_ctrl_notify_ccr(struct nvmet_ctrl *ctrl)
+> +static void nvme_rdma_fencing_work(struct work_struct *work)
 > +{
-> +	lockdep_assert_held(&ctrl->lock);
+> +	struct nvme_rdma_ctrl *rdma_ctrl =3D container_of(work,
+> +			struct nvme_rdma_ctrl, fencing_work);
+> +	struct nvme_ctrl *ctrl =3D &rdma_ctrl->ctrl;
+> +	unsigned long rem;
 > +
-> +	if (nvmet_aen_bit_disabled(ctrl, NVME_AEN_BIT_CCR_COMPLETE))
+> +	/* Skip fencing if the controller has been deleted */
+> +	if (nvme_ctrl_state(ctrl) !=3D NVME_CTRL_FENCING)
 > +		return;
 > +
-> +	nvmet_add_async_event_locked(ctrl, NVME_AER_NOTICE,
-> +				     NVME_AER_NOTICE_CCR_COMPLETED,
-> +				     NVME_LOG_CCR);
+> +	rem =3D nvme_fence_ctrl(ctrl);
+> +	if (rem)
+> +		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
+> +
+> +	nvme_change_ctrl_state(ctrl, NVME_CTRL_FENCED);
+> +	if (nvme_change_ctrl_state(ctrl, NVME_CTRL_RESETTING))
+> +		queue_work(nvme_reset_wq, &rdma_ctrl->err_work);
 > +}
 
 [Severity: Medium]
-Does this leave NVME_AEN_BIT_CCR_COMPLETE stuck in ctrl->aen_masked if
-nvmet_add_async_event_locked() fails to allocate?
+Can nvme_fence_ctrl() skip remaining live source controllers when CCR fails
+on the first candidate?
 
-nvmet_aen_bit_disabled() sets NVME_AEN_BIT_CCR_COMPLETE in ctrl->aen_masked
-via test_and_set_bit() before nvmet_add_async_event_locked() runs.  If
-kmalloc_obj(*aen) fails, nvmet_add_async_event_locked() silently returns
-void, so no AEN is delivered and all future CCR completion AENs on that
-controller are suppressed until the host independently reads NVME_LOG_CCR
-with RAE=3D0.
+nvme_init_subsystem() appends controllers to subsys->ctrls in connection
+order via list_add_tail(), so the list is not sorted by cntlid.  However,
+nvme_find_ctrl_ccr() breaks on the first live entry with
+ctrl->cntlid >=3D min_cntlid, and nvme_fence_ctrl() advances
+min_cntlid =3D sctrl->cntlid + 1 after a failed attempt.
+
+If subsys->ctrls holds cntlid 10 followed by cntlid 5 and CCR fails on 10,
+min_cntlid becomes 11 and the next lookup skips cntlid 5 instead of trying
+it, causing CCR fencing to fail prematurely.  Selecting the candidate with
+the smallest cntlid >=3D min_cntlid across the full list (or keeping
+subsys->ctrls sorted) would avoid this.
+
+[Severity: Medium]
+Can nvme_put_ctrl_ccr() trigger a use-after-free in unloaded module memory
+if the source controller belongs to another transport module?
+
+nvme_find_ctrl_ccr() pins the source controller with nvme_get_ctrl() and
+blk_get_queue(), but does not take a module reference with
+try_module_get(ctrl->ops->module).  In a mixed-transport subsystem (for
+example, nvme-rdma fencing via an nvme-tcp controller), unloading the
+source transport module can complete while nvme_issue_wait_ccr() sleeps:
+
+kworker (nvme-rdma)               rmmod nvme_tcp
+nvme_rdma_fencing_work()
+  nvme_fence_ctrl()
+    nvme_find_ctrl_ccr()
+      nvme_get_ctrl(sctrl)
+    wait_for_completion_timeout()
+                                  nvme_tcp_cleanup_module()
+                                    nvme_delete_ctrl(sctrl)
+                                    flush_workqueue(nvme_delete_wq)
+                                      nvme_put_ctrl(sctrl)  /* ref > 0 */
+                                  /* nvme_tcp.ko unloads */
+    nvme_put_ctrl_ccr(sctrl)
+      nvme_put_ctrl(sctrl)
+        nvme_free_ctrl(sctrl)
+          sctrl->ops->free_ctrl()  <-- use-after-free
+
+Pinning ctrl->ops->module with try_module_get() in nvme_find_ctrl_ccr() and
+releasing it in nvme_put_ctrl_ccr() would keep the transport module loaded
+until fencing is done with sctrl.
+
+[Severity: Low]
+Can nvme_fence_timeout_ms() overflow 32-bit arithmetic or get truncated by
+msecs_to_jiffies() for large keep_alive_tmo values?
+
+nvmf_parse_options() allows keep_alive_tmo up to INT_MAX, stored in the
+unsigned int ctrl->kato.  In drivers/nvme/host/nvme.h,
+nvme_fence_timeout_ms() computes 3 * ctrl->kato * 1000 (or 2 * ctrl->kato
+* 1000) in 32-bit unsigned int arithmetic before widening to unsigned long,
+so large kato values wrap modulo 2^32 to a tiny timeout and abort fencing
+prematurely.
+
+Even without wrapping, nvme_fence_ctrl() passes the unsigned long timeout
+to msecs_to_jiffies(), which truncates to unsigned int and returns
+MAX_JIFFY_OFFSET whenever bit 31 is set, leaving an effectively infinite
+fencing deadline.
 
 [ ... ]
 
-> diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-> index 46e88811e0d57..108bf65860c81 100644
-> --- a/drivers/nvme/target/nvmet.h
-> +++ b/drivers/nvme/target/nvmet.h
-> @@ -45,7 +45,8 @@
->   * Supported optional AENs:
->   */
->  #define NVMET_AEN_CFG_OPTIONAL \
-> -	(NVME_AEN_CFG_NS_ATTR | NVME_AEN_CFG_ANA_CHANGE)
-> +	(NVME_AEN_CFG_NS_ATTR | NVME_AEN_CFG_ANA_CHANGE | \
-> +	 NVME_AEN_CFG_CCR_COMPLETE)
+> @@ -1174,11 +1196,11 @@ static void nvme_rdma_error_recovery_work(struct =
+work_struct *work)
+> =20
+>  static void nvme_rdma_error_recovery(struct nvme_rdma_ctrl *ctrl)
+>  {
+> -	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_RESETTING))
+> +	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_FENCING))
+>  		return;
+> =20
+> -	dev_warn(ctrl->ctrl.device, "starting error recovery\n");
+> -	queue_work(nvme_reset_wq, &ctrl->err_work);
+> +	dev_warn(ctrl->ctrl.device, "starting controller fencing\n");
+> +	queue_work(nvme_wq, &ctrl->fencing_work);
+>  }
 
-[Severity: Low]
-Should passthru controllers mask NVME_AEN_CFG_CCR_COMPLETE in AEN features
-and id->oaes?
+[Severity: Medium]
+Can queuing ctrl->fencing_work onto nvme_wq stall CCR completion under
+memory reclaim or heavy load?
 
-Passthru controllers do not support CCR: nvmet_passthru_override_id_ctrl()
-zeroes id->cirn, id->ciu, and id->ccrl, and nvmet_parse_passthru_admin_cmd()
-rejects nvme_admin_cross_ctrl_reset.  Because nvmet_alloc_ctrl() initializes
-ctrl->aen_enabled from NVMET_AEN_CFG_OPTIONAL and passthru handles
-NVME_FEAT_ASYNC_EVENT Get/Set Features locally via NVMET_AEN_CFG_ALL,
-passthru controllers now report NVME_AEN_CFG_CCR_COMPLETE enabled by default
-and accept setting it.
+nvme_rdma_fencing_work() runs on nvme_wq and blocks in
+nvme_issue_wait_ccr() waiting for ccr.complete, which is only completed by
+nvme_ccr_work().  However, nvme_handle_aen_notice() queues sctrl->ccr_work
+onto the same nvme_wq.
 
-nvmet_passthru_override_id_ctrl() also does not clear
-NVME_AEN_CFG_CCR_COMPLETE from id->oaes when the underlying controller
-supports CCR, exposing contradictory capability reporting to hosts.
+Because nvme_wq has WQ_MEM_RECLAIM, under memory pressure it falls back to
+a single rescuer thread, so a running fencing_work blocks ccr_work until
+wait_for_completion_timeout() expires (up to kato seconds per path) and
+also starves ka_work and async_event_work on healthy controllers.  Queuing
+fencing_work on a separate WQ_UNBOUND | WQ_MEM_RECLAIM workqueue avoids
+this same-workqueue wait dependency.
 
-> diff --git a/include/linux/nvme.h b/include/linux/nvme.h
-> index 898d7464e8538..d1736668c5f4f 100644
-> --- a/include/linux/nvme.h
-> +++ b/include/linux/nvme.h
-> @@ -873,12 +873,14 @@ enum {
->  	NVME_AER_NOTICE_FW_ACT_STARTING =3D 0x01,
->  	NVME_AER_NOTICE_ANA		=3D 0x03,
->  	NVME_AER_NOTICE_DISC_CHANGED	=3D 0xf0,
-> +	NVME_AER_NOTICE_CCR_COMPLETED	=3D 0xf4,
->  };
+[ ... ]
 
-[Severity: Low]
-Should aer_name(NVME_AER_NOTICE_CCR_COMPLETED) also be added to
-TRACE_EVENT(nvmet_async_event) in drivers/nvme/target/trace.h?
+> @@ -1985,17 +2007,19 @@ static enum blk_eh_timer_return nvme_rdma_timeout=
+(struct request *rq)
+>  	struct nvme_rdma_ctrl *ctrl =3D queue->ctrl;
+>  	struct nvme_command *cmd =3D req->req.cmd;
+>  	int qid =3D nvme_rdma_queue_idx(queue);
+> +	enum nvme_ctrl_state state;
+> =20
+>  	dev_warn(ctrl->ctrl.device,
+>  		 "I/O tag %d (%04x) opcode %#x (%s) QID %d timeout\n",
+>  		 rq->tag, nvme_cid(rq), cmd->common.opcode,
+>  		 nvme_fabrics_opcode_str(qid, cmd), qid);
+> =20
+> -	if (nvme_ctrl_state(&ctrl->ctrl) !=3D NVME_CTRL_LIVE) {
+> +	state =3D nvme_ctrl_state(&ctrl->ctrl);
+> +	if (state !=3D NVME_CTRL_LIVE && state !=3D NVME_CTRL_FENCING) {
+>  		/*
+> -		 * If we are resetting, connecting or deleting we should
+> -		 * complete immediately because we may block controller
+> -		 * teardown or setup sequence
+> +		 * If fencing has finished or we are resetting, connecting,
+> +		 * or deleting we should complete immediately because we may
+> +		 * block controller teardown or setup sequence
+>  		 * - ctrl disable/shutdown fabrics requests
+>  		 * - connect requests
+>  		 * - initialization admin requests
+> @@ -2011,7 +2035,9 @@ static enum blk_eh_timer_return nvme_rdma_timeout(s=
+truct request *rq)
+> =20
+>  	/*
+>  	 * LIVE state should trigger the normal error recovery which will
+> -	 * handle completing this request.
+> +	 * handle completing this request. In FENCING state the request must
+> +	 * not be completed before fencing has finished, so just rearm the
+> +	 * timer and let the error recovery pick it up.
+>  	 */
+>  	nvme_rdma_error_recovery(ctrl);
+>  	return BLK_EH_RESET_TIMER;
 
-nvmet_async_events_process() logs delivered AENs through
-trace_nvmet_async_event(), where __print_symbolic() maps every other
-NVME_AER_NOTICE_* value; without this entry it prints the raw 0xf4 hex value
-instead.
+[Severity: High]
+Can nvme_rdma_timeout() complete an in-flight request before fencing
+finishes if the controller is deleted concurrently?
+
+nvme_change_ctrl_state() allows an immediate transition from
+NVME_CTRL_FENCING to NVME_CTRL_DELETING (for instance during HCA removal in
+nvme_rdma_remove_one() or an administrative disconnect).  While
+nvme_rdma_stop_ctrl() then waits in flush_work(&ctrl->fencing_work),
+nvme_rdma_timeout() sees NVME_CTRL_DELETING instead of NVME_CTRL_FENCING:
+
+CPU0                              CPU1
+nvme_rdma_fencing_work()
+  nvme_fence_ctrl()
+    /* waiting on CCR */
+                                  nvme_delete_ctrl()
+                                    nvme_change_ctrl_state(DELETING)
+                                    nvme_rdma_stop_ctrl()
+                                      flush_work(&ctrl->fencing_work)
+<timeout work>
+nvme_rdma_timeout(rq)
+  state =3D=3D NVME_CTRL_DELETING
+  nvme_rdma_complete_timed_out(rq)  <-- completes while unfenced
+
+nvmf_complete_timed_out_request() completes rq with
+NVME_SC_HOST_ABORTED_CMD, which nvme_decide_disposition() treats as a path
+error and fails over immediately to another multipath controller.  Retrying
+an in-flight write on another path before CCR completes can cause silent
+data corruption.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224041350.4091=
-690-1-mkhalfella@purestorage.com?part=3D5
+690-1-mkhalfella@purestorage.com?part=3D11
 
