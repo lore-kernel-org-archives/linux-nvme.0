@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C52606A31F
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9B1606A31A
+	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oFZJNnPb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1e7geI4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b+7BWz2n;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1CoC5Jj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IVlZ3o+EaL+IKQnmXLiUF/qCY8sKb3YwVX6tQR0LPfk=; b=oFZJNnPb7jPQMN
-	xHznMaB3XmU0ZsZEH41coLx40DYivJGCexRiyeF2sszJKyhL4KHLrGb6sTmPuqUgAeYWyu1N8Rz99
-	a6OfrXt565sKIb5+m7LgNfbmm7O+qfGILQOuLvS6SP+RFuzAmz+scx0wgQrG+jSZkPQxOmf9FeS3D
-	Fw6HniTYT8v/go91Tt52uKnNpFKgY+yq9ieeZa0FyY/kBK/GE8vjjNxuD0OaPolABix1xg3v3or3X
-	5/Ef0ZnkF8y94Uj6CMu1osRB8NlIABAaWf2XldN6BKgLPP3SAvzY5L4Qy0KMQQ/LIntWfv5wZDKHV
-	mlt+dul8DmIjtUgzGHEQ==;
+	List-Owner; bh=PKNaVk00Rvs3m9pgjcTNKeOaqhc+kVf8+JD5bdgnWEw=; b=b+7BWz2nPDAMSy
+	bBqUM53hyUaCifIcQS9fnDelkx9PVEFLrt0a1m1qEpeB9PwH/Wd2XMc0FuW8xmj206bpOq0dRl+uv
+	76fIXoIJoFS1dBqhJXYM8oQ56FAf/lA4FZ6/ccpTG9fiLgbKVqvFrmMW4IJleFqetlOIEXRv+/Qxc
+	ZT7z77PZs/VGj/qfyWr+jmuc+4U401WEi8fnjOS2URtEybGFesmgBSYmo9pfcnavAeQMHiJUfNqiz
+	959o6ff2EGyyrUiN44LnC90oRiKvF4myaxTDCIx2z9OKDyqAL8LKz0PCVnoPcKeV55lF4lC6SFT5R
+	cD198mJNvb+2QlAh0d4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaVk-0000000ESq7-458k;
-	Thu, 24 Dec 2026 04:33:04 +0000
+	id 1xgaW0-0000000ESt1-0NFu;
+	Thu, 24 Dec 2026 04:33:20 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaVj-0000000ESpl-1cU2
+	id 1xgaVy-0000000ESsn-3bCP
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 04:33:03 +0000
+	Thu, 24 Dec 2026 04:33:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0415441096;
-	Thu, 24 Dec 2026 04:33:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAAC61F000D9;
-	Thu, 24 Dec 2026 04:33:02 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9252842DCF;
+	Thu, 24 Dec 2026 04:33:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6307B1F000D9;
+	Thu, 24 Dec 2026 04:33:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798086782;
-	bh=IVlZ3o+EaL+IKQnmXLiUF/qCY8sKb3YwVX6tQR0LPfk=;
+	s=k20260515; t=1798086798;
+	bh=PKNaVk00Rvs3m9pgjcTNKeOaqhc+kVf8+JD5bdgnWEw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n1e7geI4TVQNifd/mTTJ14cz0+4vCeX293fJ9VY7lJT3dD4AMwrkTXuOnKqVOkl4G
-	 SZXFB+mdfChhhgpExO84UnzbSqFD+aC37OZzJ6vhcctd/vLq8xwugDEFDFQldB8/dW
-	 lkRAkgGBqYRx5tTCS0RmlVgIbO+XjehD9DwDLylCG62QeE4SOVzfi3n2g8QyZe5mVD
-	 lnNumXF8CYCCKZk4p7+0kI4G9vmAPCnaqgYxKhdPorUZHEsClQCSqrRBGDb+P/mKWO
-	 WB/YTk8l0HRxlKRQjlVGZi5ekSvrk7Y7qbEsjHrlSwO1oxUAKQHx3AMplDsud2+J/A
-	 OdgU0v/GFzl8Q==
-Message-ID: <sashiko-outbox-286863@kernel.org>
+	b=f1CoC5Jj/rLEAFafjJbeFb+LuMq0VSJxqudaKEIyNXXST4Pq//FVaI0bsycJVYRQo
+	 OTVUQ7gElLDR2/t5oAF8KEcdyDy4QXcsyQiIuWp+9/CFlgJQ39VZ8EzFECM6uVERGo
+	 gS4RldLbzswrQjeYD42/EEMJuLYRRxYEvOxwJ284XL4d7LBvlW7aL9eAUQduHlCSN7
+	 5MhzSCpNxg6AfOlRO22B5fYbqy3/R5pmCbhC4V0gvcF0rtyUT2dUN+Ak/Ql+bF9WIN
+	 FIixXO29E43WfcFwJax1QfomK70rftKqs9jH9s/9d0zWRaEmWQSE79DAYJezmXU0sc
+	 j95siMRE/WOtQ==
+Message-ID: <sashiko-outbox-286864@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 07/17] nvme: Introduce FENCING and FENCED controller
- states
+Subject: Re: [PATCH v8 08/17] nvme: Implement cross-controller reset
+ recovery
 To: "Mohamed Khalfella" <mkhalfella@purestorage.com>
 Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261224041350.4091690-8-mkhalfella@purestorage.com>
+In-Reply-To: <20261224041350.4091690-9-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-8-mkhalfella@purestorage.com>
+ <20261224041350.4091690-9-mkhalfella@purestorage.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:33:02 +0000
+Date: Thu, 24 Dec 2026 04:33:18 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,216 +75,248 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] nvme: failfast_work re-armed after fencing expiry and cleared
-  on reset
-- [Medium] nvme: FENCING to FENCED wakeup lets nvme_wait_reset() wedge
-  controller
-- [Medium] nvme: unlocked nvme_start_failfast_work() on FENCING races
-  with delete
-- [Medium] nvme: unlocked nvme_stop_failfast_work() cancels new fencing
-  timer
-- [Medium] nvme: deleting from FENCING re-enables live queues in
-  nvme_check_ready()
+- [High] nvme: missing host NQN check in nvme_find_ctrl_ccr() defeats
+  fencing
+- [Medium] nvme: nvme_fence_ctrl() issues CCR without checking ictrl
+  ciu/cirn
+- [Medium] nvme: nvme_find_ctrl_ccr() skips lower-cntlid controllers on
+  retry
+- [Medium] nvme: TOCTOU race with quiesced admin_q hangs
+  nvme_issue_wait_ccr()
+- [Medium] nvme: nvme_fence_ctrl() abandons CCR when ccrl slots are
+  briefly full
+- [Medium] nvme: 32-bit overflow and truncation in CCR fencing timeout
+  calculations
+- [Low] nvme: zero kato bypasses CCR and double jiffies read in
+  nvme_fence_ctrl()
 --
 
-commit 8eded73de814fd74a4c29a66bfa02c19c46356f4
+commit c282457205aabf8ea391f820f267fcc11079e24d
 Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 
-nvme: Introduce FENCING and FENCED controller states
+nvme: Implement cross-controller reset recovery
 
-This commit adds NVME_CTRL_FENCING and NVME_CTRL_FENCED to the NVMe
-controller state machine, updates failfast timer handling and readiness
-checks for these states, and exposes them through the sysfs state
-attribute.
+This commit adds core cross-controller reset (CCR) fencing support via
+nvme_fence_ctrl(), which locates a LIVE sibling controller in the same
+subsystem, submits a CCR admin command, and waits for completion within a
+KATO-derived timeout computed by nvme_fence_timeout_ms().
 
 > diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-> index 01f11d2ff1426..b613a8e1689d3 100644
+> index b613a8e1689d3..f6fa30c696f11 100644
 > --- a/drivers/nvme/host/core.c
 > +++ b/drivers/nvme/host/core.c
+> @@ -583,6 +583,157 @@ void nvme_cancel_admin_tagset(struct nvme_ctrl *ctr=
+l)
+>  }
+>  EXPORT_SYMBOL_GPL(nvme_cancel_admin_tagset);
+> =20
+> +static struct nvme_ctrl *nvme_find_ctrl_ccr(struct nvme_ctrl *ictrl,
+> +					    u32 min_cntlid)
+> +{
+> +	struct nvme_subsystem *subsys =3D ictrl->subsys;
+> +	struct nvme_ctrl *ctrl, *sctrl =3D NULL;
+> +	unsigned long flags;
+> +	int ccr_used;
+> +
+> +	mutex_lock(&nvme_subsystems_lock);
+> +	list_for_each_entry(ctrl, &subsys->ctrls, subsys_entry) {
+> +		if (ctrl->cntlid < min_cntlid)
+> +			continue;
+> +
+> +		spin_lock_irqsave(&ctrl->lock, flags);
+> +		if (nvme_ctrl_state(ctrl) !=3D NVME_CTRL_LIVE) {
+> +			spin_unlock_irqrestore(&ctrl->lock, flags);
+> +			continue;
+> +		}
+
+[Severity: High]
+Can nvme_find_ctrl_ccr() pick a source controller belonging to a different
+host NQN (or a non-Fabrics controller with opts =3D=3D NULL)?
+
+__nvme_find_get_subsystem() groups controllers into subsys->ctrls solely by
+subnqn, so controllers connected with distinct hostnqns share subsys->ctrls.
+On a host NQN mismatch, a TP8028 target such as nvmet_execute_cross_ctrl_re=
+set()
+cannot match ictrl under sctrl->hostnqn and returns NVME_SC_SUCCESS with
+DW0 bit 0 set (Immediate Reset Successful) without resetting ictrl.
+nvme_issue_wait_ccr() then treats result & 0x01 as completed fencing and
+nvme_fence_ctrl() returns 0, skipping time-based recovery and allowing
+in-flight writes to be retried on another path while ictrl is still active,
+risking silent data corruption.
+
+Checking that both controllers share the same host identity (for example
+ctrl->opts && ictrl->opts && ctrl->opts->host =3D=3D ictrl->opts->host) wou=
+ld
+prevent cross-host CCR.
+
+> +
+> +		ccr_used =3D atomic_inc_return(&ctrl->ccr_used);
+> +		if (ccr_used > ctrl->ccrl) {
+> +			atomic_dec(&ctrl->ccr_used);
+> +			spin_unlock_irqrestore(&ctrl->lock, flags);
+> +			continue;
+> +		}
+
+[Severity: Medium]
+Should nvme_fence_ctrl() avoid abandoning CCR when all LIVE controllers
+momentarily have ccr_used >=3D ccrl?
+
+Because nvme_find_ctrl_ccr() returns NULL both when no CCR-capable LIVE
+controller exists and when every eligible controller's ccrl slots are
+temporarily busy (for example during a simultaneous multi-path failure
+exceeding NVMF_CCR_LIMIT), nvme_fence_ctrl() immediately returns
+deadline - now.  Excess failing controllers then stall for the entire
+time-based recovery window instead of waiting briefly for an in-flight CCR
+slot to be released.
+
+> +
+> +		/*
+> +		 * We got a good candidate source controller that is locked and
+> +		 * LIVE. However, no guarantee ctrl will not be deleted after
+> +		 * ctrl->lock is released. Get a ref of both ctrl and admin_q
+> +		 * so they do not disappear until we are done with them.
+> +		 */
+> +		WARN_ON_ONCE(!blk_get_queue(ctrl->admin_q));
+> +		nvme_get_ctrl(ctrl);
+> +		spin_unlock_irqrestore(&ctrl->lock, flags);
+> +		sctrl =3D ctrl;
+> +		break;
+> +	}
+> +	mutex_unlock(&nvme_subsystems_lock);
+> +	return sctrl;
+> +}
+
+[Severity: Medium]
+Does breaking on the first matching entry in subsys->ctrls cause retries to
+skip eligible controllers with smaller cntlids?
+
+nvme_init_subsystem() appends controllers to subsys->ctrls in insertion
+order, and nvmf_connect_admin_queue() assigns ctrl->cntlid dynamically on
+connect and reconnect without reordering the list.  If CCR fails on a
+higher-cntlid controller that appears earlier in subsys->ctrls,
+nvme_fence_ctrl() advances min_cntlid to sctrl->cntlid + 1 and permanently
+skips any remaining controllers later in the list with smaller cntlids,
+forcing premature fallback to full time-based recovery.
+
+Scanning the list for the eligible controller with the smallest
+ctrl->cntlid >=3D min_cntlid would visit every candidate.
 
 [ ... ]
 
-> @@ -596,10 +603,29 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
->  			break;
->  		}
->  		break;
-> +	case NVME_CTRL_FENCING:
-> +		switch (old_state) {
-> +		case NVME_CTRL_LIVE:
-> +			changed =3D true;
-> +			fallthrough;
-> +		default:
-> +			break;
-> +		}
-> +		break;
-> +	case NVME_CTRL_FENCED:
-> +		switch (old_state) {
-> +		case NVME_CTRL_FENCING:
-> +			changed =3D true;
-> +			fallthrough;
-> +		default:
-> +			break;
-> +		}
-> +		break;
->  	case NVME_CTRL_RESETTING:
->  		switch (old_state) {
->  		case NVME_CTRL_NEW:
->  		case NVME_CTRL_LIVE:
-> +		case NVME_CTRL_FENCED:
->  			changed =3D true;
->  			atomic_long_inc(&ctrl->nr_reset);
->  			fallthrough;
+> +	c.ccr.opcode =3D nvme_admin_cross_ctrl_reset;
+> +	c.ccr.ciu =3D ictrl->ciu;
+> +	c.ccr.icid =3D cpu_to_le16(ictrl->cntlid);
+> +	c.ccr.cirn =3D cpu_to_le64(ictrl->cirn);
+> +	ret =3D __nvme_submit_sync_cmd(sctrl->admin_q, &c, &res,
+> +				     NULL, 0, NVME_QID_ANY, 0);
 
 [Severity: Medium]
-Can nvme_wait_reset() steal the NVME_CTRL_FENCED to NVME_CTRL_RESETTING
-transition from the fencing completion handler and wedge the controller?
-
-Because nvme_change_ctrl_state() calls wake_up_all(&ctrl->state_wq) on
-NVME_CTRL_FENCING to NVME_CTRL_FENCED, a waiter in nvmf_subsystem_reset()
-wakes up immediately and races with the fencing handler:
+Can __nvme_submit_sync_cmd() hang indefinitely here if sctrl resets and
+quiesces sctrl->admin_q after nvme_find_ctrl_ccr() drops sctrl->lock?
 
 CPU0                              CPU1
-fencing completion work           nvmf_subsystem_reset()
-  ...                               nvme_wait_reset()
-                                      wait_event(&ctrl->state_wq, ...)
-  nvme_change_ctrl_state(FENCED)
-    wake_up_all(&ctrl->state_wq)
-                                      nvme_change_ctrl_state(RESETTING)
-                                        -> succeeds
-  nvme_change_ctrl_state(RESETTING)
-    -> fails, skips error recovery
-                                    reg_write32(NVME_REG_NSSR)
-                                      -> fails, returns without
-                                         nvme_try_sched_reset()  <-- wedged
+nvme_find_ctrl_ccr()
+  spin_lock_irqsave(&sctrl->lock)
+  blk_get_queue(sctrl->admin_q)
+  nvme_get_ctrl(sctrl)
+  spin_unlock_irqrestore(&sctrl->lock)
+                                  nvme_reset_ctrl_work()
+                                    nvme_tcp_teardown_ctrl(sctrl, false)
+                                      nvme_quiesce_admin_queue(sctrl)
+                                    nvme_tcp_setup_ctrl() fails
+                                      /* admin_q stays quiesced */
+nvme_issue_wait_ccr()
+  __nvme_submit_sync_cmd(sctrl->admin_q, ...)
+    blk_execute_rq()
+      blk_mq_run_hw_queue()       /* skipped: queue quiesced */
+      blk_wait_io()               <-- blocks until unquiesced
 
-When reg_write32() fails on the broken or fenced controller,
-nvmf_subsystem_reset() returns the error without scheduling
-ctrl->reset_work, leaving the controller permanently stuck in
-NVME_CTRL_RESETTING until manually deleted.  A concurrent nvme_reset_ctrl()
-can also steal NVME_CTRL_FENCED to NVME_CTRL_RESETTING and queue
-ctrl->reset_work instead of transport error recovery.
+A quiesced queue is neither frozen nor dying, so blk_execute_rq() inserts
+the request, blk_mq_run_hw_queue() skips dispatch so rq->timeout never
+starts, and blk_wait_io() sleeps uninterruptibly until admin_q is
+unquiesced (up to ctrl_loss_tmo, or indefinitely when ctrl_loss_tmo =3D=3D =
+-1).
+This bypasses the fence deadline and stalls failover for ictrl.
 
-> @@ -622,6 +648,8 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
->  		case NVME_CTRL_LIVE:
->  		case NVME_CTRL_RESETTING:
->  		case NVME_CTRL_CONNECTING:
-> +		case NVME_CTRL_FENCING:
-> +		case NVME_CTRL_FENCED:
->  			changed =3D true;
->  			fallthrough;
->  		default:
+[ ... ]
 
-[Severity: Medium]
-Does allowing NVME_CTRL_FENCING and NVME_CTRL_FENCED to transition directly
-to NVME_CTRL_DELETING re-enable I/O dispatch to a broken controller while
-nvme_stop_ctrl() waits for fencing to finish?
+> +	now =3D jiffies;
+> +	deadline =3D jiffies + msecs_to_jiffies(timeout);
 
-While fencing, TCP and RDMA leave transport queues marked live and rely on
-__nvme_check_ready() returning false and nvme_path_get_state() returning
-NVME_PATH_DISABLED_CTRL_DOWN to keep new requests off the controller.  Once
-nvme_delete_ctrl() transitions the controller to NVME_CTRL_DELETING,
-nvme_do_delete_ctrl() blocks in nvme_stop_ctrl() flushing fencing work
-before nvme_remove_namespaces() sets NVME_CTRL_DELETING_NOIO and
-ops->delete_ctrl() stops the queues.
+[Severity: Low]
+Does ictrl->kato =3D=3D 0 cause nvme_fence_ctrl() to skip CCR and report
+immediate fencing success?
 
-Throughout that multi-second wait, nvme_path_get_state() treats
-NVME_CTRL_DELETING as NVME_PATH_ENABLED and nvme_check_ready() returns
-queue_live (true) for fabrics controllers, routing multipath and
-non-multipath I/O back onto the broken controller while it is still being
-fenced.
+If Keep Alive is disabled on an active controller via passthrough Set
+Features NVME_FEAT_KATO (nvme_update_keep_alive()), nvme_fence_timeout_ms()
+returns 0, so the while (time_before(now, deadline)) loop is skipped and
+nvme_fence_ctrl() returns 0 without attempting CCR.  Even if deadline were
+non-zero, nvme_issue_wait_ccr() computes tmo using
+secs_to_jiffies(ictrl->kato), which is 0 and causes
+wait_for_completion_timeout() to time out immediately.
 
-> @@ -664,8 +692,9 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
->  		if (old_state =3D=3D NVME_CTRL_CONNECTING)
->  			nvme_stop_failfast_work(ctrl);
->  		nvme_kick_requeue_lists(ctrl);
+Also, deriving deadline from a second jiffies read instead of
+now + msecs_to_jiffies(timeout) leaves a 1-jiffy inconsistency window if a
+timer tick lands between the two reads.
+
+> +	while (time_before(now, deadline)) {
+> +		sctrl =3D nvme_find_ctrl_ccr(ictrl, min_cntlid);
 
 [Severity: Medium]
-Can nvme_stop_failfast_work() race with an immediate NVME_CTRL_LIVE to
-NVME_CTRL_FENCING transition and cancel the new fencing timer?
+Should nvme_fence_ctrl() check that ictrl->ciu and ictrl->cirn are non-zero
+before issuing CCR?
 
-During reconnect (for example in nvme_tcp_setup_ctrl()), transport queues
-and error callbacks are already live before nvme_change_ctrl_state() is
-called for NVME_CTRL_LIVE:
+In a mixed-capability subsystem where ictrl does not advertise TP8028 CCR
+(for example a passthru controller where nvmet_passthru_override_id_ctrl()
+clears ciu and cirn) while a sibling LIVE controller advertises ccrl > 0,
+nvme_issue_wait_ccr() submits a CCR command with ciu =3D 0 and cirn =3D 0. =
+ A
+target such as nvmet_execute_cross_ctrl_reset() fails to match
+(cntlid, 0, 0) and returns Immediate Reset Successful (DW0 bit 0 =3D 1),
+causing nvme_fence_ctrl() to return 0 and skip time-based recovery while
+ictrl is still active on the target.
 
-CPU0                              CPU1
-nvme_tcp_setup_ctrl()
-  nvme_change_ctrl_state(LIVE)
-    WRITE_ONCE(state, LIVE)
-    spin_unlock(&ctrl->lock)
-                                  transport error callback
-                                    nvme_change_ctrl_state(FENCING)
-                                      WRITE_ONCE(state, FENCING)
-                                      nvme_start_failfast_work()
-  nvme_stop_failfast_work()  <-- cancels new fencing timer
-
-Because ctrl->lock is dropped before nvme_stop_failfast_work(), CPU0 can
-cancel ctrl->failfast_work and clear NVME_CTRL_FAILFAST_EXPIRED while the
-controller is already in NVME_CTRL_FENCING, defeating fast_io_fail_tmo for
-the entire fencing and reset window until NVME_CTRL_CONNECTING starts a
-fresh timeout.
-
-> -	} else if (new_state =3D=3D NVME_CTRL_CONNECTING &&
-> -		old_state =3D=3D NVME_CTRL_RESETTING) {
-> +	} else if (new_state =3D=3D NVME_CTRL_FENCING ||
-> +		   (new_state =3D=3D NVME_CTRL_CONNECTING &&
-> +		    old_state =3D=3D NVME_CTRL_RESETTING)) {
->  		nvme_start_failfast_work(ctrl);
->  	}
-
-[Severity: Medium]
-Will nvme_start_failfast_work() re-arm ctrl->failfast_work on
-NVME_CTRL_RESETTING to NVME_CTRL_CONNECTING even after failfast already
-expired during fencing?
-
-Because nvme_failfast_work() now expires in NVME_CTRL_FENCING,
-NVME_CTRL_FENCED, and NVME_CTRL_RESETTING, a fence longer than
-fast_io_fail_tmo sets NVME_CTRL_FAILFAST_EXPIRED, logs "failfast expired",
-and kicks requeue lists.  When transport error recovery later moves
-NVME_CTRL_RESETTING to NVME_CTRL_CONNECTING, nvme_start_failfast_work()
-schedules a second full timeout without checking NVME_CTRL_FAILFAST_EXPIRED,
-causing a duplicate timer wakeup, log message, and nvme_kick_requeue_lists()
-walk.
-
-In addition, if ctrl->reset_work runs from NVME_CTRL_FENCED to
-NVME_CTRL_RESETTING, nvme_stop_ctrl() calls nvme_stop_failfast_work() and
-clears NVME_CTRL_FAILFAST_EXPIRED, reverting already-expired failfast state
-back to queueing before NVME_CTRL_CONNECTING starts a fresh timeout.  Also,
-the commit message says teardown counted towards fast_io_fail_tmo when going
-straight to NVME_CTRL_RESETTING, whereas direct NVME_CTRL_LIVE to
-NVME_CTRL_RESETTING transitions never started ctrl->failfast_work.
+> diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+> index e1619d41da282..a517041c88e71 100644
+> --- a/drivers/nvme/host/nvme.h
+> +++ b/drivers/nvme/host/nvme.h
+> @@ -1409,4 +1419,11 @@ static inline bool nvme_multi_css(struct nvme_ctrl=
+ *ctrl)
+>  	return (ctrl->ctrl_config & NVME_CC_CSS_MASK) =3D=3D NVME_CC_CSS_CSI;
+>  }
+> =20
+> +static inline unsigned long nvme_fence_timeout_ms(struct nvme_ctrl *ctrl)
+> +{
+> +	if (ctrl->ctratt & NVME_CTRL_ATTR_TBKAS)
+> +		return 3 * ctrl->kato * 1000;
+> +	return 2 * ctrl->kato * 1000;
+> +}
+> +
+>  #endif /* _NVME_H */
 
 [Severity: Medium]
-Can calling nvme_start_failfast_work() after releasing ctrl->lock on
-NVME_CTRL_FENCING cause a use-after-free of struct nvme_ctrl if the
-controller is deleted concurrently?
+Can the KATO multiplication here overflow 32-bit unsigned int arithmetic
+before widening to unsigned long?
 
-CPU0                              CPU1
-nvme_change_ctrl_state(FENCING)
-  WRITE_ONCE(state, FENCING)
-  spin_unlock(&ctrl->lock)
-                                  nvme_delete_ctrl()
-                                    nvme_change_ctrl_state(DELETING)
-                                    nvme_do_delete_ctrl()
-                                      nvme_stop_ctrl()
-                                        nvme_stop_failfast_work()
-  nvme_start_failfast_work()
-    schedule_delayed_work(...)
-                                      ops->delete_ctrl()
-                                      nvme_uninit_ctrl()
-                                      ...
-                                      ops->free_ctrl(ctrl)
-nvme_failfast_work()  <-- use-after-free of ctrl
+ctrl->kato is an unsigned int that can be configured up to INT_MAX via
+keep_alive_tmo in nvmf_parse_options() (or up to DIV_ROUND_UP(U32_MAX, 1000)
+via NVME_FEAT_KATO in nvme_update_keep_alive()).  For kato >=3D 1,431,656
+with TBKAS (or >=3D 2,147,484 without TBKAS), the product wraps modulo 2^32
+to a small timeout, causing nvme_fence_ctrl() to return 0 prematurely and
+risking premature I/O retry and data corruption.
 
-nvme_stop_ctrl() is the only teardown path that cancels ctrl->failfast_work,
-and it runs before ops->stop_ctrl() and ops->delete_ctrl().  Neither
-nvme_uninit_ctrl() nor nvme_free_ctrl() cancels the delayed work, so
-scheduling it after dropping ctrl->lock can leave the timer armed on freed
-memory.  Moving nvme_start_failfast_work() inside ctrl->lock and cancelling
-ctrl->failfast_work again after ops->delete_ctrl() would avoid this race.
+Even if this helper used 64-bit arithmetic, nvme_fence_ctrl() passes
+unsigned long timeout to msecs_to_jiffies(const unsigned int m), which
+truncates values above UINT_MAX and converts values with bit 31 set into
+MAX_JIFFY_OFFSET, stalling time-based recovery indefinitely.  Similarly,
+secs_to_jiffies(ictrl->kato) in nvme_issue_wait_ccr() multiplies
+ictrl->kato * HZ in 32-bit arithmetic before casting to unsigned long,
+overflowing at HZ=3D1000 for kato >=3D 4,294,968 and timing out
+wait_for_completion_timeout() early.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224041350.4091=
-690-1-mkhalfella@purestorage.com?part=3D7
+690-1-mkhalfella@purestorage.com?part=3D8
 
