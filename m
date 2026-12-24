@@ -2,63 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F3C606A31A
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 12:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E575A606A31F
+	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nL7OXW+O;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pnePK1mK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tp2KCYUC;
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=DwBmJbn8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xND60E8IYgt7EKvd0pUttFu7TP7EAfZA7lgsfgT+m3I=; b=nL7OXW+OdV5mSP
-	PpyC1lEHwSihQfeklyvt/V856kMlOPaxLUW6UDRO3/OT1HjzOVC2Z9WpramN8J0IyfVKmLU/xlA+l
-	h2vta/5WcIKA6m1M7f+FTlk2ZE0Ewxm6QZ66orQYmoD6GapXNalGVIVHg6ZW9VzHYUnRhrtyGqo1g
-	OIJT07hdk2eoxXLeYOFMrqc3T6PRFvVg41yPOTKB7GiyV9jtkgUw9gy7ekkvWsr10Bs0ZV0kSXhUW
-	kfY+4eAuJTe+1qYJvwIbI58bR0ba4rE/QUjuF391VXVuh9Grb3xkb56TGRAf09/aqhKfRoU9Qx3lN
-	4OSFYRJqyDIVvInpxOQw==;
+	List-Owner; bh=nYf/+FNBBf6E80sFDVKxO5Y22ZEkXpQ7KLlhTuK56Gw=; b=tp2KCYUCLS26+w
+	8nAohBaRXbB86KDD5StQSLm5Wz+fGoSy+HksTmLEmCoICOokxXYfhZFXc2LpgLHamTJi3MrGypJyy
+	phYfaMSNoCRG8QB81pd8mBiDTbl+Bb2Q2x+x6Pijb/zb+ORq6TVchmKljzf1B1XiffD90qC9Y8HuQ
+	+qQPZYrG0YqRF97tXlhpmuiRkmvZeVMnGeMmdMCVMt1KVTXeqEFvpvxBTRSbu4++NOWvh7Dc5yude
+	fuTH9yphjfNnJ+uL+go0VdXA9/wgirvzeidP1lQ91oTGlUQTHzZRbfDkWHSFBLpQal6R2beEVDVIN
+	VWlrCRiT1KFRSdfvP3Zg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiAv-0000000F6ue-1Uok;
-	Thu, 24 Dec 2026 12:44:05 +0000
-Received: from out30-130.freemail.mail.aliyun.com ([115.124.30.130])
+	id 1xgiXy-0000000FB2i-0Rrk;
+	Thu, 24 Dec 2026 13:07:54 +0000
+Received: from mout.web.de ([212.227.15.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiAr-0000000F6pw-07VO
+	id 1xgiXv-0000000FAzB-0GgW
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 12:44:04 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798116237; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=xND60E8IYgt7EKvd0pUttFu7TP7EAfZA7lgsfgT+m3I=;
-	b=pnePK1mKqQvSApxY6ILe+UhmJo3tseTwpEFAgD57oL1nV2JpU9Mcu/2du8hHgnTNTM5VY76k48mnYiPFYwQQ/quPdkKc1To4gusmqSnOFWIOTpG2BYQjqLycyVGdC1/CbBV7wxC029hTwyratJhUo4Zdblx/lvWXQaY3EGPsD70=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R741e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XISGSdh_1798116236;
-Received: from 30.178.68.101(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XISGSdh_1798116236 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 20:43:56 +0800
-Message-ID: <369f4bd2-81c7-4274-b90f-c5d001d19d70@linux.alibaba.com>
-Date: Thu, 24 Dec 2026 20:43:55 +0800
+	Thu, 24 Dec 2026 13:07:52 +0000
+DKIM2-Signature: i=1; m=1; t=1798117668;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LW52bWVAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:e0SjNbcNn0nRpl7l0+u9m/SCD7bz
+   QgmjOv7uShRlx8oxHfOBrzW7IR0+F9+deFqczKKpLVE9fm0ykQY6tipNN8h2b8ZNDpCg5mv6+xH
+   Z4UrDtrZeG4hNeg6NppN7xpNa/RVX3f+Y7xnYCxVNLJjW8aBybVV2LAR2cHUdHNg+kkG5wj0yEl
+   f94QqMqclbw6isl9TKGJXF8GZqTcT4meY1kGG9vVgE+ZjlVnGygBsFX65lZ+EpOf7/Ib2JQfd4d
+   3uwTBqtA662g2n2fcYZ8zALrc04Ix/Es2k14BqAPp7nTLuKkcz4ATU6YDJrVWNuid4StHp2JdLU
+   Z6GqmGIea2dNpw==;
+Message-Instance: m=1;
+ h=sha256:
+   0xKpoT6LnoHo1H6lFATCoDdIZ2lAJCapFLwgkNHTkzE=:
+   oWf8k5NeXjmyipfEDsgd7Enkj6aozGWxd2fmo1NGVII=,
+  sha512:
+   6+/KVfGf5dvj8tXwLUv8EQBVeb+wM9b+PX+x6TBillgW5FPcARTCfWW41DTq9bXRchG4EO3+fdecJAut67QsaA==:
+   sg6IcugIdRHS5iOFPHw2qRhxbMOQFRfy6hyeLnhuWgT16kLzTBrkz+CY3txKwV4D1WsxZgQ9YRIJUfIALq0Biw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798117668; x=1798722468; i=markus.elfring@web.de;
+	bh=nYf/+FNBBf6E80sFDVKxO5Y22ZEkXpQ7KLlhTuK56Gw=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=DwBmJbn8v4g3w/JQjC5J6DCe5S7qgtSOKm4grvyCVTui176EriBULNs4j0fsLCa3
+	 Q9oPnaZVI/gTu/NR1siwt+rbCdiAvNmKJibwiAqMmDIsQ9Or2EsM4gxsyOrYYbal4
+	 3RbusOSaiERPvz5H8y+MzQNJDJKhRvZJk06b9sMSEbyKf7mCbTlEpegGstLROonlJ
+	 broU2zl+r0Vjm0b0cwoPu/f2OMibAwDcXPyeZbncVZy4PXppmRuGcqz9hDg99mKI0
+	 mycLkdQ2uqwGfWiowDe7BQSCxkY3Cp0T0R3SwazBLnkNeq8C6MruLmXAO2KPXAk/s
+	 N78XaZOQMWXGPSli+w==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1M3Ez3-1xd8Zt1Oe5-0053Ft; Thu, 24
+ Dec 2026 14:07:48 +0100
+Message-ID: <267be293-5bba-429a-9289-38b966c60aec@web.de>
+Date: Thu, 24 Dec 2026 14:07:44 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] nvme: multipath: serialize the ANA state update of a
- namespace path
-To: Nilay Shroff <nilay@linux.ibm.com>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Daniel Wagner <dwagner@suse.de>,
- Hannes Reinecke <hare@suse.de>
-Cc: linux-nvme@lists.infradead.org
-References: <20261223024717.2059863-1-kanie@linux.alibaba.com>
- <ea2d5112-808e-4c7c-9fd3-bdc4454850e1@linux.ibm.com>
-From: Guixin Liu <kanie@linux.alibaba.com>
-In-Reply-To: <ea2d5112-808e-4c7c-9fd3-bdc4454850e1@linux.ibm.com>
+Subject: Re: [PATCH 2/2] nvme: handle sanitize asynchronous events
+To: Guixin Liu <kanie@linux.alibaba.com>, linux-nvme@lists.infradead.org,
+ Christoph Hellwig <hch@lst.de>, Daniel Wagner <dwagner@suse.de>,
+ Hannes Reinecke <hare@suse.de>, Jens Axboe <axboe@kernel.dk>,
+ Keith Busch <kbusch@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>,
+ Sagi Grimberg <sagi@grimberg.me>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
+References: <20261224094732.2312887-3-kanie@linux.alibaba.com>
+ <b42dfef7-fb55-4c9e-b59c-3037b7ec90de@web.de>
+ <df460acc-0ea3-4a8c-bc4e-63fddb56922a@linux.alibaba.com>
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <df460acc-0ea3-4a8c-bc4e-63fddb56922a@linux.alibaba.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:v/DvcgeVEB71NMYYLx0h6RYGoS9WvYicKrw8mrGqFrBQzzDLyeP
+ hHe0yMzeSP0f+LqI+KZ5vJa93mL/LXMlVSNXpcNpzvOtmHRtPAKEaNuwSNnH/y9Vai3Pj5/
+ f1E69Q84kzDTN6L7SJEhv2etj/5wfVZgVO4ndy0ecHZK1CoTfQkYGpWn6QU+9m64fe5039t
+ qBKW6szspRaQfqytSqYWg==
+UI-OutboundReport: notjunk:1;M01:P0:mfxiYUWgUwU=;zIJOnRt81Sw/FSnTJIK5/6Fa/eY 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 JHvXkXqC6kstiyveXV4quVz258sK5f/5T
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_044401_455070_062A781F 
-X-CRM114-Status: GOOD (  42.73  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261224_050751_481303_BCDC2F16 
+X-CRM114-Status: UNSURE (   6.97  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,248 +104,41 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+>> =E2=80=A6
+>>> +++ b/drivers/nvme/host/core.c
+>> =E2=80=A6
+>>> +static void nvme_sanitize_work(struct work_struct *work)
+>>> +{
+>> =E2=80=A6
+>>> +	bool live;
+>>> +
+>>> +	spin_lock_irqsave(&ctrl->lock, flags);
+>> =E2=80=A6
+>>> +	live =3D nvme_ctrl_state(ctrl) =3D=3D NVME_CTRL_LIVE;
+>>> +	spin_unlock_irqrestore(&ctrl->lock, flags);
+>> =E2=80=A6
+>>
+>> Under which circumstances would you become interested to apply a macro =
+call
+>> like =E2=80=9Cscoped_guard(spinlock_irqsave, &ctrl->lock)=E2=80=9D?
+>> https://elixir.bootlin.com/linux/v7.4/source/include/linux/spinlock.h#L=
+642-L645
+=E2=80=A6
+> Since hch doesn't like this macro and it makes the code harder to read,
+> I will keep things as the are.
+Can such variations of scope-based resource management become more popular=
+?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/cleanup.h#L327-=
+L330
 
-
-在 2026/12/24 15:49, Nilay Shroff 写道:
-> On 12/23/26 8:17 AM, Guixin Liu wrote:
->> @@ -1518,24 +1533,43 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
->>               .state = 0,
->>           };
->>           int ret;
->> +        bool assigned, pending;
->>             mutex_lock(&ns->ctrl->ana_lock);
->> -        ns->ana_grpid = le32_to_cpu(anagrpid);
->>           ret = nvme_parse_ana_log(ns->ctrl, &desc,
->>                        nvme_lookup_ana_group_desc);
->> -        mutex_unlock(&ns->ctrl->ana_lock);
->>           if (ret == -ENOENT) {
->>               /* ANA log buffer gone: fall back to non-ANA */
->> -            clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
->> +            ns->ana_grpid = le32_to_cpu(anagrpid);
->>               ns->ana_state = NVME_ANA_OPTIMIZED;
->> -            nvme_mpath_set_live(ns);
->> -        } else if (desc.state) {
->> -            /* found the group desc: update */
->> -            nvme_update_ns_ana_state(&desc, ns);
->> -        } else {
->> +            clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
->> +        } else if (!ns->ana_state) {
->> +            /*
->> +             * The path is linked into the controller before we get
->> +             * here, so an ANA log update may have assigned its state
->> +             * already, from a log newer than anagrpid.  Keep that
->> +             * state and the NVME_NS_ANA_PENDING flag; only the log
->> +             * update clears it.
->> +             */
->> +            ns->ana_grpid = le32_to_cpu(anagrpid);
->> +            if (desc.state)
->> +                nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
->> +        }
->> +        assigned = ns->ana_state != 0;
->> +        if (ret != -ENOENT && !desc.state) {
->>               /* group desc not found: trigger a re-read */
->>               set_bit(NVME_NS_ANA_PENDING, &ns->flags);
->> +        }
->> +        pending = test_bit(NVME_NS_ANA_PENDING, &ns->flags);
->> +        mutex_unlock(&ns->ctrl->ana_lock);
->> +        if (ret == -ENOENT) {
->> +            nvme_mpath_set_live(ns);
->> +        } else if (pending) {
->> +            /* the log update clears the flag and sets up the path */
->>               queue_work(nvme_wq, &ns->ctrl->ana_work);
->> +        } else if (assigned) {
->> +            /* state assigned: finish setting up the path */
->> +            nvme_finish_ns_ana_state(ns);
->>           }
->>       } else {
->>           ns->ana_state = NVME_ANA_OPTIMIZED;
->
-> The changes are good but I think nvme_mpath_add_disk() has become overly complex.
-> So I'd reformat it a bit to make it easier to read and reason about.
->
-> I'd also updated nvme_set_ns_ana_state() and retain
-> clear_bit(NVME_NS_ANA_PENDING, &ns->flags) so that from the two call sites from
-> where it is called, we don't need to explicitly clear NVME_NS_ANA_PENDING.
->
-> And at last, I'd update nvme_finish_ns_ana_state() to accept ana_state as an
-> additional argument because calling it from path where ->ana_lock is not held,
-> it's not safe to directly access ns->ana_state. So instead we'd take a
-> snapshot of ana_state while running under ->ana_lock and then pass that snapshot
-> to nvme_finish_ns_ana_state() (when invoked from  nvme_mpath_add_disk()).
->
-> Find below a sample code demonstrating above changes:
->
-> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
-> index e2ded689323e..b3f3cfc3d162 100644
-> --- a/drivers/nvme/host/multipath.c
-> +++ b/drivers/nvme/host/multipath.c
-> @@ -927,12 +927,25 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl, void *data,
->      return 0;
->  }
->
-> -static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
-> -        struct nvme_ns *ns)
-> +/*
-> + * Called with ctrl->ana_lock held: nvme_mpath_add_disk() takes the same
-> + * lock to decide whether the state of the path has been assigned.
-> + */
-> +static void nvme_set_ns_ana_state(struct nvme_ctrl *ctrl,
-> +                  struct nvme_ana_group_desc *desc,
-> +                  struct nvme_ns *ns)
-> +    __must_hold(&ctrl->ana_lock)
->  {
-> +    lockdep_assert_held(&ctrl->ana_lock);
-> +
->      ns->ana_grpid = le32_to_cpu(desc->grpid);
->      ns->ana_state = desc->state;
->      clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
-> +}
-> +
-> +static void nvme_finish_ns_ana_state(struct nvme_ns *ns,
-> +        enum nvme_ana_state ana_state)
-> +{
->      /*
->       * nvme_mpath_set_live() will trigger I/O to the multipath path device
->       * and in turn to this path device.  However we cannot accept this I/O
-> @@ -942,7 +955,7 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
->       * will reprocess the ANA log page in nvme_mpath_update() once the
->       * controller is ready.
->       */
-> -    if (nvme_state_is_live(ns->ana_state) &&
-> +    if (nvme_state_is_live(ana_state) &&
->          nvme_ctrl_state(ns->ctrl) == NVME_CTRL_LIVE)
->          nvme_mpath_set_live(ns);
->      else {
-> @@ -970,6 +983,7 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
->
->  static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
->          struct nvme_ana_group_desc *desc, void *data)
-> +    __must_hold(&ctrl->ana_lock)
->  {
->      u32 nr_nsids = le32_to_cpu(desc->nnsids), n = 0;
->      unsigned *nr_change_groups = data;
-> @@ -994,8 +1008,10 @@ static int nvme_update_ana_state(struct nvme_ctrl *ctrl,
->          nsid = le32_to_cpu(desc->nsids[n]);
->          if (ns->head->ns_id < nsid)
->              continue;
-> -        if (ns->head->ns_id == nsid)
-> -            nvme_update_ns_ana_state(desc, ns);
-> +        if (ns->head->ns_id == nsid) {
-> +            nvme_set_ns_ana_state(ctrl, desc, ns);
-> +            nvme_finish_ns_ana_state(ns, ns->ana_state);
-> +        }
->          if (++n == nr_nsids)
->              break;
->          if (ns->head->ns_id > nsid)
-> @@ -1512,35 +1528,51 @@ void nvme_mpath_remove_sysfs_link(struct nvme_ns *ns)
->
->  void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
->  {
-> -    if (nvme_ctrl_use_ana(ns->ctrl)) {
-> -        struct nvme_ana_group_desc desc = {
-> -            .grpid = anagrpid,
-> -            .state = 0,
-> -        };
-> -        int ret;
-> +    struct nvme_ana_group_desc desc = {
-> +        .grpid = anagrpid,
-> +        .state = 0,
-> +    };
-> +    int ret = 0;
-> +
-> +    if (!nvme_ctrl_use_ana(ns->ctrl)) {
-> +        ns->ana_state = NVME_ANA_OPTIMIZED;
-> +        nvme_mpath_set_live(ns);
-> +        return;
-> +    }
->
-> -        mutex_lock(&ns->ctrl->ana_lock);
-> +    mutex_lock(&ns->ctrl->ana_lock);
-> +    if (ns->ana_state) {
-> +        /*
-> +         * The path is linked into the controller before we get here,
-> +         * so an ANA log update may have set it up already, from a log
-> +         * newer than anagrpid. Leave it alone.
-> +         */
-> +        desc.state = ns->ana_state;
-> +    } else {
->          ns->ana_grpid = le32_to_cpu(anagrpid);
->          ret = nvme_parse_ana_log(ns->ctrl, &desc,
-> -                     nvme_lookup_ana_group_desc);
-> -        mutex_unlock(&ns->ctrl->ana_lock);
-> +                nvme_lookup_ana_group_desc);
->          if (ret == -ENOENT) {
->              /* ANA log buffer gone: fall back to non-ANA */
-> -            clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
->              ns->ana_state = NVME_ANA_OPTIMIZED;
-> -            nvme_mpath_set_live(ns);
-> +            clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
->          } else if (desc.state) {
->              /* found the group desc: update */
-> -            nvme_update_ns_ana_state(&desc, ns);
-> +            nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
->          } else {
->              /* group desc not found: trigger a re-read */
->              set_bit(NVME_NS_ANA_PENDING, &ns->flags);
-> -            queue_work(nvme_wq, &ns->ctrl->ana_work);
->          }
-> -    } else {
-> -        ns->ana_state = NVME_ANA_OPTIMIZED;
-> -        nvme_mpath_set_live(ns);
->      }
-> +    mutex_unlock(&ns->ctrl->ana_lock);
-> +
-> +    /* anything that can issue I/O must run without ana_lock */
-> +    if (ret == -ENOENT)
-> +        nvme_mpath_set_live(ns);
-> +    else if (desc.state)
-> +        nvme_finish_ns_ana_state(ns, desc.state);
-> +    else
-> +        queue_work(nvme_wq, &ns->ctrl->ana_work);
->  }
->
->  void nvme_mpath_remove_disk(struct nvme_ns_head *head)
->
->
-> Thanks,
-> --Nilay
-Hi Nilay, Thanks for the reviewing.
-
-I'll restructure nvme_mpath_add_disk() as you suggest, with the early
-return for controllers that don't use ANA, and I'll pass the snapshot
-of ana_state to nvme_finish_ns_ana_state() instead of reading
-ns->ana_state without ana_lock.
- 
-Two things I'd like to keep from v4, though:
- 
-- The group lookup runs for a path that already has a state as well.
-  If it is skipped, a lookup that returns -ENOENT because the ANA log
-  buffer is gone is not seen any more, and a path whose group id from
-  Identify is not in the log is used without queueing a log re-read.
- 
-- nvme_set_ns_ana_state() does not clear NVME_NS_ANA_PENDING when it
-  is called from nvme_mpath_add_disk().  A path is linked into its
-  controller before nvme_mpath_add_disk() is reached, so I/O may have
-  failed on it with an ANA status already, which makes
-  nvme_failover_req() set the pending flag.  Clearing the flag there
-  enables the path again with the state from the old log buffer, and
-  the next commands on it fail once more before the flag is set
-  again.  This is the second case in the changelog below.  So the flag
-  is left for the log update to clear, and nvme_mpath_add_disk()
-  queues ana_work when it keeps the flag set.
- 
-I'll send a v5 with nvme_mpath_add_disk() restructured this way.
-
-Best Regards,
-Guixin Liu
-
-
+Regards,
+Markus
 
