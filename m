@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FFB606A31A
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43AF8606A31A
+	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CZdYa1C1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZ/4EfB8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fFd0plGp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcY3HS6n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9bH4EiS2YzpZjDR1+9vv8/WHbX862l6kBD603eyg9Ic=; b=CZdYa1C1CYV9D1
-	Xn3lrwwZZ/FCfivnmYGCzAEfPlHUPvIxIsJk6aBwtipUpR5GVk1rDGfCkVQ5qG1DTXAsWEWqANUEb
-	Q2whE0UOwJm5iJKhDTy/2bMOlpggGSFYwzsXa/GY10xB+w2IjOzk9cVCrBkV7AcOeBDzFnoeAIevJ
-	pYZTx2D1wxq/meIiTrWAzFS7tJNKpAiGmM2G6Kir9V/ZhnKC1TpHIDXXL0zKlcqPM0WTjcG5Lx6WC
-	TbEN1u9+C204Fh9yLD29bAmtUJbmWIWqWS5AoujuJ/8hpgLTx1wuKysbNIposNrPR2dqBVR6Iczhp
-	cOwU3smyzZEKbHd2NVMQ==;
+	List-Owner; bh=ktIk6sIEx7pPPQEQ8Jqpw7F5O3bsLXDJvtw37PN1zzk=; b=fFd0plGp+AKJM/
+	7gd5AMbiFENZpp/9/Iid8ZRXEM3UhuE7rRHMMbaj1Nm0fDnglVvICCPhUFfVpS6RUQyWysXx7wKLY
+	7t8Z+N0C/5+5mxR/b9cDT/L1LHs3A+ECv33fqvfIFz1chGwzozCkpz12FIvACr3IcQRJ0C1rSZUPZ
+	5umLpkpfIO1me1bVF2wxS/LYNafEC3/oapi0Wb2sKcq78srdc+8QI0Q7rRHmKlTPvst01Jw9GQUWo
+	QhCrZ+bhiwVFSjaZXLQO8sh8L5/FJ8LPrZVjUdgeIVuFCH6MN3iP7710fK9ewTLHxcGjM6YWubRXo
+	KM/FEnWUF9wtZzQ68fJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgadT-0000000EU7s-44cZ;
-	Thu, 24 Dec 2026 04:41:03 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgaeD-0000000EUIs-3N5u;
+	Thu, 24 Dec 2026 04:41:49 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgadS-0000000EU7P-3YMn
+	id 1xgaeA-0000000EUHy-0qnA
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 04:41:02 +0000
+	Thu, 24 Dec 2026 04:41:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 99DC4404B7;
-	Thu, 24 Dec 2026 04:41:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 686901F000D9;
-	Thu, 24 Dec 2026 04:41:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6511660111;
+	Thu, 24 Dec 2026 04:41:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7851F000D9;
+	Thu, 24 Dec 2026 04:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798087262;
-	bh=9bH4EiS2YzpZjDR1+9vv8/WHbX862l6kBD603eyg9Ic=;
+	s=k20260515; t=1798087305;
+	bh=ktIk6sIEx7pPPQEQ8Jqpw7F5O3bsLXDJvtw37PN1zzk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CZ/4EfB8S2F+onKAjiYpurMDeiwhciqqDfFYy/kVKgP4mrFGemv391KB+EyoMbRUn
-	 2Zrh6M92uLEYsQL+8w5dlua27u+tvi2GXLEe0LFqjXDeKsVbbg5/zJ7VlLsEm8ccsf
-	 JdDQJf8eelUxyeYIWH8quuHdVS7o99iANJAlv1STMOV2DRK52Wu51kGQNHbUricxyg
-	 IGVbzdnn9276GlJJ478GUFNnIH69XM2BRAqvwgTEh7KCihJJ19j8JCPJWijwGRL11v
-	 tRlVZ4CiQQDtn8CIVCQwLXpAw1Bl3AIVuNqEmr9LO11IFR2RLEDDvdcniRmDicpGEE
-	 TJZI2uBKcByDQ==
-Message-ID: <sashiko-outbox-286870@kernel.org>
+	b=VcY3HS6nxs29LoSwC9sf3vo0GAjH1JxKS+CI5hWQBeqp/LIMVwZNqc54XpVqlTzFW
+	 TrOcDTXIgKNgKKiEIdwDdh2hZaewdGcQvJNg5WlYGTWFxA1yBLlBObGd2e/2yIrfVS
+	 vbuLC745CDzNGZyGvPW5ksPip+tBCN1uuiua6m/eWKVR8Z68EBqsHISuMOr1t/3da8
+	 UNfF+xdwtw+V8JDZcN6OT/KwFO1DOPItBtiAPduekzgn2q0VTKkqe69w1FXYrKK9XG
+	 DQIRLsBOPw7i7fRXF7qRuu1nUo2g4jA1mKGpnMxPyiSpTfTSEmnv37DoJa4Q3Rjhtu
+	 2yMwIk9Fsbqog==
+Message-ID: <sashiko-outbox-286872@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 14/17] nvme-fc: Use CCR to recover controller that
- hits an error
+Subject: Re: [PATCH v8 12/17] nvme-fc: start error recovery instead of
+ aborting timed out IOs
 To: "Mohamed Khalfella" <mkhalfella@purestorage.com>
 Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261224041350.4091690-15-mkhalfella@purestorage.com>
+In-Reply-To: <20261224041350.4091690-13-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-15-mkhalfella@purestorage.com>
+ <20261224041350.4091690-13-mkhalfella@purestorage.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:41:02 +0000
+Date: Thu, 24 Dec 2026 04:41:44 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,236 +77,271 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] nvme-fc: nvme_fc_fencing_work() runs CCR on already-deleting
-  controller
-- [Medium] nvme-fc: race between fencing_work and deletion causes tagset
-  and ctrl UAF
-- [Medium] nvme-fc: nvmf_subsystem_reset() wedges controller in
-  RESETTING after fence
-- [Medium] nvme-fc: flush_work() on ioerr_work from reset_work recurses
-  on nvme_reset_wq
-- [Medium] nvme-fc: queueing nvme_fc_fencing_work() on nvme_wq risks CCR
-  stall
-- [Medium] nvme-fc: missing fencing_work cancellation in
-  nvme_fc_init_ctrl() error path
+- [High] nvme-fc: error recovery permanently wedges LIVE controllers in
+  RESETTING
+- [High] nvme-fc: hardware I/O queues deleted before aborting I/Os on
+  reconnect fail
+- [High] nvme-fc: TOCTOU in nvme_fc_start_ioerr_recovery() allows work
+  UAF on delete
+- [Medium] nvme-fc: Disconnect LS and I/O errors ignored in CONNECTING
+  state
+- [Medium] nvme-fc: __nvme_fc_abort_op() sticky NVME_REQ_CANCELLED
+  breaks auth retries
+- [Low] nvme-fc: nvme_fc_fcpio_done() acquires ctrl->ctrl.lock on every
+  error/abort
 --
 
-commit 66e630043a37a6424c5e697ad53a509bd878df35
+commit 38d309a30a3eb68ba80dc05c95e549e58a017dfb
 Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 
-nvme-fc: Use CCR to recover controller that hits an error
+nvme-fc: start error recovery instead of aborting timed out IOs
 
-This commit switches nvme-fc error recovery to move a live controller to
-NVME_CTRL_FENCING and run ctrl->fencing_work to tear down the association
-and attempt Cross-Controller Reset (CCR) before transitioning to
-NVME_CTRL_RESETTING.
+This commit changes NVMe-FC timeout handling on live controllers to start
+error recovery instead of aborting individual commands, counts all aborted
+operations in ctrl->iocnt, sets NVME_REQ_CANCELLED on aborted requests, and
+routes error recovery callers through nvme_fc_start_ioerr_recovery().
+
+Link: https://lore.kernel.org/all/20250529214928.2112990-1-mkhalfella@pures=
+torage.com/
 
 > diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> index 002a0f8d46a68..dba0dbb062c9d 100644
+> index 0b9ff50d26ff3..2f2bd6371b3c8 100644
 > --- a/drivers/nvme/host/fc.c
 > +++ b/drivers/nvme/host/fc.c
 
 [ ... ]
 
-> @@ -1873,6 +1874,33 @@ __nvme_fc_fcpop_chk_teardowns(struct nvme_fc_ctrl =
-*ctrl,
->  	}
->  }
+> @@ -1569,7 +1571,8 @@ nvme_fc_ls_disconnect_assoc(struct nvmefc_ls_rcv_op=
+ *lsop)
+>  	 */
 > =20
-> +static void nvme_fc_fencing_work(struct work_struct *work)
-> +{
-> +	struct nvme_fc_ctrl *fc_ctrl =3D
-> +			container_of(work, struct nvme_fc_ctrl, fencing_work);
-> +	struct nvme_ctrl *ctrl =3D &fc_ctrl->ctrl;
-> +	unsigned long rem;
-> +
-> +	/*
-> +	 * Tear down the association before fencing starts. Fencing can take
-> +	 * a long time and the LLDD can't finish unregistering the
-> +	 * remoteport/localport until all associations on it are gone.
-> +	 * Inflight requests are held and only completed once fencing has
-> +	 * finished.
-> +	 */
-> +	nvme_stop_keep_alive(ctrl);
-> +	cancel_work_sync(&ctrl->async_event_work);
-> +	nvme_fc_delete_association(fc_ctrl);
-> +
-> +	rem =3D nvme_fence_ctrl(ctrl);
+>  	/* fail the association */
+> -	nvme_fc_error_recovery(ctrl, "Disconnect Association LS received");
+> +	nvme_fc_start_ioerr_recovery(ctrl,
+> +				     "Disconnect Association LS received");
+> =20
+>  	/* release the reference taken by nvme_fc_match_disconn_ls() */
+>  	nvme_fc_ctrl_put(ctrl);
 
 [Severity: Medium]
-Can nvme_fc_fencing_work() run CCR on a controller that is already being
-deleted?
+Can a Disconnect Association LS arriving during NVME_CTRL_CONNECTING leave
+the LS ACC response unanswered and allow the controller to transition to
+NVME_CTRL_LIVE?
 
-nvme_change_ctrl_state() allows NVME_CTRL_FENCING -> NVME_CTRL_DELETING, so
-a concurrent nvme_delete_ctrl() can transition the controller before or
-while nvme_fc_fencing_work() is blocked in nvme_fc_delete_association().
-Unlike nvme_tcp_fencing_work() and nvme_rdma_fencing_work(), this function
-does not check whether nvme_ctrl_state(ctrl) is still NVME_CTRL_FENCING
-before calling nvme_fence_ctrl(), which stalls controller deletion in
-nvme_fc_stop_ctrl() -> flush_work(&fencing_work) for up to
-nvme_fence_timeout_ms().
+nvme_fc_match_disconn_ls() stores the request in ctrl->rcv_disconn and
+nvme_fc_ls_disconnect_assoc() returns false, expecting teardown to send the
+ACC response.  In NVME_CTRL_CONNECTING, nvme_fc_start_ioerr_recovery() is a
+no-op because NVME_CTRL_CONNECTING cannot transition to NVME_CTRL_RESETTING,
+and unlike nvme_fc_ctrl_connectivity_loss(), ASSOC_FAILED is not set.  If
+the LS arrives after the last connect command finishes,
+nvme_fc_create_association() sees ASSOC_FAILED clear, transitions to
+NVME_CTRL_LIVE, and leaves ctrl->rcv_disconn pending.
 
-> +	if (rem)
-> +		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
-> +
-> +	nvme_change_ctrl_state(ctrl, NVME_CTRL_FENCED);
-> +	if (nvme_change_ctrl_state(ctrl, NVME_CTRL_RESETTING))
-> +		queue_work(nvme_reset_wq, &fc_ctrl->ioerr_work);
-> +}
-
-[Severity: Medium]
-Can a concurrent nvmf_subsystem_reset() wedge the controller in
-NVME_CTRL_RESETTING here?
-
-nvme_fc_delete_association() has already torn down queue 0 and cleared
-NVME_FC_Q_LIVE before NVME_CTRL_FENCED wakes ctrl->state_wq:
-
-CPU0 (nvme_fc_fencing_work)       CPU1 (nvmf_subsystem_reset)
-nvme_fc_delete_association()
-  nvme_fc_free_queue(&queues[0])
-                                  nvme_wait_reset()
-nvme_change_ctrl_state(FENCED)
-  wake_up_all(&ctrl->state_wq)
-                                  nvme_change_ctrl_state(RESETTING)
-nvme_change_ctrl_state(RESETTING)
-  /* fails, skips ioerr_work */
-                                  reg_write32(NVME_REG_NSSR)
-                                    /* fails on dead admin queue */
-                                  return ret;  <-- stuck in RESETTING
-
-Because nvmf_subsystem_reset() returns on the reg_write32() error without
-calling nvme_try_sched_reset(), neither ioerr_work nor reset_work is
-scheduled, leaving the controller stuck in NVME_CTRL_RESETTING until
-manually deleted.
+Transport errors in nvme_fc_fcpio_done() have a similar gap during
+NVME_CTRL_CONNECTING: they complete with positive NVME_SC_HOST_PATH_ERROR
+without setting ASSOC_FAILED or clearing NVME_FC_Q_LIVE, so an error on
+keep-alive or an optional nvme_init_ctrl_finish() step (such as
+nvme_configure_apst()) is ignored and lets an out-of-sync association go
+live.
 
 [ ... ]
 
-> @@ -1918,16 +1946,19 @@ char *nvme_fc_io_getuuid(struct nvmefc_fcp_req *r=
-eq)
+> @@ -1807,31 +1810,36 @@ nvme_fc_exit_request(struct blk_mq_tag_set *set, =
+struct request *rq,
+>  	return __nvme_fc_exit_request(to_fc_ctrl(set->driver_data), op);
+>  }
+> =20
+> -static int
+> +static void
+>  __nvme_fc_abort_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_fcp_op *op)
+>  {
+>  	unsigned long flags;
+>  	int opstate;
+> =20
+> +	/*
+> +	 * Every abort is counted, not only those issued by the association
+> +	 * teardown: the teardown waits for iocnt to drop to zero before it
+> +	 * deletes the hw queues, and an abort issued earlier, by
+> +	 * nvme_fc_timeout() while deleting or by the CONNECTING recovery
+> +	 * path, must not still be in progress in the LLDD then.
+> +	 */
+>  	spin_lock_irqsave(&ctrl->lock, flags);
+> -	opstate =3D atomic_xchg(&op->state, FCPOP_STATE_ABORTED);
+> -	if (opstate !=3D FCPOP_STATE_ACTIVE)
+> -		atomic_set(&op->state, opstate);
+> -	else if (test_bit(FCCTRL_TERMIO, &ctrl->flags)) {
+> +	opstate =3D atomic_cmpxchg(&op->state, FCPOP_STATE_ACTIVE,
+> +				 FCPOP_STATE_ABORTED);
+> +	if (opstate =3D=3D FCPOP_STATE_ACTIVE) {
+>  		op->flags |=3D FCOP_FLAGS_TERMIO;
+> +		op->nreq.flags |=3D NVME_REQ_CANCELLED;
+>  		ctrl->iocnt++;
+>  	}
+>  	spin_unlock_irqrestore(&ctrl->lock, flags);
+
+[Severity: Medium]
+Can setting NVME_REQ_CANCELLED here remain sticky across retries and fail
+authentication commands even if a retry succeeds?
+
+During NVME_CTRL_CONNECTING, nvme_auth_submit() submits auth_send and
+auth_receive with NVME_SUBMIT_RETRY, which clears REQ_FAILFAST_DRIVER.  If
+such a command times out, nvme_fc_timeout() aborts it here and
+nvme_fc_fcpio_done() completes it with NVME_SC_HOST_ABORTED_CMD and no
+NVME_STATUS_DNR.  Because nvme_decide_disposition() does not check
+NVME_REQ_CANCELLED, it retries the request.
+
+On retry, nvme_setup_cmd() skips nvme_clear_nvme_request() because
+RQF_DONTPREP is already set, so NVME_REQ_CANCELLED stays set and
+nvme_execute_rq() returns -EINTR even if the retry succeeds.  Against a dead
+target, this also stalls connect for up to nvme_max_retries + 1 timeouts.
+
+[ ... ]
+
+> @@ -1892,6 +1899,19 @@ char *nvme_fc_io_getuuid(struct nvmefc_fcp_req *re=
+q)
+>  }
 >  EXPORT_SYMBOL_GPL(nvme_fc_io_getuuid);
 > =20
->  /*
-> - * Start recovery only if this caller can claim it with a state change.
-> + * Start recovery only if this caller can claim it by moving the control=
-ler
-> + * from LIVE to FENCING.
->   */
->  static void
->  nvme_fc_start_ioerr_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
->  {
-> -	if (nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_RESETTING)) {
-> -		dev_warn(ctrl->ctrl.device, "NVME-FC{%d}: starting error recovery %s\n=
+> +/*
+> + * Start recovery only if this caller can claim it with a state change.
+> + */
+> +static void
+> +nvme_fc_start_ioerr_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
+> +{
+> +	if (nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_RESETTING)) {
+> +		dev_warn(ctrl->ctrl.device, "NVME-FC{%d}: starting error recovery %s\n=
 ",
-> -			 ctrl->cnum, errmsg);
-> -		queue_work(nvme_reset_wq, &ctrl->ioerr_work);
-> -	}
-> +	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_FENCING))
-> +		return;
-> +
-> +	dev_warn(ctrl->ctrl.device,
-> +		 "NVME-FC{%d}: starting controller fencing %s\n",
-> +		 ctrl->cnum, errmsg);
-> +	queue_work(nvme_wq, &ctrl->fencing_work);
->  }
+> +			 ctrl->cnum, errmsg);
+> +		queue_work(nvme_reset_wq, &ctrl->ioerr_work);
+> +	}
+> +}
 
-[Severity: Medium]
-Can queueing fencing_work on nvme_wq starve CCR completions and other
-controller work?
+[Severity: High]
+Does transitioning to NVME_CTRL_RESETTING here permanently wedge live
+controllers in NVME_CTRL_RESETTING at this commit?
 
-nvme_fc_fencing_work() sleeps in nvme_fence_ctrl() -> nvme_issue_wait_ccr()
-waiting for ccr.complete, which is only signaled by nvme_ccr_work() queued
-on the same nvme_wq by nvme_handle_aen_notice().  Under memory pressure
-when nvme_wq falls back to its single WQ_MEM_RECLAIM rescuer, or when
-nvme_wq is saturated during a fabric outage, fencing_work blocks the worker
-needed to run ccr_work, causing CCR to time out while stalling ka_work,
-ana_work, and connect_work for healthy controllers.  Queueing fencing_work
-on a dedicated workqueue would avoid this dependency.
+ctrl->ioerr_work still invokes nvme_fc_ctrl_ioerr_work() ->
+nvme_fc_error_recovery(), which returns immediately whenever
+ctrl->ctrl.state is not NVME_CTRL_LIVE.  Any I/O timeout, transport error,
+Disconnect Association LS, or connectivity loss therefore leaves the
+controller stuck in NVME_CTRL_RESETTING with in-flight I/Os stalled and
+manual resets rejected.
 
-[ ... ]
+This is fixed later in the series by commit "nvme-fc: perform error recovery
+directly from ioerr_work", but it breaks git bisect and creates a stable
+backport hazard since this commit carries Fixes: 52793d62a696 ("nvme-fc: fix
+io timeout to abort I/O") while the follow-up does not.  Folding that change
+into this commit or ordering it first would keep each commit functional.
 
-> @@ -2439,6 +2470,7 @@ nvme_fc_ctrl_get(struct nvme_fc_ctrl *ctrl)
->  static void
->  nvme_fc_stop_ctrl(struct nvme_ctrl *nctrl)
->  {
-> +	flush_work(&to_fc_ctrl(nctrl)->fencing_work);
+[Severity: High]
+Can racing nvme_fc_start_ioerr_recovery() with controller deletion cause a
+use-after-free of struct nvme_fc_ctrl when ioerr_work runs?
 
-[Severity: Medium]
-Can fencing_work race with controller deletion and cause a use-after-free
-on ctrl or its tagsets?
+NVME_CTRL_RESETTING can transition directly to NVME_CTRL_DELETING, and
+ioerr_work holds no ctrl->ref reference.  Because dev_warn() runs between
+nvme_change_ctrl_state() and queue_work(), a concurrent deletion can finish
+cancel_work_sync(&ctrl->ioerr_work) before the work is queued:
 
-nvme_fc_start_ioerr_recovery() releases ctrl->ctrl.lock after moving to
-NVME_CTRL_FENCING, calls dev_warn(), and then calls queue_work() without
-pinning ctrl.  Unlike nvme_tcp_delete_ctrl() and nvme_rdma_delete_ctrl(),
-nvme_fc_delete_ctrl() cancels ioerr_work but never cancels or disables
-fencing_work:
+CPU0                              CPU1
+nvme_fc_ls_disconnect_assoc()
+  nvme_fc_start_ioerr_recovery()
+    nvme_change_ctrl_state(...,
+      NVME_CTRL_RESETTING)
+    dev_warn(...)
+                                  nvme_delete_ctrl()
+                                    nvme_change_ctrl_state(...,
+                                      NVME_CTRL_DELETING)
+                                    nvme_do_delete_ctrl()
+                                      nvme_fc_delete_ctrl()
+                                        cancel_work_sync(&ctrl->ioerr_work)
+                                      nvme_uninit_ctrl()
+                                      nvme_put_ctrl()
+    queue_work(nvme_reset_wq,
+      &ctrl->ioerr_work)
+  nvme_fc_ctrl_put(ctrl)
+    nvme_fc_ctrl_free(ctrl)
+      kfree(ctrl)
+                                  nvme_fc_ctrl_ioerr_work()
+                                    ctrl->...  <-- use-after-free
 
-CPU0 (nvme_fc_ls_disconnect_assoc) CPU1 (nvme_do_delete_ctrl)
-nvme_fc_start_ioerr_recovery()
-  nvme_change_ctrl_state(FENCING)
-                                   nvme_change_ctrl_state(DELETING)
-                                   nvme_fc_stop_ctrl()
-                                     flush_work(&fencing_work)
-                                   nvme_fc_delete_ctrl()
-                                     nvme_fc_delete_association()
-                                     cancel_work_sync(&ioerr_work)
-                                     nvme_remove_io_tag_set()
-                                   nvme_uninit_ctrl()
-  queue_work(nvme_wq,
-             &ctrl->fencing_work)
-nvme_fc_ctrl_put(ctrl)
-  nvme_fc_ctrl_free()
-    kfree(ctrl)
-nvme_fc_fencing_work()             <-- use-after-free on ctrl
-
-Even if fencing_work starts before nvme_fc_delete_ctrl(), if it clears
-ASSOC_ACTIVE first, nvme_fc_delete_ctrl()'s nvme_fc_delete_association()
-returns immediately and destroys tag_set and admin_tag_set while
-fencing_work is still aborting requests on them.  Calling
-disable_work_sync(&ctrl->fencing_work) in nvme_fc_delete_ctrl() before
-removing tagsets would close both races.
-
->  	flush_work(&to_fc_ctrl(nctrl)->ioerr_work);
->  	cancel_delayed_work_sync(&to_fc_ctrl(nctrl)->connect_work);
->  }
-
-[Severity: Medium]
-Can flush_work() on ioerr_work here trigger lockdep recursion or a rescuer
-deadlock on nvme_reset_wq?
-
-nvme_fc_reset_ctrl_work() runs on nvme_reset_wq (allocated with
-WQ_MEM_RECLAIM) and calls nvme_stop_ctrl() -> nvme_fc_stop_ctrl() ->
-flush_work(&ioerr_work).  Since nvme_fc_fencing_work() also queues
-ioerr_work on nvme_reset_wq, if ioerr_work queues connect_work, the
-controller reconnects to NVME_CTRL_LIVE, and nvme_fc_reset_ctrl_work() runs
-before ioerr_work finishes returning, start_flush_work() recursively
-acquires nvme_reset_wq->lockdep_map and can deadlock if nvme_reset_wq falls
-back to its rescuer thread.
+Once nvme_fc_ls_disconnect_assoc() drops its reference, nvme_fc_ctrl_free()
+frees ctrl while ioerr_work is still pending on nvme_reset_wq.  Taking a
+ctrl->ref reference before queueing ioerr_work (or using disable_work_sync()
+in teardown) would close the window.
 
 [ ... ]
 
-> @@ -3530,6 +3566,7 @@ nvme_fc_alloc_ctrl(struct device *dev, struct nvmf_=
-ctrl_options *opts,
+> @@ -2049,9 +2069,8 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
+>  		nvme_fc_complete_rq(rq);
 > =20
->  	INIT_WORK(&ctrl->ctrl.reset_work, nvme_fc_reset_ctrl_work);
->  	INIT_DELAYED_WORK(&ctrl->connect_work, nvme_fc_connect_ctrl_work);
-> +	INIT_WORK(&ctrl->fencing_work, nvme_fc_fencing_work);
->  	INIT_WORK(&ctrl->ioerr_work, nvme_fc_ctrl_ioerr_work);
->  	spin_lock_init(&ctrl->lock);
+>  check_error:
+> -	if (terminate_assoc &&
+> -	    nvme_ctrl_state(&ctrl->ctrl) !=3D NVME_CTRL_RESETTING)
+> -		queue_work(nvme_reset_wq, &ctrl->ioerr_work);
+> +	if (terminate_assoc)
+> +		nvme_fc_start_ioerr_recovery(ctrl, "io error");
+>  }
 
-[Severity: Medium]
-Does the fail_ctrl error path in nvme_fc_init_ctrl() also need to cancel
-ctrl->fencing_work?
+[Severity: Low]
+Does removing the lockless state check here add unnecessary ctrl->ctrl.lock
+contention on every failed or aborted I/O completion?
 
-nvme_fc_init_ctrl() exposes the controller via nvme_add_ctrl() and adds it
-to rport->ctrl_list before moving to NVME_CTRL_CONNECTING and queueing
-connect_work.  If a concurrent sysfs reset_controller brings the controller
-to NVME_CTRL_LIVE and an error queues ctrl->fencing_work before
-nvme_fc_init_ctrl() jumps to fail_unlist -> fail_ctrl, fail_ctrl cancels
-ioerr_work, reset_work, and connect_work but not fencing_work, freeing ctrl
-via nvme_uninit_ctrl() and nvme_put_ctrl() while fencing_work is still
-queued or running on nvme_wq (use-after-free).
+nvme_fc_start_ioerr_recovery() unconditionally calls
+nvme_change_ctrl_state(), which takes spin_lock_irqsave(&ctrl->ctrl.lock).
+During link loss or association teardown with many in-flight I/Os completing
+across MSI-X vectors, every completion bounces ctrl->ctrl.lock across CPUs
+and slows multipath failover drain.  Checking
+nvme_ctrl_state(&ctrl->ctrl) =3D=3D NVME_CTRL_LIVE first would skip the lock
+once recovery has started.
+
+[ ... ]
+
+> @@ -3180,6 +3207,15 @@ nvme_fc_create_association(struct nvme_fc_ctrl *ct=
+rl)
+>  	dev_warn(ctrl->ctrl.device,
+>  		"NVME-FC{%d}: create_assoc failed, assoc_id %llx ret %d\n",
+>  		ctrl->cnum, ctrl->association_id, ret);
+> +	/*
+> +	 * A failed connect step has already completed its request, but
+> +	 * other requests, such as keep-alive, may still be outstanding in
+> +	 * LLDD. Abort these requests and wait for them.
+> +	 */
+> +	__nvme_fc_abort_outstanding_ios(ctrl, true);
+> +	spin_lock_irq(&ctrl->lock);
+> +	wait_event_lock_irq(ctrl->ioabort_wait, ctrl->iocnt =3D=3D 0, ctrl->loc=
+k);
+> +	spin_unlock_irq(&ctrl->lock);
+>  	/* send a Disconnect(association) LS to fc-nvme target */
+>  	nvme_fc_xmt_disconnect_assoc(ctrl);
+>  	spin_lock_irqsave(&ctrl->lock, flags);
+
+[Severity: High]
+Can this wait_event_lock_irq() hang forever when
+nvme_fc_recreate_io_queues() fails partway through reconnecting I/O queues?
+
+During reconnect, namespace I/O queues are unquiesced and
+nvme_fc_connect_io_queues() sets NVME_FC_Q_LIVE on each queue as it
+connects.  Because __nvme_check_ready() allows I/O on live queues in
+NVME_CTRL_CONNECTING, requests can be in flight on earlier I/O queues when
+connecting a later queue fails.  nvme_fc_recreate_io_queues() then jumps to
+out_delete_hw_queues and calls nvme_fc_delete_hw_io_queues(), freeing the
+LLDD hardware queues and setting queue->lldd_handle to NULL before returning
+here.
+
+__nvme_fc_abort_outstanding_ios() then walks ctrl->tag_set, increments
+ctrl->iocnt in __nvme_fc_abort_op(), and calls fcp_abort() with a NULL
+lldd_handle.  lpfc_nvme_fcp_abort() returns without issuing an ABTS when
+hw_queue_handle is NULL, so against an unresponsive target ctrl->iocnt never
+drops to zero and connect_work blocks indefinitely.
+
+Deleting the hardware queues before clearing NVME_FC_Q_LIVE and quiescing
+I/O queues can also pass a freed or NULL lldd_handle from concurrent
+nvme_fc_queue_rq() into LLDD fcp_io() handlers such as ibmvfc_nvme_fcp_io(),
+which dereferences hw_queue_handle unconditionally.  Aborting and draining
+outstanding I/Os before deleting the hardware queues would avoid both
+issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224041350.4091=
-690-1-mkhalfella@purestorage.com?part=3D14
+690-1-mkhalfella@purestorage.com?part=3D12
 
