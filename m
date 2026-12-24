@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4178A606A31A
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD89F606A31A
+	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 04:28:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b/rXKMbQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOveqyk5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nGE+nVYA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=liWZ8jDT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=I522ZysYKTEZJ7rueVIasX4hihO7LMnrCjG0WY4vQ3I=; b=b/rXKMbQOavZF8
-	MPpnOeGux5CPsETZaev5ieCtOFPaNhVsqKwhLTOU/QEPmqsU/hItCWHYp3aA51dFZHVl9OTcqtJfK
-	XVINE6war9M3lyu2o6VoXjspTc1+3IrQADSKU97x4EvdbiB6mFHF5e5NWhjznliWB89sUkVcxwqKZ
-	KMhmU9mTwxGDqRhl7gjLT52kW6eRzSleV8q5dhX9qnnpuyPlXePOgcsUNhxEkidDpfBGJ+ZxEvlo9
-	qoMsZlTZqvTRm1RlF0A2vtjsWpw89PlaqmTbSZ8V50hcY4qdhAHRy75NWqg7hm75Y6msNiZksigU5
-	DYBcaQCyAM3YR6lUUoTA==;
+	List-Owner; bh=sZgztqeHvNF6cAgfGMGB/WDO2FNh582sdjhHPomrD30=; b=nGE+nVYAxESA65
+	yOGvdcBXypWEzPJn04ON5k9J3QcxOjQJu42KqD+MNAsPviPJVawfQkd5W0arIe7HhsJxJmp4eaiP6
+	IE6QtaxBnxuuwQB+icOXbbo8IhC+1rBS0LC8JLevcgDdAG4kLAThRqfiEvEgRG0vUSbkuWtIf/R+6
+	ciWlMPUdwj/tL8wLWPkIF/qYdIO0MNNcj2h/qQ5BHcqWdQDxz/W60lTJPB1yuYBzafaHJReuILmTh
+	XSq+MJn3Sruk48zrM/ue1j7I4bXPiA+cEEkskly/1LqhNwg5qngv2FwPWfRyNYkr1koOneAhoqzez
+	DfypFTrGtDqPAE9SLk0g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaQ8-0000000ERhX-1UPu;
-	Thu, 24 Dec 2026 04:27:16 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgaR3-0000000ERrx-2746;
+	Thu, 24 Dec 2026 04:28:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaQ7-0000000ERhK-1lJl
+	id 1xgaR0-0000000ERrZ-0QBF
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 04:27:15 +0000
+	Thu, 24 Dec 2026 04:28:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B2D086062A;
-	Thu, 24 Dec 2026 04:27:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 537DA1F000D9;
-	Thu, 24 Dec 2026 04:27:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 564606062A;
+	Thu, 24 Dec 2026 04:28:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE45D1F000D9;
+	Thu, 24 Dec 2026 04:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798086433;
-	bh=I522ZysYKTEZJ7rueVIasX4hihO7LMnrCjG0WY4vQ3I=;
+	s=k20260515; t=1798086489;
+	bh=sZgztqeHvNF6cAgfGMGB/WDO2FNh582sdjhHPomrD30=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aOveqyk5sf0vriaQ6Tad0/sECUIGzeb5+Oe9GXoiiRrB+uGr33tEcVXtLAgaqMayr
-	 UTboGdsB9lfFU3tr35sf/uGJZ5A8pTRkr1zDy0ADp5QdQm9EItUhTUrY3CoKIWTZGp
-	 iDgq0wrrhVcJn6QQARkQ9K7Q/N0evC68s2nHynfU/h1MkQH3ceQs6hVuYGTMS0Kc7W
-	 UGXv9Wn0kJz+1VRzzChLCziGFcFc+pd1Y5hvcIoIrhi8xQcdKZzM3VJ7deXHJv4KSe
-	 13rShxORAREw6rjKWLhVK1AMmSHQvkrf7Z7pRZT9h7Yv6KWUE9yn901nYw5S4kjyMd
-	 9Uzv4UnxtwKUw==
-Message-ID: <sashiko-outbox-286857@kernel.org>
+	b=liWZ8jDT5aUOCMGwF55Vqffavnrxzd4QFcXjRY9TEgpyqQm4/eAAtqgywk9nUIWhc
+	 /dVKI/ozw5Oij3/0dVu45i5EkqiGvnAWqjsoi9g5TRsoCDcOGKv4QSu7Q/TZibgHS6
+	 9deHlqwrhFhzHRuEZugK6ZAXREevMt0BRinatKSNSIn/tZnZdMWGFcc8PI1ePT8wJA
+	 fxGYX5JGapTu2OlqBvtSYsPz3b/mpBit2u8qvT+5hk4QuPQ0fOnxjdMfFLwQKK+utl
+	 e7nxD+cwY/DORgSr/tDqEW3nSeunPQKmlVsb9OgAKmoV28IDXkxtU80wvMRBlkxJ8r
+	 uDoWK0feQwEzA==
+Message-ID: <sashiko-outbox-286858@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 04/17] nvmet: Implement CCR logpage
+Subject: Re: [PATCH v8 05/17] nvmet: Send an AEN on CCR completion
 To: "Mohamed Khalfella" <mkhalfella@purestorage.com>
 Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261224041350.4091690-5-mkhalfella@purestorage.com>
+In-Reply-To: <20261224041350.4091690-6-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-5-mkhalfella@purestorage.com>
+ <20261224041350.4091690-6-mkhalfella@purestorage.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:27:12 +0000
+Date: Thu, 24 Dec 2026 04:28:08 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,76 +74,143 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nvmet: nvmet_execute_get_log_page_ccr() rejects valid
-  lengths, ignores LPO
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] nvmet: unbounded ctrl->async_events growth via repeated CCR
+  completions
+- [Medium] nvmet: stuck CCR AEN mask bit on
+  nvmet_add_async_event_locked() OOM
+- [Low] nvmet: missing NVME_AER_NOTICE_CCR_COMPLETED in
+  nvmet_async_event tracepoint
+- [Low] nvmet: passthru controllers do not mask CCR AEN in oaes or AEN
+  features
 --
 
-commit 91951935cbaea3b295aa9ff37ff0fc45c61cd89f
+commit ce66398147e7dcc4cef135f7fff8d100573b6363
 Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 
-nvmet: Implement CCR logpage
+nvmet: Send an AEN on CCR completion
 
-This commit adds support for the Cross-Controller Reset (CCR) log page
-(LID 0x1e) in the NVMe target, reporting pending and completed CCR entries
-for a controller and optionally clearing completed ones.
+This commit splits nvmet_add_async_event() into a locked helper and queues a
+CCR completion AEN to source controllers when a targeted controller is torn
+down.  It also enables NVME_AEN_CFG_CCR_COMPLETE in NVMET_AEN_CFG_OPTIONAL
+and clears the CCR AEN mask bit when the CCR log page is read.
 
 > diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-=
 cmd.c
-> index e383fc63ece64..b18a49a962b45 100644
+> index b18a49a962b45..1917e93d1726a 100644
 > --- a/drivers/nvme/target/admin-cmd.c
 > +++ b/drivers/nvme/target/admin-cmd.c
+> @@ -654,6 +654,7 @@ static void nvmet_execute_get_log_page_ccr(struct nvm=
+et_req *req)
+>  	/* Cleanup completed CCRs if requested */
+>  	if (req->cmd->get_log_page.lsp & 0x1)
+>  		nvmet_ctrl_cleanup_ccrs(ctrl, false);
+> +	nvmet_clear_aen_bit(req, NVME_AEN_BIT_CCR_COMPLETE);
+>  	mutex_unlock(&ctrl->lock);
+
+[Severity: High]
+Can repeated CCR completions cause unbounded growth of ctrl->async_events?
+
+If a remote host connects a source controller without submitting any
+Asynchronous Event Request commands, each CCR completion allocates a
+struct nvmet_async_event in nvmet_add_async_event_locked() and leaves it
+queued on ctrl->async_events.  Issuing Get Log Page for NVME_LOG_CCR with
+lsp bit 0 set and RAE=3D0 cleans up completed CCRs and clears
+NVME_AEN_BIT_CCR_COMPLETE in ctrl->aen_masked without removing or
+deduplicating the already-queued CCR AEN.
+
+Repeating controller connect, CCR, and Get Log Page cycles lets a remote
+NVMe-oF peer accumulate an unbounded number of struct nvmet_async_event
+allocations on ctrl->async_events for the lifetime of the source controller,
+eventually exhausting target memory.
+
+> diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+> index dff94e625597e..b313009182bb1 100644
+> --- a/drivers/nvme/target/core.c
+> +++ b/drivers/nvme/target/core.c
+
 [ ... ]
-> @@ -617,6 +618,51 @@ static void nvmet_execute_get_log_page_features(stru=
-ct nvmet_req *req)
->  	nvmet_req_complete(req, status);
+
+> @@ -2034,6 +2042,18 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_a=
+lloc_ctrl_args *args)
 >  }
+>  EXPORT_SYMBOL_GPL(nvmet_alloc_ctrl);
 > =20
-> +static void nvmet_execute_get_log_page_ccr(struct nvmet_req *req)
+> +static void nvmet_ctrl_notify_ccr(struct nvmet_ctrl *ctrl)
 > +{
-> +	struct nvmet_ctrl *ctrl =3D req->sq->ctrl;
-> +	struct nvmet_ccr *ccr;
-> +	struct nvme_ccr_log *log;
-> +	int index =3D 0;
-> +	u16 status;
+> +	lockdep_assert_held(&ctrl->lock);
 > +
-> +	if (req->transfer_len !=3D sizeof(*log)) {
-> +		status =3D NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR;
-> +		goto out;
-> +	}
-[ ... ]
-> +	/* Cleanup completed CCRs if requested */
-> +	if (req->cmd->get_log_page.lsp & 0x1)
-> +		nvmet_ctrl_cleanup_ccrs(ctrl, false);
-> +	mutex_unlock(&ctrl->lock);
+> +	if (nvmet_aen_bit_disabled(ctrl, NVME_AEN_BIT_CCR_COMPLETE))
+> +		return;
 > +
-> +	log->ne =3D cpu_to_le16(index);
-> +	status =3D nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
-> +	kfree(log);
-> +out:
-> +	nvmet_req_complete(req, status);
+> +	nvmet_add_async_event_locked(ctrl, NVME_AER_NOTICE,
+> +				     NVME_AER_NOTICE_CCR_COMPLETED,
+> +				     NVME_LOG_CCR);
 > +}
 
 [Severity: Medium]
-Should nvmet_execute_get_log_page_ccr() reject transfer lengths other than
-sizeof(*log)?
+Does this leave NVME_AEN_BIT_CCR_COMPLETE stuck in ctrl->aen_masked if
+nvmet_add_async_event_locked() fails to allocate?
 
-Under TP8028, the CCR log page is variable-length (an 8-byte header plus
-ne 8-byte entries), while sizeof(*log) reflects nvmet's internal 4096-byte
-NVMF_CCR_PER_PAGE cap.  A spec-compliant host or tool such as nvme-cli that
-reads the 8-byte header first or requests 8 + 8 * ne bytes will fail.
+nvmet_aen_bit_disabled() sets NVME_AEN_BIT_CCR_COMPLETE in ctrl->aen_masked
+via test_and_set_bit() before nvmet_add_async_event_locked() runs.  If
+kmalloc_obj(*aen) fails, nvmet_add_async_event_locked() silently returns
+void, so no AEN is delivered and all future CCR completion AENs on that
+controller are suppressed until the host independently reads NVME_LOG_CCR
+with RAE=3D0.
 
-This also ignores nvmet_get_log_page_offset(req->cmd) even though
-nvmet_execute_identify_ctrl() advertises Log Page Offset support in id->lpa;
-a non-zero offset request silently receives offset-0 data while still
-clearing completed entries if lsp bit 0 is set.
+[ ... ]
 
-Finally, returning NVME_SC_SGL_INVALID_DATA without checking
-NVME_CMD_SGL_ALL or setting req->error_loc is invalid on PRP-only PCIe EPF
-admin queues, where nvmet_parse_admin_cmd() forbids SGLs.
+> diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+> index 46e88811e0d57..108bf65860c81 100644
+> --- a/drivers/nvme/target/nvmet.h
+> +++ b/drivers/nvme/target/nvmet.h
+> @@ -45,7 +45,8 @@
+>   * Supported optional AENs:
+>   */
+>  #define NVMET_AEN_CFG_OPTIONAL \
+> -	(NVME_AEN_CFG_NS_ATTR | NVME_AEN_CFG_ANA_CHANGE)
+> +	(NVME_AEN_CFG_NS_ATTR | NVME_AEN_CFG_ANA_CHANGE | \
+> +	 NVME_AEN_CFG_CCR_COMPLETE)
+
+[Severity: Low]
+Should passthru controllers mask NVME_AEN_CFG_CCR_COMPLETE in AEN features
+and id->oaes?
+
+Passthru controllers do not support CCR: nvmet_passthru_override_id_ctrl()
+zeroes id->cirn, id->ciu, and id->ccrl, and nvmet_parse_passthru_admin_cmd()
+rejects nvme_admin_cross_ctrl_reset.  Because nvmet_alloc_ctrl() initializes
+ctrl->aen_enabled from NVMET_AEN_CFG_OPTIONAL and passthru handles
+NVME_FEAT_ASYNC_EVENT Get/Set Features locally via NVMET_AEN_CFG_ALL,
+passthru controllers now report NVME_AEN_CFG_CCR_COMPLETE enabled by default
+and accept setting it.
+
+nvmet_passthru_override_id_ctrl() also does not clear
+NVME_AEN_CFG_CCR_COMPLETE from id->oaes when the underlying controller
+supports CCR, exposing contradictory capability reporting to hosts.
+
+> diff --git a/include/linux/nvme.h b/include/linux/nvme.h
+> index 898d7464e8538..d1736668c5f4f 100644
+> --- a/include/linux/nvme.h
+> +++ b/include/linux/nvme.h
+> @@ -873,12 +873,14 @@ enum {
+>  	NVME_AER_NOTICE_FW_ACT_STARTING =3D 0x01,
+>  	NVME_AER_NOTICE_ANA		=3D 0x03,
+>  	NVME_AER_NOTICE_DISC_CHANGED	=3D 0xf0,
+> +	NVME_AER_NOTICE_CCR_COMPLETED	=3D 0xf4,
+>  };
+
+[Severity: Low]
+Should aer_name(NVME_AER_NOTICE_CCR_COMPLETED) also be added to
+TRACE_EVENT(nvmet_async_event) in drivers/nvme/target/trace.h?
+
+nvmet_async_events_process() logs delivered AENs through
+trace_nvmet_async_event(), where __print_symbolic() maps every other
+NVME_AER_NOTICE_* value; without this entry it prints the raw 0xf4 hex value
+instead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224041350.4091=
-690-1-mkhalfella@purestorage.com?part=3D4
+690-1-mkhalfella@purestorage.com?part=3D5
 
