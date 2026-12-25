@@ -2,63 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0DD606A31F
-	for <linux-nvme@archiver.kernel.org>; Thu, 24 Dec 2026 17:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD994606A31A
+	for <linux-nvme@archiver.kernel.org>; Fri, 25 Dec 2026 01:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KaPo+Loi;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIUA+Gly
+	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d7T1xlVF;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oHbr98wR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=/DUyw9XtdzOby+eKViv9EEETpwbks0Z7yP2IuPAdQVE=; b=KaPo+LoiJr1hLVUGM8BXkPYKUV
-	7orZBLaXmbDjqVN1gxi0kd6N6L2w0LRLiAIms+cSjXoT5SNfOgu4oQ/23INzBdEBDd7+yLxZx5WMF
-	1kHnZXfmLh4hIqRuC+FcZlal9PXHdf9RD38grI4ySLUnOgv8lmHPzycv6h3E+VQrUG1J8j+3n/AfA
-	yl9PGb9NkuIzjcNY9pRvUylXReCvAQQjRnmnt5K2tEk/J63/BkesGgg4sGYcyOB/9XauTUX+xWew7
-	0qXb9Xzy3ZDWI4ry7mHRppmqTa7sp44crn0wPvWMXL9j5s2vXSGVgxfu0/zAsogYNcl53yihB7rDi
-	79qBUwVA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=fNr6IXIhsoXvIDNrRv3UmcO8MpKMXkmHXkevAlyxd5c=; b=d7T1xlVF7B9Rfl
+	kvFY86gLaqy9R3zr8KuiCiNs0K5Meq3dc1phGZLS4rhXy2ycRVOtDUtRn3VxvGiGwl+8XbuZEoe/I
+	mFX+9w+rxVAcqrsBzX3qphcOUIZLP96RlDtlY+aeJ3pHqwEiwHMAMph6LWhBCrnrbqVxBrsTE4fjT
+	nRALd61/mMnj+JaIYSOGOHx1g1NQVgCDzPiMc4Xy02emva9EUOQ+mB4XVWgVExjzIK/wvTKVFsr6q
+	xgsG+eyzPq0Krs5xyvcm6po9nfLt1P9YJyReuYRXxxS+9XO1ojpJh8za4OrADIP6LXKENxiu/AS35
+	BwFY5qMiwoL4K5wjUMIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgmDc-0000000FWx0-3fEq;
-	Thu, 24 Dec 2026 17:03:08 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xguXR-0000000FtU3-2ffl;
+	Fri, 25 Dec 2026 01:56:09 +0000
+Received: from out30-112.freemail.mail.aliyun.com ([115.124.30.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgmDb-0000000FWws-0vil
+	id 1xguXM-0000000FtTf-1is4
 	for linux-nvme@lists.infradead.org;
-	Thu, 24 Dec 2026 17:03:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7719F4084A;
-	Thu, 24 Dec 2026 17:03:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3377F1F000D9;
-	Thu, 24 Dec 2026 17:03:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798131786;
-	bh=/DUyw9XtdzOby+eKViv9EEETpwbks0Z7yP2IuPAdQVE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RIUA+Glyd4ey7WglVsZo2lk9WspXvs97PmJdjw9pV6hM1zodJdXV+5ltuZgjNagiV
-	 B0LMKOsMenvzS+TutEww40frbwNOdzv7M8/PKi/Q3I5qwYiZD3qQOK1ixD8Aggmrf0
-	 mgv8TqUuxTothTLaeRpup2dOLNlawl2J1uRhQCPNOdG9qehUDQ7g+ax8wcvZsak141
-	 BJEWVId2vhD49yoKhBfn3M8Y+k5vHd/DeqU0UNzDIDUeZYjY+6JTiwSodqOwEVevpf
-	 tg+0k8T4HSycXGxcjxuYt/+WY/9MHVxLo5pnItWUfHK0zE1n3KJcEiFIJh26SIE5tO
-	 A1K1YZ0RQcZsw==
-Date: Thu, 24 Dec 2026 10:03:04 -0700
-From: Keith Busch <kbusch@kernel.org>
-To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Cc: Keith Busch <kbusch@meta.com>, linux-block@vger.kernel.org,
-	linux-nvme@lists.infradead.org
-Subject: Re: [PATCH] nvme: test passthrough metadata with mixed memory data
- vectors
-Message-ID: <ay1QSP_1bkpK3gWt@kbusch-mbp>
-References: <20261215171524.2631442-1-kbusch@meta.com>
- <ayo3OnRMVCiSXcvJ@shinmob>
+	Fri, 25 Dec 2026 01:56:08 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798163758; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=fNr6IXIhsoXvIDNrRv3UmcO8MpKMXkmHXkevAlyxd5c=;
+	b=oHbr98wR57JBqFzrUhDc5JPm5DqjC/SBJwQmDPug54H17QNzMPiTBgfGlYixeKsLeLWMqqsqEaSKQVHYgiZvzKVBTnaJo4G3y+WZqmC5FvIUISC2MiZS4YkDgDPgAhBt6j9r+BjufOUiQx2dGrOHtq974m/CnRwqg/ScWLEWts8=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XIYhYXl_1798163756;
+Received: from 30.178.68.118(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XIYhYXl_1798163756 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 09:55:57 +0800
+Message-ID: <98908b51-62b4-4291-9953-53f641439225@linux.alibaba.com>
+Date: Fri, 25 Dec 2026 09:55:54 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayo3OnRMVCiSXcvJ@shinmob>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] nvme: handle sanitize asynchronous events
+To: Keith Busch <kbusch@kernel.org>
+Cc: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Nilay Shroff <nilay@linux.ibm.com>,
+ Daniel Wagner <dwagner@suse.de>, Hannes Reinecke <hare@suse.de>,
+ linux-nvme@lists.infradead.org
+References: <20261224094732.2312887-1-kanie@linux.alibaba.com>
+ <ay1MlBQ7Uw832RbV@kbusch-mbp>
+From: Guixin Liu <kanie@linux.alibaba.com>
+In-Reply-To: <ay1MlBQ7Uw832RbV@kbusch-mbp>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_175605_658663_76360FD5 
+X-CRM114-Status: GOOD (  13.28  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,29 +68,46 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 06:00:38PM +0900, Shin'ichiro Kawasaki wrote:
-> Thanks for the patch. I ran the new test case on v7.4 kernel, and confirmed the
-> null-ptr-deref was recreated. I also applied the kernel fix patch above, and
-> confirmed the null-ptr-deref goes away. Good.
-> 
-> I made two comments in line below. Other than that, the patch looks good to me.
 
-Thanks! Your updates look good to me.
 
-On the kernel side, I'm going to send out a series just to address fixes
-for stable separate from the rest of the feature in that set. I'm not
-sure where we're going with it though; I think my proposal handles the
-situation, but Christoph suggested we may want to prevent the user from
-submitting such a request in the first place.
+在 2026/12/25 00:47, Keith Busch 写道:
+> On Thu, Dec 24, 2026 at 05:47:30PM +0800, Guixin Liu wrote:
+>> More and more NVMe drives and storage devices support the sanitize
+>> operation and need the host to handle the sanitize asynchronous events.
+>> Sanitize completion is reported as an I/O Command Specific Status event
+>> (AET 6), with the sanitization target NSID in CQE Dword 1.  The driver
+>> currently treats CSS events as opaque and never reads the Sanitize
+>> Status log, so the event stays pending and the controller keeps that
+>> event type masked.
+>>
+>> Add the event and log page definitions, then read the Sanitize Status
+>> log page with RAE cleared from a dedicated work item and report the
+>> result.  The completion path runs in interrupt context, so it only
+>> stores the NSID and queues the work while the controller is live.  The
+>> work is cancelled in nvme_stop_ctrl() before the transport tears down
+>> the admin queue.
+> The driver already re-arms the AER and forwards CSS events to userspace
+> as an NVME_AEN uevent. Reading the Sanitize Status log and clearing the
+> event belongs to whoever issued the sanitize, so a udev rule or libnvme,
+> not the kernel. If the event stays masked, the fix is a userspace
+> handler. I'm not planning to take this.
+OK, I will move this to userspace. 
 
-In the meantime, running this test on a capable device will reliably
-crash your host, so it's a good one to run only on test machines where
-that's okay.
+One thing to confirm is that the current NVME_AEN uevent only carries CQE Dword 0;
+the sanitization target NSID in Dword 1 is dropped by nvme_aen_uevent().
+Would adding the event-specific parameter to the uevent environment be acceptable
+as a small kernel-side enabler, so a udev/libnvme handler can read the right
+namespace's Sanitize Status log?
+
+Best Regards,
+Guixin Liu
+
 
