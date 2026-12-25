@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6D1606A31A
-	for <linux-nvme@archiver.kernel.org>; Fri, 25 Dec 2026 19:47:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44EBA606A31A
+	for <linux-nvme@archiver.kernel.org>; Fri, 25 Dec 2026 19:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RCa6hPX7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwQny9hd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PO3T5YF7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwaOgsp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
 	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=o/k7U7sPOi9C0CJoIAerVv8YwlIpl/I2suf18t2s9MA=; b=RCa6hPX7ZBBXgf
-	KY6HBq3QtZdUzxcC2OcX70QSrh89qVx1abjO0phOI5ZvRFrROYCSGuaaeKP9DboM1c+/U3w6nFGX+
-	Ae0thqfO/61Rmzoi2hS2l4DZZH+piwRgBUiGjvis8nGbIFKSlB7TEoyYWCSDc4J0pud850TTNGz0j
-	lsXcLXRKut/ENx/y4il+ZqX27m6TRRHUmfgKIDi41lW0/Eb8yGJmmOY4k1o2ZGJUqGUXS17IEYEEA
-	p3A8ihj04DbtpHHeQsxysU3YCV6CR7i1h2GbM1c2+J56/2ofODacZTPOJL19u1nQyDoz2sR+2/G5f
-	w3D9s8itRrrAYrBYRR0w==;
+	List-Owner; bh=JLqoGAgbbMbIgGfvX9y9dva5jghKch/2grc1p4UHepU=; b=PO3T5YF7Ci+cDh
+	aXoe1GMXAk00DBZLv3t5s4Sd/DvDH3ia0D3CgFT5FTL6Vz3DwTgjmWbyqvv253h2YJSNo6llyYlGR
+	BG4dXf2jNUFhljiofFXJh84lbhWN88/Vw66yD3vYqR/Vw7RbH4Lh/9DcIIzV0nkYDy/+sUoqobqrX
+	Jn2quovvgF9V2bjgbPomxOsa4tuvCJ50YFjNbTZ4fcchUPBPkcn+MsYvMRh/tRX2iSeCRsw+L/RHI
+	8pT02HTeN611JhybwJ/cpuqwzH7s5NHXWtn1EBj3esQYdpp6I3jGoaHs4/IS7Rfb2aX63od47hPUg
+	qJjygm5qaXf9AMVsn3UA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhBG4-0000000GikW-3YkL;
-	Fri, 25 Dec 2026 19:47:20 +0000
+	id 1xhBG9-0000000Gile-45F4;
+	Fri, 25 Dec 2026 19:47:25 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhBG3-0000000GikQ-364r
+	id 1xhBG8-0000000GilR-48Lr
 	for linux-nvme@lists.infradead.org;
-	Fri, 25 Dec 2026 19:47:19 +0000
+	Fri, 25 Dec 2026 19:47:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DAB8260181;
-	Fri, 25 Dec 2026 19:47:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800041F000D9;
-	Fri, 25 Dec 2026 19:47:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7021160181;
+	Fri, 25 Dec 2026 19:47:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13A7D1F000DB;
+	Fri, 25 Dec 2026 19:47:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798228038;
-	bh=o/k7U7sPOi9C0CJoIAerVv8YwlIpl/I2suf18t2s9MA=;
+	s=k20260515; t=1798228044;
+	bh=JLqoGAgbbMbIgGfvX9y9dva5jghKch/2grc1p4UHepU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=gwQny9hd7AvRVTnNfKhi5lVapVA84c+bTdwvDi21GqQdDQE+zZ4UXTXT/V9AK6pnr
-	 ki2zvQCpIMNtjoGJ3bu9TCGmKsJmep9RDLlJL/8DOEYHHT3kTZSnF+7xoDLIfkjyoU
-	 GmG/Qd+2HiefsGVtQ5xbK7wo0TmKsnrRo/8qurBHw/qEliGXmmPeEEu0xDDsqPh7/f
-	 qi847VhdAfEswpzw2ya1ZoIwHii7a8pOeCYQlQ8K0tovRzq94B3LNzrJWryo86Cv1J
-	 QSGc9dj1TMrzahMiI4Eo4uFoE69/V90Ie7eK1Gh1UytkYlXBYKArVmVlALelqX6d5s
-	 bC/YscpeY4mNg==
-Message-ID: <sashiko-outbox-288406@kernel.org>
+	b=lRwaOgspMI0IUoVvd066k0QHDXyt4TdPqQvMr6TOoildte7VPPURUCo/5i8ZFfpdz
+	 +KXzd8aiArZsi8wk28QgFJ8OB/+RBlRO+dy5KXcswks1xgvUc1c5cBWsBV6PBZ6J0J
+	 pxbZOakvgek5SLJIWgHWvGA3+r/ItlZRw6m6gng32LVL43TMud/w66hlra1FoFeLCh
+	 WqA5G2TqVPVipucmv+mk09qg5Iqy5jwsbqQyih5Hy71xDPQRzo1v65v5LLSEmz2PcI
+	 RqKbxrEoVO/Za1Jtmorq3l4vrkC7lZumyfEP+I9plRgjy5V7xaDXgiczDGgNwfXa4a
+	 QWCEIa2+1Ntuw==
+Message-ID: <sashiko-outbox-288407@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvme-auth: serialize sysfs dhchap_secret and
- dhchap_ctrl_secret access
+Subject: Re: [PATCH] nvme-fc: take compensating rport ref before
+ nvme_put_ctrl() on init failure
 To: "Daniel Owens" <dowens@arescorporation.com>, =?utf-8?b?bGludXgtbnZt?=
  =?utf-8?b?ZUBsaXN0cy5pbmZyYWRlYWQub3Jn?= <linux-nvme@lists.infradead.org>
-In-Reply-To: <PH1P110MB13638F69BFD516D95FD75D60DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-References: <PH1P110MB13638F69BFD516D95FD75D60DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+In-Reply-To: <PH1P110MB1363219B753AC191DC59EC7BDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+References: <PH1P110MB1363219B753AC191DC59EC7BDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 19:47:18 +0000
+Date: Fri, 25 Dec 2026 19:47:23 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,46 +76,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] nvme-auth: missing Fixes trailer for commit f50fff73d620
+- [Low] nvme-fc: missing Fixes trailer for nvme_fc_init_ctrl() UAF fix
 --
 
-commit cd6c1d8387a48322f61af1df01b9c2a5d2f11e97
+commit 90a48eda5e2a73309d8c184c4138b4a11bc0ebd3
 Author: Daniel Owens <dowens@arescorporation.com>
 
-> nvme-auth: serialize sysfs dhchap_secret and dhchap_ctrl_secret access
+> nvme-fc: take compensating rport ref before nvme_put_ctrl() on init failu=
+re
 >
-> The sysfs store and show handlers for dhchap_secret and
-> dhchap_ctrl_secret read, compare, free, and replace opts->dhchap_secret
-> and opts->dhchap_ctrl_secret without holding a lock [2.3.1]. Because sysf=
-s/kernfs
-> does not serialize concurrent operations across separate open file
-> descriptions, two concurrent writers can race on the free-and-reassign
-> sequence and trigger a double-free, or a concurrent reader in the show
-> handler can dereference a freed secret buffer (slab-use-after-free) [2.3.=
-1].
+> During late controller initialization failures in nvme_fc_init_ctrl(),
+> execution jumps to the out_put_ctrl label, drops the core controller
+> reference via nvme_put_ctrl(), and then calls nvme_fc_rport_get(rport) to
+> compensate for the unconditional nvme_fc_rport_put() in the caller
+> (nvme_fc_create_ctrl()).
 >
-> Serialize access to opts->dhchap_secret and opts->dhchap_ctrl_secret
-> across dhchap_secret_store(), dhchap_secret_show(),
-> dhchap_ctrl_secret_store(), and dhchap_ctrl_secret_show() using
-> ctrl->dhchap_auth_mutex (extending its critical section to cover the
-> secret pointer read, comparison, kfree(), and replacement alongside the
-> key update) [2.3.1].
+> However, nvme_put_ctrl() triggers asynchronous controller cleanup that
+> releases the controller's own rport reference. If a concurrent remote
+> port deregistration occurs during this window, the rport reference count
+> can reach zero and free the structure before nvme_fc_rport_get() runs,
+> resulting in a slab-use-after-free.
+>
+> Fix this race by acquiring the compensating remote port reference before
+> calling nvme_put_ctrl() while the controller still holds an active
+> reference keeping the rport alive.
 >
 > Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
 > of Citizens Bank, Logan Coulson of RSM
 >
-> Link: https://seclists.org/fulldisclosure/2026/Dec/57
+> Link: https://seclists.org/fulldisclosure/2026/Dec/56
 > Cc: stable@vger.kernel.org
 > Reported-by: Daniel Owens <dowens@arescorporation.com>
 > Signed-off-by: Daniel Owens <dowens@arescorporation.com>
 
 [Severity: Low]
-This fixes a race in the dhchap_secret and dhchap_ctrl_secret sysfs
-handlers and carries Cc: stable@vger.kernel.org.  Should it include:
+This fixes a use-after-free introduced when the compensating
+nvme_fc_rport_get() was placed after nvme_put_ctrl() in
+nvme_fc_init_ctrl().  Should this include:
 
-  Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
+  Fixes: 61bff8ef0088 ("nvme_fc: add controller reset support")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/PH1P110MB13638F69BF=
-D516D95FD75D60DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/PH1P110MB1363219B75=
+3AC191DC59EC7BDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM?part=3D1
 
