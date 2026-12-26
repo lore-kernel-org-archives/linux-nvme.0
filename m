@@ -2,108 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9FA606A31A
-	for <linux-nvme@archiver.kernel.org>; Sat, 26 Dec 2026 16:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50780606A31A
+	for <linux-nvme@archiver.kernel.org>; Sat, 26 Dec 2026 17:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pw4IJ5tn;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yf3P2Wmy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MxEx+JmQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zJbBVutz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:MIME-Version:From:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6QrWtvwtzDqGpQVgyxRf6oY3pqbJYFi3+ttOTZvyvUM=; b=Pw4IJ5tnAa4SXXE78m3U+AKF3I
-	8xsFhaS4v/f65gchO1OWXz/nl7U8oKhlncNTFz25UgSL+0/BnC6mE1rKiSSkvXaXPmuicQGntLL1f
-	bqbw1vEzXkVfPNlKQ1+fZWyg7fqAXfSqvUPSU3r3zYSvm3AS2O/Po4a6y3VNXGnCXec8Bxc7R6EKm
-	Xi2AMxzXqneEg0tWCgAaAmzIcXSmlAUupnzUsrvjxj/3elXs0I5uGLPFhbwAnk8CBOQNWN8zXvZ3E
-	7R/HNdxmD7sVzNAT4tHgxzXcZidreX9swg8PglTBRmcW79sGAuQXZzFTxz+ccGT6cLZZiMsj4Hq8c
-	WB+lzy4A==;
+	bh=YMhXvqogl6dFRcTEy/SIUswERnMnWVlN77GLGoo8gz8=; b=MxEx+JmQ2xuzF/ROTcE2r8wOWA
+	J8VATi1wlTQxm36j4pF5PCf0ioRAO/gWAISOuDCykN4wrySKkdacCPmEgbFCA8oPjXNeN5mBEqZMs
+	RER0XXWjwB/gHlxbAdi4y6rYIVQLLIAn7Lcnkp9RzkVBDs7bpL+LR03B/eddrXinmy+pLQsEfFhVm
+	v1B+Rs/wFBPuRhGKprnBXI8sCfeE5E1Smu+KAT9jwa+UD7LIbiko5vqZw9+9boA7kXXGT1P0L/XV5
+	ql95MJ9C3HFgBrra4quLV3+OWBF9wz+P34YGskPtFbh4UTldU/ngMLjh/oaGAlAHCwChzl6Gw4/Fs
+	qdBkAOmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhV18-000000000KH-3lX7;
-	Sat, 26 Dec 2026 16:53:14 +0000
-Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a])
+	id 1xhV90-000000001Nw-1YU3;
+	Sat, 26 Dec 2026 17:01:22 +0000
+Received: from mail-qv1-xf30.google.com ([2607:f8b0:4864:20::f30])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhV15-000000000Jx-2TA0
+	id 1xhV8v-000000001NT-2oAj
 	for linux-nvme@lists.infradead.org;
-	Sat, 26 Dec 2026 16:53:13 +0000
-Received: by mail-qt1-x82a.google.com with SMTP id d75a77b69052e-56081eabd66so57212431cf.2
-        for <linux-nvme@lists.infradead.org>; Sat, 26 Dec 2026 08:53:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798303989; cv=none;
+	Sat, 26 Dec 2026 17:01:19 +0000
+Received: by mail-qv1-xf30.google.com with SMTP id 6a1803df08f44-92485961ff3so44949556d6.2
+        for <linux-nvme@lists.infradead.org>; Sat, 26 Dec 2026 09:01:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798304476; cv=none;
         d=google.com; s=arc-20260327;
-        b=hhSEBbUbOnXs9f39l5BNith7H8sE8B5qijZ128Q75yRxocVIumhFRmgWVUFW6TOI5z
-         FSA0350QLmXfGQPJ+uqps7Uru6RISrKz5vO4RCfA8Mt7pD8cGaR5BramX9UtH/pfVmp7
-         JoB5yr+4fKzj+s46jl2Q7l6tAr34ebNUxuGHLcTMljdxahl/Ze+HGapCqeHb4f+x2CcV
-         SqrPmIdM3cLdVDCVLOTk4L+lB+0Q01uBO/gUisU6K9DlylnGo3eN1RhZdY4r/7FWWDVZ
-         ixsQTkaM6ZVAr4jMI8PPVhtJdjyzA3oVNKtCv28aJVIeI7zeuGuoBy4cPVVjFyEANKpG
-         yUnQ==
+        b=YOLAeRpzke7BKnShFw+YB9GV3znI6FIyA6eAYQ2zd5HEJopUMbGZxD4OyXksVCagPG
+         i7sQV147VS09rv5v/ju7OmSEqYAD7Pg4IbUMfTqcywAjyYki3MIGTJ/NUDZANKhY5v+q
+         d6xmAT0lEqpC55hUpMEYeezFpaqLt7ScewPi85oQcAlCTi83rZaPva4C/Su6fyyuSsJ5
+         XhDqOggM1lB8OXycgugm3M0zqO01V+hp9Om7sCCMCs6N1S3bNs+c74FGmt5JdANA3dz6
+         Ij7l94cPnkl7hLBGjbzjJIVffxkMMyagwDAqtTPCks3zbDUwPRaq61AoRMtSt6UwJHLv
+         jsOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=6QrWtvwtzDqGpQVgyxRf6oY3pqbJYFi3+ttOTZvyvUM=;
-        fh=fit4/o4DTl25+FOwIzRvxtF32QH90CvqgwGsR3IqO8o=;
-        b=XzBHdCWAv+SsYkNKjFY5uF1Y/dvQDhy1bBaqHtQTTjfM55TnKgicXMRJKpNnGkONac
-         eVkraTf5fNj43rdsT8sOi3Ozjap4MbrYjRqm4Wp2cyhXZ4Z5TZ+O8rl+HUn2GS0+FbTF
-         5P4/JJyE0cOUIWPZ8I9h+xvuuKwzpSBl1/uLjcud+bW9pytuz0GTDjYIKfC5n1ELdMDV
-         6BCaw2vOHHhDHBwIs+q37U/Bg7rhQPia82p+7gnoz5KhSPqyfhVpQhvz510LFWtMriLd
-         c1gVdQM7n0zXNqICLWTGaA2narnogJSeHWOguQRBUScBSor8GOxJoDORIeX906/ABhZl
-         5+oQ==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=YMhXvqogl6dFRcTEy/SIUswERnMnWVlN77GLGoo8gz8=;
+        fh=p8TwpXMsONyHZKK2EUD8ZOklcRY6csEZx4evoCh7ipo=;
+        b=HZmO4pwJPt0gMa65K3cYhyYvXAhdRlF+qvsoI0+hNwnp7SWNIC8bObvZWChYMU14Bw
+         DscT73JJg2BVs+rSi4XWs8fPBOmHtAERkJbnAjGcdZRY038LxB9NNuD80msfxRiJIfic
+         MQ+r7I8IrOWmq9vLnaEOCtDVJTd0KKqyhnbffhyy4njgu6GN+x8LU2EZ5637iyijSeDG
+         rqNbPd2rTZ5yyEvc7usqtFVQUc768RYTV+ZomjMTBQmll2oIc3EsbEg9NrTpLXG/+rxp
+         MES6GYmFrmf1a/MMHAQwv/IDCexJVNbwRJvedgZtlxi/31+uvQeI9kuDBtRPKKDjWQ0c
+         yJ6Q==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798303989; x=1798908789; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6QrWtvwtzDqGpQVgyxRf6oY3pqbJYFi3+ttOTZvyvUM=;
-        b=yf3P2WmyiYw/AyTKpfCULSCxPZh4zbniWH15QsYGsBCVmCUQIB8IEpxDmA+u00z2Wn
-         bkoNPyzbqiBOhPEBwbui0D94paOq5/nZUdgqp51UGq7/iFh5uBrcw8LIzkMXXoaPp0Sf
-         R/b+0eqg9t/c/dy6YMlUASoVeYkDt47iwSNW1ejOGEvVvnklCzdTTvVz9zaY37ITwaDw
-         os0K3ov4ZCOtrJR3jTxfl+byEWOZdVSRtuQuG+4vUaxEhOSFz2PMnfJeXaB6r4TYeqjp
-         dPRTjFVBHePqKQKI/e/JF3mAtOpkz/03sssjhiN2JAzvnSUkLJEm4cLWdXngmDSc5NKD
-         Wsgw==
+        d=gmail.com; s=20260707; t=1798304476; x=1798909276; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YMhXvqogl6dFRcTEy/SIUswERnMnWVlN77GLGoo8gz8=;
+        b=zJbBVutzPw4u1Cf3JUtVh+B2+ilPQ/b3wnF0sG+KN2ab972r/uW9gRqyYgCP+qzf+C
+         fROHUEXwdLWbIkZ5EQUzfAfUCS0GxKXBeQL+qTIMrGAu3mwI9F6LcTnz/lDWY0DwlJYF
+         SVfYBx99/EEbGZe1/G58QVeGNlN/wOE15EtK48tfxh3T5d6xrZwnwW5TV3HJlg8fWJAm
+         cPO/J3OI6plFYkxuOPcy9qRyzpKM0A6z+f7kBYx2Gy0DrhlCaz0ucnQHtfZ/yff9Voi0
+         8ng6IvY5hAfeoPrQVFp/P6Ze3hbUvTtsK7UJx89oQaBuy0eTUU6O0B3hM08Rb0hO/zOZ
+         IsKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798303989; x=1798908789;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6QrWtvwtzDqGpQVgyxRf6oY3pqbJYFi3+ttOTZvyvUM=;
-        b=fpN6KgHPbbU+tvEKhL5GWcFNENG7WcseBj9/kgq6hP7+62F1ugmHE80syJAghfWLLQ
-         eqi71oZuhV6WiqM00pdnP+2FlIU642U1Su+sP2WEMYGGO0Kr5NZ4NWZ+T0ulUzpdwoSx
-         1uksdULCocSLAAChz6lN+5u7+pAu6k7LARAbh9oSeBZj79MZty4U9GDUvlSubqhJjkTF
-         3nq2wFsm2Glmteo+VuMWOxDXZs/iE28H7jO9Sa7r59VDEX5twd+5u8m5gTTNk8k7rjx7
-         1LUbBpFKoGQ2TyXruPLFP0KfY4DadQmUPjX4zWbaDVTNeX50LL+JjFPlIWxxKEJcHbin
-         SSGg==
-X-Gm-Message-State: AB4q+uGKP3gJMvc9kI7q7gu0qfvBWJSqaXyVZ7DzwWM9ipZ6SkUPXNEg
-	ohQsff1Tx9N3OFFUHOk9GGk4/8jSe7Q9z29CgXGJCRvljWaqiYjmczk8L7vxdZehYLoq7Xw73Sv
-	eAeCh18dD1nq4Upnaq5KpjTLbO1ftoJUoc5mKOtYD1w==
-X-Gm-Gg: AZFdTZe5W4RDEya1NpUVdCdJPbqK2YXy3pQFnPOr4utgzBHAlrMpGu3qSLyU9+mv0SE
-	KhSzfkFq0hNt/IdmC58EVTW60hc/GnJ+6tXKOYgOIVf7renv0/PhY6ayWNYLfDbP75KyWE2UczS
-	L9yamvuqN2K7r0uLlQmUGQL/JFLfy0MomhpqVvufXxMOygH30l/PIObAB6ZYF8ddUW40jYOe1gt
-	f6ybeAUDE1hGgkoM0pY2CmuXGt/j3mVFOhLQomeYLtRJGpraaieRxP+ezjuLm3fsfku8a8DNPad
-	TkkFFB/UG4OHmaYwYgGXSGM01j75hZ4qqgf1lpeAjnVdTtgAnXFdH94KMejuOHCThEwDSXlJwtL
-	BazGG1cslrsj5o5dBC+JrFhUeXSLO4yMMPXA4np6xzhIdf3YAMNYSqRpj19+b11k6Amt1Da0FoZ
-	FP
-X-Received: by 2002:a05:622a:1a9b:b0:536:691f:b7a7 with SMTP id
- d75a77b69052e-5608f478b28mr223298141cf.29.1798303989401; Sat, 26 Dec 2026
- 08:53:09 -0800 (PST)
-Received: from 738551468764 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 26 Dec 2026 10:53:09 -0600
-From: Dmitry Bakhmatov <desmitry@gmail.com>
+        d=1e100.net; s=20260707; t=1798304476; x=1798909276;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YMhXvqogl6dFRcTEy/SIUswERnMnWVlN77GLGoo8gz8=;
+        b=cZdJAXmon5XTu+BFzHYtuR3tZj3GIWK4r4NnM9kqdGPwjEXaAc/i7nl7SLuJv2lNgE
+         DplC5aDaNujsH16vMeBFFOxbW6GgfGGgqxdqtIvU4nQJ+0AKLKru6SMeKm5z1kgLgPLj
+         qb9AShwKF8Nu6KxW5/8dANgAFftmJdPvWlWrlPWTG2UregHmcFudvPhT3P3OQdz4YL83
+         kiwONTwM0/3f/e/H74dHb8JBaBF2z9NgcxWs957sjZBx4I1jVSB2I0eOCrZ80X4uIqS2
+         1KYuwreGPvxuxTh6M3PSl4o+K/nQg8NW+j6doHgZl2hClQ8GQfAtaE+wILZZ+evFlOHT
+         ZeNg==
+X-Forwarded-Encrypted: i=1; AL+hErG1Hco/jsY5nRNh5yL5QMHeKtfukIVAu9jQdoVUsId4jJdvEr0tUWaA/3e7vLUFAik+oO5ZVCX0H0EN@lists.infradead.org
+X-Gm-Message-State: AB4q+uF7fTYj62dGPpIP8jw9ysdG3sinWfTdksTCHslwsJJdBRlrAPSV
+	0bzA40cceVZxT3+eDr9CovoZ1ktF5ZzhiMlHvzJ6Cu7s6+7257q5Tq71ZXzaiwCQsukv72+IZZH
+	4XaVvMcVNZxUI2fmUu9ROEXPEXteNdBc=
+X-Gm-Gg: AZFdTZfjLE91vTrCDmUotoQah3Z43TivP7/6vmRHzn+k5bPf7doRRbq2mw0Tzwf5N0y
+	R2E8uvvimSmtn2tsaOzlcEWdD+ZsfzpsV69lG8xUTGvjWOfhEG/7uQL2yX+ayaL3tCj82XV7uvj
+	jilYFVP63/0RAyLK+yykL5III18ftH9WjZ/vUnLuiL1+6lYXuxdJR2PajFRechAVG/zzQm2fW1l
+	18npqkEzeXYF1cCfg4FJxaa4jJFG1Mas6rPOvDBrvAFPNmbGAeBydWRyX/9+RVLZP8w07iYl8jt
+	ShZdSP5gAFuZOV9+57lq4RkETQOaPtIw/J2WAgulXfMWWBBye6uXBw/O2vKySheU/X2zk4x7Y5W
+	Spfjg/i98gkj5VtZ48cSKlwUf9NoxGUKC45nh5mqDo5NH0vPBc+In9Odg3004FAZqjrgQ4TX0IY
+	6rYQ4kP2Zr/Otw4wgnmsXoSY24Rtbs1Dbn5DhXJ0i2TJE+DpYq40L9JS+F6G7mpRbd3u5A3kI3m
+	OQFAACyaZJae15UZbB/R7Q=
+X-Received: by 2002:a05:6214:8306:20b0:924:ae4b:d8 with SMTP id
+ 6a1803df08f44-924ae4b02d5mr181708816d6.4.1798304476200; Sat, 26 Dec 2026
+ 09:01:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 10:53:09 -0600
-X-Gm-Features: Aa3M54o6SGJOsktgFd8pjH9VWS--ob4JjCgYmuL_bFJniXVnmn-BSfo1xhVzg5o
-Message-ID: <CAB6ZMDzz8V1Jw0v9z8eVYz=cScD+GyXrX07ggjerMOtDGuv65g@mail.gmail.com>
-Subject: [PATCH] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for UMIS RPJYJ1T24MML1AWY
-To: linux-nvme@lists.infradead.org
-Cc: kbusch@kernel.org, axboe@kernel.dk, hch@lst.de, sagi@grimberg.me
+References: <20261226082542.2088952-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261226082542.2088952-1-zhangjiayi1014@gmail.com>
+From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Date: Sat, 26 Dec 2026 22:30:54 +0530
+X-Gm-Features: Aa3M54qF3I82JmIxD7dIx--rG8bqORyuuoXrAjuOhZ_fBLRz82F6usYygEF8Pdc
+Message-ID: <CAF+NdqEbeeHSp+eZg3Xg3i6D6CSLdB4ih003Fv8iNht+pJ+3mg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] nvmet: protect readers of the discovery NQN
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, 
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>, Nilay Shroff <nilay@linux.ibm.com>, 
+	Rahul Priolkar <rahul.priolkar@asu.edu>, linux-nvme@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_085311_990730_1D44426D 
-X-CRM114-Status: UNSURE (   9.67  )
+X-CRM114-CacheID: sfid-20261226_090117_776347_7287EE7E 
+X-CRM114-Status: UNSURE (   8.95  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,61 +120,35 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The UMIS RPJYJ1T24MML1AWY (1cc4:6c14, firmware 1.0L06C1) accesses memory
-past the end of a PRP list that completely fills a 256 byte small pool
-block. When that block is the last one in its dmapool page, the access
-lands on the next page and the IOMMU faults it:
+Hi Jiayi,
 
-  nvme 0000:bf:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT domain=0x0010
-address=0xebe3f000 flags=0x0000]
+Thanks for v2. My change and the tags look right to me.
 
-Filling the block requires a slightly larger request, and those became
-possible with commit 2e8e30b3cf9f ("Revert "nvme-pci: clamp
-max_hw_sectors based on DMA optimized limitation"").
+I tested v2 on nvme-7.5 (aa83af9da4f6), together with my patches for the
+model and firmware show callbacks [1] and for the AER hang [2], in an
+x86_64 virtme-ng guest with KASAN and lockdep. All four patches apply
+without conflicts.
 
-7.4.0 logged 39 of these faults in about 9 hours of use, 7.3.6 to 7.3.9
-none on 19 boots. With nvme.quirks=1cc4:6c14:dmapool_align_512 7.4.0
-logged none in 5 hours of use and none in three runs of 1500 random
-132 KiB reads.
+The test is the same as for v1. For 60 seconds, one loop rewrote
+discovery_nqn while three others read it, created and removed a
+subsystem, and ran "nvme discover -t loop":
 
-Do what we do for other disks and use 512 byte aligned small pool blocks
-for this controller.
+  194 discovery connects, 204001 writes, 1297 reads, 650 subsystems
+  created and removed, no KASAN report, no lockdep warning and no hang
 
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
----
-The numbers are from my laptop, a Lenovo XiaoXin Pro 14 (83LR). The flag
-was tested with the parameter; the new table entry is compile-tested.
+I still have not tested the PCI endpoint change, so the Tested-by in v2
+is correct as it is.
 
-Investigated and written with the help of Claude Code (Opus 5.6 Max).
+[1] https://lore.kernel.org/linux-nvme/20261226042702.6583-1-soumyadipsaha1990@gmail.com/
+[2] https://lore.kernel.org/linux-nvme/20261226055119.18189-1-soumyadipsaha1990@gmail.com/
 
- drivers/nvme/host/pci.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index ab4ed0ac23..f4feeaaf23 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -4499,6 +4499,8 @@ static const struct pci_device_id nvme_id_table[] = {
- 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
- 	{ PCI_DEVICE(0x1cc4, 0x6b04),   /* UMIS AM6B0 */
- 		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
-+	{ PCI_DEVICE(0x1cc4, 0x6c14),   /* UMIS RPJYJ1T24MML1AWY 1T */
-+		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
- 	{ PCI_DEVICE(0x2646, 0x2262),   /* KINGSTON SKC2000 NVMe SSD */
- 		.driver_data = NVME_QUIRK_NO_DEEPEST_PS, },
- 	{ PCI_DEVICE(0x2646, 0x2263),   /* KINGSTON A2000 NVMe SSD  */
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.56.1
+Thanks,
+Soumyadip
 
