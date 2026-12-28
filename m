@@ -2,95 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C8B606A31F
-	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 18:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F95B606A682
+	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 19:08:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J+ZGTLV+;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EGx3Ktb/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o9XibDqk;
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=bFc3/zjq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pdviACBveyQigysw97gqC5cOpC8dVn5qdWvm96bhyeY=; b=J+ZGTLV+1HJxhCmXsF3J0ou+l5
-	qNuje3FhCUyKEE1A/ebskQUt3Br0uLihab0p6wqX7UsOR/7a+vrIb+D8YPyM9Ze4KvalyfA/ZtUMV
-	vqYiFNJmW4+XaDE0bPY4igszvZONnqFEWcve31WsOsYoF0C0A+WIJNTcFrEuYouSczgcmv4A2cFTV
-	ujCxydoJPj2FGtKhMmasmk532JMO1BCHc/Z2HLpzXTDeMb3OymxUX3Kb2GxR6GLBfcvCBLMC//9Or
-	ccJdOFG6OE6KJ/OwhGolFrbSkI/gTJpRNt0nk1Suo8aEKym+2AEhYJoUs+VvLLCHbUW1zM8q0wsuV
-	hxTrFyyQ==;
+	bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=; b=o9XibDqkzAcoPDqLpNVLcX5n5k
+	SbxpgLIaOCc47ERKVWf1Hn2ErqiaUX1I1o9/uEZuBJvTsgA0u443CuXZVnUjTwbBPrc28aIh33Pba
+	uJR8zL7xF0KpgUtSIxsiSRlbdm1dxUI/B7gpO78k+Nje0MzuBLBgnBqYpXvJM/zhpqaTCfz2IL957
+	ON6mA5k6H5rbDsokFugDRmPOb2yVVA1+IiGW8xzrKW/2CBp3doCL2UlndaDGUnBYU9oaQ/K5rMj8V
+	HnxGHGS+ypkhVDj3JOyc5c8GWVxn/RRp+3bxYVNx8THtdzinKQqNWvlN2CzrrprQWnoOF8xXS6jkE
+	l58+gZpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiFYw-00000002j6A-2vjl;
-	Mon, 28 Dec 2026 18:35:14 +0000
-Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
+	id 1xiG50-00000002kq1-27Iy;
+	Mon, 28 Dec 2026 19:08:22 +0000
+Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiFYt-00000002j5F-2r4j
+	id 1xiG4w-00000002kph-1cfn
 	for linux-nvme@lists.infradead.org;
-	Mon, 28 Dec 2026 18:35:12 +0000
-Received: by mail-dl1-x1234.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so8030305c88.1
-        for <linux-nvme@lists.infradead.org>; Mon, 28 Dec 2026 10:35:10 -0800 (PST)
+	Mon, 28 Dec 2026 19:08:20 +0000
+Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so8076598c88.1
+        for <linux-nvme@lists.infradead.org>; Mon, 28 Dec 2026 11:08:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798482910; x=1799087710; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pdviACBveyQigysw97gqC5cOpC8dVn5qdWvm96bhyeY=;
-        b=EGx3Ktb/quJbQKQUMqYSxslHfl5TFj/9bzMAaoBWs05R2nipGcQlvccn8y5I3WE0QO
-         x/w1wXDSjUkfngRq64mXqUG0I9B7jwJ87AOk9wcDxeaGDO2z8NZrrh5kIH8/peY/N4Qe
-         5VTLrp6C+bZHePkmhdpuSa/lp0Q43MW6UKU3UPUHccKKc2guvKPcRMkU65uiRJVOfSX2
-         OD7uI1MUq/YClCwetKz7IMXjv2J697UhXrzr9OmwII7zlsHrI5AvBibO/Cz6u3EykKFU
-         uGNFjXN8y3IaDGbD2eQy/zwSpapnr1ZYNGSJyTkg8l+9PKX8RlrsjzMREHhW+DJvCKgE
-         cbvQ==
+        d=purestorage.com; s=google2022; t=1798484897; x=1799089697; darn=lists.infradead.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
+        b=bFc3/zjqvhaKS8cb+AJbGKnv0BN92DgjF1KOSQxjvFNPYpKZOqZh/mQBDivGpD0lFH
+         tJDHxYCecB8kMrSsuNx38xm4KJ8fOsfL6a812R+Ca3h4NdmVbeppJ+5OoJoCMWay7g5A
+         OV3SzG3iL7HEX0eQbC8cLxMgaS0x0h/P6dkxA2pAOQhe/l0P6tIb+HaPoNy98JTyPF87
+         twMNGu7+qMKXXHboNgi+H3+o/AMxe4qSTr6FisRMs8qrYKTf8yEtW24VHfKQrvjTJN5k
+         Rqtb+i06mjlIXR10b1X2G7o1FCq0HkBzPVI13O0RTLHw6Zu0XoYcoILl45vUAX2/jm1a
+         QtfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798482910; x=1799087710;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pdviACBveyQigysw97gqC5cOpC8dVn5qdWvm96bhyeY=;
-        b=fgifaF9a0qkV6wxyE0HYwDnBW91rWLF0OeooPq5wTnkvUo0WB4zWOcRTxLzSgVsyC/
-         yzLsOuTZp7jzwqtCnaGGaIdR692XRpyl5sIhBESNVyFs2Ch+vdBXIupgTl692TJCQnIl
-         Oz8aYsyS+7wLKGdhyXYDef7VC4zpV78bSFUlkQ62rU+h7h/xnthGvtkXoSz6yfl0bkHp
-         rZeE/X05ql36LaUVn9AL+OexZ6TjDxnUqXmLHC3mCE2YWdb/sJWSHtc46EzFEW8gqVc2
-         W5hjMjZvXmv/EJ//3M/tJ3be71ZMxEbMWkBu+3lvVZ4g2oePfBf8rKx6M1z8KJxlEuI1
-         M7JA==
-X-Forwarded-Encrypted: i=1; AL+hErHJvyidKm4grObcn4rPzOTp5m+Mca55FVv2krl7xgOqcaYxEJzLfmaZ7Xxy2LQBZlz/8WhXvqseejvG@lists.infradead.org
-X-Gm-Message-State: AB4q+uGXDor5FKP1xn32StSRd+Q4yZN9ACTjleumhNGdAAmfxEIUB7E0
-	Ta+wFuBddjkaZE0TFIKY+/XhPZwLsZ5kFxk8J/q1cs6JaQmWmogqokqe
-X-Gm-Gg: AZFdTZeubcFnvdeSPe2kDvvKj+A8J5FLaWuYUag1kEyQ1YnoE3GIw8oOnhp96hn/618
-	C51p9txjK4i4pmU64EXorA4GX8XEv/K9vWwk18U1I0dNQL7sMtuucWNvda8zysZflAtjbC6xgXE
-	TDs08JGLpbQVLo/ehmKSelSrd89PvmjWkEDB8rWUQmIpqYih+j+tqnS8FYL9mt7oPkfAWgYYH7A
-	kp7VkgCs8s5h9mb2nFlgBa8TUtxtQkRPU1+XtKSt7mPlZgmxuXn/QoAXRXxMF1f/iyU3AzyibiM
-	r8nYi+5mhb59/hsmdIii+qUnWg8ZZFXn/6zVBF4UuWZmAHmRRZzLyhmdW47nSv9AZ39uBGl9kke
-	O11rSr+71wBRN6ysqYa+uX5zSR7pY+359QIgl9V9j1rXWPtk76QMRJ4SF/gT04jRB1Jrn/HkIfN
-	qTcRNyTiTPYenwZ9w73yr56W8PDmZxn/IisuNBLwe+wIwEBYcNhYNO4X3saKoRgqcuUG2weACTB
-	8wkzenG6OQAhRh6whrCsLDZ+l75W2rnyVRQsDdAoedel9WBOAza/thZSX9388hwYbWllljy4AHS
-	YtrVJneojDNzv5ip05ZQ0T2/cw8y/RLacqNDEkI19BSoC/KucuFDpEt18edqMR2DAHAXT//tVsI
-	=
-X-Received: by 2002:a05:701a:cc01:10b0:1b6:2426:d846 with SMTP id a92af1059eb24-1c9b7410682mr23023991c88.17.1798482910107;
-        Mon, 28 Dec 2026 10:35:10 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm84444455c88.7.2026.12.28.10.35.08
+        d=1e100.net; s=20260707; t=1798484897; x=1799089697;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
+        b=R70oBPz97gzUmlFDTw6S3StYdSBJINeQwQhV7/7C15RklzWFzw5/L7IvCIN1cy5GvW
+         0neCtBdchCJ2UIPKkiHAUqj7okuh6gUhcQAo1dFOpnHTTJH30IbBHosGVvN/12oZQK3v
+         c+R3m87+0DOFmcTJise888yiOBigf2ZeN2w+RLaAcwYPnQ0eDNEbpYtRUwowJpc9OTuA
+         8i/A1XOPIQHTou1t261mVeVcu86HwfWLdbyETarP9KBMOP1hiP6ZMJuq4U8wTr9ZsUhl
+         f8HQDVpDp0GHtqdn2G4m8XfNe9ndsX1z02ozlDNNRvaGo2v097bNvRxAB92SnGGiDvL9
+         zq9g==
+X-Gm-Message-State: AB4q+uGhOX2TMxhsz4RaePuJLIvikv2l4IkxUXRBu0M+7+70hGJC9HH0
+	bCZ5UGqs7vUFFgRlwPJ1Lv/WmeYVgIAdHynMud+l487m2ax9SUYAhdNscP8HKhg67GHtC5J7FBT
+	Kfwfo
+X-Gm-Gg: AZFdTZdRXKNGK3y0qbY2Dhr9cetdc35FqLESujrnPeeLgPXzfyM7X1r9SbDomglnp+Z
+	WRBZjAF1302LRCli2Z/JyNRXfGp3AMML1VuqZx90yqzVfB9biCzwnnpXodzH+2Bf9Hin2SJyZdp
+	UWKJGG4eIsVAfTJ9bM9YpuhQdJ33dVUW1DPRB9RRwwe5fmM9gbkH/J1Y+tfcquATUBciARIfpWL
+	Po3AwAR7wB6mH9bsfIsxWiNR1eynDFyMKiPBjHMBXS+CrCrbXTBS/iqomWIU0/8LlXolNK4c91A
+	Om8hiMER6XgwxqO7gcakeSvQDOklBYAf5XPXPzaWI+th4njmOH9PpyaSZCwjJEoLqZM6GNo9X/h
+	rmcBQIwJUYo41Nj6tTzTx1B/FeUTcOm8uuSyItQMFM4axJoeHgEI7zYvESKopnkSYJgal+ddkbX
+	TZreDJKlJLwZFGyQ9TrK4FPPT3+rC4+cgELGj1EmqdYiwWqi6ThEkAPAUEcCGX3ouSx0oVBup3w
+	YboIVHJ1quX9tz1K8O6X5GGat1On6xv6j3CsGqJDNXlJHSy79zsMInusBesfDOjF9itumo2/yko
+	VI+wrqBA7/rO7mZ0mymrzdhj0TQWMala/ql7jKEiHw1GBcacZOcdpGb3J6lr/U/2hlOK/mE=
+X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38b277f529amr30165478eec.32.1798484896471;
+        Mon, 28 Dec 2026 11:08:16 -0800 (PST)
+Received: from medusa.lab.kspace.sh ([208.88.152.253])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm54887780eec.12.2026.12.28.11.08.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 10:35:09 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>
-Cc: Mohamed Khalfella <mkhalfella@purestorage.com>,
-	linux-nvme@lists.infradead.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH] nvme: start failfast_work under ctrl->lock
-Date: Tue, 29 Dec 2026 02:35:05 +0800
-Message-ID: <20261228183505.2755621-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
+        Mon, 28 Dec 2026 11:08:15 -0800 (PST)
+Date: Mon, 28 Dec 2026 11:08:14 -0800
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org
+Subject: Re: [PATCH v8 01/17] nvmet: Rapid Path Failure Recovery set
+ controller identify fields
+Message-ID: <20261228190814.GA1047190-mkhalfella@purestorage.com>
+References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
+ <20261224041350.4091690-2-mkhalfella@purestorage.com>
+ <sashiko-outbox-286856@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-286856@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_103511_734240_750003A9 
-X-CRM114-Status: GOOD (  14.42  )
+X-CRM114-CacheID: sfid-20261228_110818_647250_CA581535 
+X-CRM114-Status: GOOD (  24.42  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,105 +104,129 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvme_change_ctrl_state() drops ctrl->lock before calling
-nvme_start_failfast_work(ctrl) on the NVME_CTRL_RESETTING ->
-NVME_CTRL_CONNECTING transition.  For transports whose error recovery
-worker transitions RESETTING -> CONNECTING and is only flushed by
-ops->stop_ctrl() after nvme_stop_failfast_work() in nvme_stop_ctrl()
-(TCP and RDMA), a concurrent controller deletion can free the controller
-while ctrl->failfast_work remains armed when fast_io_fail_tmo is set:
+On Thu 2026-12-24 04:24:06 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] nvmet: unlocked reads of ctrl->ciu and ctrl->cirn race with
+>   nvmet_start_ctrl()
+> - [Low] nvmet: sparse bitwise type mismatch in chained assignment to
+>   id->cirn
+> --
+> 
+> commit 2833076d25a5fa2d767cd99e38ea1dcbc5ec642a
+> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
+> 
+> nvmet: Rapid Path Failure Recovery set controller identify fields
+> 
+> This commit adds the CIU, CIRN, and CCRL fields defined by TP8028 to
+> struct nvme_id_ctrl, initializes and updates ciu and cirn on
+> non-discovery controllers, and reports them in Identify Controller
+> responses while zeroing them for passthru controllers.
+> 
+> > diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+> > index f12d830986446..5710ae53eb83a 100644
+> > --- a/drivers/nvme/target/admin-cmd.c
+> > +++ b/drivers/nvme/target/admin-cmd.c
+> > @@ -702,6 +702,11 @@ static void nvmet_execute_identify_ctrl(struct nvmet_req *req)
+> >  	id->mdts = nvmet_ctrl_mdts(req);
+> >  	id->cntlid = cpu_to_le16(ctrl->cntlid);
+> >  	id->ver = cpu_to_le32(ctrl->subsys->ver);
+> > +	if (!nvmet_is_disc_subsys(ctrl->subsys)) {
+> > +		id->ciu = ctrl->ciu;
+> > +		id->cirn = cpu_to_le64(ctrl->cirn);
+> > +		id->ccrl = NVMF_CCR_LIMIT;
+> > +	}
+> 
+> [Severity: Medium]
+> Can these unlocked reads of ctrl->ciu and ctrl->cirn race with
+> nvmet_start_ctrl()?
+> 
+> nvmet_start_ctrl() updates both fields under ctrl->lock, while
+> nvmet_execute_identify_ctrl() reads them unlocked.  On transports that
+> run admin commands on parallel workers (such as nvme-loop on nvmet_wq),
+> an in-flight Identify Controller can overlap with a controller restart:
+> 
+> CPU0                              CPU1
+> nvmet_execute_identify_ctrl()
+>   id->ciu = ctrl->ciu;
+>                                   nvmet_update_cc()
+>                                     mutex_lock(&ctrl->lock)
+>                                     nvmet_clear_ctrl()
+>                                     ...
+>                                     nvmet_start_ctrl()
+>                                       ctrl->ciu = ...;
+>                                       ctrl->cirn = get_random_u64() ? : 1;
+>                                     mutex_unlock(&ctrl->lock)
+>   id->cirn = cpu_to_le64(ctrl->cirn);  <-- data race / mismatched pair
+> 
+> Besides being a data race (with possible 64-bit tearing of ctrl->cirn
+> on 32-bit architectures), this can return a mismatched (ciu, cirn) pair
+> and cause a later Cross-Controller Reset to fail controller matching.
+> Taking ctrl->lock around the reads avoids this.
 
-  err_work                              nvme_delete_ctrl_sync()
-  nvme_change_ctrl_state(CONNECTING)
-    ctrl->state = CONNECTING
-    spin_unlock(&ctrl->lock)
-                                        nvme_change_ctrl_state(DELETING)
-                                        nvme_do_delete_ctrl()
-                                          nvme_stop_ctrl()
-                                            nvme_stop_failfast_work()
-    nvme_start_failfast_work()
-                                            ops->stop_ctrl()
-                                          ...
-                                          nvme_free_ctrl() -> kfree(ctrl)
-  timer expires -> UAF
+This is race condition needs an Identify Controller command to be
+executing while the host toggles CC.EN. That is a controller reset and
+commands outstanding across it are aborted. The host must not rely on
+that identify data. The linux host reads Identify Controller after
+enabling the controller and waiting for CSTS.RDY, and does not issue
+admin commands concurrently. nvmet not tearing down the queues on CC.EN
+clear (the XXX in nvmet_clear_ctrl()) is a pre-existing limitation, not
+something this series changes.
 
-When the timer expires on the freed nvme_tcp_ctrl, KASAN reports a
-slab-use-after-free in __run_timer_base() / delayed_work_timer_fn()
-followed by execution of nvme_failfast_work() (found by fuzzing on
-v7.4-rc5-656-gd14d00a5fea1 without out-of-tree modules):
+Fixing this by taking ctrl->lock is the easy thing to do. However, I do
+not think this is the right thing to do.
 
-  BUG: KASAN: slab-use-after-free in nvme_failfast_work+0xc6/0xd0
-  Read of size 4 at addr ff110000145804ec by task kworker/1:0/27
-  Workqueue: events nvme_failfast_work
-  Call Trace:
-   nvme_failfast_work+0xc6/0xd0
-   process_scheduled_works+0xc96/0x1a10
-   worker_thread+0x87f/0xd70
-  Allocated by task 476:
-   nvme_tcp_create_ctrl+0x60/0x1290
-   nvmf_dev_write+0x26b8/0x30b0
-  Freed by task 475:
-   nvme_free_ctrl+0x3b1/0x430
-   device_release+0xc9/0x1f0
-   kobject_put+0x16c/0x270
-   nvme_sysfs_delete+0xb4/0xd0
+> 
+> [ ... ]
+> 
+> > diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+> > index f1a95e2955830..9f5d0e7284122 100644
+> > --- a/drivers/nvme/target/passthru.c
+> > +++ b/drivers/nvme/target/passthru.c
+> > @@ -106,6 +106,7 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
+> >  		goto out_free;
+> >  
+> >  	id->cntlid = cpu_to_le16(ctrl->cntlid);
+> > +	id->cirn = id->ciu = id->ccrl = 0;
+> >  	id->ver = cpu_to_le32(ctrl->subsys->ver);
+> 
+> [Severity: Low]
+> Does this chained assignment trigger a sparse bitwise type mismatch on
+> id->cirn?
+> 
+> id->ciu and id->ccrl are __u8 while id->cirn is __le64, so this
+> right-associative chain assigns a non-constant __u8 expression to __le64
+> instead of literal 0 and triggers a sparse warning under C=1 builds.
+> Assigning each field separately keeps it sparse-clean.
 
-Move nvme_start_failfast_work(ctrl) inside the ctrl->lock critical
-section in nvme_change_ctrl_state().  nvme_start_failfast_work() only
-calls schedule_delayed_work(), which is safe under spin_lock_irqsave().
-Because NVME_CTRL_DELETING is set under the same lock and prevents any
-subsequent transition to NVME_CTRL_CONNECTING, a succeeding RESETTING ->
-CONNECTING transition is now guaranteed to have queued failfast_work
-before deletion can proceed to nvme_stop_ctrl() and
-nvme_stop_failfast_work().  Keep nvme_stop_failfast_work() on the
-NVME_CTRL_LIVE path outside ctrl->lock since cancel_delayed_work_sync()
-may sleep.
+drivers/nvme/target/passthru.c:109:39: warning: incorrect type in assignment (different base types)
+drivers/nvme/target/passthru.c:109:39:    expected unsigned char [usertype] ccrl
+drivers/nvme/target/passthru.c:109:39:    got restricted __le16 [usertype] cqt
 
-The automated review of the pending CCR series pointed out the same
-unlocked arming for the new FENCING state [1]; it is already reachable
-on mainline via the existing RESETTING -> CONNECTING transition.
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -106,7 +106,9 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
+                goto out_free;
 
-[1] https://lore.kernel.org/linux-nvme/sashiko-outbox-286863@kernel.org/
+        id->cntlid = cpu_to_le16(ctrl->cntlid);
+-       id->cirn = id->ciu = id->ccrl = 0;
++       id->cirn = 0;
++       id->ciu = 0;
++       id->ccrl = 0;
+        id->ver = cpu_to_le32(ctrl->subsys->ver);
 
-Fixes: 8c4dfea97f15 ("nvme-fabrics: reject I/O to offline device")
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- drivers/nvme/host/core.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+        /*
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index cb2773773..93b750902 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -654,6 +654,9 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
- 	if (changed) {
- 		WRITE_ONCE(ctrl->state, new_state);
- 		wake_up_all(&ctrl->state_wq);
-+		if (new_state == NVME_CTRL_CONNECTING &&
-+		    old_state == NVME_CTRL_RESETTING)
-+			nvme_start_failfast_work(ctrl);
- 	}
- 
- 	spin_unlock_irqrestore(&ctrl->lock, flags);
-@@ -664,9 +667,6 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
- 		if (old_state == NVME_CTRL_CONNECTING)
- 			nvme_stop_failfast_work(ctrl);
- 		nvme_kick_requeue_lists(ctrl);
--	} else if (new_state == NVME_CTRL_CONNECTING &&
--		old_state == NVME_CTRL_RESETTING) {
--		nvme_start_failfast_work(ctrl);
- 	}
- 	return changed;
- }
--- 
-2.49.0
-
+Yep. The tool complains about it. I changed it to individual
+assignments.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=1
 
