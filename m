@@ -2,54 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10F0606A682
-	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 16:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E582606A69C
+	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 16:16:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ppq5qfHM;
-	dkim=pass (2048-bit key) header.d=cachyos.org header.i=@cachyos.org header.a=rsa-sha256 header.s=dkim header.b=qEjQpzI+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VGHGROCs;
+	dkim=pass (2048-bit key) header.d=cachyos.org header.i=@cachyos.org header.a=rsa-sha256 header.s=dkim header.b=pu/x9ILG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6qFUWV1CDR7kQkCTs9BP5Io2kq3ns/VzU9KV3T/b15U=; b=Ppq5qfHMirEbkK
-	Zr+O7WcJEeShuxVOyUfRy5jYDb41DJemrrsn4VQUirZMWOIbu2fh0Nw4c6fdNm93h0cv2rBTfezPx
-	A/lKTSYCDQnnk9Mi0zLfTG1TEgkPFxKrfVQ6uJMRvXdxXvohvek7Au9S3ywJOawyLDtp8jsXxL2Om
-	YTL2+rTAzzTChftfDr6W3eT/7NlZxairVOtvpTSOOhsIaA2gSows3fzcnXxHGyKF5L7k+X0ebSIX/
-	cyE9uWzVv189rdRgZS8UM8EzAhhgRMDZP2pcJG3zDTF3+Fs04dFRcEl/0BrQhN+YiRjPnDpn30Ryg
-	iysgS8aiYe0VhaOH1e3w==;
+	List-Owner; bh=ZkTY2UiF5vKo5jq7/i81H3aIpYr2JZw50b24xGqldD0=; b=VGHGROCscWIhxY
+	DQ6VtUos7ASxVr66qukw9bu748F0ZsOHSf/6bxj2KH6QFahTdcvRdCpCLEhu3FVndLNat1IRdsdb6
+	lRqBoVVaVS/gD60n4i4a0eBFZaE4xI4OsjBORia3QfLXlo4B7C48r9GjcO4sRffN2fOLEEvEZddps
+	V5hgBJIb5hqDqpX78kwBxsF1XxaMdE56QAz3xADRYH/NfzKUcIeiHL6Trd6sBNzpPTq8UC2thi5cD
+	Kd2yiTxnEqBhvG4nPAM54mWaITNrS0skt1mDuEhNJyVqaOvYjt/8hj8OqhG6LrZalbGXXn3Up7Fxv
+	6Vb42cai/mRJI1k3TTlA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDP2-00000002YS1-2C0F;
-	Mon, 28 Dec 2026 16:16:52 +0000
+	id 1xiDP6-00000002YTr-44V9;
+	Mon, 28 Dec 2026 16:16:56 +0000
 Received: from mail.ptr1337.dev ([202.61.224.105])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDOz-00000002YQF-0xq7
+	id 1xiDP0-00000002YQl-32v3
 	for linux-nvme@lists.infradead.org;
-	Mon, 28 Dec 2026 16:16:51 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C101A2825DE;
-	Mon, 28 Dec 2026 17:16:46 +0100 (CET)
+	Mon, 28 Dec 2026 16:16:52 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 894042825EA;
+	Mon, 28 Dec 2026 17:16:48 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cachyos.org; s=dkim;
-	t=1798474607; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1798474608; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=6qFUWV1CDR7kQkCTs9BP5Io2kq3ns/VzU9KV3T/b15U=;
-	b=qEjQpzI+ZYTwVcoxZJ5jjKkyk44e87nV8PQYH7BISTjcOc9uXzi66YmjuIPIZIl7dRYd+T
-	IkATJcanf4vpRnlx7xKqtvkzkDVrSSul6vHmDjL1N/2xMnMlDhY2czU4Z9f7bc3lVHbOVo
-	Uv4D115+4+pAC3nWQw2Sa8ajnj0Qk9bfApE0sb3xIk5gfxnxa86lgzclNktTu2BnA2kTU0
-	W0iVIBeuHau/gJidmfKwt0iPtQDYIb+4F+/QeEMdZr2vsGwZgppPvseMxdC79FFMlfxdgF
-	RmoHAjSU1t3LppjKvTwAzy7Qep13wkYy3tu6poFgi2A8XX1MhTBRVFYzf6y/pA==
+	bh=ZkTY2UiF5vKo5jq7/i81H3aIpYr2JZw50b24xGqldD0=;
+	b=pu/x9ILG0Ed5q0mtcuLesi5ilhqSFmtmdj5hvxlLGsIQfQv7afJ4uQMFPOsguXFusr+tWs
+	wmiPcabgZ6QSx1xns7Bs+RY4XfLu7EZwap7S3bIfTwC9I/zMxVcZx/IllPTO2Im0fK++tr
+	tvwIakkSUM9G35+PETwHSIUqfrnGJuPkcrRPwNJosM9qEP8cpXhN1BJvLJTSmnibibtEr8
+	clEXoqPThV9NbAb4WFyo6eQWe4ezX9Pvw3tbgyCrJ+nmi12wseP53k2DAZX8WLMPiNmqG2
+	XQ7c87XW21pIq76w9C2rzcaKMByINF0nqK2bnga4ihWXyTrnG5xik+3JwiW+Rw==
 From: Peter Jung <ptr1337@cachyos.org>
 To: linux-nvme@lists.infradead.org
 Cc: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
-	regressions@lists.linux.dev,
-	BadgyHedgehog <BadgyHedgehog@proton.me>
-Subject: [PATCH 2/4] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Kingston NV2
-Date: Mon, 28 Dec 2026 17:16:30 +0100
-Message-ID: <20261228161632.188571-3-ptr1337@cachyos.org>
+	regressions@lists.linux.dev
+Subject: [PATCH 3/4] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Kingston NV3
+Date: Mon, 28 Dec 2026 17:16:31 +0100
+Message-ID: <20261228161632.188571-4-ptr1337@cachyos.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228161632.188571-1-ptr1337@cachyos.org>
 References: <20261228161632.188571-1-ptr1337@cachyos.org>
@@ -58,8 +57,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_081649_453098_AF0F1951 
-X-CRM114-Status: GOOD (  12.27  )
+X-CRM114-CacheID: sfid-20261228_081650_926150_9BDE46AF 
+X-CRM114-Status: GOOD (  11.99  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,22 +78,22 @@ X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A Kingston NV2 (2646:5017, firmware SBM02103) logged 164 AMD-Vi
-faults in five hours on 7.4. The maximum request size had increased
-from 128 KiB to 256 KiB since 7.3. On another NV2 with the same
-firmware, 1,500 random 132 KiB direct reads reproduced about ten
-faults per run.
+A Kingston NV3 (2646:5028, firmware SDQ00103) triggered AMD-Vi
+faults on two boots of 7.4. Btrfs also reported checksum errors.
+Neither symptom occurred on 7.3.10.
 
-A page-aligned 132 KiB read fills a 256-byte PRP list. Align small
-descriptors to 512 bytes to keep such lists away from the end of
-the page. With dmapool_align_512 enabled, the first drive logged
-no faults during 1.7 TB of reads and 180 GB of writes, and the
-second no longer reproduced the faults with fio.
+Removing the DMA mapping size clamp allows page-aligned 132 KiB
+requests that fill a 256-byte PRP list. Align small descriptors to
+512 bytes to prevent a full list from ending at a page boundary.
+
+The reporter saw no faults or new checksum errors in about 12 hours
+with nvme.quirks=2646:5028:dmapool_align_512. A downstream kernel
+with this table entry also ran clean for seven hours with the
+override removed and IOMMU translation enabled.
 
 Fixes: 2e8e30b3cf9f ("Revert "nvme-pci: clamp max_hw_sectors based on DMA optimized limitation"")
-Reported-by: BadgyHedgehog <BadgyHedgehog@proton.me>
-Closes: https://lore.kernel.org/linux-nvme/z9X39ZW_RD7Ta0u5QaexrUpJr56-wESoacLbT3UM3iCK2wHZxOF65ALfejyvBQrztAudXAPCdvW9NMGkKXg2hhIjhgtCSO3p1QZK64jmSWo=@proton.me/
-Link: https://github.com/CachyOS/linux-cachyos/issues/1257#issuecomment-8059598070
+Closes: https://github.com/CachyOS/linux-cachyos/issues/1263
+Link: https://github.com/CachyOS/linux-cachyos/issues/1263#issuecomment-8049493302
 Cc: stable@vger.kernel.org
 Signed-off-by: Peter Jung <ptr1337@cachyos.org>
 ---
@@ -102,18 +101,18 @@ Signed-off-by: Peter Jung <ptr1337@cachyos.org>
  1 file changed, 2 insertions(+)
 
 diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 73a96c8296ad..0a2627088a9a 100644
+index 0a2627088a9a..3010fb49c9d3 100644
 --- a/drivers/nvme/host/pci.c
 +++ b/drivers/nvme/host/pci.c
-@@ -4511,6 +4511,8 @@ static const struct pci_device_id nvme_id_table[] = {
+@@ -4519,6 +4519,8 @@ static const struct pci_device_id nvme_id_table[] = {
  		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
- 	{ PCI_DEVICE(0x2646, 0x5016),   /* KINGSTON OM3PGP4xxxxP OS21011 NVMe SSD */
+ 	{ PCI_DEVICE(0x2646, 0x501E),   /* KINGSTON OM3PGP4xxxxQ OS21011 NVMe SSD */
  		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
-+	{ PCI_DEVICE(0x2646, 0x5017),	/* Kingston NV2 */
++	{ PCI_DEVICE(0x2646, 0x5028),   /* Kingston NV3 */
 +		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
- 	{ PCI_DEVICE(0x2646, 0x501A),   /* KINGSTON OM8PGP4xxxxP OS21005 NVMe SSD */
+ 	{ PCI_DEVICE(0x2646, 0x502F),   /* KINGSTON OM3SGP4xxxxK NVMe SSD */
  		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
- 	{ PCI_DEVICE(0x2646, 0x501B),   /* KINGSTON OM8PGP4xxxxQ OS21005 NVMe SSD */
+ 	{ PCI_DEVICE(0x1f40, 0x1202),   /* Netac Technologies Co. NV3000 NVMe SSD */
 -- 
 2.98.0
 
