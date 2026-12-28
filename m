@@ -2,60 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E39FD606A31F
-	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 06:01:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F3E606A31F
+	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 06:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rv7EMgB/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/rYBVpb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cW6j84Ld;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VJGVuMgk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Pn2c5dQtGN0ygZrfkMY0FHxZELHtHkDdFXbgyP/vp+Q=; b=Rv7EMgB/bNF42y
-	S4blIxzc3sSbFRhuVtapvmH3yYffJHDrqD2eyP2P/6q8kaP2HIwY9c+OUo20XvjbsP7Yc1CwmCFOW
-	v9UFn6PzXF0TLyVxu4nnpe04xLuFKq0l29RjTDzvBFbIuX8PspMjROOnFB8tOBxAFOlobc2KpXZMP
-	ABg4mw8ocSBGTGfzX8JvD0tajpFORUM3csi87VuayepsETXFOH2buIqcn/x0sFuRiADS8km8gOUdt
-	OQG6cI0rPKe6p1JXspGV29oCSJrPOvYYLqlYRINPhceFpsYXH+C5Kk3UJYdHdRpZLgAqh0iTNEQ5Z
-	8YxvbN4PbRmE6kIeEGEQ==;
+	List-Owner; bh=NHRNVd/DwFTnEkHmh2g1Im8YhnlkwwAsD7biQaLJac0=; b=cW6j84Ld8PXNPw
+	tjhZRkRIJOSNyNukZwe966GPy6zT1MV1ZVzUwHFcHAXY3dRdjo+pnawm+faNaZLBFE9k4/wQghi0r
+	tfliIycGpOikxDmmRDSro8CMCPtD5HbgpghigoHjOym3EepEfkolKGVtiBLqesRICCOYA7TribLHQ
+	JjSt8eOE8i/ve6QCxC1/yk96zC4kj/8qM/+gcrbnalSIdWdh+23fcUKBFuZkMt2MwRXn0I7LRo8BQ
+	e4UUUpVtm9O5oP5tB4S8/gxGkhrNL0E6q/ASjB0YEG4fFjR6X/nVGg5ow9ZppRZ0CU2kBNLyHabjn
+	F2GR/6Em5oIF5zewBGkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3nu-00000001fXf-2jtc;
-	Mon, 28 Dec 2026 06:01:54 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xi3r8-00000001fiz-0xUE;
+	Mon, 28 Dec 2026 06:05:14 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3nt-00000001fXV-1opP
+	id 1xi3r5-00000001fiW-1mff
 	for linux-nvme@lists.infradead.org;
-	Mon, 28 Dec 2026 06:01:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 91F9360F1B;
-	Mon, 28 Dec 2026 06:01:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3570C1F000DB;
-	Mon, 28 Dec 2026 06:01:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798437712;
-	bh=Pn2c5dQtGN0ygZrfkMY0FHxZELHtHkDdFXbgyP/vp+Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T/rYBVpbTSDIcOeCW0anE8HAnE/4TV1vMSvmrvR5TcOBKe9QESyluGQcFHfOze2ju
-	 Eaih7ii2l9K203acheugaZ2C3tNTUZRSy3Mdd5EaUstYKh+tRANRWboCOeDmcPnzgq
-	 /WlhMoZKMR3wdncr2AcoXDTqX9Lt/5/JXwNXXPqnXM+/MVX5JQ7T3sfi996I+gwA8o
-	 iDWrwWqEoLf7EbhxwMSIyT+sQwUKq1GhX4AzwI888qfoUYeLDjUtOsloadGWQPwoPR
-	 U7SL+gBtmysfMrW9PjrZxHAark7+x74gEsqviJ9j+JCByy5OAI3V5jI4tVrnzCjTXp
-	 NIgvScbMwrr7Q==
-Message-ID: <sashiko-outbox-290032@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] nvme: include CQE Dword 1 in the NVME_AEN uevent
-To: "Guixin Liu" <kanie@linux.alibaba.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261228055114.3422885-3-kanie@linux.alibaba.com>
-References: <20261228055114.3422885-1-kanie@linux.alibaba.com>
- <20261228055114.3422885-3-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Mon, 28 Dec 2026 06:05:12 +0000
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS40Pvu2460063;
+	Mon, 28 Dec 2026 06:04:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=NHRNVd
+	/DwFTnEkHmh2g1Im8YhnlkwwAsD7biQaLJac0=; b=VJGVuMgkp8QEYwAV6MJKRO
+	0L+YAJLGe+pOpSS2TQMiW8O8zIBwYEly8v4E2MdayIJP917c9VREG5BZdTyN84B+
+	FHEhyCWvMyCgXgzXRtDNu4RH0hm7kTaeUj4eLeTxibwyyYX3QYmy0SSiYYY97VKq
+	n6Wq6Lfre1pCcaoOj2U1sPt3STNRDNy4/yLWw9YlPvoCULEw0kDO1kXZJ0rZgnk2
+	RlFh2JO5duCzoGpBM2mJ2xF+k6YOJD0+QMWx7WUFFVaVu5ziDKCTNDL4x7b3ou43
+	YlKeD2xB6KLG51kEPPMrwLm+nqRSqBcAusAu5SKAOAqlcOdmX399N6Vihjh1Sxqw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58qwhpv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 06:04:56 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3nXh7736798;
+	Mon, 28 Dec 2026 06:04:55 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jtqwpukxx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 06:04:55 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS64smV60948800
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 28 Dec 2026 06:04:54 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 43B5158056;
+	Mon, 28 Dec 2026 06:04:54 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9DF0C58052;
+	Mon, 28 Dec 2026 06:04:51 +0000 (GMT)
+Received: from [9.61.76.200] (unknown [9.61.76.200])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 28 Dec 2026 06:04:51 +0000 (GMT)
+Message-ID: <f3ba21b7-20e4-4a02-9f11-284d1de04362@linux.ibm.com>
+Date: Mon, 28 Dec 2026 11:34:50 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:01:51 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5] nvme: multipath: serialize the ANA state update of a
+ namespace path
+To: Guixin Liu <kanie@linux.alibaba.com>, Keith Busch <kbusch@kernel.org>,
+        Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi Grimberg <sagi@grimberg.me>, Daniel Wagner <dwagner@suse.de>,
+        Hannes Reinecke <hare@suse.de>
+Cc: linux-nvme@lists.infradead.org
+References: <20261225082807.1413615-1-kanie@linux.alibaba.com>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261225082807.1413615-1-kanie@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMiBTYWx0ZWRfX3YjpR5eEI0YX
+ 0XRW5q3dMiAtAgt7239Ox1Xaf9q06hvHmU/0qXZdpFw2FBwI6VaU13iQokiij+khLbqx9SXjQeH
+ RPhhotqSLy1SN+mWUVOAMvDiMsr1Mf4RKPwPD+ThfleoTVwJXMWZ8o6guKQunYOAKcnzBuimjp2
+ JsJcSgWRMV/y69167WaqfyOs2oFaM/+Hly7AtrUrGUIHgxeU/gyiFdxwdZ7iW4fOSn+h+PqgXvX
+ q+z/kCMMfg0MZGIT0gZXXOYE7rYdjdnsFoFF9Du0c+oM6dtuG/8QRh8JWHUnGKeAOqp+gzNwrcM
+ c7olyQnnejECuDpODFM4Dty6fVifmU+62vkHLD8bevrK9RjYG5HWuWrfKaJnX4A1qd54zZxqSeS
+ X4be1XLwvsmsjiy1lqBqxYfGR1mxFctcSIbrCN9CBVhZg+lunsLr6pbMZa+2CSjDurnXMKr02rs
+ wIJ+OC8v8KVNiP9CHAw==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b31fc08 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=AQKVdT6T7ADodTUNO9kA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: HdEXKgz8j2EqymNWAW1QDhe6DQP9GBaL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMiBTYWx0ZWRfX8hOZKTpsYv7w
+ GitaLf2ipe7uI1/LrZgvzqsI4Wgs5jcE5xSQ42ptaTyx8bTlHm9S+lIHfcKG1k1yBKEud/C9OVf
+ yxBUTIg1djNBPiV4sGDS9jwBQwtAe+E=
+X-Proofpoint-ORIG-GUID: HSI3MSnBxbsxLJPVpdnJIaRup9G1Ds9S
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280022
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261227_220511_555278_5FE07D9B 
+X-CRM114-Status: GOOD (  15.43  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,116 +124,29 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] nvme: variable-width %#08x format for 32-bit NVME_AEN_DW1 in
-  nvme_aen_uevent()
-- [Medium] nvme: unsynchronized aen_result and aen_dw1 accesses allow
-  torn AEN uevents
-- [Low] nvme: unchecked kasprintf() failure drops NVME_AEN_DW1 in
-  nvme_aen_uevent()
---
+On 12/25/26 1:58 PM, Guixin Liu wrote:
+> +		clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
+> +	} else {
+> +		if (!ns->ana_state) {
+> +			/*
+> +			 * The path is linked into the controller before we get
+> +			 * here, so an ANA log update may have assigned its state
+> +			 * already.  Keep that state and the NVME_NS_ANA_PENDING
+> +			 * flag; only the log update clears it.
+> +			 */
 
-commit 17b10d9c48dbad063addce1ce47098111fb8fd07
-Author: Guixin Liu <kanie@linux.alibaba.com>
+I think the comment above is applicable when ns->ana_state is non-zero.
+Also, you may want to address review comment from Sashiko. Other than that,
+current change looks good to me.
 
-nvme: include CQE Dword 1 in the NVME_AEN uevent
-
-This commit adds an NVME_AEN_DW1 environment variable to the NVME_AEN
-uevent to pass CQE Dword 1 for sanitize and vendor specific asynchronous
-events.
-
-> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-> index cb27737733981..854d61e020e36 100644
-> --- a/drivers/nvme/host/core.c
-> +++ b/drivers/nvme/host/core.c
-> @@ -4894,17 +4894,21 @@ static void nvme_change_uevent(struct nvme_ctrl *=
-ctrl, char *envdata)
-> =20
->  static void nvme_aen_uevent(struct nvme_ctrl *ctrl)
->  {
-> -	char *envp[2] =3D { NULL, NULL };
-> +	char *envp[3] =3D { NULL, NULL, NULL };
->  	u32 aen_result =3D ctrl->aen_result;
-> +	u32 aen_dw1 =3D ctrl->aen_dw1;
-> =20
->  	ctrl->aen_result =3D 0;
-> +	ctrl->aen_dw1 =3D 0;
-
-[Severity: Medium]
-Can concurrent updates from nvme_complete_async_event() produce torn
-NVME_AEN and NVME_AEN_DW1 pairs here?
-
-ctrl->aen_result and ctrl->aen_dw1 are written with two separate unlocked
-stores in nvme_complete_async_event() and read and cleared separately here.
-During a PCIe reset, nvme_dev_disable() reaps admin CQEs (which can queue
-ctrl->async_event_work), and neither nvme_dev_disable() nor
-nvme_reset_work() flushes async_event_work before marking the controller
-NVME_CTRL_LIVE and calling nvme_start_ctrl() -> nvme_enable_aen().  The
-earlier work item can submit an AER after the LIVE transition while
-nvme_enable_aen() queues async_event_work again, letting that AER complete
-concurrently with nvme_aen_uevent():
-
-CPU0 (kworker)                    CPU1 (<hardirq>)
-nvme_aen_uevent()                 nvme_complete_async_event()
-                                    ctrl->aen_result =3D result;
-  aen_result =3D ctrl->aen_result;
-  aen_dw1 =3D ctrl->aen_dw1;        <-- reads stale 0
-  ctrl->aen_result =3D 0;
-  ctrl->aen_dw1 =3D 0;
-                                    ctrl->aen_dw1 =3D dw1;
-
-Userspace then gets a sanitize completion uevent with NVME_AEN_DW1=3D0
-instead of the target NSID, leaving a stale dw1 behind.  If a second AEN
-arrives between reading aen_result and clearing both fields, this can also
-pair one event's DW0 with another's DW1 and drop the second event.
-
-Protecting both fields under ctrl->lock with spin_lock_irqsave(), or
-packing them into a single atomic64_t consumed with atomic64_xchg(), would
-prevent tearing and lost updates.
-
->  	if (!aen_result)
->  		return;
-> =20
->  	envp[0] =3D kasprintf(GFP_KERNEL, "NVME_AEN=3D%#08x", aen_result);
->  	if (!envp[0])
->  		return;
-> +	envp[1] =3D kasprintf(GFP_KERNEL, "NVME_AEN_DW1=3D%#08x", aen_dw1);
-
-[Severity: Medium]
-Should NVME_AEN_DW1 use %#010x (or 0x%08x) instead of %#08x?
-
-In lib/vsprintf.c:number(), the # flag counts the 0x prefix against the
-8-character field width, leaving only 6 hex digits of zero padding.
-Unlike CQE Dword 0 (where bits 31:24 are reserved 0), CQE Dword 1 carries
-a full 32-bit value such as a namespace ID (including NVME_NSID_ALL,
-0xffffffff), so %#08x emits variable-width 6-, 7-, or 8-hex-digit strings
-across the 32-bit range and breaks fixed-width matching in udev rules.
-
->  	kobject_uevent_env(&ctrl->device->kobj, KOBJ_CHANGE, envp);
-
-[Severity: Low]
-Can a failed kasprintf() for envp[1] silently drop NVME_AEN_DW1 from the
-uevent?
-
-Unlike envp[0], envp[1] is not checked for NULL before calling
-kobject_uevent_env(), which stops scanning envp_ext at the first NULL
-entry.  Because ctrl->aen_result and ctrl->aen_dw1 are already cleared, a
-failed allocation broadcasts NVME_AEN without NVME_AEN_DW1 and loses the
-sanitize target NSID.  Checking envp[1] (and freeing envp[0] on failure),
-or formatting both short strings into stack buffers with snprintf(), would
-avoid emitting a partial uevent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228055114.3422=
-885-1-kanie@linux.alibaba.com?part=3D2
+Thanks,
+--Nilay
 
