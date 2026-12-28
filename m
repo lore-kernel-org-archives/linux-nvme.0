@@ -2,60 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0982606A31F
-	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 02:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E55606A682
+	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 03:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=krg2pV7y;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LOoj904J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XZU7XlVs;
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=1sXNoKJ2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WAr3Xl45bgy8HfaH00DjKXt4jT9ltx5FJPS1lySNTHQ=; b=krg2pV7yy1l+e+
-	Dqk0PRIVNfwbsKbdlCsT2u4KcJ4nx9/azJ7uRUd1LPqsmQH6j3nwCVf+0lvHJbL2awJqWudVvSL1z
-	ItuXcqO/6pzrNgQzxmpMIfnyy+9nXrE6V9wkdNISC0yRIASqlyvf694vcsaLwBx2aAYfMXUmpEOgr
-	r3a9RDYZWVyxPXKD6QdbmtUiv9JwzYKhS+QXIiFlacVvpkS5L57IMMdF3nM9IbEFQmLfTMRxvxa1T
-	/wpoe4NYQX1C4EtC/proBp6o0YNFLl+m9MaLKa2v+Cd2y9S1domk50FKwO79eHaAU37SQtEGhDYA4
-	z/j27ankEsfjA8cW1XUg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Subject:Cc:To:
+	From:Mime-Version:Date:Message-ID:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lWVZT3v7LKvIRaayZJtjrPCkaX1UReVkP2kUIW5M1Jg=; b=XZU7XlVs6cCe6fYMASakHLtFrp
+	ltlHUx47PIjBQ5Ob18TmTj+VQpqsx//PbyfNdhpoIk2tErvuN7XMLYUimKGuowR6N4fCee9eOr9Iq
+	FGH/2WMcHS2RIScYnWP46UWB0jzdKzhXIfOFarV33vip3YFkr63ExCFznbmzaZVg4q7k06bn96R6E
+	w976aMR7CX40otWYPdvMXhh4wgAiTQ1Oijps8uCJA3tdtD2fx/q0RxCsBuHw60LYJ63xmM4wfqTvb
+	LdZKMPImpMfkjJ5wssazWyYXQd0eeRFC2T01K0ZivqZW013iN2WgdGGfBO9N5HzoYDaiFjSGG4362
+	MM/aPkFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi083-00000001RlY-3kBu;
-	Mon, 28 Dec 2026 02:06:27 +0000
-Received: from out30-101.freemail.mail.aliyun.com ([115.124.30.101])
+	id 1xi1kd-00000001XeP-0CiO;
+	Mon, 28 Dec 2026 03:50:23 +0000
+Received: from mxhk.zte.com.cn ([160.30.148.34])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi080-00000001Rky-1VNA
+	id 1xi1kZ-00000001Xdu-3DEh
 	for linux-nvme@lists.infradead.org;
-	Mon, 28 Dec 2026 02:06:26 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798423576; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=WAr3Xl45bgy8HfaH00DjKXt4jT9ltx5FJPS1lySNTHQ=;
-	b=LOoj904J2KqI6HJ9s7bFvroXz2CmK5fj4foFgT5NYazv76ZRccEhdiFiXmBzhjlcxNHWT0JLgwL2/mYaWIfcHHsr3Jpi/HvjOSOrArIy3yh943AeHpESpQC9jI/msa9TTlbrM28nY9ANpeAmd/c3gi4YFb+1vt57fwPncSd5kZ8=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R381e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XIoAGqH_1798423574;
-Received: from 30.178.69.107(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XIoAGqH_1798423574 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 10:06:15 +0800
-Message-ID: <1e87fb7b-a069-47ea-a339-eedb6d888235@linux.alibaba.com>
-Date: Mon, 28 Dec 2026 10:06:12 +0800
+	Mon, 28 Dec 2026 03:50:21 +0000
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyMmm0JFcz57DCg;
+	Mon, 28 Dec 2026 11:50:16 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798429816;
+	bh=Pb9LxXBfpSGgfusFZJX2MotpCF5vTzWwqZphuKvvX6g=;
+	h=Date:From:To:Cc:Subject;
+	b=1sXNoKJ2mOwi7+SXyFhJEqaNPSUN1rQvU1dsiSLACO1GsEPM5VlmzggzmTx7l4SIJ
+	 6i9Ifo2D77WaBLlQcvefH6ruuvi6nDcHNxobsH4BGadwjQ/tW7TkbaTSKPD9ej2pfQ
+	 rZ3IxiJTaGuH3S2j/NgZ9MVc/HtzcFxXEJG2uO5T52OWQRvf9IqofkDSWiG6X4Qzbr
+	 xJzZhzLZjgZCA6Mby/v8+7k3B6iOxrXrGSxAoFwJ+SqOShzpkoGXvUH9mFppYMevFG
+	 IHVdpnMit3pR/XgiTgVg9tWcDff3XLJTkDSIoCbUeVrWxAPdLZRbd71yg9+kflkiGD
+	 xTTxeJW9NoMxg==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6BS3oDAE015950;
+	Mon, 28 Dec 2026 11:50:13 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 28 Dec 2026 11:50:14 +0800 (CST)
+X-Zmail-TransId: 2af96b31dc769f3-f8892
+X-Mailer: Zmail v1.0
+Message-ID: <202612281150148390N3FQClMbzexn8KuoKc5j@zte.com.cn>
+Date: Mon, 28 Dec 2026 11:50:14 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] nvme: multipath: serialize the ANA state update of a
- namespace path
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-References: <20261225082807.1413615-1-kanie@linux.alibaba.com>
- <sashiko-outbox-288080@kernel.org>
-From: Guixin Liu <kanie@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-288080@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYzXSBudm1ldDogY29tcGFyZSB0aGUgZnVsbCBuYW1lIHdoZW4gcmVqZWN0aW5nIGEgZHVwbGljYXRlIGRpc2NvdmVyeSBOUU4=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL: mse-fl1.zte.com.cn 6BS3oDAE015950
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Mon, 28 Dec 2026 11:50:16 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B31DC78.000/4jyMmm0JFcz57DCg
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_180625_156422_2B28BFBB 
-X-CRM114-Status: GOOD (  20.37  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261227_195020_356059_94232D72 
+X-CRM114-Status: GOOD (  14.60  )
+X-Spam-Score: -3.1 (---)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,112 +86,124 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
+nvmet_root_discovery_nqn_store() refuses a discovery NQN that collides
+with an existing subsystem name, but it compares only the first len
+characters of the subsystem name.  A subsystem whose NQN extends the
+requested discovery NQN - for example "nqn.2026-01.com.example:storage"
+when "nqn.2026-01.com.example" is written - is taken for a duplicate and
+the write fails with -EINVAL, although the two names differ.
 
-在 2026/12/25 16:44, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] nvme: nvme_mpath_add_disk() sets ANA_PENDING without clearing
->   current_path
-Fixed in v6.
-> --
->
-> commit d66bd17b9ee896c3a4f11e931a1a36c535d52e99
-> Author: Guixin Liu <kanie@linux.alibaba.com>
->
-> nvme: multipath: serialize the ANA state update of a namespace path
->
-> This patch updates nvme_mpath_add_disk() to store the namespace ANA state
-> under ctrl->ana_lock when it has not been set yet, preserving any state
-> and NVME_NS_ANA_PENDING flag set by a concurrent ANA log update while
-> keeping nvme_finish_ns_ana_state() outside the lock.
->
->> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
->> index e2ded689323e4..2f7ba0b04f5d9 100644
->> --- a/drivers/nvme/host/multipath.c
->> +++ b/drivers/nvme/host/multipath.c
-> [ ... ]
->
->> @@ -1512,34 +1528,60 @@ void nvme_mpath_remove_sysfs_link(struct nvme_ns *ns)
->>  
->>  void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
->>  {
-> [ ... ]
->
->> +	} else {
->> +		if (!ns->ana_state) {
->> +			/*
->> +			 * The path is linked into the controller before we get
->> +			 * here, so an ANA log update may have assigned its state
->> +			 * already.  Keep that state and the NVME_NS_ANA_PENDING
->> +			 * flag; only the log update clears it.
->> +			 */
->> +			ns->ana_grpid = le32_to_cpu(anagrpid);
->> +			if (desc.state)
->> +				nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
->> +		}
->> +		/*
->> +		 * The group of the namespace is not in the ANA log, or the log
->> +		 * and Identify name different groups: the namespace has moved
->> +		 * and the state is not known to be current, so re-read the log.
->> +		 */
->> +		if (!desc.state || ns->ana_grpid != le32_to_cpu(anagrpid))
->> +			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
->> +	}
->> +	ana_state = ns->ana_state;
->> +	pending = test_bit(NVME_NS_ANA_PENDING, &ns->flags);
->> +	mutex_unlock(&ns->ctrl->ana_lock);
->> +
->> +	/* anything that can issue I/O must run without ana_lock */
->> +	if (ret == -ENOENT) {
->>  		nvme_mpath_set_live(ns);
->> +	} else if (pending) {
->> +		/* the log update clears the flag and sets up the path */
->> +		queue_work(nvme_wq, &ns->ctrl->ana_work);
->> +	} else if (ana_state) {
->> +		nvme_finish_ns_ana_state(ns, ana_state);
->>  	}
->>  }
-> [Severity: Medium]
-> Should this also call nvme_mpath_clear_current_path(ns) when setting
-> NVME_NS_ANA_PENDING?
->
-> Because nvme_alloc_ns() links ns into ctrl->namespaces before calling
-> nvme_mpath_add_disk(), a concurrent ANA log update can set ns->ana_state
-> to NVME_ANA_OPTIMIZED and cache ns in head->current_path[node] via
-> nvme_mpath_set_live() before nvme_mpath_add_disk() acquires ana_lock:
->
-> CPU0                                CPU1
-> nvme_alloc_ns()
->   nvme_ns_add_to_ctrl_list(ns)
->                                     nvme_update_ana_state()
->                                       nvme_set_ns_ana_state(..., ns)
->                                       nvme_mpath_set_live(ns)
->                                         __nvme_find_path()
->                                         /* caches ns in current_path */
->   nvme_mpath_add_disk(ns, anagrpid)
->     set_bit(NVME_NS_ANA_PENDING, ...)
->                                     nvme_numa_path()
->                                       nvme_path_is_optimized(ns) -> true
->                                       /* still routes I/O to ns */
->
-> When nvme_mpath_add_disk() then sees a missing descriptor or group
-> mismatch, it keeps NVME_ANA_OPTIMIZED and sets NVME_NS_ANA_PENDING.
-> Under the default NUMA iopolicy, nvme_numa_path() returns the cached
-> current_path whenever nvme_path_is_optimized(ns) holds, ignoring the flag.
->
-> I/O then keeps going to the stale path, causing avoidable ANA command
-> failures and failovers until an I/O fails or ana_work re-reads the log.
-> Calling nvme_mpath_clear_current_path(ns) evicts the cached path so
-> nvme_numa_path() falls back to __nvme_find_path().
->
+The check also compares against config_item_name(), which keeps the full
+configfs name, instead of the subsystem NQN stored in nvmet_subsys.
+nvmet_subsys_alloc() keeps at most NVMF_NQN_SIZE bytes while configfs
+accepts names up to NAME_MAX, and discovery_nqn accepts up to
+NVMF_NQN_FIELD_LEN - 1 bytes.  This allows a discovery NQN to slip past
+the duplicate check and still match the same subsystem in
+nvmet_find_get_subsys(), which compares NVMF_NQN_SIZE bytes.
 
+In addition, a subsystem name of NVMF_NQN_SIZE bytes or more is stored
+truncated to NVMF_NQN_SIZE bytes, while nvmet_format_discovery_entry()
+truncates it further to NVMF_NQN_SIZE - 1 bytes.  Limiting discovery_nqn
+to NVMF_NQN_SIZE - 1 bytes would then let it match a longer subsystem's
+truncated discovery log NQN, so both entries are advertised with the same
+subnqn and connections are routed to the discovery subsystem.  Reject
+such subsystem names when creating a subsystem as well.
+
+Limit the discovery NQN to NVMF_NQN_SIZE - 1 bytes, the same limit the
+host enforces, compare it against subsys->subsysnqn with strcmp(), and
+reject subsystem names of NVMF_NQN_SIZE bytes or more in
+nvmet_subsys_make().
+
+Fixes: 95409e277d83 ("nvmet: implement unique discovery NQN")
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Changes in v3:
+- Reject subsystem names of NVMF_NQN_SIZE bytes or more in
+  nvmet_subsys_make(), so a discovery NQN cannot match a truncated
+  subsystem NQN in the discovery log.
+
+v2: https://lore.kernel.org/all/202612242138164953SuiYPW1U1chMbOw0THL5@zte.com.cn/
+v1: https://lore.kernel.org/all/20261223164257850FhrlfCb2VnEF7xYHWfQuv@zte.com.cn/
+
+Tested on 7.4.0-next-20261221 (QEMU/TCG guest) with nvmet configfs.
+A subsystem named nqn.2026-01.com.example:storage exists; writing
+nqn.2026-01.com.example as discovery_nqn now succeeds, and writing the
+same subsystem NQN is still rejected.  The same guest exercised the
+discovery NQN length, a 240-byte subsystem name, and subsystem creation
+with 222/223/240/255-byte names:
+
+                            unpatched              patched
+  prefix of subsystem NQN   -EINVAL (rc=-22)       success (rc=23)
+  same subsystem NQN        -EINVAL (rc=-22)       -EINVAL (rc=-22)
+  222-byte discovery NQN    success (rc=222)       success (rc=222)
+  223-byte discovery NQN    success (rc=223)       -EINVAL (rc=-22)
+  224-byte discovery NQN    success (rc=224)       -EINVAL (rc=-22)
+  mkdir, 223 bytes          succeeds               -EINVAL (rc=-22)
+  mkdir, 240 bytes          succeeds               -EINVAL (rc=-22)
+  mkdir, 255 bytes          succeeds               -EINVAL (rc=-22)
+  222-byte prefix of long   -EINVAL (rc=-22)       success (rc=222)
+
+The patched kernel rejects the 240-byte subsystem name with the expected
+"NQN ... is too long" error, so the 222-byte discovery_nqn has no long
+subsystem entry to collide with in the discovery log.  Neither run
+produced an Oops or WARNING.  No transport or host connect was run; the
+discovery-log collision is inferred from the code paths.
+
+ drivers/nvme/target/configfs.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index a276d0b849c7..d6729c072d7c 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -1900,6 +1900,11 @@ static struct config_group *nvmet_subsys_make(struct config_group *group,
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
++	if (strlen(name) >= NVMF_NQN_SIZE) {
++		pr_err("NQN %s is too long\n", name);
++		return ERR_PTR(-EINVAL);
++	}
++
+ 	if (sysfs_streq(name, nvmet_disc_subsys->subsysnqn)) {
+ 		pr_err("can't create subsystem using unique discovery NQN\n");
+ 		return ERR_PTR(-EINVAL);
+@@ -2475,7 +2480,7 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
+ 	size_t len;
+ 
+ 	len = strcspn(page, "\n");
+-	if (!len || len > NVMF_NQN_FIELD_LEN - 1)
++	if (!len || len >= NVMF_NQN_SIZE)
+ 		return -EINVAL;
+ 
+ 	new_nqn = kstrndup(page, len, GFP_KERNEL);
+@@ -2486,9 +2491,10 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
+ 	list_for_each(entry, &nvmet_subsystems_group.cg_children) {
+ 		struct config_item *item =
+ 			container_of(entry, struct config_item, ci_entry);
++		struct nvmet_subsys *subsys = to_subsys(item);
+ 
+-		if (!strncmp(config_item_name(item), page, len)) {
+-			pr_err("duplicate NQN %s\n", config_item_name(item));
++		if (!strcmp(subsys->subsysnqn, new_nqn)) {
++			pr_err("duplicate NQN %s\n", subsys->subsysnqn);
+ 			up_write(&nvmet_config_sem);
+ 			kfree(new_nqn);
+ 			return -EINVAL;
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.27.0
 
