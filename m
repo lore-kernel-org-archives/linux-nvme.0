@@ -2,84 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D51F3606A683
-	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 20:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BB70606A335
+	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 20:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g48JWHGw;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lxNBxS66
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YX/3Uwpv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHODqPBU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=0ST/V23Mk53etXvkiDEqXMJpTcLONpYIhSw5s6bIuMU=; b=g48JWHGwhEUPNhuOgM8mUs2BIc
-	QeJcerahBHupIKa5oXwTTh3EuvdFLzBW+1iai3YCRQhp5gsQxVG/7ULvVPaBcAZ/spwQfiUG3qZBT
-	eooyCplITb2GMcxesupCoHVcRb9GDdzgFeMrel+FMco2Q7oLCnS91hpfxrbAp9mMaYyjqJuZXbo7D
-	TpXqJq/EiBnQ0j9JS5HpIgOhSHv8qGCjqJv6Q6WE88X5Al2ogD2ypOB6KGGAvTbRyMnffGVhClRoj
-	9+vbXuxWm2PY4zINlY/0bNbC4DWmwfErSdd0TcCaKhBHJSP5EWx8gtAHbYO35ho8qcUn5OOyD66EE
-	jg9E1zig==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=rmBGYXDgUFealFieQu5GoOSx9NuWtMPVN7AqrXpDT2w=; b=YX/3UwpvbQ7dGn
+	wxaa60YW/qoLrJ6w6LK7JwhfWXQA3zEXoQkeCOHl0PMgx07UFvVYhHBpDJuTvT0NuWL3lkhzMsAlJ
+	3JDvGHdwjPvXg3xwazqwqWq9+dXJKnb0PBvduq1YDJj0XuQmEkBqpS/X/1g8MTtMpwAcP8FdGq6k6
+	BrF5YX179fEEAfK7k0flDrdL3IMCQ83UpS3qLqFBx4NRCt96efRQ2dQ1XROhPPjwFqW/rl1XNbGeT
+	H8A9AoBSGCcX+vYMnUNaF+YPu/WzvY82vDRQnNthywRapLnx0FRktPRkiDwWflSFpfeBq2z3dp4V7
+	1qCCzi2mzFSRu2rbv5JQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHcf-00000002r8W-3XOx;
-	Mon, 28 Dec 2026 20:47:13 +0000
-Received: from mgamail.intel.com ([192.198.163.14])
+	id 1xiHkO-00000002rfp-0eto;
+	Mon, 28 Dec 2026 20:55:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHcd-00000002r7d-1gC3
+	id 1xiHkM-00000002rff-2TaQ
 	for linux-nvme@lists.infradead.org;
-	Mon, 28 Dec 2026 20:47:12 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798490832; x=1830026832;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=0ST/V23Mk53etXvkiDEqXMJpTcLONpYIhSw5s6bIuMU=;
-  b=lxNBxS66pdwaM8o1i8yaZOEe6ae60LVsoPOaMXjG1taPd7Dq8oEpIasg
-   XK8bizCARrtCRPBFnkVdOcpLa3M5dl3ZaoDxcqTDk5fVUk3BRkrNCw2DE
-   mX80hqAQM92X6XOg/6WTgJJgf3OPl01WwRrbWgMcM5b0UEeL0inZOVAhP
-   9FOItk3wFkO6YVx71M+rZR5jGalKi09SAV+Iw4fht4LuS/whWhNhLRPnc
-   1Xj6K8H8YC3OK8m98Bs1GdieLVGCqykqnCyK77LKpYNBKjWfxkw52ERa3
-   hCvukLBy9LDq35yv4CL/ku0CIjuP+cAC9qPh/LpPT3jhcBKHhnoy2EDtO
-   g==;
-X-CSE-ConnectionGUID: /tUbKng7Rm+ty3zqlUsfKw==
-X-CSE-MsgGUID: JfO3bTgZRcWzv294SsUovA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7396544"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7396544"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:53 -0800
-X-CSE-ConnectionGUID: NAXK32brQK+00a4LJ60cqA==
-X-CSE-MsgGUID: z0FVipOhThqkEJfUyq3H9w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20179423"
-Received: from ubuntu.igk.intel.com ([10.102.114.174])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:50 -0800
-From: Szymon Durawa <szymon.durawa@linux.intel.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Len Brown <lenb@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
-	linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Szymon Durawa <szymon.durawa@linux.intel.com>
-Subject: [PATCH 0/2] ACPI: PM: Honour StorageD3Enable for devices below VMD
-Date: Mon, 28 Dec 2026 23:11:31 +0000
-Message-ID: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
+	Mon, 28 Dec 2026 20:55:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2A07E41A8B;
+	Mon, 28 Dec 2026 20:55:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E31301F000D9;
+	Mon, 28 Dec 2026 20:55:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798491309;
+	bh=rmBGYXDgUFealFieQu5GoOSx9NuWtMPVN7AqrXpDT2w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fHODqPBU6ksKBdGYVD3NC05kJlJWesSYZQlK9UzjiBpyh/wsAj1dPPX33cXGXszVX
+	 GR6iwKevJw/FqfK71vgy7fQ2wgmPm2QClJnlcddP8oG0t3cz59cOAcmjcvL1n95ezO
+	 Mk09Tr+IDHDL1l1z0AGvU2tEB7zvT1TSP757iYFtgnZqSCg44XD45D2VExKftIPjg/
+	 +wKynIEUqmgS9bxTp3H3CQdjpyKUTlHkOYYRrZZ+9t5tq+8gDWLtbAj+7bogTCwI2o
+	 TTfrJFBi6xb35Xf3jcdGmLa0xOqqQoc1pTNqpdMLPIipKd5OE9tTqlHrswutn5oxDd
+	 /lj9v0dNRLI6w==
+Message-ID: <sashiko-outbox-290860@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] ACPI: PM: Honour StorageD3Enable of the DMA device
+ for devices below VMD
+To: "Szymon Durawa" <szymon.durawa@linux.intel.com>
+Cc: linux-pci@vger.kernel.org, linux-nvme@lists.infradead.org
+In-Reply-To: <20261228231133.337933-3-szymon.durawa@linux.intel.com>
+References: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
+ <20261228231133.337933-3-szymon.durawa@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_124711_459843_D5B5B3B6 
-X-CRM114-Status: UNSURE (   7.62  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -5.5 (-----)
+Date: Mon, 28 Dec 2026 20:55:08 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,35 +66,88 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Storage devices below Intel VMD have no ACPI companion of their own, so
-acpi_storage_d3() ignores the StorageD3Enable property that firmware
-puts on the VMD controller, and the drives stay in D0 in s2idle.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ACPI: PM: acpi_storage_d3() ignores VMD child device ACPI
+  companion
+--
 
-Patch 2 reads the property from the companion of pci_real_dma_dev().
-Patch 1 adds a !CONFIG_PCI stub for it, so patch 2 needs no #ifdef.
-Patch 2 depends on patch 1, so it would be easiest to take both through
-the ACPI tree.
+commit 34d1f8ce80353477ff84fd0c8157681ae680ceb7
+Author: Szymon Durawa <szymon.durawa@linux.intel.com>
 
-Szymon Durawa (2):
-  PCI: Add pci_real_dma_dev() stub for CONFIG_PCI=n
-  ACPI: PM: Honour StorageD3Enable of the DMA device for devices below
-    VMD
+ACPI: PM: Honour StorageD3Enable of the DMA device for devices below VMD
 
- drivers/acpi/device_pm.c | 11 ++++++++++-
- include/linux/pci.h      |  5 +++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+This commit changes acpi_storage_d3() so that for PCI devices it looks up
+the StorageD3Enable property on the ACPI companion of pci_real_dma_dev()
+instead of the device itself, allowing storage devices behind Intel VMD to
+use the VMD controller's property.
 
+> diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
+> index d975700936e87..43164b6b9133c 100644
+> --- a/drivers/acpi/device_pm.c
+> +++ b/drivers/acpi/device_pm.c
 
-base-commit: 7161004595a766697526af856704f9cebad77ff6
--- 
-2.43.0
+[ ... ]
 
+> @@ -1526,15 +1527,23 @@ EXPORT_SYMBOL_GPL(acpi_dev_pm_attach);
+>   * Although the property has storage in the name it actually is
+>   * applied to the PCIe slot and plugging in a non-storage device the
+>   * same platform restrictions will likely apply.
+> + *
+> + * For a PCI device, the property is read from the ACPI companion of
+> + * pci_real_dma_dev(), which is the device itself unless its DMA is hand=
+led
+> + * by another PCI device (e.g. an Intel VMD controller, on which firmware
+> + * describes the policy for all devices below it).
+>   */
+>  bool acpi_storage_d3(struct device *dev)
+>  {
+> -	struct acpi_device *adev =3D ACPI_COMPANION(dev);
+> +	struct acpi_device *adev;
+>  	u8 val;
+> =20
+>  	if (force_storage_d3())
+>  		return true;
+> =20
+> +	if (dev_is_pci(dev))
+> +		dev =3D &pci_real_dma_dev(to_pci_dev(dev))->dev;
+> +	adev =3D ACPI_COMPANION(dev);
+>  	if (!adev)
+>  		return false;
+>  	if (fwnode_property_read_u8(acpi_fwnode_handle(adev), "StorageD3Enable",
+
+[Severity: Medium]
+Can this ignore a StorageD3Enable property defined on a VMD child device's
+own ACPI companion?
+
+Child storage devices below VMD can still have their own ACPI companions:
+vmd_acpi_find_companion() matches any device on vmd_ops buses with relative
+busnr <=3D 31 (not only root ports), and acpi_pci_find_companion() falls ba=
+ck
+to matching downstream endpoints under a VMD root port's companion.
+
+Because dev is replaced with pci_real_dma_dev() unconditionally, a child
+device (such as an NVMe drive or PCH AHCI controller behind VMD) whose own
+companion sets StorageD3Enable =3D 1 will regress and stop entering D3 or
+DevSlp in s2idle if the VMD controller omits the property.
+
+A per-device StorageD3Enable =3D 0 opt-out on a child companion is also
+ignored when the VMD controller sets StorageD3Enable =3D 1.
+
+Should acpi_storage_d3() check StorageD3Enable on ACPI_COMPANION(dev) first,
+and fall back to pci_real_dma_dev() only when the device has no companion or
+does not define the property?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228231133.3379=
+33-1-szymon.durawa@linux.intel.com?part=3D2
 
