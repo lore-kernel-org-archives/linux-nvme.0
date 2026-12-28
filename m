@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1EB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534D3606A682
 	for <linux-nvme@archiver.kernel.org>; Mon, 28 Dec 2026 05:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V10/6Cwg;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=w5eFE8Kk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DXRDtcWR;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Xy7Cgjie
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BYz6asYHL6nBaKA3lI7ZPIk8XB8VZFrBBUWIOd3ZhsE=; b=V10/6CwgMfKUcL
-	Z+NQmtV4GUkB/VeiDJc0s0UR78rtMY7TGKOId86fZOplQbprx7OfiRQvVJQIqBEkgZTyx6LR5Ahlp
-	U+Qa5Cq9jdQP1oiiz5xTjAbecL4UOO9ts7bVduLD14O+Q8xf9Ho2n6CnFYZXeniAmdUGg0KPm2kiF
-	w8NR/jkr4cOKKdzvmZ2EqSJcwT5OEZG54aGug5Yh/qVCbU/iy5aREt3QVjTiwx+kaqQShCPntI69T
-	uzvFKiz/m8BQF5zzFYtbb/j6mzfD66iEAwlrQE7zg3DMcRCZv3ll+CWtrne3P6Ndf3Ly2ex7JKL1o
-	ro6zBnakOJWlYQ2mc55Q==;
+	List-Owner; bh=k1Y6ANvtBWke5fpuJJwvKpJX6OM2sOIw/YmLVVHvxts=; b=DXRDtcWRZeYoZH
+	6FW+vsx+XXUh0T4/8hJrYPy8B3hvl/rEzGOvJAvhmvrxJfx1nAP57t8dCGkfQWWNTRj803q6T8WTf
+	LPFPby2zWh6NCfKABd2mvpC+D7xRzsnXgm/q7llf7j4KomzoRpPq5QJodB5Cm2Bab81SJqASk77Fo
+	MvT99m8hby6jkduJNaQjHn1knP4AR4IA/mbm9BAsO7YM584Ti6fp6xYbCVpVMakBjA6nJbfJ9oTcK
+	UTDzldyxlk1V9EjXNhP5RpDWq9Vtn2i02IxEO3OAveN5Wb34fTF92cKJtWWYHzm9O8dcKIFohEr6o
+	C5qos4hwsgVLLx7CQJAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3dq-00000001eKv-3cG6;
+	id 1xi3dq-00000001eLA-47Ms;
 	Mon, 28 Dec 2026 05:51:30 +0000
-Received: from out30-124.freemail.mail.aliyun.com ([115.124.30.124])
+Received: from out30-119.freemail.mail.aliyun.com ([115.124.30.119])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3dl-00000001eJA-45Ph
+	id 1xi3dl-00000001eJB-42HA
 	for linux-nvme@lists.infradead.org;
-	Mon, 28 Dec 2026 05:51:28 +0000
+	Mon, 28 Dec 2026 05:51:29 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798437081; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=BYz6asYHL6nBaKA3lI7ZPIk8XB8VZFrBBUWIOd3ZhsE=;
-	b=w5eFE8KkgvFq8dgTvdznT/+Eacu1b2otU6w1vtE/CYrCZRvRyguh1j4uQ8IjD2fnb7MDvlK70FOaDyoC/gmNKAEDHKMXtU1ujyg6cvYf3MbRzzvbNf+MAE8Uocc6ee18vvaIUAeyyZ01UgfttODhPaIzFQEf7ojUR4+nM9HjST4=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R651e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XIp4-7J_1798437080;
-Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XIp4-7J_1798437080 cluster:ay36)
+	t=1798437082; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=k1Y6ANvtBWke5fpuJJwvKpJX6OM2sOIw/YmLVVHvxts=;
+	b=Xy7Cgjie2Cyb/MHADSoSzw2ZM0fN46t1RpdG/NgqceoLd2WrXv7FqNuPECqj5+zGoyGm/OaznxOBFvGcUdXZNTNXMvbijnO7OnFR7cY4mqQbx236/0tp4ynCjUol60FDfjYytcS3bpc0vYzSI0a6Ip6/sngBeR4ctRNnKrQxKHk=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XIpWTRu_1798437081;
+Received: from localhost(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XIpWTRu_1798437081 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 13:51:20 +0800
+          Mon, 28 Dec 2026 13:51:21 +0800
 From: Guixin Liu <kanie@linux.alibaba.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -46,9 +46,9 @@ To: Keith Busch <kbusch@kernel.org>,
 	Daniel Wagner <dwagner@suse.de>,
 	Hannes Reinecke <hare@suse.de>
 Cc: linux-nvme@lists.infradead.org
-Subject: [PATCH 1/2] nvme: define sanitize I/O Command Specific Status event subtypes
-Date: Mon, 28 Dec 2026 13:51:13 +0800
-Message-ID: <20261228055114.3422885-2-kanie@linux.alibaba.com>
+Subject: [PATCH 2/2] nvme: include CQE Dword 1 in the NVME_AEN uevent
+Date: Mon, 28 Dec 2026 13:51:14 +0800
+Message-ID: <20261228055114.3422885-3-kanie@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261228055114.3422885-1-kanie@linux.alibaba.com>
 References: <20261228055114.3422885-1-kanie@linux.alibaba.com>
@@ -56,9 +56,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_215126_679161_DB1B7FCF 
-X-CRM114-Status: UNSURE (   6.75  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261227_215126_677162_71E57C04 
+X-CRM114-Status: GOOD (  13.39  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,32 +78,105 @@ X-Spam-Status: No, score=-27.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Sanitize Operation Completed, Unexpected Sanitize Deallocation,
-and Sanitize Entered Media Verification State I/O Command Specific
-Status event subtype values (NVMe 2.4, Figure 156).
+The NVME_AEN uevent only carries CQE Dword 0, which drops the Event
+Specific Parameter in Dword 1.  For I/O Command Specific Status events
+the parameter contains the sanitization target NSID, so userspace
+cannot tell which namespace's Sanitize Status log page to read to clear
+the event.
+
+Add the value as the NVME_AEN_DW1 environment variable.  Dword 1 is
+only filled in for events that define it: I/O Command Specific Status
+sanitize events and vendor specific events.  Other events report 0.
 
 Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 ---
- include/linux/nvme.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/nvme/host/core.c | 19 ++++++++++++++++++-
+ drivers/nvme/host/nvme.h |  1 +
+ 2 files changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/nvme.h b/include/linux/nvme.h
-index 5ce0ff0479ae..c66bb6a1bb44 100644
---- a/include/linux/nvme.h
-+++ b/include/linux/nvme.h
-@@ -868,6 +868,12 @@ enum {
- 	NVME_AER_NOTICE_DISC_CHANGED	= 0xf0,
- };
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 5296f9a118ce..8d1558ee5738 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4851,17 +4851,21 @@ static void nvme_change_uevent(struct nvme_ctrl *ctrl, char *envdata)
  
-+enum {
-+	NVME_AER_CSS_NVM_SANITIZE_COMPLETED		= 0x01,
-+	NVME_AER_CSS_NVM_UNEXPECTED_SANITIZE_DEALLOC	= 0x02,
-+	NVME_AER_CSS_NVM_SANITIZE_MEDIA_VERIFICATION	= 0x03,
-+};
-+
- enum {
- 	NVME_AEN_BIT_NS_ATTR		= 8,
- 	NVME_AEN_BIT_FW_ACT		= 9,
+ static void nvme_aen_uevent(struct nvme_ctrl *ctrl)
+ {
+-	char *envp[2] = { NULL, NULL };
++	char *envp[3] = { NULL, NULL, NULL };
+ 	u32 aen_result = ctrl->aen_result;
++	u32 aen_dw1 = ctrl->aen_dw1;
+ 
+ 	ctrl->aen_result = 0;
++	ctrl->aen_dw1 = 0;
+ 	if (!aen_result)
+ 		return;
+ 
+ 	envp[0] = kasprintf(GFP_KERNEL, "NVME_AEN=%#08x", aen_result);
+ 	if (!envp[0])
+ 		return;
++	envp[1] = kasprintf(GFP_KERNEL, "NVME_AEN_DW1=%#08x", aen_dw1);
+ 	kobject_uevent_env(&ctrl->device->kobj, KOBJ_CHANGE, envp);
++	kfree(envp[1]);
+ 	kfree(envp[0]);
+ }
+ 
+@@ -5000,6 +5004,7 @@ static bool nvme_handle_aen_notice(struct nvme_ctrl *ctrl, u32 result)
+ #endif
+ 	case NVME_AER_NOTICE_DISC_CHANGED:
+ 		ctrl->aen_result = result;
++		ctrl->aen_dw1 = 0;
+ 		break;
+ 	default:
+ 		dev_warn(ctrl->device, "async event result %08x\n", result);
+@@ -5018,6 +5023,7 @@ void nvme_complete_async_event(struct nvme_ctrl *ctrl, __le16 status,
+ 		volatile union nvme_result *res)
+ {
+ 	u32 result = le32_to_cpu(res->u32);
++	u32 dw1 = le64_to_cpu(res->u64) >> 32;
+ 	u32 aer_type = nvme_aer_type(result);
+ 	u32 aer_subtype = nvme_aer_subtype(result);
+ 	bool requeue = true;
+@@ -5040,16 +5046,27 @@ void nvme_complete_async_event(struct nvme_ctrl *ctrl, __le16 status,
+ 			return;
+ 		}
+ 		ctrl->aen_result = result;
++		ctrl->aen_dw1 = 0;
+ 		break;
+ 	case NVME_AER_SMART:
+ 		ctrl->aen_result = result;
++		ctrl->aen_dw1 = 0;
+ 		if (nvme_hwmon_present(ctrl) &&
+ 		    nvme_ctrl_state(ctrl) == NVME_CTRL_LIVE)
+ 			nvme_hwmon_smart_event(ctrl, aer_subtype);
+ 		break;
+ 	case NVME_AER_CSS:
++		ctrl->aen_result = result;
++		if (aer_subtype == NVME_AER_CSS_NVM_SANITIZE_COMPLETED ||
++		    aer_subtype == NVME_AER_CSS_NVM_UNEXPECTED_SANITIZE_DEALLOC ||
++		    aer_subtype == NVME_AER_CSS_NVM_SANITIZE_MEDIA_VERIFICATION)
++			ctrl->aen_dw1 = dw1;
++		else
++			ctrl->aen_dw1 = 0;
++		break;
+ 	case NVME_AER_VS:
+ 		ctrl->aen_result = result;
++		ctrl->aen_dw1 = dw1;
+ 		break;
+ 	default:
+ 		break;
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 480e1aebd6d7..42eb6d6624a4 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -446,6 +446,7 @@ struct nvme_ctrl {
+ 	u16 cctemp;
+ 	u32 oaes;
+ 	u32 aen_result;
++	u32 aen_dw1;
+ 	u32 ctratt;
+ 	unsigned int shutdown_timeout;
+ 	unsigned int kato;
 -- 
 2.43.7
 
