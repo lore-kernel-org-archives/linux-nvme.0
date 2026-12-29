@@ -2,96 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04585606A68B
-	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 11:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B25606A335
+	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 11:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JFyrFqAD;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JFzh2Vgo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qxgsjzHy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=foZhkJ2U;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sLrAZ3Nn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=j3JF95+shS7uwXfEYkai0hCAezrwc+07Fg8gilVjUOc=; b=JFyrFqADDT+BFi
-	z9qui1UarD9oxYORWpyqPc3cdgii4zNhmLJJ75Zm/lRz4yqjtL3LlxvNCUzU7WuSmf/GBQxPC2LMy
-	QfAOUrskl8m2M4DGa+jXYK2E1BbFKWzYTPK1wLubmsqJbhV2O1/ZTwx5phJ3TOtwZVPlrmzyROMfy
-	BHYZrS9POCza6gU49TD38vJIrkkFPobSgD5gdE5F1PZowpFXPOvPF1CEQbE+geXvCGuhvg/oC8l4e
-	xQBohsaP213O/xXynpVP5UMjV4ATJzWAyY+tYaKeKgn99YqYuVL2k6NhGX2ugo4L5Dh0hon6gV43W
-	uOo7ffGPpsaAfplUL/YA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yzA8dKZFUourNTzGyLfphmOv6f7Kb/GP0ah2/+Z/izM=; b=qxgsjzHybY3WGOgsRZdbk0K2GI
+	l3Qeiak1w1ORbVtojBb06caCMPLE4XH5R4kcqD3LhhIELY1oCmNHRvdmkIyUWxxgO1T12hN0A6lf8
+	7aJUZSq83bx98fR67r8mUX58FvGCfixSE4KPcQX/lusm0K/b/zdL0jjuhqP3ZsaiUQGAHBCt4h9H8
+	cTZEpROH4lyxrhpfTctKV/erirneS/ugsTXZsTOOgBI59yhpm4jtiVmdKeF4pSh0k3cTKdnNyus9L
+	YyTDSxKG12UuJyM2X6hC1Z2UbVohkhMX+gLtXV/QoyRymiqE560FOLB6jo3uwpJDEq8jZ8p62R4bR
+	tLGmYJ2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVc6-00000003rnZ-2s6X;
-	Tue, 29 Dec 2026 11:43:34 +0000
-Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
+	id 1xiVcJ-00000003rul-0aeR;
+	Tue, 29 Dec 2026 11:43:47 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVc3-00000003rlh-3fbL
+	id 1xiVcI-00000003rtX-0xlt
+	for linux-nvme@bombadil.infradead.org;
+	Tue, 29 Dec 2026 11:43:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=yzA8dKZFUourNTzGyLfphmOv6f7Kb/GP0ah2/+Z/izM=; b=foZhkJ2UudYDkEaa6sV928N/5u
+	ga/FH0grlr2SCiWY4xxTNEVptsvBktLN5v2b/aHS9txz/YczXWLAwsC7AjkJZ36Wx3NzSim3udb4z
+	WlYGKL3WYt3uzTEmWMb3RgdZDlgvhLSibzz6sGfOVBYBoSrwSrfprzg5FxroCLkZSKMxCOP5k26J4
+	KWtTpLvuNbU5jreoEOVeyHUp7j0IvwiNSPB6dPPgX0BKxA5skScDe7YFlLQ+cv6Bf18sKSK8aiaSr
+	8qG7nmEtY+WmW3LDY4gE+gIgcshymj8pSoKNF/UVW3r+DxrAETnZpOO9O0ysrYkkHWYrD4LhAI6c/
+	D18f53UA==;
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xiVcE-0000000FZbr-3Frw
 	for linux-nvme@lists.infradead.org;
-	Tue, 29 Dec 2026 11:43:33 +0000
-Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so2836114b3a.2
-        for <linux-nvme@lists.infradead.org>; Tue, 29 Dec 2026 03:43:31 -0800 (PST)
+	Tue, 29 Dec 2026 11:43:44 +0000
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so6562140b3a.0
+        for <linux-nvme@lists.infradead.org>; Tue, 29 Dec 2026 03:43:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798544611; x=1799149411; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j3JF95+shS7uwXfEYkai0hCAezrwc+07Fg8gilVjUOc=;
-        b=JFzh2VgonUQIS2JfQcbiAEq7TYdTTjYlbdCrQg4QG3iYd0gkN4glIbhleGJlxuW0rx
-         ekUMBIwNeY+GFMWvXmU68G/nz7d4AuAx0yDhvB7mfDEObvuzY9l8NvzMpQTCye5U1Q7e
-         5Jut0d7PKTElxzmUESJgS68+6tSC4v7iPNEBCJOay8OZwKTkDnzx4qAI96frmWrvuLsj
-         IW95VIkWB7IzLhBt2UO4Fv+rVboNth/pYlaMtc7IAdLTJsjSIpyn42bNvpsrVXxzIexj
-         S3WjSz5EZNJyNm6jQMG6Juwc3XpC2tU701YrdYQtM4XV7/CB3n90kNhsoy3zjqC7HhXf
-         /rXg==
+        d=gmail.com; s=20260707; t=1798544620; x=1799149420; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yzA8dKZFUourNTzGyLfphmOv6f7Kb/GP0ah2/+Z/izM=;
+        b=sLrAZ3NnHQTLN8LKxY3IqVpclz23GRHZYIvHSm3L9IYIm5vJ6CnLYoyvDlFvickwZV
+         hYl+lLy9mQb13eoqBJISb6aSwq1ejhuFndpCItYXQ2/1bGAWqi4ngNiQfBIlHEaZQ1k0
+         QuJXNXit/KhsHhq6Haf52LZaPGduAM7e2WhvsfKJi2gZKrHqHhrVwaWeVVR0WHsJTAGT
+         k7XCqTZQZ+ufu7BD6xlkvwNZso1RpkueQt2p0Qq4j/Q4MiZJJqILh5NNiOwyD6uvMm8+
+         B9qIToRatz3g/LQDiDTE+NvrQ1xFxy4iN0Yqkz6DDJ4S5a0LlsppjHzIcL0LOPNsBcwA
+         7OBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798544611; x=1799149411;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j3JF95+shS7uwXfEYkai0hCAezrwc+07Fg8gilVjUOc=;
-        b=VATHHbA7q7f7jwSdT3Vj9RvSkfO5yAApdNbaeMSDa/eeLBhKVIOCzDJV/ApuwbLmAo
-         53WwhNjxmooLvESvdUxLuQ1dwn0SaT7vYy2ObqQYX/As5gvSiHt2ri6MO+lTMsytaK39
-         PLLFxOYVMlYd8Vj3mlUn75o4lFtQ7yRCcP61qAz/GPNhRFIJL8MtTs6VZVumLIA9eaQ6
-         p/VuJljwgB+5k6Li23sn9QSrNbKO4WJLoWyXxeuVo9vx2zTxHm2Dn/g3R65THXnF+rPj
-         ZPWenEXg/i7CQOw9MguS1hZQ3NcJwpIOlwsofANSk+NU66oaweevTKWbDNRMA/+6qjwG
-         WIwg==
-X-Gm-Message-State: AB4q+uFtM4EkSFZgFkwqpzHQPWISBzbM6UbY27S8EHjYXZr4ZgeBVmw2
-	t9vleoDy7JWqjX8DjEweuZX9tTa9Jp8gDCAdOMOLBU0jtDsMAH+3N9JjEGVJ+U1y
-X-Gm-Gg: AZFdTZc6bnOrE0MGQDj/T/8u3QgWAS3uyrkxBvQiQaS9i6CGYa80+xHjtaBKtEXBkav
-	xCgQ8jODaeyNqNxzdOuVGrrLo3X2l6fsjUA6wn1zBvv+7bz9Y1dW3TVIw485s3+cqImQ+MS2Vjz
-	KWSuafzLAVM+n2PVHUT9T/yx/IIkmqAOUmfI73Vjqz0meR2KAKwGL1keO1z2E/bMGobeaHautOT
-	k3UY98yB1Sn8aRbgbN+5zKv4WZ3eNcV4blxHPQrgTU6iQcP7TwZENKgzPz6RSAKc30ObFpEAQLP
-	pu5AHPGuXZ5l/0oayxCx9YOc+SQyr5iNKh6ScZs/qWvDft5jZIK/WeIOg9NcPQO5P5+GsT/Vn0Q
-	DM35R0NhB4pCqJhs4s7cVA98sqi7YySOBjYD7oA1BK/7gZzc5wf0Pnod4iGiXTRCvWuN49XEWgm
-	q1J+s96ufzHRshDm5L5rsOWPVCS+cvQIr6xqBA5dfEDVknlZxNbDq60wD5yk9O+xFu0nZFx7Z8o
-	FaKINoFN+MZr+kMReJvQml3Y6RmDWS3Ks6YKyKsFuoLCA0sAnbORhRVFkN83tYDDD+6eVE3C0uw
-	vWYCu0pKuyFAAZMFvK0ShV25cphsEPNgKtx33GlHBmTnw5L79WdiolGfn63/hs3Mp/wai+4+I9Y
+        d=1e100.net; s=20260707; t=1798544620; x=1799149420;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yzA8dKZFUourNTzGyLfphmOv6f7Kb/GP0ah2/+Z/izM=;
+        b=K7KcUKCDHZ/DVRVr/gWKpSyO7jsN3aB3eQk3XZrQFjfoarayQefwQQlCMjuhtI2tel
+         O9SPrHOUmlrD5CCG99GVi6THp+/R67w2QLjIJGRkykZFrXZ9f3RFTWj2mukZg+NZmich
+         ouKyrWomn6NX1txJT5NX8wec9ZyxngScIxElC6kIw/dvF1Wcjni4bYw0fVh6Gyj9lp8U
+         kLtj0twk+fvKNZc1/OGqyz8dYrE0cKGgb/bYv67HVJEMaaS6NAIaUzKQZ5eavrr+bkHv
+         kI8Sq3SiTOSIpDT5QSz+gg/r6WL4Xk/OaGk2GgMi0AAtqiJTFWSV6flRsRnDWgdbxSqj
+         4dtg==
+X-Forwarded-Encrypted: i=1; AL+hErHaZX/A2EHgFIrtJcQSHB7bQXgCGYW3oi9utmusuwauGdgSlAi/eq0aSvtIYA1Dua1J++LPTInVeMt6@lists.infradead.org
+X-Gm-Message-State: AB4q+uGgqRbHCJkM9Y/97QBEikB4ad14INoAejld/R3ZzfCdNguVPbMz
+	dMVKodlVTNAlj3l1ig3MBaLUo+bVgaU6hSZU59llLaU/EGG7I0gDJC5L
+X-Gm-Gg: AZFdTZeDc7/6C1jmKeloYTAJDhFZ3hM0k7Tzyda9frjXfX/kisY80uIBcVTC53490V2
+	zu6ayqK4wWWw6pTOIys280o5ZW+4ickOlZeLWnPJuGLWfxi1ZhrKSaFoFE3S//qfojzbQgVO8gO
+	hlHm5wkw+uItMCaWn9Pf3VCESnFzg47BXrUaPNjZecdCv1/z7IsN71A/YDWJjiItqR/VoJqJ0kr
+	AiRn6khfEb9uWDGoSLCT9HTvzEFs3qygpcZsbBVLDF8se+iJIuV2obyZY7FhomIBcaEkZAhyymB
+	PyZDxPmueHHfITlrQEGkdkdqYtbmHDGFQuyCu7nC09l/t/6rQ7qtkbE+ptXb+vNGpgqQwwySNT3
+	Uiga2PzgCTU+TustRltpiMXOGywRUMy4Igrc2mJHCY54JStWunCKX4fgwdHNca0mTZnSj+GyLBX
+	RfHt+/Z6uVRQxxnaTPXAVGJ2SEq/K1GOygHc8aLxskCXJLx08kdCuhlIOU3k2Olo0A0Yz849sdd
+	oO/6GqJqXeCUdxX2RL3ILJwPqJxWxUL4QwGnRR7fVQwzltw0m/OJe7Hf0q2x4fibDPLjmHFK+jg
+	h3RMetd5OUAtgZYaoboz92mbh9ubHLnEyxImckRFK7f0KcHO52Don4RPNXfhJ+uceSaMu1l0OPU
 	=
-X-Received: by 2002:a17:90b:3ec5:b0:3b0:abb7:3fdc with SMTP id 98e67ed59e1d1-3bbbb7dc339mr19335349a91.60.1798544610681;
-        Tue, 29 Dec 2026 03:43:30 -0800 (PST)
+X-Received: by 2002:a05:6a00:b8e:b0:8f2:2cb8:2f90 with SMTP id d2e1a72fcca58-8f274e224bfmr19008953b3a.45.1798544619648;
+        Tue, 29 Dec 2026 03:43:39 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc659bf16fsm8113895a91.4.2026.12.29.03.43.28
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm22386063b3a.16.2026.12.29.03.43.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:43:30 -0800 (PST)
+        Tue, 29 Dec 2026 03:43:39 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+To: Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>
-Cc: linux-nvme@lists.infradead.org,
+Cc: linux-block@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 2/2] nvme-rdma: unquiesce admin queue on teardown and failed configure
-Date: Tue, 29 Dec 2026 19:43:20 +0800
-Message-ID: <20261229114320.694475-3-zong.carry@gmail.com>
+Subject: [PATCH 0/2] nvme: emit capacity and read-only uevents after unfreezing queue
+Date: Tue, 29 Dec 2026 19:43:29 +0800
+Message-ID: <20261229114331.694765-1-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261229114320.694475-1-zong.carry@gmail.com>
-References: <20261229114320.694475-1-zong.carry@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_034331_913913_B802AE58 
-X-CRM114-Status: GOOD (  13.35  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261229_114343_228454_37A4F17A 
+X-CRM114-Status: UNSURE (   9.62  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,87 +119,42 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Like nvme-tcp, commit e7832cb48a65 ("nvme: make fabrics command run on
-a separate request queue") moved nvme_unquiesce_admin_queue() inside
-"if (remove)" in nvme_rdma_teardown_admin_queue() and added an explicit
-nvme_unquiesce_admin_queue() only in nvme_rdma_error_recovery_work().
-Commit 958dc1d32c80 ("nvme-rdma: add clean action for failed
-reconnection") similarly added out_quiesce_queue in
-nvme_rdma_configure_admin_queue() without unquiescing on exit.
+nvme_update_ns_info_generic(), nvme_update_ns_info_block(), and
+nvme_update_ns_info() (for multipath head disks) call
+set_capacity_and_notify() and/or set_disk_ro() while the request queue
+is frozen under blk_mq_freeze_queue().  Both helpers emit uevents via
+kobject_uevent_env() -> uevent_sock_mutex, creating a circular locking
+dependency with fs_reclaim -> &q->q_usage_counter(io).
 
-If nvme_rdma_reset_ctrl_work() calls nvme_rdma_shutdown_ctrl(ctrl, false)
-and loses the state transition to controller deletion or fails to
-reconnect, or if nvme_rdma_setup_ctrl(ctrl, false) fails via
-destroy_admin or nvme_rdma_configure_admin_queue() fails via
-out_quiesce_queue, ctrl->admin_q remains quiesced.  Any synchronous
-admin command queued by nvme_scan_work or ANA work then never starts or
-times out, deadlocking nvme_do_delete_ctrl() in nvme_stop_ctrl() or
-nvme_remove_namespaces() -> flush_work(&ctrl->scan_work).  When
-new == true and nvme_init_ctrl_finish() fails, out_quiesce_queue also
-calls nvme_remove_admin_tag_set() while admin_q is still quiesced.
+Patch 1 splits the resize logging and uevent notification out of
+set_capacity_and_notify() into disk_notify_capacity_change().  Patch 2
+keeps set_capacity() inside the frozen section and moves
+disk_notify_capacity_change() and set_disk_ro() after
+blk_mq_unfreeze_queue() at all three NVMe sites.  (An earlier attempt to
+break the other end of the cycle in kobject_uevent_net_broadcast() was
+rejected because avoiding blocking allocations under uevent_sock_mutex
+is undesirable in the driver core.)
 
-Quiesce admin_q just before nvme_rdma_start_queue(ctrl, 0) so no admin
-command can be issued before nvme_enable_ctrl(), and always unquiesce
-admin_q after stopping queue 0 and calling nvme_cancel_admin_tagset()
-in both nvme_rdma_configure_admin_queue()'s error path and
-nvme_rdma_teardown_admin_queue().  Drop the now-redundant
-nvme_unquiesce_admin_queue() call in nvme_rdma_error_recovery_work().
+Zong Cao (2):
+  block: split capacity change notification from
+    set_capacity_and_notify()
+  nvme: emit capacity and read-only uevents after unfreezing queue
 
-Fixes: e7832cb48a65 ("nvme: make fabrics command run on a separate request queue")
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- drivers/nvme/host/rdma.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ block/genhd.c            | 35 ++++++++++++++++++++++++++---------
+ drivers/nvme/host/core.c | 35 ++++++++++++++++++++++++-----------
+ include/linux/blkdev.h   |  2 ++
+ 3 files changed, 52 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/nvme/host/rdma.c b/drivers/nvme/host/rdma.c
-index c45e45dec287..cd5b5fcd8461 100644
---- a/drivers/nvme/host/rdma.c
-+++ b/drivers/nvme/host/rdma.c
-@@ -827,6 +827,7 @@ static int nvme_rdma_configure_admin_queue(struct nvme_rdma_ctrl *ctrl,
- 
- 	}
- 
-+	nvme_quiesce_admin_queue(&ctrl->ctrl);
- 	error = nvme_rdma_start_queue(ctrl, 0);
- 	if (error)
- 		goto out_remove_admin_tag_set;
-@@ -857,6 +858,7 @@ out_stop_queue:
- 	nvme_rdma_stop_queue(&ctrl->queues[0]);
- 	nvme_cancel_admin_tagset(&ctrl->ctrl);
- out_remove_admin_tag_set:
-+	nvme_unquiesce_admin_queue(&ctrl->ctrl);
- 	if (new)
- 		nvme_remove_admin_tag_set(&ctrl->ctrl);
- out_free_async_qe:
-@@ -959,10 +961,9 @@ static void nvme_rdma_teardown_admin_queue(struct nvme_rdma_ctrl *ctrl,
- 	blk_sync_queue(ctrl->ctrl.admin_q);
- 	nvme_rdma_stop_queue(&ctrl->queues[0]);
- 	nvme_cancel_admin_tagset(&ctrl->ctrl);
--	if (remove) {
--		nvme_unquiesce_admin_queue(&ctrl->ctrl);
-+	nvme_unquiesce_admin_queue(&ctrl->ctrl);
-+	if (remove)
- 		nvme_remove_admin_tag_set(&ctrl->ctrl);
--	}
- 	nvme_rdma_destroy_admin_queue(ctrl);
- }
- 
-@@ -1157,7 +1158,6 @@ static void nvme_rdma_error_recovery_work(struct work_struct *work)
- 	nvme_rdma_teardown_io_queues(ctrl, false);
- 	nvme_unquiesce_io_queues(&ctrl->ctrl);
- 	nvme_rdma_teardown_admin_queue(ctrl, false);
--	nvme_unquiesce_admin_queue(&ctrl->ctrl);
- 	nvme_auth_stop(&ctrl->ctrl);
- 
- 	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_CONNECTING)) {
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
 2.49.0
 
