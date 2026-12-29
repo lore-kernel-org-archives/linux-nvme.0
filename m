@@ -2,98 +2,156 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041E1606A31F
-	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 03:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8396606A31F
+	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 07:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T9SOnjzE;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTeuFAr6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J5loMeNA;
+	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=KlFRwwlk;
+	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=vWNcrajT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AlgWbHzwoMYjluLpL+Q/J3B2v27YFrwytosYu3V6gf0=; b=T9SOnjzEldaEx98XZYt3G1j7wb
-	anSU1QNeYYVZLQXwCB433UKZpnerugHnWhv87CjZRDf+igHdXrz6dXhZgpco9DfVcgPTorvwZ7oB8
-	BQX7VF2OqCf3vMaab1qakFoW3lu0fSlDeEcnKicVjWt/KngYG7DkVtqZHxSjdOdCf6S6IF5Nv9YB6
-	y9uT86mf1lEjWk0/t00RwlhKRquCnQiYuwb3vsnB8ICZBEKD5MySLp/yzNQqGkwwDqXKzrhOMTQ91
-	P9Gp0VWM3R2kbzqt/OP+qXhtnKV9BksvVYUTvBkie9Iyjjiw+2uhWgXJpmQj5V4js0EA2CEiqEHnk
-	bAxS6SNw==;
+	bh=HpNgh/NnVtRNFFXoOs8MWXUA07DGvukDW+eorMiQ5cU=; b=J5loMeNAm7bgdm3Nk7y/rpoCgN
+	WVfNBTrMyC/4Xk76EDDpC8KILiM8Dm6FNE0u0PG5GbfZ0uGNjRdrD4V9c8Hh3feWRNiomYCvPllBa
+	zk8Y4c499a5gxY46RRMjkm+4KUu13PC4oNd9F9nYVOT/IjdQ8xY4eRdMVKPRgTYOvtNP9aaf6FWzh
+	zFnLNnWhFRFh7GZDtGWDqCC3A9FS4i7R0Hc69LIIlPsmSQqaywK8o3uhzALyDpzkZ86nMLn7QtxhP
+	ZBUKCbNzvol421WPKdVoKHDTaE86smtkcErCNLOF6mdT1uDQ5tdOeo7Azn28QTlnr8Mk/g5mHs77w
+	EX5Oj34A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiOIl-00000003N92-1xOv;
-	Tue, 29 Dec 2026 03:55:07 +0000
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+	id 1xiRi7-00000003XhW-0elq;
+	Tue, 29 Dec 2026 07:33:31 +0000
+Received: from esa4.hgst.iphmx.com ([216.71.154.42])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiOIi-00000003N8h-2Yrt
+	id 1xiRi4-00000003Xgy-44sn
 	for linux-nvme@lists.infradead.org;
-	Tue, 29 Dec 2026 03:55:05 +0000
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38ab327ff1bso3839396eec.0
-        for <linux-nvme@lists.infradead.org>; Mon, 28 Dec 2026 19:55:04 -0800 (PST)
+	Tue, 29 Dec 2026 07:33:30 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1798529609; x=1830065609;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=IpjDdwQqyEyGH4V1SJ7tesf/yUoeVHJ659woag1DfRg=;
+  b=KlFRwwlkzQZAmDBn5eYQWx5zm2JFkKxQHsK+tAOgEsH02qh4Az5pmL33
+   st7I0mb0frmQR3eTHatDYHKDPFUzZ/0bzJee9Bb1VgTWeQmwUffS+d+bL
+   ikrU9EjDNy33Bl8IpKNOLyw8CcivKu3Jq6L97YENnNX77MtCTZC7XF9Sr
+   3QrIWDTrsplkQyPEF7G+HHjIPlsvIsF847wRCYe/WlJFAKffZxyvHxO2t
+   6DcdF9JWttGs0EVf435GAN0W23Y1XLvAT5BdZ9wcx4+ja3qIW18U+bcPY
+   qI+a5mMVFwkOD++PL+bZykeTLIPJLTKQ3ra7cpDOVxzczR/V7SdTp0anX
+   A==;
+X-CSE-ConnectionGUID: WRkIvbaPQR6cH2SRmGHpmA==
+X-CSE-MsgGUID: vYOCVVm9Rme8Hlexbc5rGQ==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794844800"; 
+   d="scan'208";a="160231895"
+Received: from mail-southcentralusazon11012012.outbound.protection.outlook.com (HELO SN4PR2101CU001.outbound.protection.outlook.com) ([40.93.195.12])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 29 Dec 2026 15:33:26 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZoE7D05J7akPwnIJS3+C/ooY2ELeA7oCanOz42WxD+gJ03xIPzc3UeO7cts6kinVgD/DMK2yo7mMznIms3Yz7/Mf1tiWtDRYVOeQ59d/Obi4naHZXHkK1RKVAsrzliQaj6C0jna6hlPIWHMCzmokXbxNYrxwkZjy+Dx/gd/1PBnNX1Saqx1AElJhGbfcJNueO4fE2DSMvFnTswsJOyzu/nnxU5a/j53AEDtU52UDt7f8+pkxUUaJx6nYf7oc9MkADDIRGbFEkZ5onngn9dOV95CkHXSWrlQEXHgmlUmYGjTz65E8R341CpcwX7EHhH/1S1aHCvqhnMBbq4/7t0jetQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HpNgh/NnVtRNFFXoOs8MWXUA07DGvukDW+eorMiQ5cU=;
+ b=b3Uj+oUrk2oSdSDC02Ybj2BwTrGUI3BhQO1dPyNPrBHSt6UiSbv8PhQ6f9tkTAj1erQiMI/jxZVzdRoMWdVVAmnONIMov1ZPF4ARJtqwSsgCj6bhxPYvfrVUfGk8gLFBJogVaA85GLXRLC/5jg9eVgbP/G87I4ZjRCJICqcKVqGRJgeRPdK4ZtV/+9WCSxGpPnU4x7ARWbWEEgmkNO2kudrybcq/KcvABckl8zsYr5oNAi7bLwo1i/EmAxhFing4Bzfh53ksf24MxIRt0Slj0ePFenj/jFDMRb66s6Km8oiU1Ny2mcatqkCQfAZMJoxWK2vbFqeRDtFdBA9XlPwqug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
+ header.d=wdc.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798516504; x=1799121304; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AlgWbHzwoMYjluLpL+Q/J3B2v27YFrwytosYu3V6gf0=;
-        b=NTeuFAr6D9CKANECrjpmS7GOcDk0b3AU8VvtbfSoSBp594xAHYNV3CFTzYCL2vRSJr
-         2cdKL/5jRPCK5IAdBAekjCinwYYBxjs5V5VPhIifBWbnYuUb1c0TRc48pIJnFNuprITl
-         iyUaxfSc/wbT7BnzhYvYqIT8ZreelQbpq8cBQFS5BCq78vkfY5GQ3ACs7gASzVbyafXG
-         Z2RBWdZMbnzClOpqbpe/p23oMvaOD5opCsZ40Xj9b3vQWgbV9f1fvl1YCPY5GJD7VEb+
-         9HwQ/jmNjVfOkqzgJmiJEOByC+Eqcl4jyng+F4/QSKHtlUJ6XBJ4tz4lBQ6b+AsBIW4v
-         RRqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516504; x=1799121304;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AlgWbHzwoMYjluLpL+Q/J3B2v27YFrwytosYu3V6gf0=;
-        b=QLdL/v+3XHiIiPkvjRXvIpN5+kUkfjz8hz4vJDeecWO4dGhJqeGhUsPOut4Xs2MjEd
-         TUFJ8N07PSU5Hra2H8b0bFjS1LyxeXDjejEoRQx/8C5dMxCo5tWBo8TSndWyxQL8gj96
-         dbQmw9DKXAuyUBrznS95NrSPFAtwXrFVDspWCD69/YMz75OJrt8DltImmCq3lfxdxAMz
-         P9sEIQHfxTQeZAN58w44JJaRptTDdHikViaCEhqL9pWWWd4KgOeT51aoe3Evk6WKtgkG
-         HK7U2KlJzMszGSoevGN9BYt1rQN3Dbb+S042R6e5DlQZHytW6kpQkO9ghOynmnXIJkL1
-         TbiA==
-X-Forwarded-Encrypted: i=1; AL+hErEws5Epb9il9HlTuK2nX3YbfrLP1WFd/43Vg02bE7pEm8Q7mVaYPc4oliCnwzgTY73njGWYmUTsPaDk@lists.infradead.org
-X-Gm-Message-State: AB4q+uEz72HnxLHyA3sGhD0QPMNcOqRzaICXqn/pZjdB1xmpl3S9mJaT
-	AAe0E+ei706ifU00nLOXvzPE/5MX9RR1O5P6dCRwMc5cC0DycEFLRgle
-X-Gm-Gg: AZFdTZctzirwDTmfhDtjVy/CkNNnxhCCwDeIZlRhAup4pSbU+iSiDo029XlGhUeO8IE
-	3eOMR9SJX1pWLZQs2We5JXlcrPatkLze+FXsjTrHi4tukKOaO5iFEB4c9nCawah8gwkaP/cVG7t
-	mPPTzGb0JmwGN11LliaSlAsr0zRIQLfLjNsCN0nxsdznBgMe5ERwXb377WErCBOea6jIpyG8qkA
-	04TqDADpZo+FvT6UZrrAfHydKBzimEkJujnj3jKAy3yylgJT05PD59/pC+v1ol7Y6SIkuvEFaNN
-	L7RCfPXDA8CjiC8D3umc5/NWC8hH5MRu95SiY95j0mGyQfstIbTc5KCw5tDx2blz7DXCCNA49na
-	Xv5KU2kic9j+Te9yjE5cWhHBtxrjB/lkFUpIEBzd2XODIj6lvk3BCH8aH8Z6fFlH5W7OFL0T35n
-	mnlM4x2OztAfKp7YVnF+YMH+YL5JvE7pFtrUbdqp4+bwyTn10/kPydA09PY7wjBsyR5djnOg9Wx
-	XLU5KzS1rJypHqwxKfB7Ngt5oDRaO7s8CgOPz3+7fXH2NKcIvBqQWcxsT+HDPIkQt+deDifokEO
-	zsmMn7/lg+uJtI58I+pnM/DliLkLchSfhTUx30FiHjrYHIhMeTGv4aGhkgWGoHmXcO9/UaJwXnN
-	+u/SEX2jCDk12RvXXCwr+4AXan5axs/pypaQZaJC1vAFLl7zqcFPtu7s9+zM+2clyf5Np+8C3bE
-	7H8ZPRBu3w/A4ykMbfX70MCsFhs7oPVmXFP0eGHT0=
-X-Received: by 2002:a05:7300:b597:b0:38a:adc5:4053 with SMTP id 5a478bee46e88-38b27a7cd2dmr35698429eec.12.1798516503521;
-        Mon, 28 Dec 2026 19:55:03 -0800 (PST)
-Received: from greatness.localdomain ([117.196.253.187])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm71312786eec.3.2026.12.28.19.54.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:55:03 -0800 (PST)
-From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
-To: hch@lst.de,
-	sagi@grimberg.me,
-	kch@nvidia.com
-Cc: kbusch@kernel.org,
-	nilay@linux.ibm.com,
-	zhangjiayi1014@gmail.com,
-	linux-nvme@lists.infradead.org,
-	Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Subject: [PATCH v2] nvmet: fix hang when an AER runs during admin queue teardown
-Date: Tue, 29 Dec 2026 03:54:43 +0000
-Message-ID: <20261229035443.3361-1-soumyadipsaha1990@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HpNgh/NnVtRNFFXoOs8MWXUA07DGvukDW+eorMiQ5cU=;
+ b=vWNcrajTAN4m7gFIWiBvLXzNI8rPTl8XWm7EQlSJoilyecNGMH7erX0SVDNC2QF8Z8z8A5aynuZ6QGz/wkv+j2NNEFFZFHj+TvDVOD+4sQYKY3+pLEg61YQgMSv/nDuM0RW+lSHNSuTIQp0kyfYI++aoOZp07K5QgSgrfjuR8M4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=wdc.com;
+Received: from SA1PR04MB10065.namprd04.prod.outlook.com
+ (2603:10b6:806:4dd::14) by LV0PR04MB10160.namprd04.prod.outlook.com
+ (2603:10b6:408:395::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
+ 2026 07:33:24 +0000
+Received: from SA1PR04MB10065.namprd04.prod.outlook.com
+ ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
+ ([fe80::9b98:bf8a:b0b1:ef85%6]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 07:33:24 +0000
+Date: Tue, 29 Dec 2026 16:33:18 +0900
+From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+To: Keith Busch <kbusch@kernel.org>
+Cc: Keith Busch <kbusch@meta.com>, linux-block@vger.kernel.org, 
+	linux-nvme@lists.infradead.org
+Subject: Re: [PATCH] nvme: test passthrough metadata with mixed memory data
+ vectors
+Message-ID: <azNgSLZw8pPFT2Nx@shinmob>
+References: <20261215171524.2631442-1-kbusch@meta.com>
+ <ayo3OnRMVCiSXcvJ@shinmob>
+ <ay1QSP_1bkpK3gWt@kbusch-mbp>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ay1QSP_1bkpK3gWt@kbusch-mbp>
+X-ClientProxiedBy: TY4PR01CA0004.jpnprd01.prod.outlook.com
+ (2603:1096:405:26e::16) To SA1PR04MB10065.namprd04.prod.outlook.com
+ (2603:10b6:806:4dd::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|LV0PR04MB10160:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7721bc52-5a23-45f8-4368-08df657e0530
+WDCIPOUTBOUND: EOP-TRUE
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|261223233116899003|19092799006|1800799024|23010399003|366016|5023799004|11063799006|56012099006|4143699003|22082099003|18002099003|261028144727099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: tBmZ28CODz2nGPAvSfdtrK7667TbFk2fr6I/IgQ3tW2oNOQGGTgNbbi3x12+emc7EKw2OMnS5kaICoAJtWzZF7kdZWSgoy1J62Zs1oTvZdMcim1dpLSM2uk/1o/MHGTAr3C+Ja7gXTXVuHB+KW2e9n3AL8bwj4UvebtCwms0sTzgR+MFWLiWHQtG7H8Vt1svimQW3oavnoHeJUc2VyqyMx9SoymhFM+gBssMQWthxmMFALnBngZsx1DzdQ1fSQ0mZyy+ExUL5ghxbBAtJxxKYQuKSaelURkIIXTNnMVbGYrVStFBAoghSbD9kliTENMmmCyL5E1EatWorrYRAbIBFs+b+K2g8nWG0bdkfGZ0OgXUJ+rcA9IQ0Uxp/E2rH2DH8H39rCsbLxumXhJ/nat7JVs8/qJoTLXkc+shLCcrvVlff2QGTjBTx891lO/jQbaLTYEZIByMPv0s3sG20esU4TwsBHN0aPnvKiERDAeDMPuiQnhmAybDMIR/TgEQ0S6+1LTN95NFuuybNe9Z6SCZx19HkorFPuud0JfcLHMYQL7VA8aB57cdWZqANyDqvhvhWjQwglbnU3gGXGfyRXCerIEfqUquyDQxELuhhQJYyIiLUOS19CO6O97eBypJs7xYpSJJnUDHm0woR0yOhIkZBIJYkzwdiAl/7/Bq/DZeg2Q=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(19092799006)(1800799024)(23010399003)(366016)(5023799004)(11063799006)(56012099006)(4143699003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?IPm+cYIejKdGuNHWbufU7wxWu8ynGaeiSdquMDgk1GROEIh8xPVxXOi0jT9d?=
+ =?us-ascii?Q?rgS1/p3leoGEjObaosrPvjyzK3ZZGjKxuH0ND8//AKnAIwSPdW/g/Am+x4tu?=
+ =?us-ascii?Q?F4NuoHkDK0H3iYtsyymnJ5NTfJzALP2clcBWR4t11wZjlblz29pJWxqAO9He?=
+ =?us-ascii?Q?W4Xk3lHP/yZ9gtAPckXYz0UYcBvzFa9SV7wMgAyiCfw+tgEiNiQ98TL/d2se?=
+ =?us-ascii?Q?iksonpHjOk2dtMGra8vsdw2TVJH2hb581lDV5P/sSprYV1QTlr0wedFup6ZU?=
+ =?us-ascii?Q?j5WE0q8YVZsxk2Vb5ad93pwGLFCLqb8ilIrDUR7x+xnwhcxl3iH7511vrk/c?=
+ =?us-ascii?Q?hPfBvd4hHBBtoMZrQ3fUUCxlaGcSuXZBvd5ZfcIUbAT2J9Ot+rRiVMyDtZM4?=
+ =?us-ascii?Q?VT0DSYX9Ljh+D4PFl+2fCOmsWNWn5OtxW04X4CyJFxoNVzp6oJam8HFrMr19?=
+ =?us-ascii?Q?ComcLGF7YKXXUjbhYNuIujzTwh2rCoqiU3oH4LAJkC2txqoM6vAQBZ7+CfjZ?=
+ =?us-ascii?Q?zdhMPY7IvhpGoy30exzfYdxc3Y6haxMGBxq8dWt+4CS1hiuR1ZDKUnDoAPQH?=
+ =?us-ascii?Q?yriAjHgfQ9D3jiux0OF4+5SPhgnMB8NNbA5OFOr972uBC7Hw+v0nDzxCmIQ4?=
+ =?us-ascii?Q?lXSZErQKbhbm6EnIUvDucWUNMExB/6wpdXalh1iLb3ydxWoKU3CrK2WVFOoL?=
+ =?us-ascii?Q?H67x4jBIx+MOYIz0XfV1/WoD+wLfTWDG7sW2O3QpHWrEZIoTwkwgFi719Zbd?=
+ =?us-ascii?Q?4QuB3LU1VKx0qnFUA+k4EguxtcwQGdnzqFfv1Mc1Z/GlLniqv3jWwROQ/2Mt?=
+ =?us-ascii?Q?pMJzkA5oCKUSDqNOkiTbEEu+X5uMyWxZ/Lq6OT0j7FHZTpnDPo81jJkiHc5X?=
+ =?us-ascii?Q?ISFV+esypj/y+EDsMR8jcYbab4XpT9qDFqyRIg+WyuqVi5rr+sWKu0XTz++F?=
+ =?us-ascii?Q?Ebt5YfGUC41edB3KOnPRshCfikyU3qq+nysv/Yc3vvgfkudsYq9NI0NWXTgS?=
+ =?us-ascii?Q?NXRNjtEz1gPhnVqAmNOm7fu1E8jnrNZBIGR6V0oauneuPTIFAUgtsX5fnNAF?=
+ =?us-ascii?Q?IHhfSQDYA9WNQefibGNCcG5Pt7p2o2TdoVqw1gzsr1xRuWoCLqhsiTpSPA2b?=
+ =?us-ascii?Q?RX2GYm/WCsuHbHhkt3d+5UQsh3RYVVsPX1WzvrN4v9OuAII99PJiUZefalL1?=
+ =?us-ascii?Q?SZ9WEgYpE4mPqgPL9xNlUTO+Gk6FZJbHOlS246UwG6YW8Vv4gSg1FOBwHGe5?=
+ =?us-ascii?Q?V5YL897eRCrh4d3ySBzNWj8nM+P15vwj0j6aBw2uJMUNguF2T52hvKu0JTqc?=
+ =?us-ascii?Q?fjJ0pnyItvkM0sZyD7IbuimoJvU1sDcOnT9Eu7RnJdUnwTElOexwU/2FBqKK?=
+ =?us-ascii?Q?3rOQTiSm2iYbIZCO/6S/DYKPtUvokwegZL1jhaJyYu93iJsaiRW/DOKH2XqI?=
+ =?us-ascii?Q?CP+Y1NTjtJMx24mLKcBdbuE4qFnHZ65o/lEV3wzy6DAxsFjmTkw+RGUeYdS4?=
+ =?us-ascii?Q?4qvrhwVha1mABf6CMbF1Q4zDDnE8uvgRN6Iq7xlxOZFYaJbkf/kMXkjmFCcn?=
+ =?us-ascii?Q?0SVwsKJb1oNu9fH75XXi5+LWgm1NZr5AhBEyEqdSb4ceZY/dY4kBaH4NSmH/?=
+ =?us-ascii?Q?LGPLlYBG1fZhlYBBpDiiSwtLc5/tJ1mqfWVCdGRRHd09H/LeVRhnwB/dbHqu?=
+ =?us-ascii?Q?/ZhsCQLLZA/ouEoUK2y5P7lI0apmC3QN1MbsrzD8VvFsxj1SNHTGAjGBpsHp?=
+ =?us-ascii?Q?XKmVwFbpyJdD9Rv6/y2oBNHjsLIAAI0=3D?=
+X-Exchange-RoutingPolicyChecked: MVxxcb14X4vGUAsEYUwFH8tRisTWX7Anuaakt9YataqY8ZQC1W5CZPwr2rLfhdTZTdUyqGNmgU9vD1jNOaWfcd7722duGgfjwadONSsvX7kMiMjYKAUQiB+VGsIB/ynOP3D2dR/o7oSXfF8DPuiiYNdI2uUmHiVQUijmeWyvGPDRMsxpTLfWIB2pZiEzFp6pmD6C8cqUMT0b3lzi/KPeKZEHHni03B+fxBkKDprZ+MpoG067guSWQrsj1I75IFFTY3RJ3gUN7QQXVOV/jC6NcvwPkQzQp0U4fvrwrKVdY61eUSkP80EP2QUSBbV9O07ompgaf1gNfThoo7oLb1RSxA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: RJL8nsxjkBM7SeE9BcTa1Wi5nkxlj7nfDlcoQdnHT1tUbECBZogHmkNXsyFh4d7KaqmaDergogP32JDsoQ9COJRqhtXheokZY36r1vWqebHPIng4VWd3QRDDRdgNsB4ayaXLMe7UJGdwoucjgPX7G4Y8euTs697GdpCmMB5zQLO83Ucdp9FDdcspor1GJdYrx7Vhy3sj/nbjwM9/cEsxiy49pf75M1cejW07Jk/02tYltgM4V3ySrvfkFZfzcXasKMmJOi3kEjajxsqQP5UEMkOIaMwKOxk0+SyMymIeL/7AP+073ebMXyzh5+gzbNfCwyRp86Nx6goZ/wA0iLxHWh+iPbK/fBwyH6r9HFpxtLu6z/DmB9zhUS6Ob24+OVBEIzBG/j5YgJ2CX/Qzg3RcKnDcQYIEgNRbauh9vuHkwKz7gKu6QjnlBPd+nSaE6WI84yf6LnxXUmyVk6QKyQlp4NvzqnzAWndwF/xyETZa53SOGTSs1GBvoVvbxgm/ThpeHYbvWEVaqxO0spIta1Bx6kF+NMV2Qg8D7ZaY2kGZfMaVhKgUPOL4gw1IbMNfZ6t3TAi6CzgNYP5zLvHJkfb2uUQOMZEcnPWZ/dCMEs2CzzX9nD94vVbb+J3QxiBKoNsD
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7721bc52-5a23-45f8-4368-08df657e0530
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 07:33:23.9704
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8ktsrNfFaVCzSEck0n5+9KYzTYGi2PvzOrGPs+Pj64UMv9LFYiEGpDFj1KTtszN8WEh6Ak8Nkb7laV0reaPUO2sVGfdrICkm+28pQ+2hNAk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR04MB10160
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_195504_657016_5F651D19 
-X-CRM114-Status: GOOD (  18.45  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261228_233329_057949_A219AAD3 
+X-CRM114-Status: GOOD (  24.27  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,127 +162,42 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvmet_sq_kill() completes the pending Async Event Requests of the
-controller with nvmet_async_events_failall() and then kills the queue
-reference. An AER that already holds a queue reference, but is executed
-after nvmet_async_events_failall(), is still added to
-ctrl->async_event_cmds. Nothing completes it anymore, so its queue
-reference is never dropped and nvmet_sq_destroy_killed() waits for
-free_done forever:
+On Dec 24, 2026 / 10:03, Keith Busch wrote:
+> On Tue, Dec 22, 2026 at 06:00:38PM +0900, Shin'ichiro Kawasaki wrote:
+> > Thanks for the patch. I ran the new test case on v7.4 kernel, and confirmed the
+> > null-ptr-deref was recreated. I also applied the kernel fix patch above, and
+> > confirmed the null-ptr-deref goes away. Good.
+> > 
+> > I made two comments in line below. Other than that, the patch looks good to me.
+> 
+> Thanks! Your updates look good to me.
+> 
+> On the kernel side, I'm going to send out a series just to address fixes
+> for stable separate from the rest of the feature in that set. I'm not
+> sure where we're going with it though; I think my proposal handles the
+> situation, but Christoph suggested we may want to prevent the user from
+> submitting such a request in the first place.
+> 
+> In the meantime, running this test on a capable device will reliably
+> crash your host, so it's a good one to run only on test machines where
+> that's okay.
 
-  nvmet_sq_destroy_killed
-  nvmet_sq_destroy
-  nvme_loop_delete_ctrl_host
+Thanks for the clarification. Hmm, it sound like it will take a certain amont of
+time until the proper fix gets upstreamed. If we were to introduce the test
+case now, it would surprise blktests users.
 
-nvme-loop can hit this because nvme_loop_submit_async_event() takes the
-queue reference and then leaves the execution to nvmet_wq.
+I guess this could be the time to introduce 'dangerous' flag, similar to the
+dangrous group of fstests. We can put DANGEROUS=1 to the new test case, so that
+the blktests script skip it by default. Adventurous users can specify
+--run-dangerous flag to run the flagged test case.
 
-Add a flag to struct nvmet_ctrl that nvmet_async_events_failall() sets
-before it completes the pending AERs, and fail new AERs in
-nvmet_execute_async_event() once it is set. Both run under ctrl->lock,
-so an AER is either added before the pending ones are completed, or it
-sees the flag and is completed directly.
-
-The PCI endpoint driver creates the admin queue again on the same
-controller when the host re-enables it, so clear the flag in
-nvmet_sq_create().
-
-Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
-Reported-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Closes: https://lore.kernel.org/linux-nvme/20261222163222.277985-1-zhangjiayi1014@gmail.com/
-Signed-off-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
----
-Changes in v2:
-- Use a flag in struct nvmet_ctrl instead of percpu_ref_is_dying(), as
-  suggested by Nilay. nvmet_sq_kill() is no longer changed.
-- Clear the flag when the admin queue is created again.
-- Drop the Tested-by from Jiayi, as the code has changed.
-
-v1: https://lore.kernel.org/linux-nvme/20261226055119.18189-1-soumyadipsaha1990@gmail.com/
-
-Tested on nvme-7.5 (aa83af9da4f6) in an x86_64 virtme-ng guest with KASAN
-and lockdep. Four threads connected to the discovery controller through
-nvme-loop and deleted it again for 60 seconds. To make the race likely,
-nvmet-wq was limited to one busy CPU at nice 19 through sysfs.
-
-  without this patch: all 4 threads hung, after 185 connects in total
-  with this patch: no hang in 821 connects in five runs, no KASAN or
-                   lockdep report
-
-Only nvme-loop was tested. The PCI endpoint case was not tested.
-
-An AI assistant (Claude) helped with the analysis, the code, the test
-script and the changelog. I ran the tests myself.
----
- drivers/nvme/target/admin-cmd.c | 5 +++++
- drivers/nvme/target/core.c      | 9 +++++++++
- drivers/nvme/target/nvmet.h     | 1 +
- 3 files changed, 15 insertions(+)
-
-diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
-index f12d8309864..095bad46b8b 100644
---- a/drivers/nvme/target/admin-cmd.c
-+++ b/drivers/nvme/target/admin-cmd.c
-@@ -1593,6 +1593,11 @@ void nvmet_execute_async_event(struct nvmet_req *req)
- 		return;
- 
- 	mutex_lock(&ctrl->lock);
-+	if (ctrl->async_event_stopped) {
-+		mutex_unlock(&ctrl->lock);
-+		nvmet_req_complete(req, NVME_SC_INTERNAL | NVME_STATUS_DNR);
-+		return;
-+	}
- 	if (ctrl->nr_async_event_cmds >= NVMET_ASYNC_EVENTS) {
- 		mutex_unlock(&ctrl->lock);
- 		nvmet_req_complete(req, NVME_SC_ASYNC_LIMIT | NVME_STATUS_DNR);
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index adbdc6f51a4..fc4b2903ab4 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -142,6 +142,8 @@ static void nvmet_async_events_failall(struct nvmet_ctrl *ctrl)
- 	struct nvmet_req *req;
- 
- 	mutex_lock(&ctrl->lock);
-+	/* From now on, nvmet_execute_async_event() fails new AERs itself. */
-+	ctrl->async_event_stopped = true;
- 	while (ctrl->nr_async_event_cmds) {
- 		req = ctrl->async_event_cmds[--ctrl->nr_async_event_cmds];
- 		mutex_unlock(&ctrl->lock);
-@@ -1134,6 +1136,13 @@ u16 nvmet_sq_create(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq,
- 		goto ctrl_put;
- 	}
- 
-+	/* The admin queue can be created again on the same controller. */
-+	if (!sqid) {
-+		mutex_lock(&ctrl->lock);
-+		ctrl->async_event_stopped = false;
-+		mutex_unlock(&ctrl->lock);
-+	}
-+
- 	nvmet_sq_setup(ctrl, sq, sqid, size);
- 	sq->ctrl = ctrl;
- 
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index 9a7350cb145..39e12cad578 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -299,6 +299,7 @@ struct nvmet_ctrl {
- 	unsigned long		aen_masked;
- 	struct nvmet_req	*async_event_cmds[NVMET_ASYNC_EVENTS];
- 	unsigned int		nr_async_event_cmds;
-+	bool			async_event_stopped;
- 	struct list_head	async_events;
- 	struct work_struct	async_event_work;
- 
--- 
-2.53.0
+I will wait a bit longer to see how the fix discussion goes.
 
 
