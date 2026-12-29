@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46692606A31F
-	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 19:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619B2606A31F
+	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 20:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LjVK+yyE;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=W/X1yBJS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3KP0TwW/;
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=Bx+ivvGx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,90 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RzN/V9qYGRO5Gkw+QwXWf90x54Wl4wW7hhSrvwknGy0=; b=LjVK+yyE6Hg841t4zNRKDzT7zo
-	LzoG8rJEQ6M6omDW4JkGcRXtTnaKbcW6f+jnSvHeDl6REeURi1PPC0XDvb2aKaR1rn5assRp928hv
-	hKwCyGcQdb29PPBHzIbr0gfDPrz3MOQM7UEY18AQhJ7eBOOwL+oYnev2/EyVGkSTTG3+1TSVDi/Yb
-	Wi0Jl00eqoYsBDliO+6/KaX7x5vEr4MINd7ewOODgdhECbkdrwo0CU14Q4WSanbwrMBaVpsAuE2NA
-	iHjbRR94J+5DbGMFdlYPK9jNVYxXSTyq7pmSNk3G9jYe8AIdAvBhyeUmeblwAnRMfUyyV6g0RU4vp
-	Nvc4fDeQ==;
+	bh=Ej0yYb65/VuruJYXE7LlmfRHPDKvEUfYZQxiqaCwRxo=; b=3KP0TwW/beWqoeiPdobVD264V+
+	gxIkt5tPtgxTmkds2hZqjRwdMazwXpuRPZ82r8EoM0vMcMsHjRqhGZXL3801cr33rix4W7ZHbKerT
+	2zT0fR5JDi32T6YmEPVga+QwFPC8sWTRTAgNpqHrXtZDgqUZ3EEy1fY7p+EtfjPP3/b1GFYeetgu2
+	ZAi5g7f5rOD3OC9KAJzxupvyaq+6MkZwFLnK/EYzKN8BERspiOkRseAbE+b2E+wrrniMp9zxw8oHd
+	Xindi2+eKOju1jHDm8ZzDM+LtwtrNrOmAR9homYC1+a6yP/9fjznHQYfT1cDV/n2yLYVlUqTdficF
+	rNNHB1bg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xicnl-00000004Tcf-0vFx;
-	Tue, 29 Dec 2026 19:24:05 +0000
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+	id 1xida3-00000004WK5-1Im0;
+	Tue, 29 Dec 2026 20:13:59 +0000
+Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xicni-00000004Tbv-1IPZ
+	id 1xidZz-00000004WJG-3wyB
 	for linux-nvme@lists.infradead.org;
-	Tue, 29 Dec 2026 19:24:03 +0000
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38a456f1491so1172033eec.1
-        for <linux-nvme@lists.infradead.org>; Tue, 29 Dec 2026 11:24:02 -0800 (PST)
+	Tue, 29 Dec 2026 20:13:58 +0000
+Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1d6231bbce7so676722c88.0
+        for <linux-nvme@lists.infradead.org>; Tue, 29 Dec 2026 12:13:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798572241; x=1799177041; darn=lists.infradead.org;
+        d=purestorage.com; s=google2022; t=1798575235; x=1799180035; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=RzN/V9qYGRO5Gkw+QwXWf90x54Wl4wW7hhSrvwknGy0=;
-        b=W/X1yBJSpowYzVdGdRWH6laIZOGI1d4ux2uyAV1MRQWmoMWuxXj61C5SD6oIJjDSLd
-         ZUEDpPfJA8ltsSKhnlGJpsDk6GHI3rauWjpay7oYRmVBsLYXQ7HSib9bDLz9rk6lptRH
-         1AiMEvl6qITsY6+w+KVNUKCG0KqRoGyY3GbNMqJtOSFXkif/BBVKwHtGxg7WCHEznjsN
-         XkE4kax2rzBH0rBX/0m6A6YYjvmPWrPvOlA9X7dRVNl7Ec3GCS/mf3uJhOY4MVGJ5NEf
-         jVgYS3e4BII1S+pwCZgynKjkP4xKu42iXyaEskkwfzWCFPbP80M1W/ZLQtQFSAMjIohh
-         mPDw==
+        bh=Ej0yYb65/VuruJYXE7LlmfRHPDKvEUfYZQxiqaCwRxo=;
+        b=Bx+ivvGxgy/aD8gogSHMtOMlXrrLptiBk6qC0BI3QDZunXwFy3Jm0w1+qinBO8LUEK
+         S0KdRwGIrOb34vZuiW+WDqCtOX8PQlnPsHukxgBvE0rVsfwopNbZ7mk5wUVguZSPv0pX
+         cUWvpSGkWVMPkkYBmGRBYyajwMnfSOFE74LOz+m/2vEwTvxvcb2YR0cXy2FUgGnF04Zn
+         0x4UFyswXK8/vImqULyBJrISeoscFHOWsDTiLxOA4HktgZENDfFtHTgFtKTcKmmtFz4K
+         i8yaRXkwYSVlBHuwryuM2Rw3oCeOLtirnfocM/7kSg7dZxjxYKxFd0aG2SckhqRWGvPM
+         FzwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798572241; x=1799177041;
+        d=1e100.net; s=20260707; t=1798575235; x=1799180035;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RzN/V9qYGRO5Gkw+QwXWf90x54Wl4wW7hhSrvwknGy0=;
-        b=cQRjOBFSu3CGeU3oz68hLjDY1uss86DlaSWmKaT5t/EQL7AHZoM/UmPQ1fUeMSHZC3
-         H6G/HSWTO6VQecdmOlwVls0MVsBvyhAL/lGxt4MKgoFIv/h2+FP9DXEzsdSCeBYQZ/Az
-         25CwJW77iuo+N6BFQBOTQGH0nzSmMVBz5jo0pii+8I3PpUg8glzEPzF7ydD70K29mrZG
-         6UQgAgefpqv52DM4qDnQv/juU9GN1Apu9+MHXsSU7iDV54/Nl4AQ9WYbgXQKb/ilNU9o
-         6vwpDtWfJffzpkz1HOHqZ5oxy+yWrK8LWkYNW1cmTOjZkop7iuC193SnqIOK87j6me27
-         1Jzg==
-X-Forwarded-Encrypted: i=1; AL+hErE0VLhynCPLD/kjDTo6BAQDRYGen+e1NQ73jV6O4aHhECecqiEaR6j5inWfHZaYVWvDNu3mu+lONttm@lists.infradead.org
-X-Gm-Message-State: AB4q+uEtk8BRLK4eDQf6fFNR4XKN2QwXtF6+SlWVpghI5ec3ERM8Xfiz
-	W8Ttazjdu221zLu9y7kZKW4om8gZa4Ah+yYVfZYQVNhVkKdB0fLpg6TaFPRGfMTmgu0=
-X-Gm-Gg: AZFdTZfMWkfEsTbcIJb6ZFs9oXqYeLl5JlgRsr8uPjnsiuzuScSf8T5rlynsCQN7/lH
-	qWG8koIEy8hENToc/HTvSGNVms4F2ZX+SDYML6dqLPD87v8djtGjesphGUvVXqUmnxOITdO+TwQ
-	LnupkaO4p/Iv+QQq9Zlqa5ug9y2C2McD/KL9pkRgHZhFNIGDjJa29sLxbbZzMGt3BGXwSy4sjqB
-	x49T4GiXNG+KEtxS7sSOkmu650Ebf44aJSQhcsxlOM5UBwkhhHs56F4e7feM4vBIl5Uuvubh8iD
-	B/Xpyh5LAw9+gaojilc58EOsRDYnCz+Iwm9shFjqXsRmWWwxHHobwDr+o8BwzONV3qkxmnlRosu
-	YpUZ9IR98D51AbvZStmTEijNIhtR29asvyjAc/K+5KY/pmhouC3JGzsteTOE7ayh1oMnbX/wxFL
-	qzXktNfbOyXVy8vU4KmaFZHNzvsZvIRqszk7R31o6QuY4JpdJCgbArtiiGz9jQ2t8vOfme87/zH
-	T8Tuxvr0BF9FawbOLgW725gK4v77AiRdgiorUpWid6f5TbayoPk+z+cxmX0zRCUpcJHIHcMsMd3
-	KG/S6NbDBbHlJz9n1Pn0DFm5Vmno4R8MfL44fo/2s2NWsOBoc1N9i3sA4u4O5trl1h63PC8=
-X-Received: by 2002:a05:7300:8c2c:b0:376:a6d7:8f6f with SMTP id 5a478bee46e88-38b182d3a6dmr36936180eec.17.1798572241111;
-        Tue, 29 Dec 2026 11:24:01 -0800 (PST)
+        bh=Ej0yYb65/VuruJYXE7LlmfRHPDKvEUfYZQxiqaCwRxo=;
+        b=IOCmUgXmPSj4EaLs/xLC/idJblWn+6tExfnGiEukuSq7kRTAyAY5odaJTNqxF1p41f
+         /HafHthE9YEQC6POIjiAeYsK3d36z5bfG8NTVFULFUtflS2SnauzvuQUUIzImMJZkE/t
+         B9eZuAg60drjfosh/lf8CjFjY1nDb32wcbMLRIwxIG1T3exiZJyKnO/9/r7p7cSjJ61L
+         AqzOI4GYqFIN/S8KUkdL6MjPCCmi3WZQqs8YsH/UcZGABO5mBQOVpxi9nEQcMN13sGzu
+         rS77qbwwPFdtFIXNz6soBdBbzBrwOweSKVdYDpm0+pXfDnDWujEwh72sc5so+zzAM5lX
+         JIrw==
+X-Gm-Message-State: AB4q+uEANM9z7VBUQJZQDuFbLW0tpLz9qXjDEn1S5HFYW782sTC/knB0
+	qyMoUnZyQexcFZhHgy/D3d/+RlHehLEZ322vV+rU8P6nfNyne2+G5OzJY9GRyC+kCfxOk6xjZ3S
+	u0mWF
+X-Gm-Gg: AZFdTZfAXNxsXZMEEW4l4K0GktW+rcU4tN6HPkX74UjqILTr8iIvn/8gFebDFhtelUF
+	cqRvKFzQu5rGK840uZvVmT4TxNT17ae1pC99RV3b++nKDA4bdLX1imLhB9B5RQnJMCA6dKTGMpg
+	n3TJEk9rBYNuFVQOS1NjHEyLwqPmoPnRhLbFvOJitXin3hpF9ZNrYKbiJQRwouKbbNehYX48Cjt
+	uREh7tXcvjaGQKVeGfNsbTg761hr+9lZn7Yd2FebCHloOZHLd6YCAStsrHUIBoM/Yq0YYcR74Rz
+	xUA4kq6tkIgAw5KTiC1ZPx60zSP0oFHNhv+DemgEK8vBz2BVnEl4FQOK30fQTQFdBk7jImtJO5w
+	rkLcgyy5xOr7LH4o02fMejjsH72e4HtjDottNpwEHr5SUGpMWpqzJ44Y1nJy2J45RGve8dW+nmL
+	BE184atJvrtPFCEUcDq0ucQdoV2IYyDMRg0QmgdRx/c+v+bvRxEKikQP8vo5LifVmUrMhY8oW5o
+	f5fssnaSRWWnFT6PAKA0jyptGS+UEw5SPgPwaS6cS45jCCHPu7qDH3PIfDACF8EtyjovRddpMs9
+	utUKsk7LqkgOuxPt8cFVQdSQiKR5KwlTjg/S/YTJDlm6qHp9C9MKIEWzMbSwDoEaGXuhm1nC
+X-Received: by 2002:a05:701a:8152:10b0:1b6:2d35:8630 with SMTP id a92af1059eb24-1c9b373832dmr23274910c88.2.1798575234499;
+        Tue, 29 Dec 2026 12:13:54 -0800 (PST)
 Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm46829547eec.13.2026.12.29.11.24.00
+        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1c160189a4csm91528182c88.13.2026.12.29.12.13.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:24:00 -0800 (PST)
-Date: Tue, 29 Dec 2026 11:23:59 -0800
+        Tue, 29 Dec 2026 12:13:54 -0800 (PST)
+Date: Tue, 29 Dec 2026 12:13:53 -0800
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
-	Paul Ely <paul.ely@broadcom.com>, Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org,
-	James Smart <jsmart833426@gmail.com>,
-	Yi Zhang <yi.zhang@redhat.com>,
-	Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
-	Soumyadip Saha <soumyadipsaha1990@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] nvme-fc: mark a completed AEN op idle before it can be
- resubmitted
-Message-ID: <20261229192359.GC1108563-mkhalfella@purestorage.com>
-References: <20261229151457.1399451-1-sashal@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org
+Subject: Re: [PATCH v8 07/17] nvme: Introduce FENCING and FENCED controller
+ states
+Message-ID: <20261229201353.GD1108563-mkhalfella@purestorage.com>
+References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
+ <20261224041350.4091690-8-mkhalfella@purestorage.com>
+ <sashiko-outbox-286863@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229151457.1399451-1-sashal@kernel.org>
+In-Reply-To: <sashiko-outbox-286863@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_112402_347307_E46245BB 
-X-CRM114-Status: GOOD (  27.41  )
+X-CRM114-CacheID: sfid-20261229_121356_152790_5A522899 
+X-CRM114-Status: GOOD (  37.65  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,84 +103,258 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue 2026-12-29 10:14:57 -0500, Sasha Levin wrote:
-> Deleting or resetting an FC controller can free the LLDD private data
-> of the AEN op while the LLDD still has the op. blktests nvme/058 over
-> nvme-fcloop can crash this way, when the target completes an op whose
-> private pointer is NULL:
+On Thu 2026-12-24 04:33:02 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] nvme: failfast_work re-armed after fencing expiry and cleared
+>   on reset
+> - [Medium] nvme: FENCING to FENCED wakeup lets nvme_wait_reset() wedge
+>   controller
+> - [Medium] nvme: unlocked nvme_start_failfast_work() on FENCING races
+>   with delete
+> - [Medium] nvme: unlocked nvme_stop_failfast_work() cancels new fencing
+>   timer
+> - [Medium] nvme: deleting from FENCING re-enables live queues in
+>   nvme_check_ready()
+> --
 > 
->   KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
->   Workqueue: nvmet-wq fcloop_tgt_fcprqst_done_work [nvme_fcloop]
->   RIP: 0010:kasan_byte_accessible+0x12/0x30
->   Call Trace:
->    __kasan_check_byte+0x12/0x40
->    lock_acquire+0x6f/0x290
->    _raw_spin_lock+0x31/0x40
->    fcloop_call_host_done+0x54/0x140 [nvme_fcloop]
->    process_scheduled_works+0x974/0x11b0
->    worker_thread+0x772/0xbb0
+> commit 8eded73de814fd74a4c29a66bfa02c19c46356f4
+> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 > 
-> nvme_fc_fcpio_done() hands a completed AEN to
-> nvme_complete_async_event(), which can queue the work that submits the
-> op again, and only then sets the op state to FCPOP_STATE_IDLE. If the
-> work is faster, the op is outstanding but marked idle.
-> nvme_fc_abort_aen_ops() leaves such an op alone, so
-> nvme_fc_delete_association() does not wait for it and
-> nvme_fc_term_aen_ops() frees its private data. lpfc and qla2xxx also use
-> that data when an op completes.
+> nvme: Introduce FENCING and FENCED controller states
 > 
-> Set the state before the event is handed over. The flags cannot be
-> reset that early, because __nvme_fc_fcpop_chk_teardowns() tests
-> FCOP_FLAGS_TERMIO, and not later, because the teardown that it wakes
-> goes on to release the op. Drop the reset: only a teardown sets that
-> flag, and nvme_fc_init_aen_ops() initializes the op again for the next
-> association.
+> This commit adds NVME_CTRL_FENCING and NVME_CTRL_FENCED to the NVMe
+> controller state machine, updates failfast timer handling and readiness
+> checks for these states, and exposes them through the sysfs state
+> attribute.
 > 
-> Found while analysing a report from slockdep, a static lock-order checker.
+> > diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+> > index 01f11d2ff1426..b613a8e1689d3 100644
+> > --- a/drivers/nvme/host/core.c
+> > +++ b/drivers/nvme/host/core.c
 > 
-> Fixes: 78a7ac260e38 ("nvme_fc: add aen abort to teardown")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> [ ... ]
+> 
+> > @@ -596,10 +603,29 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
+> >  			break;
+> >  		}
+> >  		break;
+> > +	case NVME_CTRL_FENCING:
+> > +		switch (old_state) {
+> > +		case NVME_CTRL_LIVE:
+> > +			changed = true;
+> > +			fallthrough;
+> > +		default:
+> > +			break;
+> > +		}
+> > +		break;
+> > +	case NVME_CTRL_FENCED:
+> > +		switch (old_state) {
+> > +		case NVME_CTRL_FENCING:
+> > +			changed = true;
+> > +			fallthrough;
+> > +		default:
+> > +			break;
+> > +		}
+> > +		break;
+> >  	case NVME_CTRL_RESETTING:
+> >  		switch (old_state) {
+> >  		case NVME_CTRL_NEW:
+> >  		case NVME_CTRL_LIVE:
+> > +		case NVME_CTRL_FENCED:
+> >  			changed = true;
+> >  			atomic_long_inc(&ctrl->nr_reset);
+> >  			fallthrough;
+> 
+> [Severity: Medium]
+> Can nvme_wait_reset() steal the NVME_CTRL_FENCED to NVME_CTRL_RESETTING
+> transition from the fencing completion handler and wedge the controller?
+> 
+> Because nvme_change_ctrl_state() calls wake_up_all(&ctrl->state_wq) on
+> NVME_CTRL_FENCING to NVME_CTRL_FENCED, a waiter in nvmf_subsystem_reset()
+> wakes up immediately and races with the fencing handler:
+> 
+> CPU0                              CPU1
+> fencing completion work           nvmf_subsystem_reset()
+>   ...                               nvme_wait_reset()
+>                                       wait_event(&ctrl->state_wq, ...)
+>   nvme_change_ctrl_state(FENCED)
+>     wake_up_all(&ctrl->state_wq)
+>                                       nvme_change_ctrl_state(RESETTING)
+>                                         -> succeeds
+>   nvme_change_ctrl_state(RESETTING)
+>     -> fails, skips error recovery
+>                                     reg_write32(NVME_REG_NSSR)
+>                                       -> fails, returns without
+>                                          nvme_try_sched_reset()  <-- wedged
+> 
+> When reg_write32() fails on the broken or fenced controller,
+> nvmf_subsystem_reset() returns the error without scheduling
+> ctrl->reset_work, leaving the controller permanently stuck in
+> NVME_CTRL_RESETTING until manually deleted.  A concurrent nvme_reset_ctrl()
+> can also steal NVME_CTRL_FENCED to NVME_CTRL_RESETTING and queue
+> ctrl->reset_work instead of transport error recovery.
 
-Reviewed-by: Mohamed Khalfella <mkhalfella@purestorage.com>
+This was raised on v7 [1]. nvmf_subsystem_reset() leaving the
+controller in RESETTING after a failed NSSR write is a pre-existing
+issue, not specific to FENCED. If nvme_reset_ctrl() wins instead, the
+fence is already over, so it does not matter which path resets the
+controller.
 
-> ---
->  drivers/nvme/host/fc.c | 9 +++++++--
->  1 file changed, 7 insertions(+), 2 deletions(-)
+[1] https://lore.kernel.org/all/20261118022945.GI1670230-mkhalfella@purestorage.com/
+
 > 
-> diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> index f9e25261d408e..b290ab6f04f5f 100644
-> --- a/drivers/nvme/host/fc.c
-> +++ b/drivers/nvme/host/fc.c
-> @@ -2037,10 +2037,15 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
->  
->  done:
->  	if (op->flags & FCOP_FLAGS_AEN) {
-> +		/*
-> +		 * The op can be submitted again as soon as the core has the
-> +		 * event, and a teardown that waited for the op releases it as
-> +		 * soon as __nvme_fc_fcpop_chk_teardowns() has run. Mark the
-> +		 * op idle before both and do not touch it afterwards.
-> +		 */
-> +		atomic_set(&op->state, FCPOP_STATE_IDLE);
->  		nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
->  		__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> -		atomic_set(&op->state, FCPOP_STATE_IDLE);
-> -		op->flags = FCOP_FLAGS_AEN;	/* clear other flags */
->  		nvme_fc_ctrl_put(ctrl);
->  		goto check_error;
->  	}
+> > @@ -622,6 +648,8 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
+> >  		case NVME_CTRL_LIVE:
+> >  		case NVME_CTRL_RESETTING:
+> >  		case NVME_CTRL_CONNECTING:
+> > +		case NVME_CTRL_FENCING:
+> > +		case NVME_CTRL_FENCED:
+> >  			changed = true;
+> >  			fallthrough;
+> >  		default:
 > 
-> base-commit: 51eeae9c13d686c90cde96159302b5c8b959b523
-> -- 
-> 2.53.0
+> [Severity: Medium]
+> Does allowing NVME_CTRL_FENCING and NVME_CTRL_FENCED to transition directly
+> to NVME_CTRL_DELETING re-enable I/O dispatch to a broken controller while
+> nvme_stop_ctrl() waits for fencing to finish?
 > 
+> While fencing, TCP and RDMA leave transport queues marked live and rely on
+> __nvme_check_ready() returning false and nvme_path_get_state() returning
+> NVME_PATH_DISABLED_CTRL_DOWN to keep new requests off the controller.  Once
+> nvme_delete_ctrl() transitions the controller to NVME_CTRL_DELETING,
+> nvme_do_delete_ctrl() blocks in nvme_stop_ctrl() flushing fencing work
+> before nvme_remove_namespaces() sets NVME_CTRL_DELETING_NOIO and
+> ops->delete_ctrl() stops the queues.
+> 
+> Throughout that multi-second wait, nvme_path_get_state() treats
+> NVME_CTRL_DELETING as NVME_PATH_ENABLED and nvme_check_ready() returns
+> queue_live (true) for fabrics controllers, routing multipath and
+> non-multipath I/O back onto the broken controller while it is still being
+> fenced.
+> 
+> > @@ -664,8 +692,9 @@ bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
+> >  		if (old_state == NVME_CTRL_CONNECTING)
+> >  			nvme_stop_failfast_work(ctrl);
+> >  		nvme_kick_requeue_lists(ctrl);
+
+This was raised on v7 [1]. I/O in DELETING was allowed by commit
+ecca390e8056 ("nvme: fix deadlock in disconnect during scan_work
+and/or ana_work"). Deleting a controller while fencing is a known
+limitation described in the cover letter.
+
+[1] https://lore.kernel.org/all/20261118005710.GF1670230-mkhalfella@purestorage.com/
+
+> 
+> [Severity: Medium]
+> Can nvme_stop_failfast_work() race with an immediate NVME_CTRL_LIVE to
+> NVME_CTRL_FENCING transition and cancel the new fencing timer?
+> 
+> During reconnect (for example in nvme_tcp_setup_ctrl()), transport queues
+> and error callbacks are already live before nvme_change_ctrl_state() is
+> called for NVME_CTRL_LIVE:
+> 
+> CPU0                              CPU1
+> nvme_tcp_setup_ctrl()
+>   nvme_change_ctrl_state(LIVE)
+>     WRITE_ONCE(state, LIVE)
+>     spin_unlock(&ctrl->lock)
+>                                   transport error callback
+>                                     nvme_change_ctrl_state(FENCING)
+>                                       WRITE_ONCE(state, FENCING)
+>                                       nvme_start_failfast_work()
+>   nvme_stop_failfast_work()  <-- cancels new fencing timer
+> 
+> Because ctrl->lock is dropped before nvme_stop_failfast_work(), CPU0 can
+> cancel ctrl->failfast_work and clear NVME_CTRL_FAILFAST_EXPIRED while the
+> controller is already in NVME_CTRL_FENCING, defeating fast_io_fail_tmo for
+> the entire fencing and reset window until NVME_CTRL_CONNECTING starts a
+> fresh timeout.
+> 
+> > -	} else if (new_state == NVME_CTRL_CONNECTING &&
+> > -		old_state == NVME_CTRL_RESETTING) {
+> > +	} else if (new_state == NVME_CTRL_FENCING ||
+> > +		   (new_state == NVME_CTRL_CONNECTING &&
+> > +		    old_state == NVME_CTRL_RESETTING)) {
+> >  		nvme_start_failfast_work(ctrl);
+> >  	}
+> 
+
+
+Yes, this can happen. I moved the failfast changes to a separate patch,
+and nvme_change_ctrl_state() now stops the timer before the controller
+goes LIVE. FENCING can only be entered from LIVE, so the stop can not
+cancel the timer started for the new fence.
+
+> [Severity: Medium]
+> Will nvme_start_failfast_work() re-arm ctrl->failfast_work on
+> NVME_CTRL_RESETTING to NVME_CTRL_CONNECTING even after failfast already
+> expired during fencing?
+> 
+> Because nvme_failfast_work() now expires in NVME_CTRL_FENCING,
+> NVME_CTRL_FENCED, and NVME_CTRL_RESETTING, a fence longer than
+> fast_io_fail_tmo sets NVME_CTRL_FAILFAST_EXPIRED, logs "failfast expired",
+> and kicks requeue lists.  When transport error recovery later moves
+> NVME_CTRL_RESETTING to NVME_CTRL_CONNECTING, nvme_start_failfast_work()
+> schedules a second full timeout without checking NVME_CTRL_FAILFAST_EXPIRED,
+> causing a duplicate timer wakeup, log message, and nvme_kick_requeue_lists()
+> walk.
+> 
+> In addition, if ctrl->reset_work runs from NVME_CTRL_FENCED to
+> NVME_CTRL_RESETTING, nvme_stop_ctrl() calls nvme_stop_failfast_work() and
+> clears NVME_CTRL_FAILFAST_EXPIRED, reverting already-expired failfast state
+> back to queueing before NVME_CTRL_CONNECTING starts a fresh timeout.  Also,
+> the commit message says teardown counted towards fast_io_fail_tmo when going
+> straight to NVME_CTRL_RESETTING, whereas direct NVME_CTRL_LIVE to
+> NVME_CTRL_RESETTING transitions never started ctrl->failfast_work.
+
+Yes. I changed nvme_start_failfast_work() to not start the timer again
+if it has already expired, and fixed the commit message.
+
+If a reset wins the race in FENCED, it still clears the expired flag
+and starts a new timeout. FENCED is short-lived, so I will leave that
+as is.
+
+> 
+> [Severity: Medium]
+> Can calling nvme_start_failfast_work() after releasing ctrl->lock on
+> NVME_CTRL_FENCING cause a use-after-free of struct nvme_ctrl if the
+> controller is deleted concurrently?
+> 
+> CPU0                              CPU1
+> nvme_change_ctrl_state(FENCING)
+>   WRITE_ONCE(state, FENCING)
+>   spin_unlock(&ctrl->lock)
+>                                   nvme_delete_ctrl()
+>                                     nvme_change_ctrl_state(DELETING)
+>                                     nvme_do_delete_ctrl()
+>                                       nvme_stop_ctrl()
+>                                         nvme_stop_failfast_work()
+>   nvme_start_failfast_work()
+>     schedule_delayed_work(...)
+>                                       ops->delete_ctrl()
+>                                       nvme_uninit_ctrl()
+>                                       ...
+>                                       ops->free_ctrl(ctrl)
+> nvme_failfast_work()  <-- use-after-free of ctrl
+> 
+> nvme_stop_ctrl() is the only teardown path that cancels ctrl->failfast_work,
+> and it runs before ops->stop_ctrl() and ops->delete_ctrl().  Neither
+> nvme_uninit_ctrl() nor nvme_free_ctrl() cancels the delayed work, so
+> scheduling it after dropping ctrl->lock can leave the timer armed on freed
+> memory.  Moving nvme_start_failfast_work() inside ctrl->lock and cancelling
+> ctrl->failfast_work again after ops->delete_ctrl() would avoid this race.
+
+Yes. I changed nvme_change_ctrl_state() to start the timer with
+ctrl->lock held, so it can not be started after the controller has
+moved to DELETING. If it was started before that, nvme_stop_ctrl()
+cancels it, so there is no need to cancel it again after
+->delete_ctrl().
 
