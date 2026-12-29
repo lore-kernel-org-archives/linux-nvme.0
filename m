@@ -2,156 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8396606A31F
-	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 07:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907E0606A68E
+	for <linux-nvme@archiver.kernel.org>; Tue, 29 Dec 2026 08:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J5loMeNA;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=KlFRwwlk;
-	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=vWNcrajT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AQUtN1NB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=HpNgh/NnVtRNFFXoOs8MWXUA07DGvukDW+eorMiQ5cU=; b=J5loMeNAm7bgdm3Nk7y/rpoCgN
-	WVfNBTrMyC/4Xk76EDDpC8KILiM8Dm6FNE0u0PG5GbfZ0uGNjRdrD4V9c8Hh3feWRNiomYCvPllBa
-	zk8Y4c499a5gxY46RRMjkm+4KUu13PC4oNd9F9nYVOT/IjdQ8xY4eRdMVKPRgTYOvtNP9aaf6FWzh
-	zFnLNnWhFRFh7GZDtGWDqCC3A9FS4i7R0Hc69LIIlPsmSQqaywK8o3uhzALyDpzkZ86nMLn7QtxhP
-	ZBUKCbNzvol421WPKdVoKHDTaE86smtkcErCNLOF6mdT1uDQ5tdOeo7Azn28QTlnr8Mk/g5mHs77w
-	EX5Oj34A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=GwcHJhaiNdPPUPpypecUpa7pYTWbc0YD5pNg9774d8I=; b=AQUtN1NBVmvlsj
+	bTjer2grfEzpI6akFBkpqXisxeLm2X3sRVhYUcTqOZiexOYqZMG1xz4//Gy3bsLauTMLizrKVDJL1
+	tZbpenVZ6GA1EVwwd54kYZkvGg0pDJvlgrPw39dSW10H9iP09PH8brPbomXjhP+UY6Nmv9tJRzIEM
+	sc2n5T7z4tkYO8OnIle3OlvZhrQURMde/AHjxEa2akd8Mfp3AjEQ4aIjfLSP2ICEKhWa8yMlrXI8D
+	K49MD3X8cTp1eIexcoSU9KPMmo9aIg0qsU2+SXQqEEHF49eM0W8E0D40TN67y6h630tovckfLfa2D
+	PLuZRIt8feFTji0efm5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRi7-00000003XhW-0elq;
-	Tue, 29 Dec 2026 07:33:31 +0000
-Received: from esa4.hgst.iphmx.com ([216.71.154.42])
+	id 1xiSXC-00000003bWC-3zIT;
+	Tue, 29 Dec 2026 08:26:18 +0000
+Received: from out28-169.mail.aliyun.com ([115.124.28.169])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiRi4-00000003Xgy-44sn
+	id 1xiSX9-00000003bVg-2RhW
 	for linux-nvme@lists.infradead.org;
-	Tue, 29 Dec 2026 07:33:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1798529609; x=1830065609;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=IpjDdwQqyEyGH4V1SJ7tesf/yUoeVHJ659woag1DfRg=;
-  b=KlFRwwlkzQZAmDBn5eYQWx5zm2JFkKxQHsK+tAOgEsH02qh4Az5pmL33
-   st7I0mb0frmQR3eTHatDYHKDPFUzZ/0bzJee9Bb1VgTWeQmwUffS+d+bL
-   ikrU9EjDNy33Bl8IpKNOLyw8CcivKu3Jq6L97YENnNX77MtCTZC7XF9Sr
-   3QrIWDTrsplkQyPEF7G+HHjIPlsvIsF847wRCYe/WlJFAKffZxyvHxO2t
-   6DcdF9JWttGs0EVf435GAN0W23Y1XLvAT5BdZ9wcx4+ja3qIW18U+bcPY
-   qI+a5mMVFwkOD++PL+bZykeTLIPJLTKQ3ra7cpDOVxzczR/V7SdTp0anX
-   A==;
-X-CSE-ConnectionGUID: WRkIvbaPQR6cH2SRmGHpmA==
-X-CSE-MsgGUID: vYOCVVm9Rme8Hlexbc5rGQ==
-X-IronPort-AV: E=Sophos;i="6.29,133,1794844800"; 
-   d="scan'208";a="160231895"
-Received: from mail-southcentralusazon11012012.outbound.protection.outlook.com (HELO SN4PR2101CU001.outbound.protection.outlook.com) ([40.93.195.12])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 29 Dec 2026 15:33:26 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZoE7D05J7akPwnIJS3+C/ooY2ELeA7oCanOz42WxD+gJ03xIPzc3UeO7cts6kinVgD/DMK2yo7mMznIms3Yz7/Mf1tiWtDRYVOeQ59d/Obi4naHZXHkK1RKVAsrzliQaj6C0jna6hlPIWHMCzmokXbxNYrxwkZjy+Dx/gd/1PBnNX1Saqx1AElJhGbfcJNueO4fE2DSMvFnTswsJOyzu/nnxU5a/j53AEDtU52UDt7f8+pkxUUaJx6nYf7oc9MkADDIRGbFEkZ5onngn9dOV95CkHXSWrlQEXHgmlUmYGjTz65E8R341CpcwX7EHhH/1S1aHCvqhnMBbq4/7t0jetQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HpNgh/NnVtRNFFXoOs8MWXUA07DGvukDW+eorMiQ5cU=;
- b=b3Uj+oUrk2oSdSDC02Ybj2BwTrGUI3BhQO1dPyNPrBHSt6UiSbv8PhQ6f9tkTAj1erQiMI/jxZVzdRoMWdVVAmnONIMov1ZPF4ARJtqwSsgCj6bhxPYvfrVUfGk8gLFBJogVaA85GLXRLC/5jg9eVgbP/G87I4ZjRCJICqcKVqGRJgeRPdK4ZtV/+9WCSxGpPnU4x7ARWbWEEgmkNO2kudrybcq/KcvABckl8zsYr5oNAi7bLwo1i/EmAxhFing4Bzfh53ksf24MxIRt0Slj0ePFenj/jFDMRb66s6Km8oiU1Ny2mcatqkCQfAZMJoxWK2vbFqeRDtFdBA9XlPwqug==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HpNgh/NnVtRNFFXoOs8MWXUA07DGvukDW+eorMiQ5cU=;
- b=vWNcrajTAN4m7gFIWiBvLXzNI8rPTl8XWm7EQlSJoilyecNGMH7erX0SVDNC2QF8Z8z8A5aynuZ6QGz/wkv+j2NNEFFZFHj+TvDVOD+4sQYKY3+pLEg61YQgMSv/nDuM0RW+lSHNSuTIQp0kyfYI++aoOZp07K5QgSgrfjuR8M4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by LV0PR04MB10160.namprd04.prod.outlook.com
- (2603:10b6:408:395::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
- 2026 07:33:24 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%6]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 07:33:24 +0000
-Date: Tue, 29 Dec 2026 16:33:18 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: Keith Busch <kbusch@kernel.org>
-Cc: Keith Busch <kbusch@meta.com>, linux-block@vger.kernel.org, 
-	linux-nvme@lists.infradead.org
-Subject: Re: [PATCH] nvme: test passthrough metadata with mixed memory data
- vectors
-Message-ID: <azNgSLZw8pPFT2Nx@shinmob>
-References: <20261215171524.2631442-1-kbusch@meta.com>
- <ayo3OnRMVCiSXcvJ@shinmob>
- <ay1QSP_1bkpK3gWt@kbusch-mbp>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ay1QSP_1bkpK3gWt@kbusch-mbp>
-X-ClientProxiedBy: TY4PR01CA0004.jpnprd01.prod.outlook.com
- (2603:1096:405:26e::16) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+	Tue, 29 Dec 2026 08:26:17 +0000
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.8744068|0.4389807;CH=green;DM=|SPAM|false|;DS=CONTINUE|ham_regular_dialog|0.109577-0.00665148-0.883771;FP=7591655669045236726|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=liaoxuan@open-hieco.net;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kYN9ox7_1798532764;
+Received: from 172.25.20.248(mailfrom:liaoxuan@open-hieco.net fp:SMTPD_---.kYN9ox7_1798532764 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 29 Dec 2026 16:26:07 +0800
+Message-ID: <69550110-2b0c-42ad-85dc-4e55e4cab8b8@open-hieco.net>
+Date: Tue, 29 Dec 2026 16:26:04 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|LV0PR04MB10160:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7721bc52-5a23-45f8-4368-08df657e0530
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|261223233116899003|19092799006|1800799024|23010399003|366016|5023799004|11063799006|56012099006|4143699003|22082099003|18002099003|261028144727099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: tBmZ28CODz2nGPAvSfdtrK7667TbFk2fr6I/IgQ3tW2oNOQGGTgNbbi3x12+emc7EKw2OMnS5kaICoAJtWzZF7kdZWSgoy1J62Zs1oTvZdMcim1dpLSM2uk/1o/MHGTAr3C+Ja7gXTXVuHB+KW2e9n3AL8bwj4UvebtCwms0sTzgR+MFWLiWHQtG7H8Vt1svimQW3oavnoHeJUc2VyqyMx9SoymhFM+gBssMQWthxmMFALnBngZsx1DzdQ1fSQ0mZyy+ExUL5ghxbBAtJxxKYQuKSaelURkIIXTNnMVbGYrVStFBAoghSbD9kliTENMmmCyL5E1EatWorrYRAbIBFs+b+K2g8nWG0bdkfGZ0OgXUJ+rcA9IQ0Uxp/E2rH2DH8H39rCsbLxumXhJ/nat7JVs8/qJoTLXkc+shLCcrvVlff2QGTjBTx891lO/jQbaLTYEZIByMPv0s3sG20esU4TwsBHN0aPnvKiERDAeDMPuiQnhmAybDMIR/TgEQ0S6+1LTN95NFuuybNe9Z6SCZx19HkorFPuud0JfcLHMYQL7VA8aB57cdWZqANyDqvhvhWjQwglbnU3gGXGfyRXCerIEfqUquyDQxELuhhQJYyIiLUOS19CO6O97eBypJs7xYpSJJnUDHm0woR0yOhIkZBIJYkzwdiAl/7/Bq/DZeg2Q=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(19092799006)(1800799024)(23010399003)(366016)(5023799004)(11063799006)(56012099006)(4143699003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?IPm+cYIejKdGuNHWbufU7wxWu8ynGaeiSdquMDgk1GROEIh8xPVxXOi0jT9d?=
- =?us-ascii?Q?rgS1/p3leoGEjObaosrPvjyzK3ZZGjKxuH0ND8//AKnAIwSPdW/g/Am+x4tu?=
- =?us-ascii?Q?F4NuoHkDK0H3iYtsyymnJ5NTfJzALP2clcBWR4t11wZjlblz29pJWxqAO9He?=
- =?us-ascii?Q?W4Xk3lHP/yZ9gtAPckXYz0UYcBvzFa9SV7wMgAyiCfw+tgEiNiQ98TL/d2se?=
- =?us-ascii?Q?iksonpHjOk2dtMGra8vsdw2TVJH2hb581lDV5P/sSprYV1QTlr0wedFup6ZU?=
- =?us-ascii?Q?j5WE0q8YVZsxk2Vb5ad93pwGLFCLqb8ilIrDUR7x+xnwhcxl3iH7511vrk/c?=
- =?us-ascii?Q?hPfBvd4hHBBtoMZrQ3fUUCxlaGcSuXZBvd5ZfcIUbAT2J9Ot+rRiVMyDtZM4?=
- =?us-ascii?Q?VT0DSYX9Ljh+D4PFl+2fCOmsWNWn5OtxW04X4CyJFxoNVzp6oJam8HFrMr19?=
- =?us-ascii?Q?ComcLGF7YKXXUjbhYNuIujzTwh2rCoqiU3oH4LAJkC2txqoM6vAQBZ7+CfjZ?=
- =?us-ascii?Q?zdhMPY7IvhpGoy30exzfYdxc3Y6haxMGBxq8dWt+4CS1hiuR1ZDKUnDoAPQH?=
- =?us-ascii?Q?yriAjHgfQ9D3jiux0OF4+5SPhgnMB8NNbA5OFOr972uBC7Hw+v0nDzxCmIQ4?=
- =?us-ascii?Q?lXSZErQKbhbm6EnIUvDucWUNMExB/6wpdXalh1iLb3ydxWoKU3CrK2WVFOoL?=
- =?us-ascii?Q?H67x4jBIx+MOYIz0XfV1/WoD+wLfTWDG7sW2O3QpHWrEZIoTwkwgFi719Zbd?=
- =?us-ascii?Q?4QuB3LU1VKx0qnFUA+k4EguxtcwQGdnzqFfv1Mc1Z/GlLniqv3jWwROQ/2Mt?=
- =?us-ascii?Q?pMJzkA5oCKUSDqNOkiTbEEu+X5uMyWxZ/Lq6OT0j7FHZTpnDPo81jJkiHc5X?=
- =?us-ascii?Q?ISFV+esypj/y+EDsMR8jcYbab4XpT9qDFqyRIg+WyuqVi5rr+sWKu0XTz++F?=
- =?us-ascii?Q?Ebt5YfGUC41edB3KOnPRshCfikyU3qq+nysv/Yc3vvgfkudsYq9NI0NWXTgS?=
- =?us-ascii?Q?NXRNjtEz1gPhnVqAmNOm7fu1E8jnrNZBIGR6V0oauneuPTIFAUgtsX5fnNAF?=
- =?us-ascii?Q?IHhfSQDYA9WNQefibGNCcG5Pt7p2o2TdoVqw1gzsr1xRuWoCLqhsiTpSPA2b?=
- =?us-ascii?Q?RX2GYm/WCsuHbHhkt3d+5UQsh3RYVVsPX1WzvrN4v9OuAII99PJiUZefalL1?=
- =?us-ascii?Q?SZ9WEgYpE4mPqgPL9xNlUTO+Gk6FZJbHOlS246UwG6YW8Vv4gSg1FOBwHGe5?=
- =?us-ascii?Q?V5YL897eRCrh4d3ySBzNWj8nM+P15vwj0j6aBw2uJMUNguF2T52hvKu0JTqc?=
- =?us-ascii?Q?fjJ0pnyItvkM0sZyD7IbuimoJvU1sDcOnT9Eu7RnJdUnwTElOexwU/2FBqKK?=
- =?us-ascii?Q?3rOQTiSm2iYbIZCO/6S/DYKPtUvokwegZL1jhaJyYu93iJsaiRW/DOKH2XqI?=
- =?us-ascii?Q?CP+Y1NTjtJMx24mLKcBdbuE4qFnHZ65o/lEV3wzy6DAxsFjmTkw+RGUeYdS4?=
- =?us-ascii?Q?4qvrhwVha1mABf6CMbF1Q4zDDnE8uvgRN6Iq7xlxOZFYaJbkf/kMXkjmFCcn?=
- =?us-ascii?Q?0SVwsKJb1oNu9fH75XXi5+LWgm1NZr5AhBEyEqdSb4ceZY/dY4kBaH4NSmH/?=
- =?us-ascii?Q?LGPLlYBG1fZhlYBBpDiiSwtLc5/tJ1mqfWVCdGRRHd09H/LeVRhnwB/dbHqu?=
- =?us-ascii?Q?/ZhsCQLLZA/ouEoUK2y5P7lI0apmC3QN1MbsrzD8VvFsxj1SNHTGAjGBpsHp?=
- =?us-ascii?Q?XKmVwFbpyJdD9Rv6/y2oBNHjsLIAAI0=3D?=
-X-Exchange-RoutingPolicyChecked: MVxxcb14X4vGUAsEYUwFH8tRisTWX7Anuaakt9YataqY8ZQC1W5CZPwr2rLfhdTZTdUyqGNmgU9vD1jNOaWfcd7722duGgfjwadONSsvX7kMiMjYKAUQiB+VGsIB/ynOP3D2dR/o7oSXfF8DPuiiYNdI2uUmHiVQUijmeWyvGPDRMsxpTLfWIB2pZiEzFp6pmD6C8cqUMT0b3lzi/KPeKZEHHni03B+fxBkKDprZ+MpoG067guSWQrsj1I75IFFTY3RJ3gUN7QQXVOV/jC6NcvwPkQzQp0U4fvrwrKVdY61eUSkP80EP2QUSBbV9O07ompgaf1gNfThoo7oLb1RSxA==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: RJL8nsxjkBM7SeE9BcTa1Wi5nkxlj7nfDlcoQdnHT1tUbECBZogHmkNXsyFh4d7KaqmaDergogP32JDsoQ9COJRqhtXheokZY36r1vWqebHPIng4VWd3QRDDRdgNsB4ayaXLMe7UJGdwoucjgPX7G4Y8euTs697GdpCmMB5zQLO83Ucdp9FDdcspor1GJdYrx7Vhy3sj/nbjwM9/cEsxiy49pf75M1cejW07Jk/02tYltgM4V3ySrvfkFZfzcXasKMmJOi3kEjajxsqQP5UEMkOIaMwKOxk0+SyMymIeL/7AP+073ebMXyzh5+gzbNfCwyRp86Nx6goZ/wA0iLxHWh+iPbK/fBwyH6r9HFpxtLu6z/DmB9zhUS6Ob24+OVBEIzBG/j5YgJ2CX/Qzg3RcKnDcQYIEgNRbauh9vuHkwKz7gKu6QjnlBPd+nSaE6WI84yf6LnxXUmyVk6QKyQlp4NvzqnzAWndwF/xyETZa53SOGTSs1GBvoVvbxgm/ThpeHYbvWEVaqxO0spIta1Bx6kF+NMV2Qg8D7ZaY2kGZfMaVhKgUPOL4gw1IbMNfZ6t3TAi6CzgNYP5zLvHJkfb2uUQOMZEcnPWZ/dCMEs2CzzX9nD94vVbb+J3QxiBKoNsD
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7721bc52-5a23-45f8-4368-08df657e0530
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 07:33:23.9704
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8ktsrNfFaVCzSEck0n5+9KYzTYGi2PvzOrGPs+Pj64UMv9LFYiEGpDFj1KTtszN8WEh6Ak8Nkb7laV0reaPUO2sVGfdrICkm+28pQ+2hNAk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR04MB10160
+User-Agent: Mozilla Thunderbird
+Subject: =?UTF-8?B?UmU6IOWbnuWkje+8mltQQVRDSCAxLzNdIG52bWU6IEFkZCBhZGFwdGl2?=
+ =?UTF-8?Q?e_PCIe_link_rate_switching_function?=
+To: Keith Busch <kbusch@kernel.org>
+Cc: axboe <axboe@kernel.dk>, hch <hch@lst.de>, sagi <sagi@grimberg.me>,
+ linux-nvme <linux-nvme@lists.infradead.org>,
+ linux-kernel <linux-kernel@vger.kernel.org>,
+ default avatarZheng Tan <tanzheng@kylinos.cn>
+References: <cover.1790134954.git.liaoxuan@open-hieco.net>
+ <85a11a4085d04a2823c04059702630cf34abf6d4.1790134954.git.liaoxuan@open-hieco.net>
+ <auoxH197kQfUJGaE@kbusch-mbp>
+ <34801e0a-5d66-47c4-9844-7844363072fe.liaoxuan@open-hieco.net>
+ <auzfs1qAOkXm8i2W@kbusch-mbp>
+Content-Language: en-US
+From: Xuan Liao <liaoxuan@open-hieco.net>
+In-Reply-To: <auzfs1qAOkXm8i2W@kbusch-mbp>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_233329_057949_A219AAD3 
-X-CRM114-Status: GOOD (  24.27  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261229_002615_792539_E4DB722A 
+X-CRM114-Status: GOOD (  15.27  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,42 +67,65 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Dec 24, 2026 / 10:03, Keith Busch wrote:
-> On Tue, Dec 22, 2026 at 06:00:38PM +0900, Shin'ichiro Kawasaki wrote:
-> > Thanks for the patch. I ran the new test case on v7.4 kernel, and confirmed the
-> > null-ptr-deref was recreated. I also applied the kernel fix patch above, and
-> > confirmed the null-ptr-deref goes away. Good.
-> > 
-> > I made two comments in line below. Other than that, the patch looks good to me.
-> 
-> Thanks! Your updates look good to me.
-> 
-> On the kernel side, I'm going to send out a series just to address fixes
-> for stable separate from the rest of the feature in that set. I'm not
-> sure where we're going with it though; I think my proposal handles the
-> situation, but Christoph suggested we may want to prevent the user from
-> submitting such a request in the first place.
-> 
-> In the meantime, running this test on a capable device will reliably
-> crash your host, so it's a good one to run only on test machines where
-> that's okay.
+On 11/6/2026 3:57 AM, Keith Busch wrote:
+> On Thu, Nov 05, 2026 at 01:50:21PM +0800, 廖煊 wrote:
+>> However, L1 is entered only when the link is completely idle (no
+>> pending transactions). During active but low-utilization I/O, the link
+>> cannot enter L1 and typically stays trained at its maximum rate. This
+>> patch targets exactly that window: it dynamically downgrades the link
+>> rate to the minimum sufficient for the current traffic, and upgrades
+>> back to maximum when load rises.
+> ASPM operates on microsecond idle periods, so a lightly used link spends
+> most of its time detected as idle. Your threshold only selects the lower
+> rate below roughly 1.5MB/s on a Gen4 x4 link, which is essentially idle
+> where L1 would kick in more readily. Do you have shareable numbers that
+> show a real power benefit beyond ASPM?
+>
+>> So the two mechanisms cover different link conditions and are
+>> complementary rather than conflicting: ASPM L1 handles the idle link,
+>> while this patch handles the active-but-underutilized link.
+> I don't think this kind of policy belongs in the kernel, much less in
+> the nvme driver. There are mechanisms for user space to control this,
+> though: the bwctrl cooling device lets user space set the link speed,
+> and diskstats provide utilization. A user space daemon can implement
+> this without kernel changes.
+>
+> If you don't want to tie this to the PCIe thermal subsystem, maybe the
+> current_link_speed attribute could add a writeable callback instead?
+Thank you for the careful review and for pointing out the ASPM
+interaction. It is a valid concern, so I did some measurements
+to quantify the benefit beyond ASPM. Please find the summary below:
 
-Thanks for the clarification. Hmm, it sound like it will take a certain amont of
-time until the proper fix gets upstreamed. If we were to introduce the test
-case now, it would surprise blktests users.
+1. Server scenario
+Many commercial U.2 NVMe drives do not support ASPM at all. On
+such drives, switching four Gen5 x4 NVMe devices from Gen5 to
+Gen1 saves more than 5 W, which addresses the power saving gap
+for devices where ASPM cannot be enabled.
 
-I guess this could be the time to introduce 'dangerous' flag, similar to the
-dangrous group of fstests. We can put DANGEROUS=1 to the new test case, so that
-the blktests script skip it by default. Adventurous users can specify
---run-dangerous flag to run the flagged test case.
+What's more, for drives that do support ASPM, enabling the rate switching on
+top of ASPM saves an additional ~0.7 W.
 
-I will wait a bit longer to see how the fix discussion goes.
+2. Workstation / PC scenario
+On desktop platforms with ASPM-capable NVMe drives, enabling the
+rate switching on top of ASPM saves an additional ~1 W.
 
+The measured power benefits are summarized below:
+
+Scenario | ASPM Only | Rate Switching Only  | ASPM + Rate Switching
+Server   |    6.74 W   |  5.59 W              |  7.50 W
+PC       |  4.09 W   |  4.05 W              |  5.14 W
+
+The data shows the feature provides a real power benefit beyond
+ASPM, both for drives without ASPM support and as an additional
+saving on top of ASPM.
+
+Thanks,
+Liao Xuan
 
