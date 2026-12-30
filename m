@@ -2,116 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC587606A31F
-	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 05:08:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898F1606A31F
+	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 08:10:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iHI/B20k;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZhSMDyr1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uilPDDMs;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=l92byIFa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:Message-Id:MIME-Version
+	:Content-Transfer-Encoding:Content-Type:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=; b=iHI/B20k0MsFjxCOFp9aGtXIJQ
-	nv8yutN5K9utGtGwe3ucvlAvWF7uMN06ZZmlYpefJ8mpGf39Y6EyFYCfml/2zgCQz45xDHixmT/bF
-	l9k+nQKghaARdmwfofalFFsTlU7S5rP00rsdGS61w0kdwnfV4djWnFd2n+8a5DjRmAihX8LpICNXi
-	ss+nYXG/KnHuyErDLMGNMDMuB25NPX8mI3sYkce4dMnGh/2LPg50bWrKQoM67x7QPRqdLztgS3Bol
-	Okwzb2y0I/D1nkROBfO9Fme/Zr1BW1Yl7Ax8fv8McNDVbtCaHUF3VK8zo7J09ftXw7eyoJa0YQ8ec
-	aRtsIQZw==;
+	bh=Pcsj9tgpvm3OqncsSEG3TtrqXbkj4f3o0yU+EF2GAwM=; b=uilPDDMsqc5BQ5otxS2Y0UsyYL
+	cotJ+LvOzmMEvo6p+dv4MGslBFgU0v4AUGQVmDDtDbupP75E28KK8pk85e4/aprdfLOXqOhKBMP8F
+	gcg6zR7hU8LQv6FgAYw4v04x2rW88mfXij2sGPrgEhY8RE2Ol2DFah/75Obp4IH0l7SPfDw34wO1T
+	dsZWVzzOo2VDEuZwBZiHqJAE3xyYGRswP0CsHzdIuG2AvONyYvi9OgRXGCxQrtUm6+kiQSa8foGtB
+	/+C252GZvZuqOt/fPg+lPEsdoZ239F7jU3yc9+g/nUUYgxobHwogszshLQGhSTHYN9jzX55Nb5DAU
+	CVKBJzew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xilva-000000053tv-3TwL;
-	Wed, 30 Dec 2026 05:08:46 +0000
-Received: from mail-qk1-x733.google.com ([2607:f8b0:4864:20::733])
+	id 1xiola-00000005BZ9-2t4B;
+	Wed, 30 Dec 2026 08:10:38 +0000
+Received: from m16.mail.163.com ([220.197.31.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xilvY-000000053tZ-06mw
+	id 1xiolY-00000005BYI-0JR5
 	for linux-nvme@lists.infradead.org;
-	Wed, 30 Dec 2026 05:08:45 +0000
-Received: by mail-qk1-x733.google.com with SMTP id af79cd13be357-9524f0aecfdso850141785a.2
-        for <linux-nvme@lists.infradead.org>; Tue, 29 Dec 2026 21:08:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798607322; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cZXKy3ovAH2yOtx1+ZJIOd4o6yvV1IMTll5OWOoTy9lNl2/tUYir3QEH4WvaPgFQf1
-         kcZcHw5e6bkwbExegp9GQOAYlfN7sI1uos6ZHMUYdOMFHb6nG8Ag/NkZNMksoCsFWiZr
-         ppc9TOlyT0J8vehefeiRLF68Hh3qCmU6YRO4sEvuu3l9jNHoMwel5W0RGlOm3s+mTc4P
-         9n/13mSfX1KxfMVrKlP59LZH36sz9hjr09wBxADCCsRPraT7k6Yj1As64mOIKMQpSuIw
-         N1g+Zce/Onuz4MTAVlSj12nkMm6gIvpk+otP8FXNhG3e3v8xhd5hiqYwlH+o7qaH9bpd
-         YZww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=;
-        fh=c6EKJY7DGKi41KlNwZy2AknCQkKqyv8/2uAReGXoMzA=;
-        b=rArTetpkDCSO2vj18bZP+nwfqxTddWQHm2LyL1hTSoKZhH/9F5gj9mnHC0oyDGQFM9
-         H9mQMCl9enChT7pi05kFxZTWBp3ziBpKIFREOx7LNYCW5bpfvmusdbCplvVlWVRD7ART
-         Ffv2pcvXTeog8SULPLTmGzy8dX+UoHJEkKwsJz7VUNw0SuKUZNynJjdfjrGQZo0qZRLM
-         PgbK1PnUnv+kQm2ev+bBy/AegkiXICAMF+RMCAKHwM8Wpf1UitUovhA2l4YzF2tiUe+k
-         I+KUxXlgO4nABEhalDyQgTE+2OBiXVfyKindzMelMW9P6BKfRAgr1A33fYVept44tzLl
-         DLgg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798607322; x=1799212122; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=;
-        b=ZhSMDyr16fJqlF3wM5g2EK7QcznWpd6R52/+Lfbj+PDkmMlLMEF21ukf04ov8XTSNa
-         LY7gjXvlVqtljUVHlSInoK70TxTDlVmqYxgVgo62LwcUZ4J9aq/jdVFt4J0FV1cg2W43
-         Goedie0s9Y47AbuqQcsFLU1YIMouwVZUzBehhntC2cJZfBd7JgPlTvwqGGFCvTwa4yC4
-         uCuqRFBbukyM9UgrEJdvhl1AoQvkdl13LRM8fLEuB5WgS2Ng4DAmzavIYplMlGK4wsHa
-         eSo9tpPGz527i9Oa4ogz6VjTBynqFcUl7VGjf9N9UjEYg9/iKHUwfxHttQAoxdY4h4hb
-         l7Rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798607322; x=1799212122;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=;
-        b=OsSA0QoJPHmzz7KbBrD55Fzk7q1tcqgaZ3z1LZGqe9cwJOYODojP6hil2Zha1s8J0p
-         Xi4TbpTAGcsk2fJDgV0Dpm/Tlg/pZWbyJBkB1qabmYlqDmYwcKnbJWfWWAGzyOE7Umdr
-         7retAeSG5E5c14aVt+znuQHukz1tHk7ejKMqTbIM3QfZbJBP8/ADk9GAkglvA/0ivWhD
-         pHoSG/aCs+CC1pDxAAyt9vDiujWefRsOkEvmhvrHvFq5u5SKZUL8iAL21DuxlBOPjSNw
-         tzai1ynqs3t6pJXIBls9/Ny7OpbUyJdphxDreDuZqWoHU2W6ELBifq+ZgyP7EpiAcXTS
-         HtRA==
-X-Forwarded-Encrypted: i=1; AL+hErGpfm5dI+wm0bM7GGyB1epu/FJDm/CtM9uiNFatC0s+4M7TjnCshVTWEclJIanF3ib78+QHFDPGr8Hp@lists.infradead.org
-X-Gm-Message-State: AB4q+uEnQlRiuKv927fNbzEgIl3r7CS90ugFSWjWF+NSdX3Z19Tdnqox
-	VgZouI8FpHZ66LtWNxzss+9j72apNYd8wbENP1d2yUhSVPn1D+iTHb0QM/HaQ+Svzoz4e5PsMgT
-	TYNy2Q2UNsdk+cJl19h7NDziS7qvheYs=
-X-Gm-Gg: AZFdTZdpXOuB1ahcksCr9V33Gz0ig5cz13B5J2/aNabJVqv0WiFbWGPpN1r/5Y5uHRI
-	ZVPFsa8yV0eedDnc77EkDrirKVe/FZd2ScFc4ZPTl2x6a4q+7HTg06h3DRb7b2DuxHJf+262dP0
-	jWFl1Ieb4/OkjzClNN7FDoyPFlEMFmkfczzLFYTNtBtYk7KPcDODdc5Y5iDazBAv7Gxn90289uQ
-	BHrPHHwC5z27J3Z4Y0mw6sTnTVXRszgDrfBs4dGYzSDECMDNBVi5KHwgVd2bfmPg6S9S4DaCJpW
-	cN4yUhLOgNbVSDmeLhGDqKujXBm0pec1jagGNyi/wKcMu4K0RUOqDwxQpQjV4XlMOREUoAJfzS8
-	i0MJF57BB+zUqOhBu/Ogt0mXHtGNPqt5ZrkZkeIb2a1bQdVE1I+gYRxEteLlVd0dYMfDPft20QV
-	qGfLCnxSz7T0MJEbBsImqejJCi7UEvgOwpSF6iLXdDdhid/S8uSOrv1MQvS9wLAO/XTXJsRIpj3
-	k1b2XwLfnoODX3iize8kjnD
-X-Received: by 2002:a05:620a:4512:b0:954:e28a:f9e3 with SMTP id
- af79cd13be357-9562d1841afmr4742081185a.67.1798607322449; Tue, 29 Dec 2026
- 21:08:42 -0800 (PST)
+	Wed, 30 Dec 2026 08:10:37 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Content-Type:MIME-Version:
+	Message-Id:Date; bh=Pcsj9tgpvm3OqncsSEG3TtrqXbkj4f3o0yU+EF2GAwM=;
+	b=l92byIFatliEO9XdVjdMLOfvIWyFjXoL718lqhWK8ySyfKbMoj/DumgbYidgtH
+	Rpb5Nq8x+z6MoRr5yhdwvhDzQVnflGiqpBIRAlNr80ikPwLQZ2uT+qxG1VEhNWaN
+	WJoPG4Uy2XDF5Eu1sEW9jbcgRa1akhDhT+Q+Q0Uk0pPcE=
+From: Yao Zhang <zhangyaohao@163.com>
+To: linux-nvme@lists.infradead.org
+Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>
+Subject: [RFC PATCH] nvmet-rdma: Destroy the QP before its cm_id
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261229151457.1399451-1-sashal@kernel.org>
-In-Reply-To: <20261229151457.1399451-1-sashal@kernel.org>
-From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Date: Wed, 30 Dec 2026 10:38:19 +0530
-X-Gm-Features: Aa3M54ohCsQe9hXFX_Rkwb91RUT5d_ts9hoffM4bCE6bvRmB7fFlPcEXI2isThE
-Message-ID: <CAF+NdqFJ=Ud7tQKts4aTLCrOjJXSMqLELCc6=xbfU96L4ThhTg@mail.gmail.com>
-Subject: Re: [PATCH] nvme-fc: mark a completed AEN op idle before it can be resubmitted
-To: Sasha Levin <sashal@kernel.org>
-Cc: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>, Paul Ely <paul.ely@broadcom.com>, 
-	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
-	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
-	James Smart <jsmart833426@gmail.com>, Yi Zhang <yi.zhang@redhat.com>, 
-	Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
-	Mohamed Khalfella <mkhalfella@purestorage.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-CM-TRANSID: _____wCnA2xbvDRrWi56Sg--.64025S3
+Message-Id: <6B34BC61.4E7122.00008@m16.mail.163.com>
+X-Coremail-Antispam: 1Uf129KBjvJXoWxArW3Kr4ktrW3WryUXr4fZrb_yoW5tr1rpr
+	W8G34jv3ykKr4SkrW5A3WUWF1Iya1rAw4UA34xCw1rX3Z8J34fXF4qva4jqaykCrn7JF1k
+	t3W3trZ5uF15AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_Oz3UUUUU=
+Date: Wed, 30 Dec 2026 16:10:09 +0800 (CST)
+X-CM-SenderInfo: x2kd0wx1drxtrr6rljoofrz/xtbC7QEvGms0vGFNpwAA3x
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_210844_097458_6B410378 
-X-CRM114-Status: GOOD (  10.17  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261230_001036_542876_EDCD205B 
+X-CRM114-Status: GOOD (  17.63  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,40 +67,93 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sasha,
+nvmet_rdma_destroy_queue_ib() calls rdma_destroy_id(queue->cm_id) and
+only then ib_destroy_qp(queue->qp).
 
-I could reproduce this and tested the patch in an x86_64 virtme-ng guest
-with KASAN and lockdep, on nvme-7.5 (aa83af9da4f6) plus my three pending
-nvme-fcloop fixes. The test is blktests nvme/058 with nvme_trtype=fc.
+rdma_destroy_id() frees the rdma_id_private. It synchronises with the
+CM event handler (handler_mutex, and the RDMA_CM_DESTROYING state in
+destroy_id_handler_unlock()), but it does not destroy the QP and does
+not synchronise with the QP's asynchronous event handler. Between the
+two calls the QP is alive and still bound to nvmet_rdma_qp_event(),
+while queue->cm_id points to freed memory. On IB_EVENT_COMM_EST the
+handler does
 
-To widen the window I added an msleep(50) right after
-nvme_complete_async_event() (test only), in both kernels:
+    rdma_notify(queue->cm_id, event->event);
 
-  without this patch: crash in the first round
-  with this patch: 10 rounds passed, no KASAN or lockdep report
+without any state check. A COMM_EST delivered in that window, or a
+callback that already read queue->cm_id and was delayed before the
+call, dereferences the freed rdma_id_private.
 
-The crash is the one from your changelog:
+The window needs queue teardown to overlap connection establishment.
+The driver notes that case in a comment in this file: a queue that has
+not seen its ESTABLISHED event is left to the release work, and
+ib_drain_qp() ends the connection by moving the queue pair to the
+error state.
 
-  KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
-  Workqueue: nvmet-wq fcloop_tgt_fcprqst_done_work
+Destroy the QP first with rdma_destroy_qp(queue->cm_id), as the
+err_destroy_qp path of nvmet_rdma_create_queue_ib() already does.
 
-Tested-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Found by inspection; I have no RDMA hardware and have not reproduced
+it. Whether providers can still report COMM_EST after ib_drain_qp() is
+something the RDMA maintainers know better than I do.
 
-My use-after-free fix for nvme_fc_fcpio_done() [1] changes the same
-lines. I have rebased it on top of this patch and tested the two
-together, so I can send a v3 if this one goes in first.
+This is an RFC on purpose. Commit e1a2ee249b19 ("nvmet-rdma: Fix use
+after free in nvmet_rdma_cm_handler()") moved rdma_destroy_id() ahead of
+the QP destruction so that no rdma_cm event can arrive while the queue is
+being torn down. That concern is about nvmet_rdma_cm_handler(), and it
+stays addressed here because rdma_destroy_id() still runs before the
+queue is freed; the reverse order only opens the window described above
+for the QP's own event handler.
 
-[1] "[PATCH v2] nvme-fc: fix use-after-free of the controller in
-nvme_fc_fcpio_done()"
+Two questions: can a provider still report IB_EVENT_COMM_EST (or any
+other QP event) for this QP after ib_drain_qp() has run and before the
+QP is destroyed? And is rdma_destroy_qp() the right call here, as in the
+error path, or would a check of queue->cm_id in the event handler be
+preferred?
 
-Thanks,
-Soumyadip
+Fixes: e1a2ee249b19 ("nvmet-rdma: Fix use after free in nvmet_rdma_cm_handler=
+()")
+
+Signed-off-by: Yao Zhang <zhangyaohao@163.com>
+---
+ drivers/nvme/target/rdma.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
+index f386c388da18..ca7945db470f 100644
+--- a/drivers/nvme/target/rdma.c
++++ b/drivers/nvme/target/rdma.c
+@@ -1380,9 +1380,18 @@ static void nvmet_rdma_destroy_queue_ib(struct nvmet_r=
+dma_queue *queue)
+ 	 */
+ 	sbitmap_for_each_set(&queue->rsp_tags, nvmet_rdma_reclaim_rsp, queue);
+=20
+-	if (queue->cm_id)
++	/*
++	 * The QP was created through the cm_id and its asynchronous event
++	 * handler (nvmet_rdma_qp_event) dereferences queue->cm_id. Destroy
++	 * the QP first, as the error path of nvmet_rdma_alloc_queue() already
++	 * does, so that no event can arrive for a cm_id that is gone.
++	 */
++	if (queue->cm_id) {
++		rdma_destroy_qp(queue->cm_id);
+ 		rdma_destroy_id(queue->cm_id);
+-	ib_destroy_qp(queue->qp);
++	} else {
++		ib_destroy_qp(queue->qp);
++	}
+ 	ib_cq_pool_put(queue->cq, queue->recv_queue_size + 2 *
+ 		       queue->send_queue_size + 1);
+ }
+--=20
+2.47.3
+
 
