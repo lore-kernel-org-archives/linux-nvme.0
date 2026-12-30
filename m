@@ -2,58 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50527606A683
-	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 08:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BEA606A683
+	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 08:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ro05Ue1o;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ym2N4brd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SsjM4sF0;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GvEZDbe4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:To:Subject:From
-	:Message-ID:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:Message-Id:MIME-Version
+	:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Subject:Cc:To:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0nCm5x0UhnJmtHNp9JXKll7Pw/Y1q+b1hLU9SAhyDY8=; b=ro05Ue1oTCwtPw
-	rsm9sWOYoKm9mDEUNEZJVCVi6hs3GflAPKeUMsc82qCdZb9VBZrP31Cdw2zhxnT7GHCb//tlRZFWp
-	DJxIoWjbCPJdZ+aeKo+9lP49EDmxGX0C6mu/z7BiU6aGqJkz0JQwSaWPHtqJRDW95JIWL0oogtNTc
-	jiFk9iR9e+wINMbQCEI+2RMQs3FMcvF38qridf+Zpi7LeVrbEMoIxRvtbpqIiX6BTMd1uPKzt3Y1e
-	62YNPqOlk/bDjkfwagBfymlC8ZjjpKNGRjoRaOKT9INbjEhrId5+iFuDtSSM7aKOsLdWGSGWZDngl
-	IE2B7lUW+hYJGUTA0axQ==;
+	List-Owner; bh=bu8/avkfZmy3ki1pd8vOlFCaYL/6WQAkttykAY6AnUE=; b=SsjM4sF0mTsrS3
+	oo5DcZsXSMFhhVvm6PEMOGsH4+5p/ljHjD1HWAYIQRjhTl+/yCsIKTB45tHZHvG0d5rschU0KxAau
+	mADp4XNO6CDqyOzVQGkyW3A8qb9XJq6nQ+3X0LygznDl/TO2DTvaPd+L/PKRbx5H7jMUGFJBmMsxn
+	YPZvn+Aw8JV6/xukPLrlj0iYINC75F7jcIo0XzZdjvBniml8T4xMJzy1WsVGQOsP+h+pwhvBxRcRu
+	KH0XpBFnSUDGfsjM7eEmdEN1N1JA1vS0V8iXFvslCVIvQe229DA+WokwW52TaVDqNaxPOq+h1flkh
+	cmddx5K1OOZalG/fCy2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xip3T-00000005DFY-3EKB;
-	Wed, 30 Dec 2026 08:29:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xip9p-00000005ERx-2xtV;
+	Wed, 30 Dec 2026 08:35:41 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xip3S-00000005DFN-30l2
+	id 1xip9h-00000005EKu-2QpZ
 	for linux-nvme@lists.infradead.org;
-	Wed, 30 Dec 2026 08:29:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2E08D61220;
-	Wed, 30 Dec 2026 08:29:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61E11F000DB;
-	Wed, 30 Dec 2026 08:29:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619345;
-	bh=0nCm5x0UhnJmtHNp9JXKll7Pw/Y1q+b1hLU9SAhyDY8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Ym2N4brdiOgq8qMwQik2hIlH2ryRw/N7zIrufZNqFgeL2FA2N1o/LNNjfmNct/7TI
-	 kopb27Z5AtFe71/c3FC7/X87WztKlA/6Pv8hGPxWk5AFvymwxvHzJQ0Trki9O0URrH
-	 Q0FMKkzhMAtyChlT5gSSPNYyJm9K13EJnB8tIbQiytqtamH26vnL50BIQSvnacLtgl
-	 DBgIE+xK+WK+ozKByXNAvUtyI7B5qidPeqaSwWJEdtGOHP7fwbDL3JOKH3F6RoyMt3
-	 qPBP0617d6ORUdD/cs+88daryPigVBVVfw3+Dpb6ccz9UBrnfvOFkLrb15N6LY77m7
-	 DNIzsZrcbAdVw==
-Message-ID: <sashiko-outbox-292482@kernel.org>
-From: sashiko-bot@kernel.org
+	Wed, 30 Dec 2026 08:35:35 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Content-Type:MIME-Version:
+	Message-Id:Date; bh=bu8/avkfZmy3ki1pd8vOlFCaYL/6WQAkttykAY6AnUE=;
+	b=GvEZDbe47xoYLa8ShB0kQQ609bB2mEBn3nKTHoyommfTMw2V4T/EgH005wXReK
+	i5FTiptWzUAwqeM0q3o4VRsdREzcpkLCyOzU/E1GLCatMOlKJXnnX/XleIP1lOts
+	/5QX1+y3Fb0fwNlJ5MrV9HU9JYpvj22D7CEbyEeNRB1Jc=
+From: Yao Zhang <zhangyaohao@163.com>
+To: linux-nvme@lists.infradead.org
+Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>
 Subject: Re: [RFC PATCH] nvmet-rdma: Destroy the QP before its cm_id
-To: "Yao Zhang" <zhangyaohao@163.com>, linux-nvme@lists.infradead.org
 In-Reply-To: <6B34BC61.4E7122.00008@m16.mail.163.com>
 References: <6B34BC61.4E7122.00008@m16.mail.163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:29:05 +0000
+X-CM-TRANSID: PygvCgBXv3w2wjRrbDJeOw--.44757S2
+Message-Id: <6B34C236.47B0F2.07620@m16.mail.163.com>
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKF4rXw1DAw1rGrWrXr17Awb_yoWxCwc_Jw
+	4vyr9rWa4kXF92kFyIkF1rZrsru3y3WryFkFW8tr4av3s5JwsrCrsIkw17C3W8JF1xJwsx
+	AFy3XayYyry7WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xREuc_JUUUUU==
+Date: Wed, 30 Dec 2026 16:35:03 +0800 (CST)
+X-CM-SenderInfo: x2kd0wx1drxtrr6rljoofrz/xtbC7halkGs0wjbU4wAA3R
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_003534_010673_9842A15F 
+X-CRM114-Status: UNSURE (   6.35  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,110 +68,29 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] nvmet-rdma: UAF and NULL deref destroying QP before cm_id
-- [Low] nvmet-rdma: wrong function named in
-  nvmet_rdma_destroy_queue_ib() comment
---
+Dear maintainers,
 
-commit 4639df3e3cc43ae20ac5027301e7420aecdb9a35
-Author: Yao Zhang <zhangyaohao@163.com>
+Thanks for the review. The Critical finding is correct: calling
+rdma_destroy_qp() before rdma_destroy_id() does not fence CM callbacks,
+and nvmet_rdma_cm_handler() may still access cm_id->qp / queue after the
+QP is destroyed or id_priv->id.qp is cleared. I withdraw this RFC patch.
 
-nvmet-rdma: Destroy the QP before its cm_id
+The original ordering (rdma_destroy_id() before ib_destroy_qp()) exists
+to synchronize against CM events; any fix for the QP-event window would
+need to protect that path without breaking the CM-handler synchronization.
+I will not submit the proposed QP-first change.
 
-This commit changes nvmet_rdma_destroy_queue_ib() to destroy the QP via
-rdma_destroy_qp() before calling rdma_destroy_id(), rather than calling
-ib_destroy_qp() afterwards.
+Best regards,
+Yao Zhang
+Information Engineering University
+zhangyaohao@163.com
 
-> diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-> index b172c6b574c07..cea3d192d74c7 100644
-> --- a/drivers/nvme/target/rdma.c
-> +++ b/drivers/nvme/target/rdma.c
-> @@ -1386,9 +1386,18 @@ static void nvmet_rdma_destroy_queue_ib(struct nvm=
-et_rdma_queue *queue)
->  	 */
->  	sbitmap_for_each_set(&queue->rsp_tags, nvmet_rdma_reclaim_rsp, queue);
-> =20
-> -	if (queue->cm_id)
-> +	/*
-> +	 * The QP was created through the cm_id and its asynchronous event
-> +	 * handler (nvmet_rdma_qp_event) dereferences queue->cm_id. Destroy
-> +	 * the QP first, as the error path of nvmet_rdma_alloc_queue() already
-> +	 * does, so that no event can arrive for a cm_id that is gone.
-> +	 */
-
-[Severity: Low]
-This comment cites nvmet_rdma_alloc_queue(), but the err_destroy_qp path
-that calls rdma_destroy_qp() is in nvmet_rdma_create_queue_ib().
-
-> +	if (queue->cm_id) {
-> +		rdma_destroy_qp(queue->cm_id);
->  		rdma_destroy_id(queue->cm_id);
-> -	ib_destroy_qp(queue->qp);
-> +	} else {
-> +		ib_destroy_qp(queue->qp);
-> +	}
-
-[Severity: Critical]
-Can calling rdma_destroy_qp() before rdma_destroy_id() here cause a
-use-after-free on cm_id->qp and a NULL pointer dereference on queue in
-nvmet_rdma_cm_handler()?
-
-rdma_destroy_qp() only takes id_priv->qp_mutex, frees id_priv->id.qp, and
-clears it afterwards without fencing CM callbacks.  Meanwhile, CM events
-invoke nvmet_rdma_cm_handler() under id_priv->handler_mutex and recover
-queue via cm_id->qp->qp_context:
-
-CPU0 (release_work)               CPU1 (CM event)
-nvmet_rdma_destroy_queue_ib()
-  rdma_destroy_qp(queue->cm_id)
-    mutex_lock(&id_priv->qp_mutex)
-                                  cma_ib_handler()
-                                    mutex_lock(&id_priv->handler_mutex)
-                                    nvmet_rdma_cm_handler()
-                                      if (cm_id->qp)
-    ib_destroy_qp(id_priv->id.qp)
-      kfree(qp)
-                                        queue =3D cm_id->qp->qp_context
-                                          <-- use-after-free
-    id_priv->id.qp =3D NULL
-    mutex_unlock(&id_priv->qp_mutex)
-  rdma_destroy_id(queue->cm_id)
-
-Once id_priv->id.qp is cleared and before rdma_destroy_id() blocks further
-events, any CM event on the queue cm_id arrives with queue =3D=3D NULL.  On
-iWARP, cm_close_handler() calls iw_rem_ref(qp) (unblocking destroy_qp)
-right before delivering RDMA_CM_EVENT_DISCONNECTED.
-
-Because commit e1a2ee249b19 ("nvmet-rdma: Fix use after free in
-nvmet_rdma_cm_handler()") removed the NULL check on queue, queue events
-such as RDMA_CM_EVENT_DISCONNECTED and RDMA_CM_EVENT_ESTABLISHED
-immediately dereference a NULL queue.
-
-Child queue cm_ids also inherit port in cm_id->context, and
-nvmet_rdma_cm_handler() and nvmet_rdma_device_removal() treat !queue as a
-listener cm_id.
-
-With queue =3D=3D NULL, RDMA_CM_EVENT_DEVICE_REMOVAL runs
-xchg(&port->cm_id, NULL), clobbering and leaking the live listener cm_id
-(or writing to freed port memory if nvmet_rdma_remove_port() already ran).
-RDMA_CM_EVENT_ADDR_CHANGE similarly schedules port->repair_work on it.
-
-The err_destroy_qp path in nvmet_rdma_create_queue_ib() avoids this only
-because it runs synchronously inside RDMA_CM_EVENT_CONNECT_REQUEST with
-handler_mutex already held before rdma_accept().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6B34BC61.4E7122.000=
-08@m16.mail.163.com?part=3D1
 
