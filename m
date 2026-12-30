@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E534606A31F
-	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 00:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB94606A31F
+	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 00:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HzH6UBVq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXyTFaDk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VawBaDWB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvE5eZ2d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DYEgeBfRsA/wZfcDi5/nJrtQekvzz65CocfU+ryp/HA=; b=HzH6UBVqEgXPAD
-	0isgaOO4+Kt6Kmk8qNhl9bdAXZbQLVJh9wQA1nX4x8lYGxR6F1YghY/d0+TXWqXOv9uNAu0ybXRVa
-	VX2bt6X997O6BVb01qYdI71NkN+pS0IAHuhH+9FtWdIr7ob/oZ3yqir5YBgTn0dHlFvwvzdagnUpA
-	5xdsKEMfZg1b4Y6T38kPVdta9iogcj2JU3PmZCfQgg2i3OzLphUgCrpWlRoFX34oDHcZm/8V2guWm
-	fEuZbRuGvpzyZT+jd0yAk38h3Yx8Gjrxm+JQuIfzF70uXeCVZZVTd9XL69byzogygXT2XOb67vlxP
-	hxAuEj13Vyfl2BKri07Q==;
+	List-Owner; bh=UIRzmonmQiKbcDjWZFGtWVnCX4n6IP7UHuoz9tsPHsc=; b=VawBaDWBzmV54E
+	PNFtH3bEZkZBShO7mMs8E1hYC83KwhjrxuxqVVaNSjavbjAuyW0fVMlaxE/CCb2DPg61Dg1RCbLCL
+	tSlC5/Sx6JRQt16ZDyX3+Cv1rzUiQ1huQZ0RatJKmbWaW8sDwECbqTWIWWJz1S/hB0797CgmYHl0p
+	DYAiXcolRTgIDM8zsovvBOX9yN7bH5sTz7mIzGLr6hWpUnNFc9RmcLO4d6UBQ8VndC+wl30fjHZ5E
+	xye5OXcifN6eEB8jNFjAESdYKbpbCgAfUgkk0nHXuJK0VmRF4hSfxBKNk4WJCaGS0+SfWN58Gft6L
+	fwmq89lbh0jDU+VcQPvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xihlo-00000004py3-2psZ;
-	Wed, 30 Dec 2026 00:42:24 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xihlr-00000004pzx-3sCC;
+	Wed, 30 Dec 2026 00:42:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xihln-00000004px9-0udy
+	id 1xihlp-00000004pyo-31L1
 	for linux-nvme@lists.infradead.org;
-	Wed, 30 Dec 2026 00:42:23 +0000
+	Wed, 30 Dec 2026 00:42:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 19F56611D3;
-	Wed, 30 Dec 2026 00:42:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7752D1F000D9;
-	Wed, 30 Dec 2026 00:42:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1C872417B2;
+	Wed, 30 Dec 2026 00:42:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C1A1F000DB;
+	Wed, 30 Dec 2026 00:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798591341;
-	bh=DYEgeBfRsA/wZfcDi5/nJrtQekvzz65CocfU+ryp/HA=;
+	s=k20260515; t=1798591345;
+	bh=UIRzmonmQiKbcDjWZFGtWVnCX4n6IP7UHuoz9tsPHsc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hXyTFaDkQh1sMHLXQxZxfTofBjZNOiFGIHs3MNjP8s8jSstL6PFYqw5zc5eJpmMr3
-	 ySCFVGyLj6LF6WHTfn/RiEphBN7oKoF/Ff+E2yXbSK2T2gZEyz4gpPJ/shODLMb1XE
-	 kyGWxztrme65b2Sdbaw9OHgs/iihpmfcZZac5pKCjsrf2AaUHkc+EB/SkghsPYmBjq
-	 CBzOaLO54pBSAIyP4tpNdepZ+OMKj9hJq9p531T03Gc7ECX7DMh2EDSrIT3JhqrgML
-	 ZGN9cIVaMxBvx+WFtcKPimQF+mj1ucYXoCPbNAfs9fKRHA+ld1EM1cfn/DivGJNG6k
-	 sWiHJaE6eGBCQ==
+	b=AvE5eZ2d3vjXhHs518uv20zp4qV3RXgpS4LK/qoOVHAdhJhPQhz6vrPasOrw9Ge/z
+	 Z1P/WyyVXFrjyEUIx6RY2ID5d0wv1xkeR6weqQSSlnECR08PNgOrwzWpKgwWNTVhAn
+	 Ab7Oi8pwVmJtxsJoie4PAwuVle2pz0bHp0SSgPSrrd4XzY/+kcGpw+NxO+OrKMHdfd
+	 kQxgR4M2PZZdfSc3AOb87XbZHqpux7XV9PGWMpgvAcyXsq5lwjUxKLwP1FsOE4jRFm
+	 CkxMJcrYFYJ5OmMiAg4rFxfO/DH3P9MFxyoj+mgFhimFbUfGxaipubOo5kkgJ+ABVl
+	 qrcztMCy+GSzg==
 From: Sasha Levin <sashal@kernel.org>
 To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
 	Paul Ely <paul.ely@broadcom.com>,
@@ -57,9 +57,9 @@ Cc: linux-nvme@lists.infradead.org,
 	Daniel Wagner <wagi@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/4] nvme-fc: hold a reference to the remote port for the LS receive work
-Date: Tue, 29 Dec 2026 19:42:14 -0500
-Message-ID: <20261230004217.1613133-2-sashal@kernel.org>
+Subject: [PATCH 3/4] nvme-fc: format the Disconnect LS accept before it can be sent
+Date: Tue, 29 Dec 2026 19:42:16 -0500
+Message-ID: <20261230004217.1613133-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230004217.1613133-1-sashal@kernel.org>
 References: <20261230004217.1613133-1-sashal@kernel.org>
@@ -84,34 +84,40 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvme_fc_handle_ls_rqst_work() can lock a remote port that has been
-freed:
+A Disconnect Association LS can be answered and freed while the work
+item is still in nvme_fc_ls_disconnect_assoc() with it. The response
+can then go out with length 0, and the work item uses a request that has
+been freed:
 
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x43/0x60
-  Read of size 1 at addr ff1100010e0ef0b0 by task kworker/7:1/93
+  BUG: KASAN: slab-use-after-free in nvme_fc_handle_ls_rqst_work+0xaa6/0x1860
+  Read of size 8 at addr ff11000004aea988 by task kworker/7:1/91
   Workqueue: events nvme_fc_handle_ls_rqst_work
   Call Trace:
-   _raw_spin_lock_irqsave+0x43/0x60
-   nvme_fc_handle_ls_rqst_work+0x4b/0x1860
+   nvme_fc_handle_ls_rqst_work+0xaa6/0x1860
   [...]
-  Freed by task 406:
+  Freed by task 546:
    kfree+0x195/0x500
-   nvme_fc_rport_put+0x239/0x2f0
-   nvme_fc_unregister_remoteport+0x408/0x4a0
-   fcloop_delete_remote_port+0x202/0x2c0 [nvme_fcloop]
+   nvme_fc_xmt_ls_rsp_free+0x2b5/0x2d0
+   fcloop_t2h_xmt_ls_rsp+0x123/0x310 [nvme_fcloop]
+   nvme_fc_xmt_ls_rsp+0x180/0x210
+   nvme_fc_delete_association+0x26c/0x9e0
+   nvme_fc_reset_ctrl_work+0x3d/0x1f0
 
-The work item is part of the remote port, but only the LS requests on
-the port's list hold the port for it. Answering the last request drops
-its reference. If the port has been unregistered, that can free it. As
-above, the port can also be unregistered and freed right after that. The
-work item still goes back to "restart" and takes rport->lock.
+Once nvme_fc_match_disconn_ls() has stored the request in
+ctrl->rcv_disconn, nvme_fc_delete_association() or the error path of
+nvme_fc_create_association() can take it from there and send the
+response. The request is freed when the LLDD calls done. This can happen
+at once if the controller is already being reset when the LS arrives, for
+example because its commands failed first. The work item formats the
+accept only after the match.
 
-Give the work item a reference of its own. nvme_fc_rcv_ls_req() takes
-it before it adds the request to the list, because a work item that is
-already running can release the request as soon as the lock is dropped,
-and drops it again if the work item was queued already. Cancelling the
-work item in nvme_fc_free_rport() instead cannot work, as the last put
-can come from the work item itself.
+The window is a few instructions long. The report is from a test with 64
+controllers on the port and a real-time task that kept taking the CPU
+away from the work item.
+
+Format the accept before the request is matched to a controller. If no
+controller matches, the reject overwrites it. nvmet-fc already formats
+its accept before it stores the request in the association.
 
 Found while analysing a report from slockdep, a static lock-order checker.
 
@@ -119,42 +125,46 @@ Fixes: 14fd1e98afaf ("nvme-fc: Add Disconnect Association Rcv support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/fc.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/nvme/host/fc.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index f9e25261d408e..c634172d931f5 100644
+index 0f828626fc739..cb08b309184c5 100644
 --- a/drivers/nvme/host/fc.c
 +++ b/drivers/nvme/host/fc.c
-@@ -1662,6 +1662,9 @@ nvme_fc_handle_ls_rqst_work(struct work_struct *work)
- 		goto restart;
- 	}
- 	spin_unlock_irqrestore(&rport->lock, flags);
+@@ -1535,6 +1535,16 @@ nvme_fc_ls_disconnect_assoc(struct nvmefc_ls_rcv_op *lsop)
+ 
+ 	ret = nvmefc_vldt_lsreq_discon_assoc(lsop->rqstdatalen, rqst);
+ 	if (!ret) {
++		/*
++		 * Format the accept before the request is matched to a
++		 * controller, which can send the response and release the
++		 * request as soon as it has it.
++		 */
++		lsop->lsrsp->rsplen = sizeof(*acc);
++		nvme_fc_format_rsp_hdr(acc, FCNVME_LS_ACC,
++				       fcnvme_lsdesc_len(sizeof(*acc)),
++				       FCNVME_LS_DISCONNECT_ASSOC);
 +
-+	/* pairs with the nvme_fc_rport_get() in nvme_fc_rcv_ls_req() */
-+	nvme_fc_rport_put(rport);
- }
- 
- static
-@@ -1764,10 +1767,17 @@ nvme_fc_rcv_ls_req(struct nvme_fc_remote_port *portptr,
- 		ret = -ENOTCONN;
- 		goto out_unmap;
+ 		/* match an active association */
+ 		ctrl = nvme_fc_match_disconn_ls(rport, lsop);
+ 		if (!ctrl)
+@@ -1554,15 +1564,6 @@ nvme_fc_ls_disconnect_assoc(struct nvmefc_ls_rcv_op *lsop)
+ 		return true;
  	}
-+	/*
-+	 * The work item needs a reference of its own: it uses the remote
-+	 * port after it has released the last LS request, and it can
-+	 * release this one as soon as rport->lock is dropped.
-+	 */
-+	nvme_fc_rport_get(rport);
- 	list_add_tail(&lsop->lsrcv_list, &rport->ls_rcv_list);
- 	spin_unlock_irqrestore(&rport->lock, flags);
  
--	schedule_work(&rport->lsrcv_work);
-+	if (!schedule_work(&rport->lsrcv_work))
-+		nvme_fc_rport_put(rport);
- 
- 	return 0;
- 
+-	/* format an ACCept response */
+-
+-	lsop->lsrsp->rsplen = sizeof(*acc);
+-
+-	nvme_fc_format_rsp_hdr(acc, FCNVME_LS_ACC,
+-			fcnvme_lsdesc_len(
+-				sizeof(struct fcnvme_ls_disconnect_assoc_acc)),
+-			FCNVME_LS_DISCONNECT_ASSOC);
+-
+ 	/*
+ 	 * the transmit of the response will occur after the exchanges
+ 	 * for the association have been ABTS'd by
 -- 
 2.53.0
 
