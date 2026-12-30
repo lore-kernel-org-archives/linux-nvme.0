@@ -2,48 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F33606A683
-	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 00:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214BD606A335
+	for <linux-nvme@archiver.kernel.org>; Wed, 30 Dec 2026 00:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KZTCWzUA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntC7DjGo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vbVmYDiP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/b0JZWM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=oMubHFrVcSH9G4bWH8qsiRVGqGqQnLSa3bK47M9dSyk=; b=KZTCWzUAx4Osc8Eubi57YSemi7
-	G3hRJbpN8fYEnUxM33SShzOmp1tG+FV35FcRVnXEji+DAkO1/gRp7m8CKiweJzgF4HmgOZu8tmM+C
-	nfHq6xnH70sW9T5PCNJ4myFZANIC4/M1+F+4lLQ6jjSzbqXdNiaumHDP60JMQwXTFUdxHqV8df3N6
-	M3jWc5UOdXitlu5E/vrrbRIypoVB9C7Im27GUw/K9h3a/BhQeGot/0HIoeSPe1zajix8pQzRX7d25
-	eH9YOFrlyADcCqp6K3ayNTeGxM1SDfjMiimjcBgDS+bfn3T7dWcHvpWHDe/ZCuZw/1xuEVXqPO4IR
-	zwADSLIQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=LtFJVAM8VcuMaqBNlUgGDen9MIZz9w17r98Hz/Lz9mE=; b=vbVmYDiPZ83cVy
+	KB0B5/KkfYI1DeYPDxV2KmjcNXrHFjo96nzANDHTgKXaKQH3GBeqUZJGEwqjeZu6EjYzTx9SV6Lf5
+	RQKLQ0T5rUxK8/fED2PHbi9bWDk4uCA57CC0R9AD8epWKQrF7VuzMuHVW2auaPBJujcH3U9RH8zYi
+	5Xf37QVTCY1i5OeftKorQ5s0BBcq1kDFUx4BemieIEByPBUDW0aNQYc1FjRMVnJCRkVqROwbPiUIQ
+	gYCnERglbKA07K0O2BVDqqXgIrO1Nefsfm96PsU3JvR122BtmYD2THn/ttx+SlaI6NRx/296yk+0h
+	OuKYzhwA/myb8bkEZMug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xihll-00000004px1-2Trn;
-	Wed, 30 Dec 2026 00:42:21 +0000
+	id 1xihlo-00000004pyG-3Mmz;
+	Wed, 30 Dec 2026 00:42:24 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xihlk-00000004pwv-3q9l
+	id 1xihln-00000004pxi-36bu
 	for linux-nvme@lists.infradead.org;
-	Wed, 30 Dec 2026 00:42:20 +0000
+	Wed, 30 Dec 2026 00:42:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5312B41FC1;
-	Wed, 30 Dec 2026 00:42:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9B31F000DA;
-	Wed, 30 Dec 2026 00:42:18 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8099741FA4;
+	Wed, 30 Dec 2026 00:42:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151111F000DA;
+	Wed, 30 Dec 2026 00:42:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798591340;
-	bh=oMubHFrVcSH9G4bWH8qsiRVGqGqQnLSa3bK47M9dSyk=;
-	h=From:To:Cc:Subject:Date;
-	b=ntC7DjGoNXVzNOWUaEb5BXsOlx4grXV88JkdDFX0pg2D47smwqTmbSDZdkBho8bVi
-	 6urFeS/+Aatt0Wov1M/VElQKX3kKsnWnoyoXX5gTNpfUWhPGcO/3hiIssy6LoiWyXN
-	 gdCywcG2RwRBtCVlgw6MbVfh5oQBUTzaoaf1JhAyJ0xwokP8yKbxgitqXcSrUhmS5K
-	 noa9I/7x2W8nSCuuZ6HsjoLokXKyeWvGHIIIZfaMUI/nXPeMKSHkOT1q5AOBUzrTZ7
-	 VRQ/rlnc24us2Jr5SfdH5XS8lCZV0j3ELJYOgQ9ILY26XjJeFtyssPigA4R/+AnYJH
-	 EHFmRfWUWpOkQ==
+	s=k20260515; t=1798591343;
+	bh=LtFJVAM8VcuMaqBNlUgGDen9MIZz9w17r98Hz/Lz9mE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Q/b0JZWMWj6FjEirJjTpCAAUM5qnoAT8o2qBcZQQdcMFteB7KWSQH4K6xtdymvDWj
+	 h61HSNRAvrnpAkqRo3Plv34wXOcxE2l4D9GWvzFwY/5Kv+JK/xYESj8jAYlPL97sVr
+	 64MBgSL51uONdVKdQC8XTLQiollhJSbn/MqIobkfzfYnl2EMsDiiZNHgJPJwk9yGzd
+	 XOG2PALYbHNeQwaSft37CTdz+NditbWiNfP9YpKzDEXpk+1CzPPwuLTUgN1LroGUKA
+	 TF5VrHplMt6XDtbwS0zKJ1Sonnzq/U5thfnVW2lM1PsUQ9dAEkN6/AEcagYDIvMNJB
+	 pMTE1r9U5lQcQ==
 From: Sasha Levin <sashal@kernel.org>
 To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
 	Paul Ely <paul.ely@broadcom.com>,
@@ -56,11 +55,14 @@ Cc: linux-nvme@lists.infradead.org,
 	Hannes Reinecke <hare@suse.de>,
 	Justin Tee <justintee8345@gmail.com>,
 	Daniel Wagner <wagi@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 0/4] nvme-fc: fix the work item that answers received LS requests
-Date: Tue, 29 Dec 2026 19:42:13 -0500
-Message-ID: <20261230004217.1613133-1-sashal@kernel.org>
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/4] nvme-fc: set up the LS response when the LS request is received
+Date: Tue, 29 Dec 2026 19:42:15 -0500
+Message-ID: <20261230004217.1613133-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230004217.1613133-1-sashal@kernel.org>
+References: <20261230004217.1613133-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -74,56 +76,94 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvme-fc answers the LS requests that an LLDD hands to it from a work
-item of the remote port, nvme_fc_handle_ls_rqst_work(). Four things
-go wrong there when the remote port or the controller goes away while
-a Disconnect Association LS of the target is on its way through it:
+If a remote port is unregistered while an LS request from it waits for
+nvme_fc_handle_ls_rqst_work(), the work item rejects the request and
+gives the LLDD a response that was never set up. With nvme-fcloop:
 
-  1/4 the work item locks a remote port that has been freed
-  2/4 a reject is given to the LLDD in a response that was never set up
-  3/4 an accept can be sent, and freed, before it has been formatted
-  4/4 the reject of an older LS reads a newer one that can be freed
+  BUG: KASAN: null-ptr-deref in fcloop_t2h_xmt_ls_rsp+0xff/0x310 [nvme_fcloop]
+  Read of size 24 at addr 0000000000000000 by task kworker/5:1/89
+  Workqueue: events nvme_fc_handle_ls_rqst_work
+  Call Trace:
+   __asan_memcpy+0x29/0x70
+   fcloop_t2h_xmt_ls_rsp+0xff/0x310 [nvme_fcloop]
+   nvme_fc_xmt_ls_rsp+0x180/0x210
+   nvme_fc_handle_ls_rqst_work+0xa5c/0x1860
+  [...]
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  RIP: 0010:0x0
+  Call Trace:
+   fcloop_t2h_xmt_ls_rsp+0x123/0x310 [nvme_fcloop]
+   nvme_fc_xmt_ls_rsp+0x180/0x210
+   nvme_fc_handle_ls_rqst_work+0xa5c/0x1860
 
-With nvme-fcloop and KASAN the first three show on an unmodified
-kernel: 1 when the remote port is deleted just as the host has answered
-the LS, 2 when it is deleted just as the target has sent the LS, both
-within a few rounds, and 3 with 64 controllers on the port and a
-real-time task that keeps the work item off its CPU. 4 was found by
-reading; it needs a second LS for one association, which nvmet-fc does
-not send. The oops of 2 has been reported from blktests [1][2], and
-commit dd677d059838 ("nvmet-fcloop: Check remoteport port_state before
-calling done callback") took care of one case of it in nvme-fcloop.
-That check is no longer needed after 2/4; it is left alone.
+rspbuf, rspdma, done and nvme_fc_private of struct nvmefc_ls_rsp are
+set in nvme_fc_handle_ls_rqst(), which the work item calls only for a
+remote port that is online. For any other port it formats the reject
+itself and calls ->xmt_ls_rsp() with whatever the LLDD had in the
+structure. nvme-fcloop copies the response from rspbuf and calls done,
+as above. lpfc and qla2xxx normally refuse to send to such a port, but
+use rspdma and done if they do send.
 
-The blktests case of [2] still fails with this series: it also hits a
-use after free of the LS request between nvmet-fc and nvme-fcloop, which
-needs a separate fix.
+nvme-fc-driver.h says that the transport sets all of the structure for
+->xmt_ls_rsp(), and that it makes this call for an unregistered port too,
+so that the LLDD can call done. Commit dd677d059838 ("nvmet-fcloop: Check
+remoteport port_state before calling done callback") made nvme-fcloop
+return an error for such a port, but only when its target port is gone
+as well.
 
-Tested in VMs on nvme-7.5-staging and on mainline, and with the first
-two reproductions on 6.18.y and 6.12.y. Not tested with lpfc or qla2xxx.
+Set the response up in nvme_fc_rcv_ls_req(), before the request is put
+on the list, so that it is valid whichever way the request is answered.
 
-[1] https://lore.kernel.org/all/21255200-a271-4fa0-b099-97755c8acd4c@work/
-[2] https://lore.kernel.org/all/atBXOkGBUE5FxZXO@shinmob/
+Found while analysing a report from slockdep, a static lock-order checker.
 
-Sasha Levin (4):
-  nvme-fc: hold a reference to the remote port for the LS receive work
-  nvme-fc: set up the LS response when the LS request is received
-  nvme-fc: format the Disconnect LS accept before it can be sent
-  nvme-fc: take the LS command for a Disconnect LS reject from that LS
+Fixes: 14fd1e98afaf ("nvme-fc: Add Disconnect Association Rcv support")
+Cc: stable@vger.kernel.org # 5.10.x: 0164d1350a65: nvme-fc: do not reference lsrsp after failure
+Cc: stable@vger.kernel.org # 5.10.x
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/nvme/host/fc.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
- drivers/nvme/host/fc.c | 47 ++++++++++++++++++++++++++----------------
- 1 file changed, 29 insertions(+), 18 deletions(-)
-
-
-base-commit: 51eeae9c13d686c90cde96159302b5c8b959b523
+diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+index c634172d931f5..0f828626fc739 100644
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -1589,13 +1589,6 @@ nvme_fc_handle_ls_rqst(struct nvmefc_ls_rcv_op *lsop)
+ 	struct fcnvme_ls_rqst_w0 *w0 = &lsop->rqstbuf->w0;
+ 	bool ret = true;
+ 
+-	lsop->lsrsp->nvme_fc_private = lsop;
+-	lsop->lsrsp->rspbuf = lsop->rspbuf;
+-	lsop->lsrsp->rspdma = lsop->rspdma;
+-	lsop->lsrsp->done = nvme_fc_xmt_ls_rsp_done;
+-	/* Be preventative. handlers will later set to valid length */
+-	lsop->lsrsp->rsplen = 0;
+-
+ 	/*
+ 	 * handlers:
+ 	 *   parse request input, execute the request, and format the
+@@ -1758,6 +1751,13 @@ nvme_fc_rcv_ls_req(struct nvme_fc_remote_port *portptr,
+ 	lsop->rport = rport;
+ 	lsop->lsrsp = lsrsp;
+ 
++	lsrsp->nvme_fc_private = lsop;
++	lsrsp->rspbuf = lsop->rspbuf;
++	lsrsp->rspdma = lsop->rspdma;
++	lsrsp->done = nvme_fc_xmt_ls_rsp_done;
++	/* Be preventative. handlers will later set to valid length */
++	lsrsp->rsplen = 0;
++
+ 	memcpy(lsop->rqstbuf, lsreqbuf, lsreqbuf_len);
+ 	lsop->rqstdatalen = lsreqbuf_len;
+ 
 -- 
 2.53.0
 
