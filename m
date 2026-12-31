@@ -2,79 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0AD606A689
-	for <linux-nvme@archiver.kernel.org>; Thu, 31 Dec 2026 05:03:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF57606A6A8
+	for <linux-nvme@archiver.kernel.org>; Thu, 31 Dec 2026 05:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g7Mny/DY;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yqp459lO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=17pjfgR/;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0SCsxjKU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3dblkerOBJyVJ9zHeZ7MEkf4bXXI/cn3Hzgo0uD2fCs=; b=g7Mny/DYn5QdHh
-	36t7PiTkMsMdTU9iLXhDCUyYlp/RsnpqRPAu4QxdlQnoUwVrPCkjfMr/8B2t9OPHhomckZePo2ZK8
-	hmr4rwtFfaI4wrDuikDRo/Od2ZFnt79Ei1zXChnYlzx74j21zJtWgIROoFfe2cdtUh9ztfD8VdUXb
-	UmUTULomALydWExnoMyRYhZDnTXJn38sfxk/gjSE5Lau+HI++LlzhC7PxQls9iWgHa9c0Yu15Oydd
-	K0mqcKNHyIhoJoSk90yrAHF5rJHb3NmPP0QmKakOlmuuUkenTncRA0GMRaH47P8bnK5JRtGYo8Fc0
-	OzQ+bmkihyf4oZBqwj/A==;
+	List-Owner; bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=; b=17pjfgR/UK3/nc
+	COkjkYAJUOVyojKRG6cg5PiCmDVqIzF50hfeWdDUXuJEuhV79204/JAWnOwbb5V6d92piW7BGg468
+	sAuI6Rz1LjvPNkVdeb/RTgitIbhgE37a9V4DLJvBgQLz35NTNYIIuH8xDlLD/NhD+xsvhFqLmVO86
+	hEQaEZZvL/0YYOqJrEieYX6F27aEIoKTMuE5TR3kjhwMHIOUwYgNLDBV08SWFwCSNa6L0ItF/yY11
+	O4eupqqBwkc3X9NdaupxZgZiaZAAJYeBCy5ga6XAnTrALib/21wXBQ1dwer2Mu58GoPHwsJtGJmXJ
+	L6pPyrq7edCEGeUyY8cg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj8KA-00000006tOx-3xWu;
-	Thu, 31 Dec 2026 05:03:38 +0000
-Received: from mail-pg1-x52c.google.com ([2607:f8b0:4864:20::52c])
+	id 1xj8KI-00000006tSg-0J0z;
+	Thu, 31 Dec 2026 05:03:46 +0000
+Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj8K8-00000006tNn-17BK
+	id 1xj8KF-00000006tRL-30TZ
 	for linux-nvme@lists.infradead.org;
-	Thu, 31 Dec 2026 05:03:37 +0000
-Received: by mail-pg1-x52c.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so3165402a12.1
-        for <linux-nvme@lists.infradead.org>; Wed, 30 Dec 2026 21:03:36 -0800 (PST)
+	Thu, 31 Dec 2026 05:03:45 +0000
+Received: by mail-pg1-x532.google.com with SMTP id 41be03b00d2f7-ce41378f809so5995368a12.1
+        for <linux-nvme@lists.infradead.org>; Wed, 30 Dec 2026 21:03:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798693415; x=1799298215; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798693423; x=1799298223; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3dblkerOBJyVJ9zHeZ7MEkf4bXXI/cn3Hzgo0uD2fCs=;
-        b=yqp459lOt59D0nB6VgaCLYk9eriwZ00eA7nTv99A+V+7y+ueFiQAd6nacAnTbl8BUb
-         psSHQuxPBLk3uEPaZ43rniD7VE13DNXpSgLozTY00AGU4bX+E8jvIphlvmNARUScQxhm
-         iKPucXXwffHOQTkocRa4g1jL2p+zMwA4kaEjD0MSNKPYN/yM+Tiaj6RJ7BY+n8jPd5qr
-         YRPXOTUn5oc+kQocM5k24AQ7dt4XtB5xvA25oMpJOcBKqIf/iaio9qDE5zSa5QedeeeO
-         d9N3xh9Mw2U+y4Z68P0LT0oDzKKf3xKnvapFAwVKnc9VmtGH8AmMJMOPYpac3ey3Bnb7
-         0VEA==
+        bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
+        b=0SCsxjKUtN05Lm+Vo9kJMjcWtuqVVbe33q7xsZCWYQyHTByNaxdMfzSh2O8lBIeu7N
+         duFeKLdoP1a5pvuY19XO5PeJ+IiHjTN0l1I9O25ASJ60Hgm0FNk9S4G7oBRTJi/svWl4
+         7oYvUHWtd+wUmSUfxGfZuudzS9xysS4bAV/poOKZ4++6bzDDpxKWFZ35Wbn2XJAgdVUc
+         vQb9Ss44H5wLcLfq4v9wkeSdfmueSkOqo88stKqMLs7r1hN28xro0npKiqQQjvD0Py5a
+         DDKXUP32htEt5RoD5iEFHwD9EqvQO9n8bjInKkdbuccvqBc3aAaMhJvzZORThTmQ5dcX
+         qTtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798693415; x=1799298215;
+        d=1e100.net; s=20260707; t=1798693423; x=1799298223;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3dblkerOBJyVJ9zHeZ7MEkf4bXXI/cn3Hzgo0uD2fCs=;
-        b=d3xh7bBpZij9Lr3ai244cHSzDOZ/2wUZCGWPJP3AO/+KmUg9fLEux27Buws/pfq+ig
-         YvrlvpJ8aqHG25YYzr2gtA2LJ4uDo/gH0OA22X8haF3x1/2NHQ1rBAx6/aGWhWiIoYz1
-         y6GukdAavxQvl9mQ9d571DIaYR6pm4dpms57/FxRXN0VYaQCWJSlxngJpdr6gDBBNt99
-         Q1xQlBy70Zr/NF4WM243tRDP+H4rmgaK1v6URoSM72D8Bwgs6xGeSoYAoEeGhF5oOOXJ
-         DoDEW9vlGY8dz5rMsbWds0FK69fCak2yYVzY2Akk2OkaXh1tW5PTbItLJUJ0re51S+x2
-         qp+g==
-X-Forwarded-Encrypted: i=1; AL+hErEAxmBe5yJAlXwkHWV8aNtym4mbXfuq6zBEEJVxZdpwAKZss01xaQx/9pnGo3UcP8Nct9i0OhoxsClN@lists.infradead.org
-X-Gm-Message-State: AB4q+uGVAGjA1ftrK18P8I80Ycwj+PWyQ680ar/+ipmbk2G/V/pyzFYh
-	sAG2CltIN6dYXYasMAzmSrgcBuoRZJ/24TflPufoEj8Dn89gspg10bQs
-X-Gm-Gg: AZFdTZda0J1UoSYZ1aOOlNhA/Io1hl4ujwj2rWob1RThAOIfJVe13RDaI/YOHQNY6oU
-	4Bm/n1wBiadxz3sNWwu2H6rtDzn+wGYJE+dvScZQQAvfxL8MZLG1bGcbDZHi3E3DpQup67ax7yb
-	0QQQAW+LopLUnRIMSbknsCC2EXOST1sOaPIIx6p7apEEongFCTYHftIsTfnUzbd7NQkzz7dQ9rU
-	TIxZWUCt5u5QjBo+Tdu7nxK9/OcV3UnUz7M4RMDgDXwWECLTJPuhmFJmaZfLm5BgzRpxVdxmFvb
-	SsGyIKnIQIu9pb08QMaBdC17Rz2z7FP3/AUqeO+rShAx0kBXTPMAdFtuT2NK88rNhQRxrfaEcyD
-	wiG4GQyReMx5GdPfDW7j28tqm3V/nhl2TeLpnaTRGEgvd7ZD0M3f+yAXefHHHMa63boFryupTd2
-	F+lyy6VQK348IyGQLbVRPTQEf4rAIe24Xx8ybO0I7GAiac0R385JGaENko8C8AIeN2H0ghmucVk
-	/dzhsrGcNQB58yNy48sKrPRB5JBbKOn0Tb/x9+DOSp6lOo3SUFRGclqD9N4BntfYuDLa3YeqtHQ
-	YTkldzEfOeZctsO4iLKE+EP62APb7EoJNQPRCj3Rqvr8ZeAdc5zYhM8bGfEm/TJo1nAN0n/lLt+
-	heyZ8VyQcWIXiL+NFcVuQNhy40t8df+ktEVOSoAB9qV7jvBquuMsIgthoMjvc+Nu19kNzmYYLEC
-	TKhqe1jZqM9KClu2q7WxfGpKmphC9QdzPtOm+jrZ8sw8eRnh75h0m95SN6XX7C9fpt/mWf0znoo
-	B3TlvzfgzNQ/vbbPPaEkJlirdKVf9o7uw==
-X-Received: by 2002:a17:90b:2d87:b0:3bb:c80a:b76f with SMTP id 98e67ed59e1d1-3bbc80ab94fmr22314069a91.45.1798693415191;
-        Wed, 30 Dec 2026 21:03:35 -0800 (PST)
+        bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
+        b=I75JJCw0Z+wVk0Bvq6GBdr65vYAuacTngtp4TxswqcP2oJ17N9cL0/ChEcmDK0bOxj
+         0V4pTmUVbOS1bu10itT+sDQs1aUxvisqhM90azvCKL4Oe+HaJVVRKfzV0WLUiG+vW0/i
+         tC21lQKaAi8CE3KqAvcV/M3cePsAzPYJOxNRiF5csvsEQFJw1UAgqiUrcrUwGpjSx9y4
+         dR2KdZUEQZnOvqfLXsqa2cdeqR7T0ddmJfZJWWGB8rp0+tWUYXXQ0MGzw32oNDiC9FKw
+         r/1dHjRxebbtXGwCrXSC+l2jG9fSVZvR7SQHbPhIsh4JY3RLuUJuuwrW7Cafn2U3llsh
+         1BGg==
+X-Forwarded-Encrypted: i=1; AL+hErGjrnfHD4p7KfMfMmwhLqOvuossP5qlsV40Vg8YhI5m1KZITTQ6zgufJ5pPEswLjcrFmbeSXb1yaRJr@lists.infradead.org
+X-Gm-Message-State: AB4q+uEddIPbjqRdCqLYfhwFpjMC/D+uKhyOiddIhV/mBy6ewsy0Frrn
+	vGJgg+VOs5DhzjGU9S9XFmfZvFq/jsOtC9k5A7T4ig1gbUqt6XACUo7w
+X-Gm-Gg: AZFdTZcfn3uH9aGGxNGcTLuvRvPcr1CbzUItH2PviQ+tnZNDKvQza5j2F0+7kScuGsa
+	5a3txBPFGMCaCg8UZprDXqWmf6IcdOx1bihetuRMotRFLlRBiVqDPTkGEg0P5+tDLAkVg9IdxAT
+	IaU1UNEHzlhqPuSNMz7LL68HhaEuJzCs+mnIcvbPgxd59jAUQM4JzJftL+c8zejxEVCeca5riNy
+	/tMsZRusFT0k+t2JaXNepxXI1nPDx9rQjLmRuJWqaYGjbg2isPeQqZCP2gTKCDrIDSP+H309TCz
+	A7slsj2VGEHppHBXXw63Wa7vdNhPXBKWNM9jVKQMgWPg7rN1eVtQ275ewp41TTeoh2YD+MKk7bj
+	aa8jDJu9Lom8+f8lQcnNQ+yATqXm8nEAqtZ+HhCAyc0Xl8tIhfjDhQYDFmiqIhcV76aOyqI78Wk
+	hi09/r6TvKvHqcTitVtkojJiikJzlHGgBXv2uxmrx1M5c52URhGCtDqVYmFKLRX1xPt+81jC7g8
+	sPYwDmtgrXaB7NQMMt28XuG5oXeh0PRpCnZ6KHPebjAoK8WrxqGXZaenyBeYL6PCiBYtByKOHuW
+	NtN3iacbYhYCUg0odSghuBWagSupCvQhIwD+BqNhiklTPfrwv7UYAYlDVs6mmIGLE7b1z1qByt4
+	8tIx3Xg92PxI4aiLbsUBAkdYXsw9kxBm/TGsEdaJXlV80Aguz67w3op/FiPf1gxehOMAwXvF1so
+	PbOhbpEeaMbLStDNLmrwkOk2JS+t6jkoGQXJR7ywxvQwiGOOzS/NkmGKTnej5lBvpl9KFTXdal2
+	l2FtQF1uQhI2d/31OuIw4aXsXNBX8KJGw==
+X-Received: by 2002:a17:90b:35c3:b0:3b9:53f5:da24 with SMTP id 98e67ed59e1d1-3bbbb7d8dabmr24489597a91.45.1798693422556;
+        Wed, 30 Dec 2026 21:03:42 -0800 (PST)
 Received: from desktop-ukjw9at.dns (ec2-18-136-141-157.ap-southeast-1.compute.amazonaws.com. [18.136.141.157])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm25463690a91.1.2026.12.30.21.03.28
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm25463690a91.1.2026.12.30.21.03.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:03:34 -0800 (PST)
+        Wed, 30 Dec 2026 21:03:42 -0800 (PST)
 From: Bin Luo <luob87709@gmail.com>
 To: hch@lst.de,
 	sagi@grimberg.me,
@@ -96,9 +96,9 @@ Cc: john.fastabend@gmail.com,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] net/handshake: pin consumer module across TLS handshake callbacks
-Date: Thu, 31 Dec 2026 13:03:16 +0800
-Message-ID: <20261231050317.452-2-luob87709@gmail.com>
+Subject: [PATCH v3 2/2] nvmet-tcp: cancel pending TLS handshakes on teardown
+Date: Thu, 31 Dec 2026 13:03:17 +0800
+Message-ID: <20261231050317.452-3-luob87709@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231050317.452-1-luob87709@gmail.com>
 References: <20261231050317.452-1-luob87709@gmail.com>
@@ -106,8 +106,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_210336_339578_0D2DAF51 
-X-CRM114-Status: GOOD (  18.42  )
+X-CRM114-CacheID: sfid-20261230_210343_763740_129AEAA2 
+X-CRM114-Status: GOOD (  17.52  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,499 +127,218 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-TLS handshake completion callbacks (args->ta_done) run in tlshd's
-preemptible netlink syscall context.  When a consumer is a loadable
-module (such as nvmet_tcp, nvme_tcp, or sunrpc), unloading the module
-after completing or draining handshakes can race with tlshd returning
-out of the completion callback and unmap module text while it is still
-executing.
+Queues waiting in NVMET_TCP_Q_TLS_HANDSHAKE do not have
+nvmet_tcp_state_change() installed and hold an extra handshake kref
+along with a delayed timeout work (tls_handshake_tmo_work) queued on
+nvmet_wq.
 
-Capture THIS_MODULE automatically via macro wrappers around the
-tls_*_hello_*() submission entry points and add an hp_cancel hook to
-struct handshake_proto.  When the caller is a loadable module, take a
-module reference on submission (returning -ENODEV if the module is
-already unloading) and release it from built-in net/handshake code only
-after ta_done() returns, on successful cancellation, or on
-error/destruction.  Update the handshake documentation and KUnit tests
-to cover the new hp_cancel and early-error hp_destroy paths.
+nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit() only call
+kernel_sock_shutdown(), which neither cancels pending TLS handshakes
+nor disarms tls_handshake_tmo_work, allowing nvmet_tcp to unload while
+the delayed work still points into unloaded module memory.  Also,
+nvmet_tcp_tls_handshake() queues tls_handshake_tmo_work after
+tls_server_hello_psk() publishes the request without holding a local
+queue reference or rechecking queue->state, so an immediate handshake
+failure can release and free the queue before queue_delayed_work() runs.
 
-Fixes: 2fd5532044a8 ("net/handshake: Add a kernel API for requesting a TLSv1.3 handshake")
+Fix this by:
+- Calling nvmet_tcp_schedule_release_queue() after
+  kernel_sock_shutdown() in a unified nvmet_tcp_shutdown_queue() helper
+  used by both nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit(),
+  and guarding nvmet_tcp_tls_key_lookup() against overwriting
+  NVMET_TCP_Q_DISCONNECTING.
+- Checking the return value of tls_handshake_cancel() in
+  nvmet_tcp_schedule_release_queue() (now reachable via
+  nvmet_tcp_shutdown_queue()) and dropping the extra handshake reference
+  only when cancellation succeeds.
+- Holding a local queue reference across tls_server_hello_psk() and
+  arming tls_handshake_tmo_work under queue->state_lock only while the
+  queue is still in NVMET_TCP_Q_TLS_HANDSHAKE, and propagating the
+  handshake submission error in nvmet_tcp_alloc_queue().
+- Holding lock_sock() around the sk_state check and callback setup in
+  nvmet_tcp_set_queue_sock() so inet_shutdown() cannot race past
+  callback installation.
+- Waiting for nvmet_tcp_queue_list to drain in nvmet_tcp_exit() via
+  wait_event() with lockless list_empty_careful() before flushing
+  nvmet_wq.
+
+Fixes: 675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- Documentation/networking/tls-handshake.rst |  7 +-
- include/net/handshake.h                    | 29 +++++--
- net/handshake/handshake-test.c             | 55 ++++++++-----
- net/handshake/handshake.h                  |  1 +
- net/handshake/request.c                    |  6 ++
- net/handshake/tlshd.c                      | 93 +++++++++++++++++-----
- 6 files changed, 145 insertions(+), 46 deletions(-)
+ drivers/nvme/target/tcp.c | 63 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 55 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/networking/tls-handshake.rst b/Documentation/networking/tls-handshake.rst
-index 4f7bc10..2deda6d 100644
---- a/Documentation/networking/tls-handshake.rst
-+++ b/Documentation/networking/tls-handshake.rst
-@@ -100,8 +100,11 @@ certificate. Then, it invokes this function:
- The function returns zero when the handshake request is under way. A
- zero return guarantees the callback function @ta_done will be invoked
- for this socket. The function returns a negative errno if the handshake
--could not be started. A negative errno guarantees the callback function
--@ta_done will not be invoked on this socket.
-+could not be started (including -ENODEV if the calling module is being
-+unloaded). A negative errno guarantees the callback function @ta_done
-+will not be invoked on this socket. For modular consumers, the
-+tls_*_hello_*() helpers automatically pin THIS_MODULE until @ta_done
-+returns, cancellation succeeds, or socket teardown destroys the request.
+diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+index d8c59ca..9047d37 100644
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -246,6 +246,7 @@ struct nvmet_tcp_port {
+ static DEFINE_IDA(nvmet_tcp_queue_ida);
+ static LIST_HEAD(nvmet_tcp_queue_list);
+ static DEFINE_MUTEX(nvmet_tcp_queue_mutex);
++static DECLARE_WAIT_QUEUE_HEAD(nvmet_tcp_queue_wq);
  
+ static struct workqueue_struct *nvmet_tcp_wq;
+ static const struct nvmet_fabrics_ops nvmet_tcp_ops;
+@@ -1484,16 +1485,33 @@ static void nvmet_tcp_release_queue(struct kref *kref)
  
- To initiate a client-side TLS handshake with a pre-shared key, use:
-diff --git a/include/net/handshake.h b/include/net/handshake.h
-index 8ebd4f9..d7758b1 100644
---- a/include/net/handshake.h
-+++ b/include/net/handshake.h
-@@ -20,6 +20,8 @@ enum {
- typedef void	(*tls_done_func_t)(void *data, int status,
- 				   key_serial_t peerid);
- 
-+struct module;
-+
- struct tls_handshake_args {
- 	struct socket		*ta_sock;
- 	tls_done_func_t		ta_done;
-@@ -33,11 +35,28 @@ struct tls_handshake_args {
- 	key_serial_t		ta_my_peerids[5];
- };
- 
--int tls_client_hello_anon(const struct tls_handshake_args *args, gfp_t flags);
--int tls_client_hello_x509(const struct tls_handshake_args *args, gfp_t flags);
--int tls_client_hello_psk(const struct tls_handshake_args *args, gfp_t flags);
--int tls_server_hello_x509(const struct tls_handshake_args *args, gfp_t flags);
--int tls_server_hello_psk(const struct tls_handshake_args *args, gfp_t flags);
-+int __tls_client_hello_anon(const struct tls_handshake_args *args, gfp_t flags,
-+			    struct module *owner);
-+int __tls_client_hello_x509(const struct tls_handshake_args *args, gfp_t flags,
-+			    struct module *owner);
-+int __tls_client_hello_psk(const struct tls_handshake_args *args, gfp_t flags,
-+			   struct module *owner);
-+int __tls_server_hello_x509(const struct tls_handshake_args *args, gfp_t flags,
-+			    struct module *owner);
-+int __tls_server_hello_psk(const struct tls_handshake_args *args, gfp_t flags,
-+			   struct module *owner);
-+
-+/* Use macros to avoid include chaining to get THIS_MODULE */
-+#define tls_client_hello_anon(args, flags) \
-+	__tls_client_hello_anon(args, flags, THIS_MODULE)
-+#define tls_client_hello_x509(args, flags) \
-+	__tls_client_hello_x509(args, flags, THIS_MODULE)
-+#define tls_client_hello_psk(args, flags) \
-+	__tls_client_hello_psk(args, flags, THIS_MODULE)
-+#define tls_server_hello_x509(args, flags) \
-+	__tls_server_hello_x509(args, flags, THIS_MODULE)
-+#define tls_server_hello_psk(args, flags) \
-+	__tls_server_hello_psk(args, flags, THIS_MODULE)
- 
- bool tls_handshake_cancel(struct sock *sk);
- void tls_handshake_close(struct socket *sock);
-diff --git a/net/handshake/handshake-test.c b/net/handshake/handshake-test.c
-index 4b99acd..a9ebb2e 100644
---- a/net/handshake/handshake-test.c
-+++ b/net/handshake/handshake-test.c
-@@ -143,6 +143,27 @@ static void handshake_req_alloc_case(struct kunit *test)
- 	kfree(result);
- }
- 
-+static struct handshake_req *handshake_req_cancel_test;
-+static struct handshake_req *handshake_req_destroy_test;
-+
-+static void test_cancel_func(struct handshake_req *req)
-+{
-+	handshake_req_cancel_test = req;
-+}
-+
-+static void test_destroy_func(struct handshake_req *req)
-+{
-+	handshake_req_destroy_test = req;
-+}
-+
-+static struct handshake_proto handshake_req_alloc_proto_destroy = {
-+	.hp_handler_class	= HANDSHAKE_HANDLER_CLASS_TLSHD,
-+	.hp_accept		= test_accept_func,
-+	.hp_done		= test_done_func,
-+	.hp_cancel		= test_cancel_func,
-+	.hp_destroy		= test_destroy_func,
-+};
-+
- static void handshake_req_submit_test1(struct kunit *test)
+ static void nvmet_tcp_schedule_release_queue(struct nvmet_tcp_queue *queue)
  {
- 	struct socket *sock;
-@@ -168,7 +189,8 @@ static void handshake_req_submit_test2(struct kunit *test)
- 	int result;
- 
- 	/* Arrange */
--	req = handshake_req_alloc(&handshake_req_alloc_proto_good, GFP_KERNEL);
-+	handshake_req_destroy_test = NULL;
-+	req = handshake_req_alloc(&handshake_req_alloc_proto_destroy, GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_NULL(test, req);
- 
- 	/* Act */
-@@ -176,6 +198,7 @@ static void handshake_req_submit_test2(struct kunit *test)
- 
- 	/* Assert */
- 	KUNIT_EXPECT_EQ(test, result, -EINVAL);
-+	KUNIT_EXPECT_PTR_EQ(test, handshake_req_destroy_test, req);
- 
- 	/* handshake_req_submit() destroys @req on error */
- }
-@@ -187,7 +210,8 @@ static void handshake_req_submit_test3(struct kunit *test)
- 	int err, result;
- 
- 	/* Arrange */
--	req = handshake_req_alloc(&handshake_req_alloc_proto_good, GFP_KERNEL);
-+	handshake_req_destroy_test = NULL;
-+	req = handshake_req_alloc(&handshake_req_alloc_proto_destroy, GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_NULL(test, req);
- 
- 	err = __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
-@@ -200,6 +224,7 @@ static void handshake_req_submit_test3(struct kunit *test)
- 
- 	/* Assert */
- 	KUNIT_EXPECT_EQ(test, result, -EINVAL);
-+	KUNIT_EXPECT_PTR_EQ(test, handshake_req_destroy_test, req);
- 
- 	/* handshake_req_submit() destroys @req on error */
- 	sock_release(sock);
-@@ -331,7 +356,8 @@ static void handshake_req_cancel_test1(struct kunit *test)
- 	int err;
- 
- 	/* Arrange */
--	req = handshake_req_alloc(&handshake_req_alloc_proto_good, GFP_KERNEL);
-+	handshake_req_cancel_test = NULL;
-+	req = handshake_req_alloc(&handshake_req_alloc_proto_destroy, GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_NULL(test, req);
- 
- 	err = __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
-@@ -354,6 +380,7 @@ static void handshake_req_cancel_test1(struct kunit *test)
- 
- 	/* Assert */
- 	KUNIT_EXPECT_TRUE(test, result);
-+	KUNIT_EXPECT_PTR_EQ(test, handshake_req_cancel_test, req);
- 	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before);
- 
- 	fput(filp);
-@@ -371,7 +398,8 @@ static void handshake_req_cancel_test2(struct kunit *test)
- 	int err;
- 
- 	/* Arrange */
--	req = handshake_req_alloc(&handshake_req_alloc_proto_good, GFP_KERNEL);
-+	handshake_req_cancel_test = NULL;
-+	req = handshake_req_alloc(&handshake_req_alloc_proto_destroy, GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_NULL(test, req);
- 
- 	err = __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
-@@ -404,6 +432,7 @@ static void handshake_req_cancel_test2(struct kunit *test)
- 
- 	/* Assert */
- 	KUNIT_EXPECT_TRUE(test, result);
-+	KUNIT_EXPECT_PTR_EQ(test, handshake_req_cancel_test, req);
- 	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before);
- 
- 	fput(filp);
-@@ -421,7 +450,8 @@ static void handshake_req_cancel_test3(struct kunit *test)
- 	int err;
- 
- 	/* Arrange */
--	req = handshake_req_alloc(&handshake_req_alloc_proto_good, GFP_KERNEL);
-+	handshake_req_cancel_test = NULL;
-+	req = handshake_req_alloc(&handshake_req_alloc_proto_destroy, GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_NULL(test, req);
- 
- 	err = __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
-@@ -458,25 +488,12 @@ static void handshake_req_cancel_test3(struct kunit *test)
- 
- 	/* Assert */
- 	KUNIT_EXPECT_FALSE(test, result);
-+	KUNIT_EXPECT_NULL(test, handshake_req_cancel_test);
- 	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before);
- 
- 	fput(filp);
- }
- 
--static struct handshake_req *handshake_req_destroy_test;
--
--static void test_destroy_func(struct handshake_req *req)
--{
--	handshake_req_destroy_test = req;
--}
--
--static struct handshake_proto handshake_req_alloc_proto_destroy = {
--	.hp_handler_class	= HANDSHAKE_HANDLER_CLASS_TLSHD,
--	.hp_accept		= test_accept_func,
--	.hp_done		= test_done_func,
--	.hp_destroy		= test_destroy_func,
--};
--
- static void handshake_req_destroy_test1(struct kunit *test)
- {
- 	unsigned long fcount_before;
-diff --git a/net/handshake/handshake.h b/net/handshake/handshake.h
-index da61cad..1c6b16e 100644
---- a/net/handshake/handshake.h
-+++ b/net/handshake/handshake.h
-@@ -61,6 +61,7 @@ struct handshake_proto {
- 	void			(*hp_done)(struct handshake_req *req,
- 					   int status,
- 					   struct genl_info *info);
-+	void			(*hp_cancel)(struct handshake_req *req);
- 	void			(*hp_destroy)(struct handshake_req *req);
- };
- 
-diff --git a/net/handshake/request.c b/net/handshake/request.c
-index ff739ee..fc660ae 100644
---- a/net/handshake/request.c
-+++ b/net/handshake/request.c
-@@ -256,12 +256,16 @@ int handshake_req_submit(struct socket *sock, struct handshake_req *req,
- 	int ret;
- 
- 	if (!sock || !req || !sock->file) {
-+		if (req && req->hr_proto->hp_destroy)
-+			req->hr_proto->hp_destroy(req);
- 		kfree(req);
- 		return -EINVAL;
- 	}
- 
- 	req->hr_sk = sock->sk;
- 	if (!req->hr_sk) {
-+		if (req->hr_proto->hp_destroy)
-+			req->hr_proto->hp_destroy(req);
- 		kfree(req);
- 		return -EINVAL;
- 	}
-@@ -380,6 +384,8 @@ bool handshake_req_cancel(struct sock *sk)
- out_true:
- 	trace_handshake_cancel(net, req, sk);
- 
-+	if (req->hr_proto->hp_cancel)
-+		req->hr_proto->hp_cancel(req);
- 	fput(req->hr_file);
- 	return true;
- }
-diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
-index 7567150..733acf5 100644
---- a/net/handshake/tlshd.c
-+++ b/net/handshake/tlshd.c
-@@ -28,6 +28,7 @@ struct tls_handshake_req {
- 	void			(*th_consumer_done)(void *data, int status,
- 						    key_serial_t peerid);
- 	void			*th_consumer_data;
-+	struct module		*th_owner;
- 
- 	int			th_type;
- 	unsigned int		th_timeout_ms;
-@@ -85,6 +86,40 @@ static void tls_handshake_remote_peerids(struct tls_handshake_req *treq,
- 	}
- }
- 
-+static void tls_handshake_put_owner(struct tls_handshake_req *treq)
-+{
-+	struct module *owner = xchg(&treq->th_owner, NULL);
++	bool canceled = false;
 +
-+	module_put(owner);
-+}
-+
-+static void tls_handshake_cancel_req(struct handshake_req *req)
-+{
-+	tls_handshake_put_owner(handshake_req_private(req));
-+}
-+
-+static void tls_handshake_destroy(struct handshake_req *req)
-+{
-+	tls_handshake_put_owner(handshake_req_private(req));
-+}
-+
-+static int tls_handshake_submit(const struct tls_handshake_args *args,
-+				struct handshake_req *req, gfp_t flags,
-+				struct module *owner)
-+{
-+	struct tls_handshake_req *treq = handshake_req_private(req);
-+
-+	if (owner) {
-+		if (!try_module_get(owner)) {
-+			kfree(req);
-+			return -ENODEV;
+ 	spin_lock_bh(&queue->state_lock);
+ 	if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE) {
+-		/* Socket closed during handshake */
+-		tls_handshake_cancel(queue->sock->sk);
++		/*
++		 * If tls_handshake_cancel() fails, either no request is
++		 * pending or we lost the race with
++		 * nvmet_tcp_tls_handshake_done() or
++		 * nvmet_tcp_tls_handshake_timeout().  Callers reaching here
++		 * in NVMET_TCP_Q_TLS_HANDSHAKE have already shut down
++		 * queue->sock, so a winning completion will fail in
++		 * nvmet_tcp_set_queue_sock() and release the queue.
++		 */
++		if (!tls_handshake_cancel(queue->sock->sk)) {
++			spin_unlock_bh(&queue->state_lock);
++			return;
 +		}
-+		treq->th_owner = owner;
-+	}
++		canceled = true;
+ 	}
+ 	if (queue->state != NVMET_TCP_Q_DISCONNECTING) {
+ 		queue->state = NVMET_TCP_Q_DISCONNECTING;
+ 		kref_put(&queue->kref, nvmet_tcp_release_queue);
+ 	}
+ 	spin_unlock_bh(&queue->state_lock);
 +
-+	return handshake_req_submit(args->ta_sock, req, flags);
++	if (canceled)
++		kref_put(&queue->kref, nvmet_tcp_release_queue);
+ }
+ 
+ static inline void nvmet_tcp_arm_queue_deadline(struct nvmet_tcp_queue *queue)
+@@ -1692,6 +1710,8 @@ static void nvmet_tcp_release_queue_work(struct work_struct *w)
+ 
+ 	mutex_lock(&nvmet_tcp_queue_mutex);
+ 	list_del_init(&queue->queue_list);
++	if (list_empty(&nvmet_tcp_queue_list))
++		wake_up(&nvmet_tcp_queue_wq);
+ 	mutex_unlock(&nvmet_tcp_queue_mutex);
+ 
+ 	nvmet_tcp_restore_socket_callbacks(queue);
+@@ -1813,6 +1833,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
+ 		ip_sock_set_tos(sock->sk, inet->rcv_tos);
+ 
+ 	ret = 0;
++	lock_sock(sock->sk);
+ 	write_lock_bh(&sock->sk->sk_callback_lock);
+ 	if (sock->sk->sk_state != TCP_ESTABLISHED) {
+ 		/*
+@@ -1833,6 +1854,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
+ 		queue_work_on(queue_cpu(queue), nvmet_tcp_wq, &queue->io_work);
+ 	}
+ 	write_unlock_bh(&sock->sk->sk_callback_lock);
++	release_sock(sock->sk);
+ 
+ 	return ret;
+ }
+@@ -1896,7 +1918,8 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
+ 		pr_warn("%s: queue %d failed to lookup key %x\n",
+ 			__func__, queue->idx, peerid);
+ 		spin_lock_bh(&queue->state_lock);
+-		queue->state = NVMET_TCP_Q_FAILED;
++		if (queue->state != NVMET_TCP_Q_DISCONNECTING)
++			queue->state = NVMET_TCP_Q_FAILED;
+ 		spin_unlock_bh(&queue->state_lock);
+ 		status = PTR_ERR(tls_key);
+ 	} else {
+@@ -1972,6 +1995,13 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * Take one reference for the handshake callback and one local
++	 * reference to keep @queue alive across tls_server_hello_psk() and
++	 * timeout arming in case completion and release finish before
++	 * submission returns.
++	 */
++	kref_get(&queue->kref);
+ 	kref_get(&queue->kref);
+ 	pr_debug("queue %d: TLS ServerHello\n", queue->idx);
+ 	memset(&args, 0, sizeof(args));
+@@ -1983,11 +2013,17 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
+ 
+ 	ret = tls_server_hello_psk(&args, GFP_KERNEL);
+ 	if (ret) {
++		kref_put(&queue->kref, nvmet_tcp_release_queue);
+ 		kref_put(&queue->kref, nvmet_tcp_release_queue);
+ 		pr_err("failed to start TLS, err=%d\n", ret);
+ 	} else {
+-		queue_delayed_work(nvmet_wq, &queue->tls_handshake_tmo_work,
+-				   (unsigned long)timeout * HZ);
++		spin_lock_bh(&queue->state_lock);
++		if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE)
++			queue_delayed_work(nvmet_wq,
++					   &queue->tls_handshake_tmo_work,
++					   (unsigned long)timeout * HZ);
++		spin_unlock_bh(&queue->state_lock);
++		kref_put(&queue->kref, nvmet_tcp_release_queue);
+ 	}
+ 	return ret;
+ }
+@@ -2065,7 +2101,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
+ 		sk->sk_data_ready = port->data_ready;
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 		if (!nvmet_tcp_try_peek_pdu(queue)) {
+-			if (!nvmet_tcp_tls_handshake(queue))
++			ret = nvmet_tcp_tls_handshake(queue);
++			if (!ret)
+ 				return;
+ 			/* TLS handshake failed, terminate the connection */
+ 			goto out_destroy_sq;
+@@ -2083,6 +2120,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
+ out_destroy_sq:
+ 	mutex_lock(&nvmet_tcp_queue_mutex);
+ 	list_del_init(&queue->queue_list);
++	if (list_empty(&nvmet_tcp_queue_list))
++		wake_up(&nvmet_tcp_queue_wq);
+ 	mutex_unlock(&nvmet_tcp_queue_mutex);
+ 	nvmet_sq_destroy(&queue->nvme_sq);
+ out_free_connect:
+@@ -2221,6 +2260,12 @@ err_port:
+ 	return ret;
+ }
+ 
++static void nvmet_tcp_shutdown_queue(struct nvmet_tcp_queue *queue)
++{
++	kernel_sock_shutdown(queue->sock, SHUT_RDWR);
++	nvmet_tcp_schedule_release_queue(queue);
 +}
 +
- /**
-  * tls_handshake_done - callback to handle a CMD_DONE request
-  * @req: socket on which the handshake was performed
-@@ -106,6 +141,7 @@ static void tls_handshake_done(struct handshake_req *req,
- 
- 	treq->th_consumer_done(treq->th_consumer_data, status,
- 			       treq->th_peerid[0]);
-+	tls_handshake_put_owner(treq);
- }
- 
- #if IS_ENABLED(CONFIG_KEYS)
-@@ -271,19 +307,24 @@ static const struct handshake_proto tls_handshake_proto = {
- 
- 	.hp_accept		= tls_handshake_accept,
- 	.hp_done		= tls_handshake_done,
-+	.hp_cancel		= tls_handshake_cancel_req,
-+	.hp_destroy		= tls_handshake_destroy,
- };
- 
- /**
-- * tls_client_hello_anon - request an anonymous TLS handshake on a socket
-+ * __tls_client_hello_anon - request an anonymous TLS handshake on a socket
-  * @args: socket and handshake parameters for this request
-  * @flags: memory allocation control flags
-+ * @owner: calling module to pin across the handshake callback
-  *
-  * Return values:
-  *   %0: Handshake request enqueue; ->done will be called when complete
-+ *   %-ENODEV: Calling module is being unloaded
-  *   %-ESRCH: No user agent is available
-  *   %-ENOMEM: Memory allocation failed
-  */
--int tls_client_hello_anon(const struct tls_handshake_args *args, gfp_t flags)
-+int __tls_client_hello_anon(const struct tls_handshake_args *args, gfp_t flags,
-+			    struct module *owner)
+ static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
  {
- 	struct tls_handshake_req *treq;
- 	struct handshake_req *req;
-@@ -295,21 +336,24 @@ int tls_client_hello_anon(const struct tls_handshake_args *args, gfp_t flags)
- 	treq->th_type = HANDSHAKE_MSG_TYPE_CLIENTHELLO;
- 	treq->th_auth_mode = HANDSHAKE_AUTH_UNAUTH;
- 
--	return handshake_req_submit(args->ta_sock, req, flags);
-+	return tls_handshake_submit(args, req, flags, owner);
+ 	struct nvmet_tcp_queue *queue;
+@@ -2228,7 +2273,7 @@ static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
+ 	mutex_lock(&nvmet_tcp_queue_mutex);
+ 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
+ 		if (queue->port == port)
+-			kernel_sock_shutdown(queue->sock, SHUT_RDWR);
++			nvmet_tcp_shutdown_queue(queue);
+ 	mutex_unlock(&nvmet_tcp_queue_mutex);
  }
--EXPORT_SYMBOL(tls_client_hello_anon);
-+EXPORT_SYMBOL(__tls_client_hello_anon);
  
- /**
-- * tls_client_hello_x509 - request an x.509-based TLS handshake on a socket
-+ * __tls_client_hello_x509 - request an x.509-based TLS handshake on a socket
-  * @args: socket and handshake parameters for this request
-  * @flags: memory allocation control flags
-+ * @owner: calling module to pin across the handshake callback
-  *
-  * Return values:
-  *   %0: Handshake request enqueue; ->done will be called when complete
-+ *   %-ENODEV: Calling module is being unloaded
-  *   %-ESRCH: No user agent is available
-  *   %-ENOMEM: Memory allocation failed
-  */
--int tls_client_hello_x509(const struct tls_handshake_args *args, gfp_t flags)
-+int __tls_client_hello_x509(const struct tls_handshake_args *args, gfp_t flags,
-+			    struct module *owner)
- {
- 	struct tls_handshake_req *treq;
- 	struct handshake_req *req;
-@@ -323,22 +367,25 @@ int tls_client_hello_x509(const struct tls_handshake_args *args, gfp_t flags)
- 	treq->th_certificate = args->ta_my_cert;
- 	treq->th_privkey = args->ta_my_privkey;
+@@ -2369,8 +2414,10 @@ static void __exit nvmet_tcp_exit(void)
+ 	flush_workqueue(nvmet_wq);
+ 	mutex_lock(&nvmet_tcp_queue_mutex);
+ 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
+-		kernel_sock_shutdown(queue->sock, SHUT_RDWR);
++		nvmet_tcp_shutdown_queue(queue);
+ 	mutex_unlock(&nvmet_tcp_queue_mutex);
++	wait_event(nvmet_tcp_queue_wq,
++		   list_empty_careful(&nvmet_tcp_queue_list));
+ 	flush_workqueue(nvmet_wq);
  
--	return handshake_req_submit(args->ta_sock, req, flags);
-+	return tls_handshake_submit(args, req, flags, owner);
- }
--EXPORT_SYMBOL(tls_client_hello_x509);
-+EXPORT_SYMBOL(__tls_client_hello_x509);
- 
- /**
-- * tls_client_hello_psk - request a PSK-based TLS handshake on a socket
-+ * __tls_client_hello_psk - request a PSK-based TLS handshake on a socket
-  * @args: socket and handshake parameters for this request
-  * @flags: memory allocation control flags
-+ * @owner: calling module to pin across the handshake callback
-  *
-  * Return values:
-  *   %0: Handshake request enqueue; ->done will be called when complete
-  *   %-EINVAL: Wrong number of local peer IDs
-+ *   %-ENODEV: Calling module is being unloaded
-  *   %-ESRCH: No user agent is available
-  *   %-ENOMEM: Memory allocation failed
-  */
--int tls_client_hello_psk(const struct tls_handshake_args *args, gfp_t flags)
-+int __tls_client_hello_psk(const struct tls_handshake_args *args, gfp_t flags,
-+			   struct module *owner)
- {
- 	struct tls_handshake_req *treq;
- 	struct handshake_req *req;
-@@ -358,21 +405,24 @@ int tls_client_hello_psk(const struct tls_handshake_args *args, gfp_t flags)
- 	for (i = 0; i < args->ta_num_peerids; i++)
- 		treq->th_peerid[i] = args->ta_my_peerids[i];
- 
--	return handshake_req_submit(args->ta_sock, req, flags);
-+	return tls_handshake_submit(args, req, flags, owner);
- }
--EXPORT_SYMBOL(tls_client_hello_psk);
-+EXPORT_SYMBOL(__tls_client_hello_psk);
- 
- /**
-- * tls_server_hello_x509 - request a server TLS handshake on a socket
-+ * __tls_server_hello_x509 - request a server TLS handshake on a socket
-  * @args: socket and handshake parameters for this request
-  * @flags: memory allocation control flags
-+ * @owner: calling module to pin across the handshake callback
-  *
-  * Return values:
-  *   %0: Handshake request enqueue; ->done will be called when complete
-+ *   %-ENODEV: Calling module is being unloaded
-  *   %-ESRCH: No user agent is available
-  *   %-ENOMEM: Memory allocation failed
-  */
--int tls_server_hello_x509(const struct tls_handshake_args *args, gfp_t flags)
-+int __tls_server_hello_x509(const struct tls_handshake_args *args, gfp_t flags,
-+			    struct module *owner)
- {
- 	struct tls_handshake_req *treq;
- 	struct handshake_req *req;
-@@ -386,21 +436,24 @@ int tls_server_hello_x509(const struct tls_handshake_args *args, gfp_t flags)
- 	treq->th_certificate = args->ta_my_cert;
- 	treq->th_privkey = args->ta_my_privkey;
- 
--	return handshake_req_submit(args->ta_sock, req, flags);
-+	return tls_handshake_submit(args, req, flags, owner);
- }
--EXPORT_SYMBOL(tls_server_hello_x509);
-+EXPORT_SYMBOL(__tls_server_hello_x509);
- 
- /**
-- * tls_server_hello_psk - request a server TLS handshake on a socket
-+ * __tls_server_hello_psk - request a server TLS handshake on a socket
-  * @args: socket and handshake parameters for this request
-  * @flags: memory allocation control flags
-+ * @owner: calling module to pin across the handshake callback
-  *
-  * Return values:
-  *   %0: Handshake request enqueue; ->done will be called when complete
-+ *   %-ENODEV: Calling module is being unloaded
-  *   %-ESRCH: No user agent is available
-  *   %-ENOMEM: Memory allocation failed
-  */
--int tls_server_hello_psk(const struct tls_handshake_args *args, gfp_t flags)
-+int __tls_server_hello_psk(const struct tls_handshake_args *args, gfp_t flags,
-+			   struct module *owner)
- {
- 	struct tls_handshake_req *treq;
- 	struct handshake_req *req;
-@@ -414,9 +467,9 @@ int tls_server_hello_psk(const struct tls_handshake_args *args, gfp_t flags)
- 	treq->th_num_peerids = 1;
- 	treq->th_peerid[0] = args->ta_my_peerids[0];
- 
--	return handshake_req_submit(args->ta_sock, req, flags);
-+	return tls_handshake_submit(args, req, flags, owner);
- }
--EXPORT_SYMBOL(tls_server_hello_psk);
-+EXPORT_SYMBOL(__tls_server_hello_psk);
- 
- /**
-  * tls_handshake_cancel - cancel a pending handshake
+ 	destroy_workqueue(nvmet_tcp_wq);
 -- 
 2.43.0
 
