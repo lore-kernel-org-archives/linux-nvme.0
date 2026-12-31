@@ -2,64 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FA3606A31F
-	for <linux-nvme@archiver.kernel.org>; Thu, 31 Dec 2026 11:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2435606A31F
+	for <linux-nvme@archiver.kernel.org>; Thu, 31 Dec 2026 11:45:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P9SIASLj;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Z5RcdZuX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v8sCOMzs;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CQL28bn5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Mime-Version:Message-Id:From
-	:Cc:References:Content-Transfer-Encoding:Content-Type:Date:In-Reply-To:
-	Subject:To:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Yz3pz4NBNimhjCU6FH4Ezlrs7qEsTibqOKaTELYBATs=; b=P9SIASLjqlSt10
-	h8CFl+xk5Hvk/zs9EEVTNz+TMBzwEtwwssksfUSpAkKX53FBnAMCn7MOJGQKHK637hTRhiSrNQatx
-	6GBBcWcphK30SsTcwqt1aWL4n8JSSulBmm643uqHy90ARhZVZJCKNJdPv311xcRmKIXpltVghynZr
-	mI1Qf0GR/hEye2go5wVA9YIgt6bewfkX9JWMGRQtHqanDpooXdDAckZLDRCDebbt02vq5Uv7PuLhj
-	fsyiX1GOei3WcQPyOuATHryOrRRDYwXygY7oKruaJjnRvD9VGhI5rYZZx0G/eg3BY0aZz3IMlN5Tm
-	R3150zNuemWuxoPgwAOQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:From:Cc:References:
+	Content-Transfer-Encoding:Mime-Version:Subject:Content-Type:Message-Id:
+	In-Reply-To:To:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Yz3pz4NBNimhjCU6FH4Ezlrs7qEsTibqOKaTELYBATs=; b=v8sCOMzs1RUzRiLXHAVYYlI2TJ
+	95+yyaEG32irDTqvIn2uu7qs3CXQGSEBmeFyBzxcOjasn/CCNikiizHd6tuh/Dq7G81hNAtQJ8SFf
+	dlKHt5VcHzrF7tZHEQhdb2Buu+x/A7F48iB9M89PXQhbLSSM/++1Q0dCB6B2tVGg38nK1um3Nei54
+	vCIzdDkmM7uEsUAWgs0JZ4lzrf3oQHJ+njrnnjjG9MxyeUloJ+7ubr1ASiBz3IYu5S16lizkSM+H4
+	atQ5DD7MSDDoV+JxDS5Bab2IwKYN0vs9F4uTcWU6AiNUUhUnMkYgLpAOkYehrwvYITo9N49KQX+oM
+	QilOxf4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjEZZ-00000000395-3jR8;
-	Thu, 31 Dec 2026 11:43:57 +0000
+	id 1xjEab-000000003Dk-0UUs;
+	Thu, 31 Dec 2026 11:45:01 +0000
 Received: from va-1-115.ptr.blmpb.com ([209.127.230.115])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjEZV-0000000038X-4A71
+	id 1xjEaY-000000003D8-23zQ
 	for linux-nvme@lists.infradead.org;
-	Thu, 31 Dec 2026 11:43:56 +0000
+	Thu, 31 Dec 2026 11:44:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798717416; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1798717494; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
  bh=Yz3pz4NBNimhjCU6FH4Ezlrs7qEsTibqOKaTELYBATs=;
- b=Z5RcdZuXGTn8w1wrVi600Q4G41t2e+RpA6vSBDPNRFIWaZsWTbyYKMweot9/m5kvns8e0b
- miCb5PISVT3Y7gk8BQh+z9SjOCDN7yKKKY4MhdUlQz0dRvHNaWWALmoKSQcyXqT0sYMFz7
- TrDXxvaJuu9ydIclYQQxrQu1EM5YvFF/Xfv9ExjlEto3sgy4kEaYIrMbu9z9lmkRA9Yffv
- 1Pmr4ufa06ZIDhFIEZkLaSTOtOv3RpaE+yZKA070NvQ+uyGUc/+ND3U5+MD/3Q+5TGpmHT
- lz8G1YO+o4H1r+2T3GpdmBhOkRF1p/AvTtnR2wVxQel9PMXGQY6Z2zl4jog8nw==
+ b=CQL28bn5gDHqhQAVYTC3Em0njvPnLBmbjLXxGus5HCd+xiPllZ7/R8MOvmky/LLTvgiUT6
+ nG/sM/WYTdxXNS8qMRTyFvBVMj4C6GRTa0aBcrwre3kzVnnYGKaAyF41c//j7yGVev6aw4
+ VtCQa0pOkaHIJtAKzWe+X9Yqf2dyVyP+hc4ODkThtIPm3KRStoN2FnsfM4ktTti8Vl1DOA
+ SPe4FgqbWPtibAp0F7l/Ehix8/4CnE5HVdxxO4niN2NMCQ+eBdZM582dE83Flr1kqGYTj8
+ 8+qzbMfmegxXU+gfguhR3/xYDyb50x10Z6P0hgd6uBe4xoilsCoNPNdBSW9zkw==
 To: "Priyank Rathod" <rathodpriyank@google.com>, 
 	"Diangang Li" <diangangli@gmail.com>, <kbusch@kernel.org>, 
 	<axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>
-Subject: Re: [PATCH] nvme-pci: tear down controller on pci_channel_io_perm_failure
 In-Reply-To: <20261231052407.3603797-1-rathodpriyank@google.com>
-Date: Thu, 31 Dec 2026 19:43:24 +0800
+Message-Id: <e74a87bf-46fd-42da-a2bd-1add09d5f6e3@bytedance.com>
 Content-Type: text/plain; charset=UTF-8
+Content-Language: en-US
+X-Original-From: Diangang Li <lidiangang@bytedance.com>
+Subject: Re: [PATCH] nvme-pci: tear down controller on pci_channel_io_perm_failure
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
 Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
 References: <20261230100616.927035-1-diangangli@gmail.com> <20261231052407.3603797-1-rathodpriyank@google.com>
 Cc: "Lukas Wunner" <lukas@wunner.de>, <linux-nvme@lists.infradead.org>, 
 	<linux-pci@vger.kernel.org>
 From: "Diangang Li" <lidiangang@bytedance.com>
-Message-Id: <478016e2-f93f-462e-9973-d2379315ea37@bytedance.com>
-Content-Language: en-US
-User-Agent: Mozilla Thunderbird
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Original-From: Diangang Li <lidiangang@bytedance.com>
-X-Lms-Return-Path: <lba+26b363fe6+205142+lists.infradead.org+lidiangang@bytedance.com>
+Date: Thu, 31 Dec 2026 19:44:38 +0800
+X-Lms-Return-Path: <lba+26b364034+7ea0df+lists.infradead.org+lidiangang@bytedance.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_034354_114119_6ADA1BD4 
-X-CRM114-Status: GOOD (  15.32  )
+X-CRM114-CacheID: sfid-20261231_034458_586880_732F1F16 
+X-CRM114-Status: GOOD (  15.83  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
