@@ -2,60 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2B9606A31F
-	for <linux-nvme@archiver.kernel.org>; Thu, 31 Dec 2026 09:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A545606A31F
+	for <linux-nvme@archiver.kernel.org>; Thu, 31 Dec 2026 10:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hJpU4Ncr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPgrgF73
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LtoCR1yv;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nk8huYHr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:To:
+	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
+	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TjWwVmAJOay8qi1t+B0AcafOmNdaMY1b2oJd3pCHNnY=; b=hJpU4NcrnbH00i
-	59yGIU3HyxgoQB8ok9v6OrhM4cMOPxs61ni2NfqzqiDsc2+DNiYdGtX6XEtyd48QZWXEK96fP3kcK
-	GIW0vSU1GVOIIk7kMbG+hllCj4hVba3c1K4B0m9Tssw+NoOSVhLgri5xSfT7isBrPspQ/qan7CjV1
-	0eMWFSJoaAdXVUsIXAvuRZsMgIineQ9ye+gmTDFSNmbWfQ9CnhvwC2CtzlMP0410Wt6Sx58fYoIMv
-	j7QvuO9tPo8qjejFgqVg/5DMac5ZyQXEA/nMFvLGQXLJOCaNu+tLtdEkmCajwzhKDHnX2msaVVRCp
-	c4UPa0i5oxyBXETTw9NA==;
+	List-Owner; bh=8vgWtE/jxGfui03mmU4ZEzz5ZSmNrEbhysh7OXtp1VM=; b=LtoCR1yvnykag4
+	hDX2Oqx2d81U3Iovj3KZwA1mee4lp93ksrzOBhoei2AK7iEh/khFuClsMHKaCU4Pm1/XGRhkS3m7i
+	lZYQFfie3Odfm20Ad4t0/dnjqykDp9y0zUc492V3Yof3sI6eys0N2Ww51KYPQviNcCvRxeHjiOben
+	nAQ0wXFDmOZ9mYttIKmiVoICovbRhdwi72DJ8KN+E1cpR349iMzYOvDU9xyAmivuK3T5vVQHPHIe1
+	LjrG37793Rne4xwLYtpdt12rigLq4n5sMEHDGvPCPLCmec3NCIpp5REFPKRk7P1a38yFmgSiPxFQF
+	0NUKNIAg1VGel24nB6Wg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCkc-0000000799d-08wr;
-	Thu, 31 Dec 2026 09:47:14 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCkb-0000000799V-1N97
+	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjDpT-000000000hV-0PaR;
+	Thu, 31 Dec 2026 10:56:19 +0000
+Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjDpR-000000000gz-0RyL
 	for linux-nvme@lists.infradead.org;
-	Thu, 31 Dec 2026 09:47:13 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AB0FF611A3;
-	Thu, 31 Dec 2026 09:47:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0961F000DA;
-	Thu, 31 Dec 2026 09:47:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710432;
-	bh=TjWwVmAJOay8qi1t+B0AcafOmNdaMY1b2oJd3pCHNnY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iPgrgF73PtHpBFOSzmhHWK1fvaz+R5ik1GTLCN6T3xyb6pPN8sJEjnGofSY2Vokzz
-	 0hhAD5UFJlEC2/I1qb+08321L6ExulSbLd4N8MN9/wK4segf4OypoxlbWqCLOZ1BR6
-	 F19TS0mPlRTdjsGqeky1BOmAaBgr8gVM62h2ZCRH8C2KeFmqNVcNLetHUF93B2MXpM
-	 J3iiagVEprpei/D4/ncyD8TBNMSqM37Hsme3S0qrGN+t6BOxXUyGmu2m3+jVGySm9Y
-	 J8/edMdd4svhgwTbXDxbf4oxE/tB69nV6/jabxdDQKeMjdUqDXbXzBjyxNSBrLB4T7
-	 +zWFgZF8LX4VA==
-Message-ID: <sashiko-outbox-293804@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvme: use XArray for namespace lookup in
- nvme_find_get_ns()
-To: "Cao Kai" <ck@hitmux.com>
-Cc: linux-nvme@lists.infradead.org
-In-Reply-To: <20261231093555.468837-1-ck@hitmux.com>
-References: <20261231093555.468837-1-ck@hitmux.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Thu, 31 Dec 2026 10:56:18 +0000
+Received: by mail-ed1-x52a.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso6863588a12.3
+        for <linux-nvme@lists.infradead.org>; Thu, 31 Dec 2026 02:56:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798714575; x=1799319375; darn=lists.infradead.org;
+        h=references:in-reply-to:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8vgWtE/jxGfui03mmU4ZEzz5ZSmNrEbhysh7OXtp1VM=;
+        b=Nk8huYHrLVYtIQ/mO3yofwcqBlvbRHKLiwMQpIbliClYigA14hujcFX0499Ukhn20W
+         0LfS2y7nw35lzMVwFEJf2GiYB2t8w7j8RF7Bd/rQAHVZlatAidpo5wjQFX5lhCwsHef9
+         icgfwYe6fWhwEarqhHZTasJwbW5el+1zb/f0vY2I+tMQc1wI9M3oiEmGfxbWsRaovqRm
+         49bfp3oAv7YhjfzV8euhcx2ar1oydkVMkYmS3XMgBp1PMlhHiPkFERSvIF6ukmPAfLIy
+         UhmLO4/oCN+04egMYztzVpTA8Wqe/+PXnJSGgHOoH4VDBehfPwKuLdTywzcoiaNRawS2
+         oQNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798714575; x=1799319375;
+        h=references:in-reply-to:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8vgWtE/jxGfui03mmU4ZEzz5ZSmNrEbhysh7OXtp1VM=;
+        b=HFXMT1nuQ0Ql/1IlAmSZKCuPftnUO0uR7KOtK+YA2h28vPTaVAM1BPlSCFcy7mlKJc
+         +xEMW0QbIDnomoEHhp61vSrEWD5lotfpksUg00EWj8d3rNYpIyGsvNYnfG2F3qPAFork
+         UwiTLQcKtVRNH3Enr73ApcOX1AK8y498P+rmUH4vmnoKpjozUxd0bQiXjUic6v26pe1n
+         h5XzLRBApZ6qByiAjQm0dwJRLICDeUZ5n6GYV/Dxkv1YmDdAnBxgpZCCrjxOMJwY038w
+         cm2ANYARpqfStnppuDVq9XqX2423dGNcyrGAOakYf0RWy5KKRtmm49YYeNeqiXE37Yvg
+         bDXg==
+X-Forwarded-Encrypted: i=1; AL+hErEG0hISLpp0PZABbFaBf/XvqtbtuOq7AGEl/aJ7yH8BYCkWIJb/aRLhqrwlAvKkwCUS3/ovvU4rrUs1@lists.infradead.org
+X-Gm-Message-State: AB4q+uFMmJl/CqrsM4j9vLquj41H9nY9/+PLsWeQCsYyd36ZX6Uv7KYk
+	3FuBJS2nSTEXqCXLZIKFUiMRpXz315mxNS7ae8Mf5XBRWExvSHuvrJZw
+X-Gm-Gg: AZFdTZc8r/kS5Grm4cgdEZqN9P9UCNtDsOaX6a1b3B7uT7X2gm7yULKNbaUX7sOdYby
+	ZX+jw5fvhJbPFpGEDSpcA3/6BKte2sB4MIbagQmT/Ic3siS6upXvMf6sP1QeEjxsQec6Ow/3/mK
+	4HAOlbguPzqEjUQbKQYc3NcDcKNWwO7r+qU+107H6Reqo1tsXzBZKhViNDx3cNJnmjQU33PcR+4
+	UedjeVuRgk6XID7wJE4thxQntNBVF6FgH/KtqyCuu8ZMYphhwdu8X0SnA6+/Xt9YjqZozojOQJs
+	P3IjDrY6x91q7zCAwCkWGicnzvN3SpsNemLRPqxIOmC8NjKErA1ovsPDW5vUYe4RogiqFnnhsoE
+	RZ+pY0YzKiPcjh/KxCSyrvvg/nEwE3rtzgb5FMD/9CEN97NI74dVxrz0AFmet9XDpLJyvWjFIW3
+	QyUXQwKWskR4JtqSHWyY7vjJIjBAvEJeE4cJePrcBfQPBGtvF6c/3iIxTF2eZfxRfqy6t4Qg8m2
+	jJlSM55bG5fr9CJdhbjgw0or1EcKrIdiB2jPWnjLjn+gcuie9XKz3hFClsA890L1XnYZ1ALCsom
+	mtGXiv1p10J5jgh/wycvb/7z+TlADo5qS5K4tJ7AtN1/ocQuQMF2WWdzmV6a7H//vmm3f//u9O7
+	wBaWPJvZfR4sjvZOkQmXQgjFglYK+MJHJDcr8l5cEL+AbF1756oWoRJ/vopqYVmN0iVA+iHUBFa
+	e/jLbUs0tfVMzJ3W36+hssLVbmWA==
+X-Received: by 2002:a05:6402:c703:b0:6d6:b1e2:4b66 with SMTP id 4fb4d7f45d1cf-6d6b1e25c58mr7391909a12.12.1798714575025;
+        Thu, 31 Dec 2026 02:56:15 -0800 (PST)
+Received: from localhost (121-246-166-62.ftth.glasoperator.nl. [62.166.246.121])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm9804417a12.32.2026.12.31.02.56.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 02:56:14 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 09:47:11 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 31 Dec 2026 11:56:13 +0100
+Message-Id: <DNYV3NL87SXP.QDWLJS67599U@gmail.com>
+Cc: "Stanislav Kobolev" <anonaboba@gmail.com>,
+ <linux-nvme@lists.infradead.org>
+Subject: Re: [BUG] WD SN5000S (34230100): NVMe timeouts, resets and I/O
+ errors
+From: "Dennis de Vaal" <d.devaal@gmail.com>
+To: "Keith Busch" <kbusch@kernel.org>
+X-Mailer: aerc
+In-Reply-To: <ax2QdcR6rDTQ5lrJ@kbusch-mbp>
+References: <CAB96pQX2z7z9_LR8E0-hq1vX4juU_ZXe=O1Mj8wJHBgG1nF8yA@mail.gmail.com> <ax2QdcR6rDTQ5lrJ@kbusch-mbp>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_025617_163385_C96C6524 
+X-CRM114-Status: UNSURE (   7.84  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,128 +104,49 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nvme: 1-based nsid key defeats XArray zero-node fast path in
-  namespaces_xa
---
+Hi,
 
-commit 3c395633ce8ca452fb4ba6c2e1ed29c6cbba7026
-Author: Cao Kai <ck@hitmux.com>
+I saw a similar timeout and reset sequence on a different 1 TB WD PC
+SN5000S variant running NixOS.
 
-nvme: use XArray for namespace lookup in nvme_find_get_ns()
+Laptop: Lenovo IdeaPad Slim 5 16IRH10R (83J1), BIOS Q5CN20WW
+SSD: WD PC SN5000S SDEPMSJ-1T00-1101
+SSD firmware: 34280011
+PCI ID: 15b7:5035
 
-This patch adds an auxiliary XArray (namespaces_xa) to struct nvme_ctrl
-and uses it in nvme_find_get_ns() instead of linearly walking
-ctrl->namespaces.
+I found two episodes in the kernel journal:
 
-> diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-> index cb27737733981..d12b7b2c83b82 100644
-> --- a/drivers/nvme/host/core.c
-> +++ b/drivers/nvme/host/core.c
-> @@ -4321,40 +4321,60 @@ static int nvme_init_ns_head(struct nvme_ns *ns, =
-struct nvme_ns_info *info)
-> =20
->  struct nvme_ns *nvme_find_get_ns(struct nvme_ctrl *ctrl, unsigned nsid)
->  {
-> -	struct nvme_ns *ns, *ret =3D NULL;
-> +	struct nvme_ns *ns;
->  	int srcu_idx;
-> =20
-> +	/*
-> +	 * xa_load() acquires regular RCU internally for xa_node traversal,
-> +	 * while ctrl->srcu protects struct nvme_ns lifetime up through
-> +	 * nvme_get_ns() against synchronize_srcu() before kfree(ns).
-> +	 */
->  	srcu_idx =3D srcu_read_lock(&ctrl->srcu);
-> -	list_for_each_entry_srcu(ns, &ctrl->namespaces, list,
-> -				 srcu_read_lock_held(&ctrl->srcu)) {
-> -		if (ns->head->ns_id =3D=3D nsid) {
-> -			if (!nvme_get_ns(ns))
-> -				continue;
-> -			ret =3D ns;
-> -			break;
-> -		}
-> -		if (ns->head->ns_id > nsid)
-> -			break;
-> -	}
-> +	ns =3D xa_load(&ctrl->namespaces_xa, nsid);
-> +	if (ns && !nvme_get_ns(ns))
-> +		ns =3D NULL;
->  	srcu_read_unlock(&ctrl->srcu, srcu_idx);
-> -	return ret;
-> +	return ns;
->  }
->  EXPORT_SYMBOL_NS_GPL(nvme_find_get_ns, "NVME_TARGET_PASSTHRU");
-> =20
->  /*
-> - * Add the namespace to the controller list while keeping the list order=
-ed.
-> + * Add the namespace to the controller XArray and ordered list.
->   */
-> -static void nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
-> +static int nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
->  {
->  	struct nvme_ns *tmp;
-> +	int ret;
-> +
-> +	lockdep_assert_held(&ns->ctrl->namespaces_lock);
-> +
-> +	ret =3D xa_insert(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns,
-> +			GFP_KERNEL);
-> +	if (ret)
-> +		return ret;
-> =20
->  	list_for_each_entry_reverse(tmp, &ns->ctrl->namespaces, list) {
->  		if (tmp->head->ns_id < ns->head->ns_id) {
->  			list_add_rcu(&ns->list, &tmp->list);
-> -			return;
-> +			return 0;
->  		}
->  	}
->  	list_add_rcu(&ns->list, &ns->ctrl->namespaces);
-> +	return 0;
-> +}
-> +
-> +static void nvme_ns_del_from_ctrl_list(struct nvme_ns *ns)
-> +{
-> +	lockdep_assert_held(&ns->ctrl->namespaces_lock);
-> +
-> +	/*
-> +	 * Use pointer-matched xa_cmpxchg() with gfp=3D0: storing NULL never
-> +	 * allocates, and double removal from nvme_ns_remove() after
-> +	 * nvme_remove_nsid_range() / nvme_remove_namespaces() is a safe no-op
-> +	 * that cannot erase a newer ns reusing the same nsid.
-> +	 */
-> +	xa_cmpxchg(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns, NULL, 0);
-> +	list_del_rcu(&ns->list);
->  }
+- 2026-12-11 15:41 CET, Linux 7.3.7
+- 2026-12-31 09:32 CET, Linux 7.4.0
 
-[Severity: Low]
-Should namespaces_xa be indexed by nsid - 1 instead of the 1-based nsid?
+In both cases, read and write requests timed out, the driver reset the
+controller, and the kernel logged failed reads. The I/O queues came
+back up after the reset. The last resume was about 41 and 16 minutes
+before the respective episodes.
 
-NVMe namespace IDs start at 1, so indexing directly by nsid leaves slot 0
-permanently empty.  XArray only stores a lone entry inline in xa_head at
-index 0, so every single-namespace controller allocates a 576-byte
-struct xa_node and takes an extra dereference in nvme_find_get_ns().
+Selected Dec 31 kernel messages, with journal prefixes removed:
 
-That extra level hits per-I/O lookups from nvmet_passthru_execute_cmd(),
-and the off-by-one shift also bumps the tree depth at 64 and 4096
-namespaces.
+nvme nvme0: I/O tag 453 (11c5) opcode 0x2 (I/O Cmd) QID 3 timeout, reset co=
+ntroller
+I/O error, dev nvme0n1, sector 79292008 op 0x0:(READ) flags 0x80700 phys_se=
+g 1 prio class 2
+nvme nvme0: 16/0/0 default/read/poll queues
 
-Indexing by nsid - 1, with an early !nsid check in nvme_find_get_ns() so
-a zero nsid does not wrap, would preserve the zero-node fast path.
+SMART passed with zero media and data integrity errors and zero NVMe
+error-log entries. The short and extended NVMe self-tests completed
+without error. A read-only Btrfs scrub checked 96.10 GiB with no errors.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231093555.4688=
-37-1-ck@hitmux.com?part=3D1
+I haven't found a reliable reproducer or tested with APST disabled.
+Would any additional controller logs or kernel traces help if it
+happens again?
+
+Thanks
 
