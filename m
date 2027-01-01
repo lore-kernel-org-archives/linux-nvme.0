@@ -2,66 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB708606A31F
-	for <linux-nvme@archiver.kernel.org>; Fri,  1 Jan 2027 15:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0234C606A68C
+	for <linux-nvme@archiver.kernel.org>; Fri,  1 Jan 2027 15:07:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rFLOScPj;
-	dkim=pass (1024-bit key) header.d=cyberchaos.dev header.i=@cyberchaos.dev header.a=rsa-sha256 header.s=mail header.b=HlNB59g1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3i/vaBkd;
+	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=KGINVjEV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=p7MmcV7N2GqxZS/zlFcSHCoRM3owAy0qTYn7rhxOurs=; b=rFLOScPjSPMNSc
-	uGJPTzpQcUgN3ntxHSPR7Xg2o8jg/TOiQAdpoiAmwOPJVJh1Pm9Z983/4M6/RL3JkDqkTH/ZryjNJ
-	zJgJQnnYRlsU4y4rvlWemXL1pJhTxaPZ8rJ5L+J/kaFk3JkkmYUUdgDgqOtwJJE/ziHI4n8eHIBif
-	/YcovHMpdcfPZBcqkpeoxqdbSeawKkN7/sRyN5E8Yr0Jclenqdz7NsbegSIacRLjNj7DFG3MVm9N8
-	XOmuPuXw/DFT8qFMAFxmhLBcJDhfhml1fvgf1ihy8qgFUXShCU44djj38UxV2wwzv9mexzNjM6LFu
-	2bPvi972443azffmPWnA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=UoYMBCQE05OmhI0qNrhTClmP/BXFUHpW9HRUaAUrGik=; b=3i/vaBkd9UklO2gmGg9W2cKGnT
+	ShI6J27+jm9eZygQAuBFN9N3ORJIh8U4KYGekA/GvdNUv1aodHkbaZvuLPuXrxoCWZ6ObXRPiQItc
+	6vR09kH8TNZSrVqfqcnJJOyeJblA2KYVg7YOtaMkUjUn+jPMiD/Wz+vB+bBHzqOxXOlEE3neDB82i
+	AAsj3GjNAQV3TGBhDPM0QDyGef9nzG4Lz/tiZEyaRPk1b9+QKhi6NZuMrve3L2tncBTwatPbouMuU
+	gyFnEGTODqkaHMkNMJZfExMfhg49+H+Lf+wLOLQRAQY5DYRPgv0z1OqDl4mNIFHVEdy7S0SRJRVv7
+	L037MrCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xje8Q-00000001a71-0JhE;
-	Fri, 01 Jan 2027 15:01:38 +0000
-Received: from [2a0f:4ac0::3a11] (helo=mail.cyberchaos.dev)
+	id 1xjeEN-00000001aUY-0O4o;
+	Fri, 01 Jan 2027 15:07:47 +0000
+Received: from out28-84.mail.aliyun.com ([115.124.28.84])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xje8K-00000001a6V-0N16
+	id 1xjeEJ-00000001aUD-1XHQ
 	for linux-nvme@lists.infradead.org;
-	Fri, 01 Jan 2027 15:01:33 +0000
-Message-ID: <9da96e0b-e46f-4009-91d4-ecfbed934157@cyberchaos.dev>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cyberchaos.dev;
-	s=mail; t=1798815673;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p7MmcV7N2GqxZS/zlFcSHCoRM3owAy0qTYn7rhxOurs=;
-	b=HlNB59g1ECHc55i+c/KUJREIBAJtkcOWjenCUw6CJUxaHlv/BGTQzrFsHrdBJu4PXkHgAG
-	jb5Tc5fIE7gOhxsTWpaGDGYssyWIfKwzSWUN59hbyOSlNw/ec8q3rVNAsqgU7kNFzNhF3b
-	bpf7a/ccTgKm95mqVDGGyX/QzahUo7A=
-Date: Fri, 1 Jan 2027 16:01:12 +0100
+	Fri, 01 Jan 2027 15:07:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=hitmux.com; s=default;
+	t=1798816057; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UoYMBCQE05OmhI0qNrhTClmP/BXFUHpW9HRUaAUrGik=;
+	b=KGINVjEVvvXW4aAmauM8HwULUMO8xJg+0EkHw7PVRm/peNaWlXjYIUqV/KG2Tkiy8legmOQlZhwofS3vij8hEzTOVmhd1pygzlNcw7caVb+lZ7DWc+xNAU4FaoR5x19xMtpTwHTBEqK6VxPfE8WjzEhnIld2EQzugFybtM/8sj4hJDDWNAL8968ym8GPt/cc3RAqLa5QPc0uMIKkjFVkcVT294HKnCGnc/JI3kkF+PmJZLAzel5rQ/UpHN5a7OtomZFcbiXKXEd4AxcKtrcX4PsVdRWFL43DJf7SHBiXFFS/uzawN5Dq/jhQlc1Ql8aLF+nvxm3xnJ1VXISN+9tHIw==
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.9243618|0.1074569;CH=green;DM=|AD|false|;DS=CONTINUE|ham_alarm|0.00518157-0.000893418-0.993925;FP=13642594712928453814|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=ck@hitmux.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kb44Q1R_1798816050;
+Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kb44Q1R_1798816050 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 01 Jan 2027 23:07:33 +0800
+From: Cao Kai <ck@hitmux.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] nvme: use XArray for namespace lookup in nvme_find_get_ns()
+Date: Fri,  1 Jan 2027 23:07:28 +0800
+Message-ID: <20270101150729.837996-1-ck@hitmux.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH] nvme: do not reset controllers in NVME_CTRL_NEW state
-To: Maurizio Lombardi <mlombard@arkamax.eu>,
- Yureka Lilian <yureka@cyberchaos.dev>,
- Maurizio Lombardi <mlombard@redhat.com>, kbusch@kernel.org
-Cc: linux-nvme@lists.infradead.org, hch@lst.de, hare@suse.de,
- dwagner@suse.de, asahi@lists.linux.dev, Sven Peter <sven@kernel.org>
-References: <20260915095827.698928-1-mlombard@redhat.com>
- <94912d46-381d-4988-800a-6ef3b595233f@cyberchaos.dev>
- <DLV7F9W5HSFS.1D5WQW59ZEHEL@arkamax.eu> <DLV87HMYWE6U.BG10862VYDK@arkamax.eu>
- <a8975c9a-b0c8-41cf-90e4-a770666e975a@cyberchaos.dev>
- <DNMA24ZL4L1W.3V00E2FYM0P2S@arkamax.eu>
-Content-Language: en-US
-From: Yureka <yureka@cyberchaos.dev>
-In-Reply-To: <DNMA24ZL4L1W.3V00E2FYM0P2S@arkamax.eu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_070132_388163_F37A730E 
-X-CRM114-Status: GOOD (  45.59  )
-X-Spam-Score: -1.3 (-)
+X-CRM114-CacheID: sfid-20270101_070744_350566_FB4502F6 
+X-CRM114-Status: GOOD (  25.90  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,308 +66,302 @@ List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 16:54, Maurizio Lombardi wrote:
-> On Sat Oct 3, 2026 at 4:22 PM CEST, Yureka Lilian wrote:
->> On 10/3/26 15:09, Maurizio Lombardi wrote:
->>> On Sat Oct 3, 2026 at 2:33 PM CEST, Maurizio Lombardi wrote:
->>>> Thanks for reporting this,
->>>> it seems that nvme-apple is the only driver that still initializes the
->>>> controller by performing a reset directly from a NEW state.
->>>>
->>>> This should be easy to fix by moving the state to CONNECTING in
->>>> apple_nvme_probe, just before nvme_reset_ctrl() is called.
->>> Ops, this won't work, as we can enter the resetting state only when the
->>> controller is live.
->>>
->>> Keith, I think we have no other option but revert this patch to unbreak
->>> apple-nvme until I find a proper fix.
->>>
->>> Maurizio
->>
->> When you eventually propose a new variant of this, I can certainly test
->> it with nvme-apple.
-> Hello,
->
-> would you be able to test this patch?
-> It must be applied on top of the "nvme: do not reset controllers in
-> NVME_CTRL_NEW state" patch.
->
->
->
-> nvme-apple: align initial probe state machine with nvme-pci
->
-> Currently, the nvme-apple driver relies on nvme_reset_ctrl() for its
-> initial probe, using a NEW -> RESETTING -> CONNECTING -> LIVE state
-> transition.
->
-> Refactor the initial probe to initialize the controller to match the
-> standard NVMe host pattern established by nvme-pci, so it directly
-> uses the correct NEW -> CONNECTING -> LIVE sequence.
->
-> - Extract the controller bring-up from apple_nvme_reset_work() into the
->    reusable apple_nvme_boot(), apple_nvme_setup_io_queues() and
->    apple_nvme_setup_ctrl() helpers, so that the initial probe and the
->    reset path run the exact same sequence and only the parts that are
->    specific to them are left in the two callers.
->
-> - Execute the controller bring-up synchronously in apple_nvme_probe().
->
-> - Drop the legacy async probe machinery, which only existed to wait for
->    reset_work to complete, and set .probe_type =
->    PROBE_PREFER_ASYNCHRONOUS like nvme-pci.
->
-> The controller becomes visible in sysfs as soon as nvme_add_ctrl()
-> returns, but a reset can no longer be started in the NEW state, and
-> reset requests are rejected while a controller is CONNECTING as well,
-> so reset_work() cannot run concurrently with the bring-up in probe()
-> up to the point where the controller is marked LIVE.
->
-> Since probe() now reports the failure to the driver core instead of
-> letting reset_work() tear the controller down asynchronously,
-> apple_nvme_remove() is no longer called on that path and probe() has
-> to do the full teardown itself:
->
-> As a result, apple_nvme_reset_work() is now exclusively invoked for
-> real resets, mirroring the behavior of nvme-pci.
->
-> Signed-off-by: Maurizio Lombardi <mlombard@redhat.com>
-> ---
->   drivers/nvme/host/apple.c | 134 ++++++++++++++++++++++++++------------
->   1 file changed, 94 insertions(+), 40 deletions(-)
->
-> diff --git a/drivers/nvme/host/apple.c b/drivers/nvme/host/apple.c
-> index 7e104f43ecc9..4dd74b96c95c 100644
-> --- a/drivers/nvme/host/apple.c
-> +++ b/drivers/nvme/host/apple.c
-> @@ -9,7 +9,6 @@
->    * Copyright (c) 2015-2016 HGST, a Western Digital Company.
->    */
->   
-> -#include <linux/async.h>
->   #include <linux/blkdev.h>
->   #include <linux/blk-mq.h>
->   #include <linux/device.h>
-> @@ -1040,20 +1039,10 @@ static void apple_nvme_init_queue(struct apple_nvme_queue *q)
->   	apple_nvme_enable_queue(q);
->   }
->   
-> -static void apple_nvme_reset_work(struct work_struct *work)
-> +static int apple_nvme_boot(struct apple_nvme *anv)
->   {
-> -	unsigned int nr_io_queues = 1;
-> -	int ret;
->   	u32 boot_status, aqa;
-> -	struct apple_nvme *anv =
-> -		container_of(work, struct apple_nvme, ctrl.reset_work);
-> -	enum nvme_ctrl_state state = nvme_ctrl_state(&anv->ctrl);
-> -
-> -	if (state != NVME_CTRL_RESETTING) {
-> -		dev_warn(anv->dev, "ctrl state %d is not RESETTING\n", state);
-> -		ret = -ENODEV;
-> -		goto out;
-> -	}
-> +	int ret;
->   
->   	/* there's unfortunately no known way to recover if RTKit crashed :( */
->   	if (apple_rtkit_is_crashed(anv->rtk)) {
-> @@ -1181,22 +1170,19 @@ static void apple_nvme_reset_work(struct work_struct *work)
->   	dev_dbg(anv->dev, "Starting admin queue");
->   	apple_nvme_init_queue(&anv->adminq);
->   	nvme_unquiesce_admin_queue(&anv->ctrl);
-> +out:
-> +	return ret;
-> +}
->   
-> -	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_CONNECTING)) {
-> -		dev_warn(anv->ctrl.device,
-> -			 "failed to mark controller CONNECTING\n");
-> -		ret = -ENODEV;
-> -		goto out;
-> -	}
-> -
-> -	ret = nvme_init_ctrl_finish(&anv->ctrl, false);
-> -	if (ret)
-> -		goto out;
-> +static int apple_nvme_setup_io_queues(struct apple_nvme *anv)
-> +{
-> +	unsigned int nr_io_queues;
-> +	int ret;
->   
->   	dev_dbg(anv->dev, "Creating IOCQ");
->   	ret = apple_nvme_create_cq(anv);
->   	if (ret)
-> -		goto out;
-> +		return ret;
->   	dev_dbg(anv->dev, "Creating IOSQ");
->   	ret = apple_nvme_create_sq(anv);
->   	if (ret)
-> @@ -1229,11 +1215,65 @@ static void apple_nvme_reset_work(struct work_struct *work)
->   	blk_mq_update_nr_hw_queues(&anv->tagset, 1);
->   	nvme_unfreeze(&anv->ctrl);
->   
-> +	return 0;
-> +
-> +out_remove_sq:
-> +	apple_nvme_remove_sq(anv);
-> +out_remove_cq:
-> +	apple_nvme_remove_cq(anv);
-> +	return ret;
-> +}
-> +
-> +/*
-> + * Bring the controller up to the point where it is ready to be marked LIVE:
-> + * boot the ANS firmware, mark the controller CONNECTING and run the NVMe
-> + * initialization until the I/O queue is usable.
-> + *
-> + * Shared by the initial probe and by apple_nvme_reset_work().
-> + */
-> +static int apple_nvme_setup_ctrl(struct apple_nvme *anv)
-> +{
-> +	int ret;
-> +
-> +	ret = apple_nvme_boot(anv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_CONNECTING)) {
-> +		dev_warn(anv->ctrl.device,
-> +			 "failed to mark controller CONNECTING\n");
-> +		return -ENODEV;
-> +	}
-> +
-> +	ret = nvme_init_ctrl_finish(&anv->ctrl, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return apple_nvme_setup_io_queues(anv);
-> +}
-> +
-> +static void apple_nvme_reset_work(struct work_struct *work)
-> +{
-> +	struct apple_nvme *anv =
-> +		container_of(work, struct apple_nvme, ctrl.reset_work);
-> +	enum nvme_ctrl_state state = nvme_ctrl_state(&anv->ctrl);
-> +	int ret;
-> +
-> +	if (state != NVME_CTRL_RESETTING) {
-> +		dev_warn(anv->dev, "ctrl state %d is not RESETTING\n", state);
-> +		ret = -ENODEV;
-> +		goto out;
-> +	}
-> +
-> +	ret = apple_nvme_setup_ctrl(anv);
-> +	if (ret)
-> +		goto out;
-> +
->   	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_LIVE)) {
->   		dev_warn(anv->ctrl.device,
->   			 "failed to mark controller live state\n");
->   		ret = -ENODEV;
-> -		goto out_remove_sq;
-> +		goto out;
->   	}
->   
->   	nvme_start_ctrl(&anv->ctrl);
-> @@ -1241,10 +1281,6 @@ static void apple_nvme_reset_work(struct work_struct *work)
->   	dev_dbg(anv->dev, "ANS boot and NVMe init completed.");
->   	return;
->   
-> -out_remove_sq:
-> -	apple_nvme_remove_sq(anv);
-> -out_remove_cq:
-> -	apple_nvme_remove_cq(anv);
->   out:
->   	dev_warn(anv->ctrl.device, "Reset failure status: %d\n", ret);
->   	nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_DELETING);
-> @@ -1306,15 +1342,6 @@ static const struct nvme_ctrl_ops nvme_ctrl_ops = {
->   	.get_virt_boundary = nvme_get_virt_boundary,
->   };
->   
-> -static void apple_nvme_async_probe(void *data, async_cookie_t cookie)
-> -{
-> -	struct apple_nvme *anv = data;
-> -
-> -	flush_work(&anv->ctrl.reset_work);
-> -	flush_work(&anv->ctrl.scan_work);
-> -	nvme_put_ctrl(&anv->ctrl);
-> -}
-> -
->   static void devm_apple_nvme_put_tag_set(void *data)
->   {
->   	blk_mq_free_tag_set(data);
-> @@ -1637,16 +1664,42 @@ static int apple_nvme_probe(struct platform_device *pdev)
->   		goto out_uninit_ctrl;
->   	}
->   
-> -	nvme_reset_ctrl(&anv->ctrl);
-> -	async_schedule(apple_nvme_async_probe, anv);
-> +	ret = apple_nvme_setup_ctrl(anv);
-> +	if (ret)
-> +		goto out_disable;
-> +
-> +	if (!nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_LIVE)) {
-> +		dev_warn(anv->ctrl.device,
-> +			 "failed to mark controller live state\n");
-> +		ret = -ENODEV;
-> +		goto out_disable;
-> +	}
-> +
-> +	nvme_start_ctrl(&anv->ctrl);
-> +
-> +	flush_work(&anv->ctrl.scan_work);
-> +	nvme_put_ctrl(&anv->ctrl);
->   
->   	return 0;
->   
-> +out_disable:
-> +	nvme_change_ctrl_state(&anv->ctrl, NVME_CTRL_DELETING);
-> +	apple_nvme_disable(anv, true);
-> +	if (anv->ctrl.admin_q && !blk_queue_dying(anv->ctrl.admin_q)) {
-> +		nvme_unquiesce_admin_queue(&anv->ctrl);
-> +		blk_mq_destroy_queue(anv->ctrl.admin_q);
-> +	}
->   out_uninit_ctrl:
->   	nvme_uninit_ctrl(&anv->ctrl);
-> +
-> +	if (apple_rtkit_is_running(anv->rtk)) {
-> +		apple_rtkit_shutdown(anv->rtk);
-> +		writel(0, anv->mmio_coproc + APPLE_ANS_COPROC_CPU_CONTROL);
-> +	}
->   out_put_ctrl:
->   	nvme_put_ctrl(&anv->ctrl);
->   	apple_nvme_detach_genpd(anv);
-> +	dev_err_probe(&pdev->dev, ret, "probe failed");
->   	return ret;
->   }
->   
-> @@ -1749,6 +1802,7 @@ static struct platform_driver apple_nvme_driver = {
->   		.name = "nvme-apple",
->   		.of_match_table = apple_nvme_of_match,
->   		.pm = pm_sleep_ptr(&apple_nvme_pm_ops),
-> +		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
->   	},
->   	.probe = apple_nvme_probe,
->   	.remove = apple_nvme_remove,
+nvme_find_get_ns() performs a linear SRCU walk of ctrl->namespaces on
+every call.  Since NVMe-oF target passthrough
+(drivers/nvme/target/passthru.c) invokes nvme_find_get_ns() on every
+non-admin I/O command, controllers with many namespaces pay an avoidable
+O(N) linked-list traversal per I/O, and nvme_scan_ns() incurs O(N^2)
+lookup cost during rescans.
 
+In 2020, Chaitanya Kulkarni proposed replacing ctrl->namespaces outright
+with an XArray [1][2].  That conversion stalled over deletion-time
+allocation complexity and the broad synchronization churn of rewriting
+all list iterators across freeze, multipath, sysfs, and ioctl paths.
 
-Hi Maurizio,
+Take a minimal-risk incremental approach: keep ctrl->namespaces intact
+for the existing SRCU list iterators and list_splice_init_srcu() bulk
+detachment, and add an auxiliary struct xarray namespaces_xa to struct
+nvme_ctrl for bounded-depth logarithmic radix-tree lookups (depth <= 6
+for 32-bit NSIDs) in nvme_find_get_ns():
 
-sorry for the long wait. Applying this on top of the original "nvme: do 
-not reset controllers in NVME_CTRL_NEW state" patch seems to work on my 
-Apple M4 / T8132 box (the /dev/nvme0n*p* devices appear and are usable).
+- Place namespaces_xa immediately before srcu in struct nvme_ctrl so
+  nvme_find_get_ns() touches both in the same cacheline on 64-bit
+  non-debug builds (growing struct nvme_ctrl by 16 bytes, from 3136 to
+  3152 bytes).
+- Index namespaces_xa by nsid - 1 across lookup, insert, and delete
+  (with an early if (unlikely(!nsid)) return NULL; guard in
+  nvme_find_get_ns() and a WARN_ON_ONCE(!ns->head->ns_id) check in
+  nvme_ns_add_to_ctrl_list()), so single-namespace controllers
+  (nsid == 1) store their entry inline in xa_head without allocating an
+  xa_node, and power-of-64 namespace counts (64, 4096) avoid an extra
+  radix-tree level.
+- Lookup uses xa_load() under srcu_read_lock(&ctrl->srcu) followed by
+  nvme_get_ns(), preserving struct nvme_ns lifetime guarantees against
+  synchronize_srcu() before kfree(ns).
+- Insertion uses xa_insert(..., GFP_KERNEL) under ctrl->namespaces_lock
+  in nvme_ns_add_to_ctrl_list(), rolling back cleanly with a warning on
+  error.
+- Deletion uses non-allocating xa_cmpxchg(..., ns, NULL, 0) in
+  nvme_ns_del_from_ctrl_list() (idempotent across double-removal paths
+  from nvme_remove_nsid_range() / nvme_remove_namespaces() without
+  clobbering a newer ns reusing the same nsid) and xa_destroy() before
+  list_splice_init_srcu() in nvme_remove_namespaces() and in
+  nvme_free_ctrl().
 
-So:
+Verified on linux-next (next-20261221) with W=1, Coccinelle lock checks
+(including must_hold.cocci), blktests nvme suite (004-006, 008, 010,
+014, 021-022, 026-028, 031-038, 040, 051, 053, 055, 058), concurrent
+passthru I/O + rescan/disconnect/PCI unbind-rebind stress on both
+non-debug SMP and LOCKDEP+PROVE_RCU+KASAN+DEBUG_ATOMIC_SLEEP kernels,
+and 1-ns / 64-ns passthru + nsid=0 rejection smoke tests on the v3 tree
+(0 warnings/splats).  All runtime tests were run in QEMU/KVM VMs
+(emulated NVMe PCI + nvme-loop/nvmet passthru); physical NVMe hardware
+has not been tested.
 
-Tested-by: Yureka <yureka@cyberchaos.dev>
+In a 4-vCPU non-debug KVM VM with a 256-namespace QEMU NVMe controller
+exposed via nvmet passthrough over nvme-loop (4 symmetric AB/BA rounds;
+46k-84k calls/run via ftrace function_profiler; untraced 4k randread
+fio io_uring QD=32, 4 jobs; 256 namespaces use a 2-level XArray under
+both 1-based and 0-based keys):
 
-Thank you!
+  nsid | nvme_find_get_ns() avg (base -> patch) | fio IOPS (base->patch)
+  -----+----------------------------------------+-----------------------
+     1 |  243.2 -> 374.1 ns (+53.9%,  0.65x)    | 36.3k -> 35.1k ( -3.2%)
+    32 |  775.2 -> 317.4 ns (-59.1%,  2.44x)    | 39.8k -> 40.9k ( +2.8%)
+    64 | 1319.1 -> 336.4 ns (-74.5%,  3.92x)    | 38.1k -> 38.3k ( +0.4%)
+   128 | 2696.6 -> 287.2 ns (-89.4%,  9.39x)    | 37.3k -> 40.0k ( +7.2%)
+   256 | 6826.7 -> 319.4 ns (-95.3%, 21.38x)    | 33.9k -> 41.2k (+21.6%)
+
+[1] https://lore.kernel.org/linux-nvme/20200720133454.GA2837@lst.de/
+[2] https://lore.kernel.org/linux-nvme/20200814065711.GA2070@lst.de/
+
+Signed-off-by: Cao Kai <ck@hitmux.com>
+---
+Changes in v3:
+- Index namespaces_xa by nsid - 1 across lookup, insert, and delete,
+  with an early if (unlikely(!nsid)) return NULL; guard in
+  nvme_find_get_ns() and a WARN_ON_ONCE(!ns->head->ns_id) check in
+  nvme_ns_add_to_ctrl_list(), so single-namespace controllers
+  (nsid == 1) use XArray's zero-node xa_head fast path and power-of-64
+  namespace counts avoid an extra tree level.
+  Reported by Sashiko AI review:
+  https://sashiko.dev/#/patchset/20270101091232.759663-1-ck@hitmux.com?part=1
+- v2: https://lore.kernel.org/r/20270101091232.759663-1-ck@hitmux.com
+- v1: https://lore.kernel.org/r/20261231093555.468837-1-ck@hitmux.com
+
+Changes in v2:
+- Pass struct nvme_ctrl *ctrl explicitly to nvme_ns_add_to_ctrl_list()
+  and nvme_ns_del_from_ctrl_list() and annotate both with
+  __must_hold(&ctrl->namespaces_lock), fixing the must_hold.cocci
+  warnings reported by kernel test robot while keeping Clang context
+  analysis happy at all call sites (including nvme_remove_nsid_range()).
+  Report: https://lore.kernel.org/oe-kbuild-all/20270101015406.FYQ1mvDR-lkp@intel.com/
+
+ drivers/nvme/host/core.c | 87 ++++++++++++++++++++++++++++++----------
+ drivers/nvme/host/nvme.h |  2 +
+ 2 files changed, 67 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index cb2773773..145e022d3 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4321,40 +4321,70 @@ static int nvme_init_ns_head(struct nvme_ns *ns, struct nvme_ns_info *info)
+ 
+ struct nvme_ns *nvme_find_get_ns(struct nvme_ctrl *ctrl, unsigned nsid)
+ {
+-	struct nvme_ns *ns, *ret = NULL;
++	struct nvme_ns *ns;
+ 	int srcu_idx;
+ 
++	if (unlikely(!nsid))
++		return NULL;
++
++	/*
++	 * xa_load() acquires regular RCU internally for xa_node traversal,
++	 * while ctrl->srcu protects struct nvme_ns lifetime up through
++	 * nvme_get_ns() against synchronize_srcu() before kfree(ns).
++	 */
+ 	srcu_idx = srcu_read_lock(&ctrl->srcu);
+-	list_for_each_entry_srcu(ns, &ctrl->namespaces, list,
+-				 srcu_read_lock_held(&ctrl->srcu)) {
+-		if (ns->head->ns_id == nsid) {
+-			if (!nvme_get_ns(ns))
+-				continue;
+-			ret = ns;
+-			break;
+-		}
+-		if (ns->head->ns_id > nsid)
+-			break;
+-	}
++	ns = xa_load(&ctrl->namespaces_xa, nsid - 1);
++	if (ns && !nvme_get_ns(ns))
++		ns = NULL;
+ 	srcu_read_unlock(&ctrl->srcu, srcu_idx);
+-	return ret;
++	return ns;
+ }
+ EXPORT_SYMBOL_NS_GPL(nvme_find_get_ns, "NVME_TARGET_PASSTHRU");
+ 
+ /*
+- * Add the namespace to the controller list while keeping the list ordered.
++ * Add the namespace to the controller XArray and ordered list.
++ * Index namespaces_xa by nsid - 1 so single-namespace controllers
++ * (nsid == 1) use XArray's zero-node xa_head fast path.
+  */
+-static void nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
++static int nvme_ns_add_to_ctrl_list(struct nvme_ctrl *ctrl, struct nvme_ns *ns)
++	__must_hold(&ctrl->namespaces_lock)
+ {
+ 	struct nvme_ns *tmp;
++	int ret;
++
++	lockdep_assert_held(&ctrl->namespaces_lock);
++	if (WARN_ON_ONCE(!ns->head->ns_id))
++		return -EINVAL;
++
++	ret = xa_insert(&ctrl->namespaces_xa, ns->head->ns_id - 1, ns,
++			GFP_KERNEL);
++	if (ret)
++		return ret;
+ 
+-	list_for_each_entry_reverse(tmp, &ns->ctrl->namespaces, list) {
++	list_for_each_entry_reverse(tmp, &ctrl->namespaces, list) {
+ 		if (tmp->head->ns_id < ns->head->ns_id) {
+ 			list_add_rcu(&ns->list, &tmp->list);
+-			return;
++			return 0;
+ 		}
+ 	}
+-	list_add_rcu(&ns->list, &ns->ctrl->namespaces);
++	list_add_rcu(&ns->list, &ctrl->namespaces);
++	return 0;
++}
++
++static void nvme_ns_del_from_ctrl_list(struct nvme_ctrl *ctrl,
++				       struct nvme_ns *ns)
++	__must_hold(&ctrl->namespaces_lock)
++{
++	lockdep_assert_held(&ctrl->namespaces_lock);
++
++	/*
++	 * Use pointer-matched xa_cmpxchg() with gfp=0: storing NULL never
++	 * allocates, and double removal from nvme_ns_remove() after
++	 * nvme_remove_nsid_range() / nvme_remove_namespaces() is a safe no-op
++	 * that cannot erase a newer ns reusing the same nsid.
++	 */
++	xa_cmpxchg(&ctrl->namespaces_xa, ns->head->ns_id - 1, ns, NULL, 0);
++	list_del_rcu(&ns->list);
+ }
+ 
+ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+@@ -4364,6 +4394,7 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+ 	struct gendisk *disk;
+ 	int node = ctrl->numa_node;
+ 	bool last_path = false;
++	int ret;
+ 
+ 	ns = kzalloc_node(sizeof(*ns), GFP_KERNEL, node);
+ 	if (!ns)
+@@ -4425,7 +4456,14 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+ 		goto out_unlink_ns;
+ 	}
+ 	blk_queue_rq_timeout(ns->queue, ctrl->io_timeout);
+-	nvme_ns_add_to_ctrl_list(ns);
++	ret = nvme_ns_add_to_ctrl_list(ctrl, ns);
++	if (ret) {
++		mutex_unlock(&ctrl->namespaces_lock);
++		dev_warn(ctrl->device,
++			 "failed to add nsid %u to controller namespaces: %d\n",
++			 ns->head->ns_id, ret);
++		goto out_unlink_ns;
++	}
+ 	mutex_unlock(&ctrl->namespaces_lock);
+ 	synchronize_srcu(&ctrl->srcu);
+ 	nvme_get_ctrl(ctrl);
+@@ -4444,7 +4482,7 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+  out_cleanup_ns_from_list:
+ 	nvme_put_ctrl(ctrl);
+ 	mutex_lock(&ctrl->namespaces_lock);
+-	list_del_rcu(&ns->list);
++	nvme_ns_del_from_ctrl_list(ctrl, ns);
+ 	mutex_unlock(&ctrl->namespaces_lock);
+ 	synchronize_srcu(&ctrl->srcu);
+  out_unlink_ns:
+@@ -4511,7 +4549,7 @@ static void nvme_ns_remove(struct nvme_ns *ns)
+ 	del_gendisk(ns->disk);
+ 
+ 	mutex_lock(&ns->ctrl->namespaces_lock);
+-	list_del_rcu(&ns->list);
++	nvme_ns_del_from_ctrl_list(ns->ctrl, ns);
+ 	mutex_unlock(&ns->ctrl->namespaces_lock);
+ 	synchronize_srcu(&ns->ctrl->srcu);
+ 
+@@ -4637,7 +4675,7 @@ static void nvme_remove_nsid_range(struct nvme_ctrl *ctrl, u32 start, u32 end)
+ 		if (ns->head->ns_id >= end)
+ 			break;
+ 		if (ns->head->ns_id > start) {
+-			list_del_rcu(&ns->list);
++			nvme_ns_del_from_ctrl_list(ctrl, ns);
+ 			synchronize_srcu(&ctrl->srcu);
+ 			list_add_tail_rcu(&ns->list, &rm_list);
+ 		}
+@@ -4840,6 +4878,8 @@ void nvme_remove_namespaces(struct nvme_ctrl *ctrl)
+ 	nvme_change_ctrl_state(ctrl, NVME_CTRL_DELETING_NOIO);
+ 
+ 	mutex_lock(&ctrl->namespaces_lock);
++	/* Destroy before list_splice_init_srcu() so its SRCU GP covers xa. */
++	xa_destroy(&ctrl->namespaces_xa);
+ 	list_splice_init_srcu(&ctrl->namespaces, &ns_list, &ctrl->srcu);
+ 	mutex_unlock(&ctrl->namespaces_lock);
+ 
+@@ -5309,6 +5349,8 @@ static void nvme_free_ctrl(struct device *dev)
+ 	if (!subsys || ctrl->instance != subsys->instance)
+ 		ida_free(&nvme_instance_ida, ctrl->instance);
+ 	nvme_mpath_uninit(ctrl);
++	WARN_ON_ONCE(!xa_empty(&ctrl->namespaces_xa));
++	xa_destroy(&ctrl->namespaces_xa);
+ 	cleanup_srcu_struct(&ctrl->srcu);
+ 	nvme_auth_stop(ctrl);
+ 	nvme_auth_free(ctrl);
+@@ -5353,6 +5395,7 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
+ 
+ 	mutex_init(&ctrl->scan_lock);
+ 	INIT_LIST_HEAD(&ctrl->namespaces);
++	xa_init(&ctrl->namespaces_xa);
+ 	ctrl->dev = dev;
+ 	ctrl->ops = ops;
+ 	ctrl->quirks = quirks;
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 18c8c3cbf..b3e7c117b 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -17,6 +17,7 @@
+ #include <linux/wait.h>
+ #include <linux/t10-pi.h>
+ #include <linux/ratelimit_types.h>
++#include <linux/xarray.h>
+ 
+ #include <trace/events/block.h>
+ 
+@@ -409,6 +410,7 @@ struct nvme_ctrl {
+ 	struct blk_mq_tag_set *admin_tagset;
+ 	struct list_head namespaces;
+ 	struct mutex namespaces_lock;
++	struct xarray namespaces_xa;
+ 	struct srcu_struct srcu;
+ 	struct device ctrl_device;
+ 	struct device *device;	/* char device */
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.47.3
 
 
