@@ -2,84 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F40606A683
-	for <linux-nvme@archiver.kernel.org>; Fri,  1 Jan 2027 01:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690A9606A31F
+	for <linux-nvme@archiver.kernel.org>; Fri,  1 Jan 2027 05:03:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X30HTMs/;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cgA7nQhA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hxiTwUZG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYFNxBrF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=z28PiE2y7x4UF2EssFYNpB8nS580vYUGVhBBCw9sLCM=; b=X30HTMs/iLyhK6HophVpf0RDby
-	spBa6lPBM8EmPmjqI51o0y+mHE4L9BJvM5Prj/Hm9hK9sbVRAjzsXBXve2wrNFYhCPh3nyU8iG3EG
-	3/JTDn8HQdfdG7CSWYeGUsi0N9ZqU8WsHXCxL1rbywKJG2EvF+aVxizWQlIbkSkUpUmNrld4S/O8i
-	jFZnCD/TczYhbEEaAJIutxw7kf46WEc1ct7aO4PXvCYCgVxBfQ0iRt+lLyZmiSJ6FGapnJPAICix0
-	uheBgvDIJENoY4sB7NHMvEZt9H1ozpphuvxIIeXURW19pNt9FTpGte+JrJ94nAz3dcywvH7GOFCuH
-	eLz0/Ubg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=wnG8K6eS32P3xKTtvBdv5/mO48q99Vd1a1FTe/Nq0NU=; b=hxiTwUZGkQNviE
+	r4s0fs0QL7mQevAmrsbM7AqzDISn+6tQPPWlgMEoqRfG5tv4wq7LgqCVWePfmbKMlyy2oP/TM7rXF
+	6PI8rWANosx0MYaKIb87nobJMPe8DGaWVBhBWibMgcNmnESL4HDy/CHSdKlTwC1VVfCvBYgDzeGgK
+	Nv4qYDIT64vkZwP+I6bWPoop/pquOoxATaABEEOt2yE7SVHQo+UN/eP5BU6pOVTEgT1SJOzTg7WjW
+	TpC0/vik0P0q5lA1RGxh7SQ3ZoxNl2LlDTUTSn3wLgRhVlFKOINTFA82wzhsBua+4Bp/SY1iT6l7X
+	wFvxFqitCackVjI+WI8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjR1V-00000000nOO-2gpw;
-	Fri, 01 Jan 2027 01:01:37 +0000
-Received: from mgamail.intel.com ([192.198.163.12])
+	id 1xjUnv-00000000tPy-2Oqs;
+	Fri, 01 Jan 2027 05:03:51 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjR1S-00000000nO3-43JQ
+	id 1xjUnu-00000000tPs-0r7S
 	for linux-nvme@lists.infradead.org;
-	Fri, 01 Jan 2027 01:01:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798765295; x=1830301295;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=z28PiE2y7x4UF2EssFYNpB8nS580vYUGVhBBCw9sLCM=;
-  b=cgA7nQhA+2hbyorzGn5JqJpjKM4KFBMBgP8L9SndbvXLuKFjY/hqQU4B
-   oUSxk3pQRdygWltKouKcesSfsM7Zus4uNPsKsv9rgNxqYs1HZSNP160/+
-   8ZbAZOaYOjfu6hUipgfQItfbY1b3fudQRQ8KWgZFZuwxuOgAMlFuGSQmt
-   dFWZoy2uwiarPy2rN4AnPLEfzEF/25Q/KYQJ4XOZDCgkwz7y6sjVTrJrz
-   pWnOuVHDHiE7EmV79/VM6RJ46kNZIfR/snCsnwYbmfAqPRi/QkXZI/yyw
-   M6sBmbAVe2oNUlx13qKAs2+Fb9oEX/3OufVnRqHrn/mqHAsHPlLbf1kxX
-   A==;
-X-CSE-ConnectionGUID: 1w90yFoIQzKFaSCbTFS5jA==
-X-CSE-MsgGUID: agvvZ/+2RJu1HCzpGdKlCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7574342"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7574342"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 17:01:32 -0800
-X-CSE-ConnectionGUID: Fa7siY5aQhyxvEDm80utpw==
-X-CSE-MsgGUID: WSij0nj8R/Omy67ebcfTbw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17773550"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 17:01:30 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjR1M-000000000jj-1Mc9;
-	Fri, 01 Jan 2027 01:01:28 +0000
-Date: Fri, 1 Jan 2027 02:01:12 +0100
-From: kernel test robot <lkp@intel.com>
-To: Cao Kai <ck@hitmux.com>, Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>
-Cc: oe-kbuild-all@lists.linux.dev, linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Cao Kai <ck@hitmux.com>
-Subject: Re: [PATCH] nvme: use XArray for namespace lookup in
- nvme_find_get_ns()
-Message-ID: <20270101015406.FYQ1mvDR-lkp@intel.com>
-References: <20261231093555.468837-1-ck@hitmux.com>
+	Fri, 01 Jan 2027 05:03:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3D22E60234;
+	Fri,  1 Jan 2027 05:03:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53C61F000C4;
+	Fri,  1 Jan 2027 05:03:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798779828;
+	bh=wnG8K6eS32P3xKTtvBdv5/mO48q99Vd1a1FTe/Nq0NU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oYFNxBrFRfcMUjlC7ejbDIXhDAfbxAzA8m/fj3k9jDmo2amyposHwtUfk+DQGf0jZ
+	 1mBSEgdDfdP0IPVk2MZtZw2dleGSV00CihVD9Wmc9QMUd1NX79OItZjuPplcc1V0XP
+	 rcH1JgVW+xDwAK4zX1Zib6iDwAMQHWr9dzN+zhq4Ii+ZE4k1XeSKnWSbA6evdnkqcQ
+	 O3/OkKBf3iRobzm1e7Pbjf7n27ddmz99pHhGqyKuwXJyxVzTo1t59dqApoXeXqkATe
+	 k1OCfupAuHAKXjj2X28S54cSPLWOr7/YKuD3gtcsXS7W1Mz/wf6SJNCc0+UfimjSss
+	 S4YPMhJGyN8Nw==
+Message-ID: <sashiko-outbox-294503@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] net/handshake: pin consumer module across TLS
+ handshake callbacks
+To: "Bin Luo" <luob87709@gmail.com>
+Cc: linux-nvme@lists.infradead.org
+In-Reply-To: <20261231050317.452-2-luob87709@gmail.com>
+References: <20261231050317.452-1-luob87709@gmail.com>
+ <20261231050317.452-2-luob87709@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231093555.468837-1-ck@hitmux.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_170135_045537_5AA4A3EF 
-X-CRM114-Status: GOOD (  13.36  )
-X-Spam-Score: -6.0 (------)
+Date: Fri, 01 Jan 2027 05:03:48 +0000
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,80 +66,104 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cao,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/handshake: async fput() in KUnit cancel tests races with
+  destroy test
+--
 
-kernel test robot noticed the following build warnings:
+commit 226ea52feb22ee91d10f320d0069ac399b3ebb33
+Author: Bin Luo <luob87709@gmail.com>
 
-[auto build test WARNING on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+net/handshake: pin consumer module across TLS handshake callbacks
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cao-Kai/nvme-use-XArray-for-namespace-lookup-in-nvme_find_get_ns/20261231-173554
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261231093555.468837-1-ck%40hitmux.com
-patch subject: [PATCH] nvme: use XArray for namespace lookup in nvme_find_get_ns()
-config: x86_64-randconfig-2103-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101015406.FYQ1mvDR-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+This commit captures THIS_MODULE in the tls_*_hello_*() wrappers and pins t=
+he
+calling module across TLS handshake callbacks until completion, cancellatio=
+n,
+or request destruction.  It also adds an hp_cancel hook to struct
+handshake_proto and updates the KUnit tests to exercise the cancel and
+early-error destroy paths.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101015406.FYQ1mvDR-lkp@intel.com/
+> diff --git a/net/handshake/handshake-test.c b/net/handshake/handshake-tes=
+t.c
+> index 4b99acd9f9c7e..a9ebb2e564892 100644
+> --- a/net/handshake/handshake-test.c
+> +++ b/net/handshake/handshake-test.c
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/nvme/host/core.c:4349:1-20: nvme_ns_add_to_ctrl_list() asserts &ns->ctrl->namespaces_lock is held but lacks __must_hold(&ns->ctrl->namespaces_lock) or __must_hold_shared(&ns->ctrl->namespaces_lock)
->> drivers/nvme/host/core.c:4368:1-20: nvme_ns_del_from_ctrl_list() asserts &ns->ctrl->namespaces_lock is held but lacks __must_hold(&ns->ctrl->namespaces_lock) or __must_hold_shared(&ns->ctrl->namespaces_lock)
+[ ... ]
 
-vim +4349 drivers/nvme/host/core.c
+> @@ -421,7 +450,8 @@ static void handshake_req_cancel_test3(struct kunit *=
+test)
+>  	int err;
+> =20
+>  	/* Arrange */
+> -	req =3D handshake_req_alloc(&handshake_req_alloc_proto_good, GFP_KERNEL=
+);
+> +	handshake_req_cancel_test =3D NULL;
+> +	req =3D handshake_req_alloc(&handshake_req_alloc_proto_destroy, GFP_KER=
+NEL);
+>  	KUNIT_ASSERT_NOT_NULL(test, req);
+> =20
+>  	err =3D __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
+> @@ -458,25 +488,12 @@ static void handshake_req_cancel_test3(struct kunit=
+ *test)
+> =20
+>  	/* Assert */
+>  	KUNIT_EXPECT_FALSE(test, result);
+> +	KUNIT_EXPECT_NULL(test, handshake_req_cancel_test);
+>  	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before);
+> =20
+>  	fput(filp);
+>  }
 
-  4340	
-  4341	/*
-  4342	 * Add the namespace to the controller XArray and ordered list.
-  4343	 */
-  4344	static int nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
-  4345	{
-  4346		struct nvme_ns *tmp;
-  4347		int ret;
-  4348	
-> 4349		lockdep_assert_held(&ns->ctrl->namespaces_lock);
-  4350	
-  4351		ret = xa_insert(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns,
-  4352				GFP_KERNEL);
-  4353		if (ret)
-  4354			return ret;
-  4355	
-  4356		list_for_each_entry_reverse(tmp, &ns->ctrl->namespaces, list) {
-  4357			if (tmp->head->ns_id < ns->head->ns_id) {
-  4358				list_add_rcu(&ns->list, &tmp->list);
-  4359				return 0;
-  4360			}
-  4361		}
-  4362		list_add_rcu(&ns->list, &ns->ctrl->namespaces);
-  4363		return 0;
-  4364	}
-  4365	
-  4366	static void nvme_ns_del_from_ctrl_list(struct nvme_ns *ns)
-  4367	{
-> 4368		lockdep_assert_held(&ns->ctrl->namespaces_lock);
-  4369	
-  4370		/*
-  4371		 * Use pointer-matched xa_cmpxchg() with gfp=0: storing NULL never
-  4372		 * allocates, and double removal from nvme_ns_remove() after
-  4373		 * nvme_remove_nsid_range() / nvme_remove_namespaces() is a safe no-op
-  4374		 * that cannot erase a newer ns reusing the same nsid.
-  4375		 */
-  4376		xa_cmpxchg(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns, NULL, 0);
-  4377		list_del_rcu(&ns->list);
-  4378	}
-  4379	
+[Severity: Medium]
+Can the deferred fput(filp) in handshake_req_cancel_test1(),
+handshake_req_cancel_test2(), and handshake_req_cancel_test3() race with
+handshake_req_destroy_test1() over handshake_req_destroy_test?
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+All three cancel tests now use handshake_req_alloc_proto_destroy, whose
+hp_destroy callback (test_destroy_func()) writes the unsynchronized global
+handshake_req_destroy_test.  Because KUnit runs test cases in a PF_KTHREAD
+kernel thread, fput() skips task_work in __fput_deferred() and schedules
+delayed_fput_work instead of tearing down the socket synchronously before
+handshake_req_destroy_test1() runs next:
+
+kunit thread (PF_KTHREAD)         kworker (delayed_fput_work)
+handshake_req_cancel_test3()
+  fput(filp1)
+    schedule_delayed_work(...)
+handshake_req_destroy_test1()
+  handshake_req_destroy_test =3D NULL
+  __fput_sync(filp2)
+    test_destroy_func(req2)
+                                  __fput(filp1)
+                                    ...
+                                      test_destroy_func(req1)
+                                        handshake_req_destroy_test =3D req1
+  KUNIT_EXPECT_PTR_EQ(..., req2)  <-- data race / test failure
+
+When delayed_fput_work runs concurrently, test_destroy_func() overwrites
+handshake_req_destroy_test with a stale request pointer, causing a data race
+and spurious assertion failure in handshake_req_destroy_test1().  When built
+as a module (CONFIG_NET_HANDSHAKE_KUNIT_TEST=3Dm), unloading handshake-test=
+.ko
+before delayed_fput_work drains also causes a use-after-free when
+handshake_req_destroy() invokes test_destroy_func() in unmapped module text.
+
+Using __fput_sync(filp) in the three cancel tests, matching
+handshake_req_destroy_test1(), avoids the race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231050317.452-=
+1-luob87709@gmail.com?part=3D1
 
