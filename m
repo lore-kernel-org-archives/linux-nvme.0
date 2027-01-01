@@ -2,60 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D548B606A31F
-	for <linux-nvme@archiver.kernel.org>; Fri,  1 Jan 2027 00:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F40606A683
+	for <linux-nvme@archiver.kernel.org>; Fri,  1 Jan 2027 01:01:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pW+AEZe0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiJT5NPa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X30HTMs/;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cgA7nQhA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fYVq21YjDRBvrjIwFKxDeUMJIPk1k+8eh9x8gRyvnVo=; b=pW+AEZe0AXYIS0
-	FKCGTiGIKQ9vPrJD/eSmugGE3o55Xa/+dO61H3WDhPo9ch9GtX/czthZfYUngSiyD9Cl50bYB2nKA
-	B619p+jRzECoOr5FkGaAoJaamLjYvpKKdajw15c2T0giLp42YHhmGFFIITEncEHD0BsaH9kb1rhOS
-	UtT966YZiFH5v0hklolHspsS5Q4aZssURj5fpejMUjBdD6E+IrfNTlvtjgoGAmTk4LJ3m3vjspatc
-	xkeqjk8H0aN3tJO6fOYoym3h1yKGCIjqj7npBL/3V9hPdyGTkpxrUIUU7pB2CHMYv5hITnJVtSSfP
-	GBk4tWSnW0CZa9m2gn2Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=z28PiE2y7x4UF2EssFYNpB8nS580vYUGVhBBCw9sLCM=; b=X30HTMs/iLyhK6HophVpf0RDby
+	spBa6lPBM8EmPmjqI51o0y+mHE4L9BJvM5Prj/Hm9hK9sbVRAjzsXBXve2wrNFYhCPh3nyU8iG3EG
+	3/JTDn8HQdfdG7CSWYeGUsi0N9ZqU8WsHXCxL1rbywKJG2EvF+aVxizWQlIbkSkUpUmNrld4S/O8i
+	jFZnCD/TczYhbEEaAJIutxw7kf46WEc1ct7aO4PXvCYCgVxBfQ0iRt+lLyZmiSJ6FGapnJPAICix0
+	uheBgvDIJENoY4sB7NHMvEZt9H1ozpphuvxIIeXURW19pNt9FTpGte+JrJ94nAz3dcywvH7GOFCuH
+	eLz0/Ubg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjQOc-00000000kDP-2lOX;
-	Fri, 01 Jan 2027 00:21:26 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjR1V-00000000nOO-2gpw;
+	Fri, 01 Jan 2027 01:01:37 +0000
+Received: from mgamail.intel.com ([192.198.163.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjQOb-00000000kD6-3vcv
+	id 1xjR1S-00000000nO3-43JQ
 	for linux-nvme@lists.infradead.org;
-	Fri, 01 Jan 2027 00:21:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5525B43A8E;
-	Fri,  1 Jan 2027 00:21:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2603F1F000D4;
-	Fri,  1 Jan 2027 00:21:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798762885;
-	bh=fYVq21YjDRBvrjIwFKxDeUMJIPk1k+8eh9x8gRyvnVo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FiJT5NPaij4bUwz5+bmat5VpYcLrnliWH2OCW3zsZZ2Y+9XwR+qYVaK0Pf8EFICU5
-	 7I7Vy2bf9GOKUp6mJEkHqGJtkK21aGmuPcGx5uzuUbJjGX+1xdyD2w5OqVnPBuEejb
-	 l8XNoysQNfbf2WSd2C2srtXw4J63XEwhfiBul3iveAbCR/Qzq732h0rhGNP71vue7i
-	 ufsVUVM1m5MTZ7SEqA6GZXBpH4NgfCGQMGWpI8Fk0FPsZTCyC9aTx6C0FvfoPZpa/L
-	 Z/FJsSi6vyqNoMfU1qc/QM9QjXYCFIoGbVBSzsCg46RLMBuvqf774DgEnq4cCxBfXX
-	 FgkYyhRkV+crQ==
-Message-ID: <sashiko-outbox-294361@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nvme: don't dereference a missing hctx in
- nvme_req_qid()
-To: "waltuh ." <Petv11@hotmail.com>
-Cc: =?utf-8?b?bGludXgtbnZtZUBsaXN0cy5pbmZyYWRlYWQub3Jn?= <linux-nvme@lists.infradead.org>
-In-Reply-To: <1798761898047.2181.569348755713739725@petv11.hotmail.com>
-References: <1798761898047.2181.569348755713739725@petv11.hotmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Fri, 01 Jan 2027 01:01:36 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798765295; x=1830301295;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=z28PiE2y7x4UF2EssFYNpB8nS580vYUGVhBBCw9sLCM=;
+  b=cgA7nQhA+2hbyorzGn5JqJpjKM4KFBMBgP8L9SndbvXLuKFjY/hqQU4B
+   oUSxk3pQRdygWltKouKcesSfsM7Zus4uNPsKsv9rgNxqYs1HZSNP160/+
+   8ZbAZOaYOjfu6hUipgfQItfbY1b3fudQRQ8KWgZFZuwxuOgAMlFuGSQmt
+   dFWZoy2uwiarPy2rN4AnPLEfzEF/25Q/KYQJ4XOZDCgkwz7y6sjVTrJrz
+   pWnOuVHDHiE7EmV79/VM6RJ46kNZIfR/snCsnwYbmfAqPRi/QkXZI/yyw
+   M6sBmbAVe2oNUlx13qKAs2+Fb9oEX/3OufVnRqHrn/mqHAsHPlLbf1kxX
+   A==;
+X-CSE-ConnectionGUID: 1w90yFoIQzKFaSCbTFS5jA==
+X-CSE-MsgGUID: agvvZ/+2RJu1HCzpGdKlCg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7574342"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7574342"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 17:01:32 -0800
+X-CSE-ConnectionGUID: Fa7siY5aQhyxvEDm80utpw==
+X-CSE-MsgGUID: WSij0nj8R/Omy67ebcfTbw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17773550"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 17:01:30 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjR1M-000000000jj-1Mc9;
+	Fri, 01 Jan 2027 01:01:28 +0000
+Date: Fri, 1 Jan 2027 02:01:12 +0100
+From: kernel test robot <lkp@intel.com>
+To: Cao Kai <ck@hitmux.com>, Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: oe-kbuild-all@lists.linux.dev, linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Cao Kai <ck@hitmux.com>
+Subject: Re: [PATCH] nvme: use XArray for namespace lookup in
+ nvme_find_get_ns()
+Message-ID: <20270101015406.FYQ1mvDR-lkp@intel.com>
+References: <20261231093555.468837-1-ck@hitmux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:21:24 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231093555.468837-1-ck@hitmux.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_170135_045537_5AA4A3EF 
+X-CRM114-Status: GOOD (  13.36  )
+X-Spam-Score: -6.0 (------)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,137 +89,80 @@ List-Post: <mailto:linux-nvme@lists.infradead.org>
 List-Help: <mailto:linux-nvme-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-nvme>,
  <mailto:linux-nvme-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Linux-nvme" <linux-nvme-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] nvme: nvme_req_qid() guard leaves NULL deref, UAF, and QID 0
-  misreport
-- [Medium] nvme: unlocked double-read of req->mq_hctx in nvme_req_qid()
-  causes TOCTOU
-- [Low] nvme: malformed commit message with mbox headers and Author/SOB
-  mismatch
---
+Hi Cao,
 
-commit ad86e3d5cf5c35bebc7c49f9c48867b7ddf757c1
-Author: waltuh <Petv11@hotmail.com>
+kernel test robot noticed the following build warnings:
 
-> nvme: don't dereference a missing hctx in nvme_req_qid()
->
-> Hi Keith, Jens, Christoph, Sagi,
->
-> syzbot's report for the NULL dereference in the nvme_sq tracepoint is sti=
-ll
-> open. nvme_req_qid() checks req->q->queuedata before using it, then
-> dereferences req->mq_hctx without checking, and __blk_mq_free_request()
-> clears that. During a reset the tracepoint runs on a request that has
-> already been through there, and the fault lands on offset 0x218 of NULL,
-> which is where queue_num sits.
->
-> The patch adds the missing check next to the existing one. It builds for
-> powerpc64le with CONFIG_BLK_DEV_NVME and checkpatch is clean, but I have =
-not
-> tested it against a controller that is actually resetting.
->
-> Thanks,
-> Mahmoud
->
-> From c10d8461b87f964abb6921288549865fbe37cc82 Mon Sep 17 00:00:00 2001
-> From: Mahmoud Ahmed <petv11@hotmail.com>
-> Date: Fri, 1 Jan 2027 02:04:10 +0200
-> Subject: [PATCH] nvme: don't dereference a missing hctx in nvme_req_qid()
->
-> syzbot reports a NULL pointer dereference from the nvme_sq tracepoint,
-> with tracing enabled:
->
->   nvme nvme0: Disabling device after reset failure: -19
->   KASAN: null-ptr-deref in range [0x0000000000000218-0x000000000000021f]
->   Workqueue: nvme-reset-wq nvme_reset_work
->   pc : nvme_req_qid
->   pc : trace_event_raw_event_nvme_sq
->
-> nvme_req_qid() already guards against a request whose queue has no
-> queuedata, but it then dereferences req->mq_hctx, which
-> __blk_mq_free_request() clears. During a reset the tracepoint can run on a
-> request that has already been through there.
->
-> Check both, the same way.
->
-> Reported-by: syzbot+3b1e06f40c5c8709a288@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D3b1e06f40c5c8709a288
-> Signed-off-by: Mahmoud Ahmed <petv11@hotmail.com>
+[auto build test WARNING on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
 
-[Severity: Low]
-The commit message includes the email greeting and raw format-patch
-headers, duplicating the changelog.  Because the in-body From: header is
-not on the first line, git recorded Author: waltuh <Petv11@hotmail.com>,
-which mismatches Signed-off-by and fails checkpatch FROM_SIGN_OFF_MISMATCH.
+url:    https://github.com/intel-lab-lkp/linux/commits/Cao-Kai/nvme-use-XArray-for-namespace-lookup-in-nvme_find_get_ns/20261231-173554
+base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
+patch link:    https://lore.kernel.org/r/20261231093555.468837-1-ck%40hitmux.com
+patch subject: [PATCH] nvme: use XArray for namespace lookup in nvme_find_get_ns()
+config: x86_64-randconfig-2103-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101015406.FYQ1mvDR-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 
-Non-changelog notes belong below a --- separator, with the greeting and
-embedded mbox headers stripped so Author and Signed-off-by match.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101015406.FYQ1mvDR-lkp@intel.com/
 
-> diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-> index 18c8c3cbf4bfc..3e06ba0f12993 100644
-> --- a/drivers/nvme/host/nvme.h
-> +++ b/drivers/nvme/host/nvme.h
-> @@ -301,7 +301,7 @@ static inline struct nvme_request *nvme_req(struct re=
-quest *req)
-> =20
->  static inline u16 nvme_req_qid(struct request *req)
->  {
-> -	if (!req->q->queuedata)
-> +	if (!req->q->queuedata || !req->mq_hctx)
->  		return 0;
+cocci warnings: (new ones prefixed by >>)
+>> drivers/nvme/host/core.c:4349:1-20: nvme_ns_add_to_ctrl_list() asserts &ns->ctrl->namespaces_lock is held but lacks __must_hold(&ns->ctrl->namespaces_lock) or __must_hold_shared(&ns->ctrl->namespaces_lock)
+>> drivers/nvme/host/core.c:4368:1-20: nvme_ns_del_from_ctrl_list() asserts &ns->ctrl->namespaces_lock is held but lacks __must_hold(&ns->ctrl->namespaces_lock) or __must_hold_shared(&ns->ctrl->namespaces_lock)
 
-[Severity: High]
-Does checking !req->mq_hctx here prevent the NULL pointer dereference?
+vim +4349 drivers/nvme/host/core.c
 
-Right after trace_nvme_sq(), nvme_handle_cqe() calls
-nvme_try_complete_req() -> blk_mq_complete_request_remote(), which
-unconditionally dereferences rq->mq_hctx->nr_ctx.  Downstream
-nvme_unmap_data() also dereferences req->mq_hctx->driver_data.
+  4340	
+  4341	/*
+  4342	 * Add the namespace to the controller XArray and ordered list.
+  4343	 */
+  4344	static int nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
+  4345	{
+  4346		struct nvme_ns *tmp;
+  4347		int ret;
+  4348	
+> 4349		lockdep_assert_held(&ns->ctrl->namespaces_lock);
+  4350	
+  4351		ret = xa_insert(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns,
+  4352				GFP_KERNEL);
+  4353		if (ret)
+  4354			return ret;
+  4355	
+  4356		list_for_each_entry_reverse(tmp, &ns->ctrl->namespaces, list) {
+  4357			if (tmp->head->ns_id < ns->head->ns_id) {
+  4358				list_add_rcu(&ns->list, &tmp->list);
+  4359				return 0;
+  4360			}
+  4361		}
+  4362		list_add_rcu(&ns->list, &ns->ctrl->namespaces);
+  4363		return 0;
+  4364	}
+  4365	
+  4366	static void nvme_ns_del_from_ctrl_list(struct nvme_ns *ns)
+  4367	{
+> 4368		lockdep_assert_held(&ns->ctrl->namespaces_lock);
+  4369	
+  4370		/*
+  4371		 * Use pointer-matched xa_cmpxchg() with gfp=0: storing NULL never
+  4372		 * allocates, and double removal from nvme_ns_remove() after
+  4373		 * nvme_remove_nsid_range() / nvme_remove_namespaces() is a safe no-op
+  4374		 * that cannot erase a newer ns reusing the same nsid.
+  4375		 */
+  4376		xa_cmpxchg(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns, NULL, 0);
+  4377		list_del_rcu(&ns->list);
+  4378	}
+  4379	
 
-Before !req->mq_hctx is even evaluated, trace_nvme_sq() reads
-req->q->disk and nvme_req_qid() reads req->q->queuedata.  Once
-__blk_mq_free_request() calls blk_queue_exit(), nvme_remove() ->
-nvme_remove_namespaces() can free req->q, causing a use-after-free.
-
-Returning 0 when req->q->queuedata is non-NULL also misreports an I/O
-request as admin queue qid 0, which parse_nvme_cmd() uses to distinguish
-admin from NVM commands.  Should stale requests be rejected in
-nvme_find_rq() or nvme_cancel_request() instead?
-
-> =20
->  	return req->mq_hctx->queue_num + 1;
-
-[Severity: Medium]
-Can req->mq_hctx become NULL between the check and this dereference?
-
-nvme_handle_cqe() -> trace_nvme_sq() -> nvme_req_qid() shares no lock
-with __blk_mq_free_request(), and req->mq_hctx is read twice without
-READ_ONCE() into a local variable:
-
-CPU0                                  CPU1
-nvme_handle_cqe()
-  trace_nvme_sq()
-    nvme_req_qid()
-      if (!req->mq_hctx) // non-NULL
-                                      __blk_mq_free_request()
-                                        rq->mq_hctx =3D NULL;
-      req->mq_hctx->queue_num  <-- NULL pointer dereference
-
-The compiler is free to reload req->mq_hctx on the return statement,
-causing a data race and a NULL pointer dereference despite the guard.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1798761898047.2181.=
-569348755713739725@petv11.hotmail.com?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
