@@ -2,78 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A8D606A31F
-	for <linux-nvme@archiver.kernel.org>; Sat,  2 Jan 2027 13:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3C3606A31F
+	for <linux-nvme@archiver.kernel.org>; Sat,  2 Jan 2027 13:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MbSOdqIF;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k7BrDTjn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s1x5suUN;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKG+CL3k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qUex9uNC+suJqeJXbNBiT9K2ict73Yrspe750zvg2hk=; b=MbSOdqIFZkwvPQ
-	896Pw3z6A/avObe3GTEtNK0By8BGKEtrsqGt8uaMZAKt1gG4xcVJgo+DEqb5YIxVMsVSNVVE6DWIe
-	+V09bAS6KmlS3ev51DBSiqcuK0vfQKIOneQzn6UXuhFGSHD1nnTifYZVZOWDXA898zzQVBWa63NGA
-	HF98WPgy4qJm5aS/RMpZ26wDqiK0344Ey2OFd+2Dm4cp/2dMRR7KflBr4O1xIrfhdRPpLqMn56Eiv
-	m6jlRenPEH791ETGaqWk42v3oPsM8lp5kLWvo8ltSZ1tRLU3uCxM+HW7TyKDePgnDT2fN//0HaqB8
-	/AIumCqUdWw9or8P3R3A==;
+	List-Owner; bh=mpVEjrBRYIlf/Sc3EAhkXmg3qXEPMhh9+3B6I6bKozI=; b=s1x5suUNdFSJKL
+	GmRtAiuiawyDEyWsxviVxwSvXJCHb1GhaaWLqlIvXTPw4LQRfbd0UzJM3MfMVKsLNLmmscPaN5ARJ
+	HNVjsV09nPd2Iz+TJtsC4+1JpmPNlDewE7yEhE5V25Bnlt4XIFWaJC2uzdEL+MQFfS1z0qu6BsEpv
+	IxjJvzjtZvcYPnT+c1WpvO0ApE6a8XBVHUG5fmxP1sOYAw0b+MWznwA8gKr++PcAteoEMQBlAkAFb
+	Sc5rr3pneq4i8XVoqXFSnrxoTj2kAvTcb3fIU8U8Sf2BoDrcMX4JOov6SAy1BC/PI4HhsiavpjrcP
+	7MIP6H2DXs46NoevQ56w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjzdy-00000002a3y-2lG3;
-	Sat, 02 Jan 2027 13:59:38 +0000
-Received: from mail-pj2-x07.google.com ([2607:f8b0:4864:39::7])
+	id 1xjze0-00000002a5Y-0I2b;
+	Sat, 02 Jan 2027 13:59:40 +0000
+Received: from mail-pi2-x08.google.com ([2607:f8b0:4864:3a::8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjzdv-00000002a1l-3ZYY
+	id 1xjzdx-00000002a2m-2xG0
 	for linux-nvme@lists.infradead.org;
-	Sat, 02 Jan 2027 13:59:37 +0000
-Received: by mail-pj2-x07.google.com with SMTP id 98e67ed59e1d1-3bcb3fd35bcso2690317a91.0
-        for <linux-nvme@lists.infradead.org>; Sat, 02 Jan 2027 05:59:35 -0800 (PST)
+	Sat, 02 Jan 2027 13:59:39 +0000
+Received: by mail-pi2-x08.google.com with SMTP id 41be03b00d2f7-ce46f943539so831510a12.0
+        for <linux-nvme@lists.infradead.org>; Sat, 02 Jan 2027 05:59:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798898375; x=1799503175; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798898377; x=1799503177; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qUex9uNC+suJqeJXbNBiT9K2ict73Yrspe750zvg2hk=;
-        b=k7BrDTjnjG5i8rC0tJxn0jI5P5e3vvC5gLd6mTLMrZ3OH/g58U5o/dfnD+Ewxuk1ym
-         MFINihqxPPBHhxPKnx9Eurkv+fwEUOH/dVad/Hosmkr6VyHv7eHlwtdurUNJ647wvko1
-         VMpk/TeikBJGm/TPeFed9WY26kDWLYC3OSCraSV6ZI/3Ce5NCHRHtJSBNH5/FYOX8ACy
-         P9WqP3b4jDWmSHQGvdTk4je+XfKvsqK7i6ny5FSaSQ9mIHDNU9XkFSiTU+xgWrxrXG4z
-         IUWIqrfYUwbjuB4rwnZ06Tp7m6pfySTZWFCaSzZZagcPXlgwv3dzTz70iLMrx48L3f6Z
-         D5xw==
+        bh=mpVEjrBRYIlf/Sc3EAhkXmg3qXEPMhh9+3B6I6bKozI=;
+        b=KKG+CL3kDrLyPRvh3WiYIN5pMrnyMXm2o/2LFdRcZSabwxRyPuntVJOdA5pafUyP0k
+         R56idkt5kB8j8ryNk1xpNRRRVYDkOSbYkYeO2TBZSbQdfKXjBCYOt6SYHIgmKXkIJjcq
+         kocR1RH18+eRSxB37Mr95ZJh+NdWIlfkf0ERgrkkhfsbzi5XbmYVAavuccauJinqAM6B
+         i57KwxTsiMXR966WWb9HMk8pF+toYe+p6V4Rf1qYRafLkxU3px/G/v/U2Xy6zlOGSpgW
+         9KXMR2BGY4KhLurR35JRt1fFchM2FVsr9UmiHoZmc5gjCcly4IcWHGdMyN+ZwGtXskvf
+         SJRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798898375; x=1799503175;
+        d=1e100.net; s=20260707; t=1798898377; x=1799503177;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qUex9uNC+suJqeJXbNBiT9K2ict73Yrspe750zvg2hk=;
-        b=h2n6+mG3QWqGk7bEB980P2U2EQFqU1ry0vVvwcjfmfV9AS0BoLwYApNuj9qnp4TPM6
-         6EMXbx6/YRM5Zc6wYvMZvX+Ttd2F7KrUX8PN/UWRX0npq6ncneDKGkqO8KIfPSxYDTSb
-         L4xabPiylphE+cC8oGsy+OymmJefvW3ELiMJlm8lHkHC1+jdvMiTPA0E2iKLNmq3Nm0f
-         alB48XQHltGVzSo9ANP/8Tk5Ho5FyRzZCOqy4hBVim70XZuRhcTD1miFQ8vYzVLjXw5D
-         SKXX4sXDNmKyiXqmv/R+usch3BdbyejRArjUNyNihpYhL6CYZ/zDl+UNKy7jmsn3wGfa
-         LMQg==
-X-Forwarded-Encrypted: i=1; AL+hErEoPJFsISH3ZzQKC4Nk/Uk+AMn+N4FRDC94jdqrylCAlnOBCzjkOjJtMaCSgGtcve/mi7NJ6KQQ4luk@lists.infradead.org
-X-Gm-Message-State: AB4q+uGlQlC5s12FHhijBTj7q7BUj/Ug/WSafyBpYGz3CLT6RaCQpTJs
-	mVO/Q5UxfkuYUckptTl5LJL8/BOkyGnJUO3kGFjF7twhOMStm07jjaR2
-X-Gm-Gg: AZFdTZfzmU82m4fmDxauE7MhGXxl/RVJjB/cP46rXchZQEes+BIwWECL09YLBvBPCFT
-	e5CD3RhB+RuDY/Euy0SC8TmCAfqkWJDqoyHfnG64zZUfm1j4Z+XgAzlt8GpBJTV8PZxeONvxLvs
-	QVKf78HEfxTtxagH6w2v1X6EiPvCU8qCCDtxlX6CLEu5yJeaQ80D6A0kh+n6hQPEeVcIL7tPdQK
-	p4cJQHTndR2AFdMXbdL3rYeDwP+rdonFCqM3r0oOa18iZKGUsbgeFC98ZMNrta+LeJZDwliPNOc
-	h6aXQNnZwXFi3+bhKPrAXvqSkhSxLizXHFfREGGlT3oek6Z4Ei/EUnSlE2C84o/Y+XlNv5lOdMV
-	3+1YacoIvHJXDgcxgDlOMbXr/gIybyeBWl6n+onlGyaJg+QVAvZ+IvURIFfchZsRuYgSbHOU3rh
-	Vqox/oOlcY5zB8sQi5BDy0IxMPYbcb0r57nClJ8w47WeHyoAQH0Od+VkbES/6MHKxsFl5vbHX4Y
-	VVMKS2tSpPwjhYgnm9gjy3WAa6dK1XP9e3+ci07xQ5zjbwYr08o6kIfkKvdt8P8MgKaqG55ATMK
-	/j2j7SL+Z/qxJH/gYqY4RinJoznZulhhrFDQ8Bb+yMOIvna9aXk6XWgnu0ejkKe2qXOnf6KaqHi
-	rf24XGr0cFkYm+/ZT4xyNlskGYFeeI0DMO36WCe+cQMGuT+962IMSthjdFohAztK2n0P13vdXnR
-	m3j1pRieyWsF5+L4JrAkVqaENMz3J7YWKgwvnWGpys8PFNkKl6/PzuHcRPpVh1XQ==
-X-Received: by 2002:a17:90b:4a4e:b0:3bc:4920:aaa2 with SMTP id 98e67ed59e1d1-3bc4920ac6amr18252268a91.40.1798898375116;
-        Sat, 02 Jan 2027 05:59:35 -0800 (PST)
+        bh=mpVEjrBRYIlf/Sc3EAhkXmg3qXEPMhh9+3B6I6bKozI=;
+        b=kE63F/dcXYrI9WoxHG5Tp22ZEIXw7IUEOv8+jjFbOsqka1TX9rQ3Q48F7dJnInq7lh
+         1oAjSoBETTg7ZVv+vVVJ2Nj4Cl3YKHAl0LcTP8Hoht9RVkv+T/i1wKFSjaBoceV6QOYv
+         GL6J4VkhMjSddtjp98RYY4+7XNkarVSq+lCHw0GhuNbON/8GbQ7yZBhaeGNizR2Lgh2K
+         lwPRT2FGj9LTU6c0vZcdKL1Ip707rdEOFnYWc2/z/z0OYC0kLbcNo4TWFUzNOA+DDOUi
+         D7Pf9/vcutplgz6JbwOS+LWaBJ5Hp+76GEX29G3nn/9BwI+167MRmwoswj/bGqfQQ1cW
+         Bnog==
+X-Forwarded-Encrypted: i=1; AL+hErF+7tNet+WxqPuRRmnC7rA9OI1du8JNxDAobidbJ8Wn6oHOydml29AtUBcucI6VYT/KzEzCEhW9UpTa@lists.infradead.org
+X-Gm-Message-State: AB4q+uEMs2ukBkAfUAqTngBLnPsdL+6VsCG3NV16QIed8yVNTHui5xdP
+	O196zNOyAQfTF20QEg1iL4bZsgPdfbQc0DF2z2ZXpzorZVkYasUv6LEb
+X-Gm-Gg: AZFdTZctt48jJpQq5wpo5tQ8Tjf99zrldn9N6Q1RxTyL48OXOglSod2XZ63pzv+rNVW
+	QaOJPrDieaUF6gzAMpLkDFox+0BvCxG0dNvGTVdXQwRBEn+G+0bNqOW6whw8/VnkInG8k5P/vyp
+	OwGrqDf+fI6O3ALDVpqPAUZ7TRkbWZIURF0fuw/dg9xo4jGogzT9crkFgwSIVaaQk32Y5e9afVf
+	bj6ng91hyPXptsb1uO1RrN2SOGuaKqPiTW+nzL7P6i6t1ier3vd9L6dfMzKm2fhrkhlnV2sBM9A
+	e0savyThP/CngpWTk6W+fOR51rLxoXlUVC45Lwfn9oZqghvp8UDQc4Diax3coP5vI+5qyzi6i0B
+	hU3Fg74Zajc4DBq51mBfUs3aH3hhXhOIGXoPXyduU6N3nAUqVdX+OOGizOxYoMsU60oVI4ZE1hw
+	12PkdRQfJzKSgxCalExNlutduD7Rv9wRzkNYGDpwrETWs81PrTDkbckeGsA2DRFQfQ1apxwkYHU
+	I70PhzKaMVSy63pbgF9Khb8ptKF2J6r0HOcywXYXVRceJY8v029wGmmfZ1/fN5SoKBe6f+TGKdp
+	70hXRefkr8g1H2NfuTflnGMyTAlyd4NKPpurr6g3HrrLcjBKLEitbMUnWz8uaungKvZ6QG4J1jP
+	CO9WWLw5fuHPFgNCTLNEsdfQKaqdN/TqiOG68TWdUlcSTHkgXMEdV53gsdVqdXVD5I2/j8XscPr
+	t/x2F1TSzNHGUt9hDPVVHMmhKiUzwr2RPl7NyhpPCiUa9jrPbFiveLHMaFV6p5OiE7MhowJU97H
+	FsetUigQUI=
+X-Received: by 2002:a05:6a00:21d3:b0:8f2:2d39:683b with SMTP id d2e1a72fcca58-8f274dfc872mr19818680b3a.22.1798898376801;
+        Sat, 02 Jan 2027 05:59:36 -0800 (PST)
 Received: from localhost.localdomain (111-242-183-85.dynamic-ip.hinet.net. [111.242.183.85])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm30779691b3a.21.2027.01.02.05.59.33
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm30779691b3a.21.2027.01.02.05.59.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:59:34 -0800 (PST)
+        Sat, 02 Jan 2027 05:59:36 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
 To: Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
@@ -82,9 +83,9 @@ Cc: Keith Busch <kbusch@kernel.org>,
 	Logan Gunthorpe <logang@deltatee.com>,
 	linux-nvme@lists.infradead.org,
 	dennylin0707@gmail.com
-Subject: [PATCH 2/5] nvmet: check the data length of passthru commands
-Date: Sat,  2 Jan 2027 13:59:17 +0000
-Message-ID: <20270102135921.307144-3-dennylin0707@gmail.com>
+Subject: [PATCH 3/5] nvmet: reject passthru I/O that needs a separate metadata buffer
+Date: Sat,  2 Jan 2027 13:59:18 +0000
+Message-ID: <20270102135921.307144-4-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270102135921.307144-1-dennylin0707@gmail.com>
 References: <20270102135921.307144-1-dennylin0707@gmail.com>
@@ -92,8 +93,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_055935_894103_D4823448 
-X-CRM114-Status: GOOD (  21.93  )
+X-CRM114-CacheID: sfid-20270102_055937_749380_DFE06450 
+X-CRM114-Status: GOOD (  12.88  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-nvme@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,141 +114,38 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The size of the data buffer comes from the SGL length sent by the remote
-host, but the controller works out the transfer size from the command
-itself.  Nothing checks that the two agree.
+nvmet_passthru_override_id_ns() tells the host that metadata is not
+supported.  But a host can still send a Read, Write, Compare or Zone
+Append command to a namespace that keeps the metadata in a separate
+buffer.  No such buffer is mapped, so the controller uses address 0 for
+the metadata.
 
-If the buffer is too short, the controller accesses memory beyond it.
-It can also take the second page of the buffer for a PRP list, which
-lets the host choose the addresses.  If the buffer is too long, the rest
-of it is sent back to the host uninitialised.
-
-Check the length before sending the command, as regular namespaces do.
-Allow a longer buffer for Dataset Management, since nvme_setup_discard()
-always sends a buffer for the maximum number of ranges.
-
-Do this while holding the request for the controller, so that a rescan
-by that controller cannot change the block size in between.
-nvmet_check_transfer_len() cannot be used here, because it completes the
-target request.  Do not use nvmet_dsm_len() and nvmet_get_log_page_len()
-either, because their u32 result can wrap.
-
-Other commands, such as Get and Set Features, Copy, Zone Management Send
-and vendor specific ones, are still not checked, nor are reads and
-writes to a namespace whose block size the host driver does not know.
+Reject these commands.  Still allow them if the controller inserts and
+strips the metadata itself, as no buffer is needed then.
 
 Fixes: c1fef73f793b ("nvmet: add passthru code to process commands")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
- drivers/nvme/target/passthru.c | 87 ++++++++++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
+ drivers/nvme/target/passthru.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
-index 973b61d2129e..74ff904a7725 100644
+index 74ff904a7725..37dd14ee0986 100644
 --- a/drivers/nvme/target/passthru.c
 +++ b/drivers/nvme/target/passthru.c
-@@ -318,6 +318,85 @@ static int nvmet_passthru_map_sg(struct nvmet_req *req, struct request *rq)
- 	return ret;
+@@ -346,6 +346,11 @@ static u16 nvmet_passthru_check_rw(struct nvmet_req *req, struct nvme_ns *ns)
+ 	if (head->features & NVME_NS_EXT_LBAS)
+ 		return nvmet_passthru_check_len(req, len + nlb * head->ms);
+ 
++	if (head->features & NVME_NS_METADATA_SUPPORTED) {
++		req->error_loc = offsetof(struct nvme_rw_command, control);
++		return NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
++	}
++
+ 	return nvmet_passthru_check_len(req, len);
  }
  
-+static u16 nvmet_passthru_len_error(struct nvmet_req *req)
-+{
-+	req->error_loc = offsetof(struct nvme_common_command, dptr);
-+	if (req->cmd->common.flags & NVME_CMD_SGL_ALL)
-+		return NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR;
-+	return NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
-+}
-+
-+static u16 nvmet_passthru_check_len(struct nvmet_req *req, u64 len)
-+{
-+	if (unlikely(len != req->transfer_len))
-+		return nvmet_passthru_len_error(req);
-+	return NVME_SC_SUCCESS;
-+}
-+
-+static u16 nvmet_passthru_check_rw(struct nvmet_req *req, struct nvme_ns *ns)
-+{
-+	struct nvme_ns_head *head = ns->head;
-+	u64 nlb = (u64)le16_to_cpu(req->cmd->rw.length) + 1;
-+	u16 control = le16_to_cpu(req->cmd->rw.control);
-+	u64 len = nlb << head->lba_shift;
-+
-+	if ((control & NVME_RW_PRINFO_PRACT) && nvme_ns_has_pi(head))
-+		return nvmet_passthru_check_len(req, len);
-+
-+	if (head->features & NVME_NS_EXT_LBAS)
-+		return nvmet_passthru_check_len(req, len + nlb * head->ms);
-+
-+	return nvmet_passthru_check_len(req, len);
-+}
-+
-+static u16 nvmet_passthru_check_io(struct nvmet_req *req, struct nvme_ns *ns)
-+{
-+	struct nvme_command *cmd = req->cmd;
-+	u64 len;
-+
-+	switch (cmd->common.opcode) {
-+	case nvme_cmd_read:
-+	case nvme_cmd_write:
-+	case nvme_cmd_compare:
-+	case nvme_cmd_zone_append:
-+		if (!ns->head->lba_shift)
-+			return NVME_SC_SUCCESS;
-+		return nvmet_passthru_check_rw(req, ns);
-+	case nvme_cmd_dsm:
-+		len = ((u64)le32_to_cpu(cmd->dsm.nr) + 1) *
-+			sizeof(struct nvme_dsm_range);
-+		if (unlikely(len > req->transfer_len))
-+			return nvmet_passthru_len_error(req);
-+		return NVME_SC_SUCCESS;
-+	case nvme_cmd_zone_mgmt_recv:
-+		len = ((u64)le32_to_cpu(cmd->zmr.numd) + 1) << 2;
-+		return nvmet_passthru_check_len(req, len);
-+	case nvme_cmd_io_mgmt_recv:
-+		len = ((u64)le32_to_cpu(cmd->imr.numd) + 1) << 2;
-+		return nvmet_passthru_check_len(req, len);
-+	default:
-+		return NVME_SC_SUCCESS;
-+	}
-+}
-+
-+static u16 nvmet_passthru_check_admin(struct nvmet_req *req)
-+{
-+	struct nvme_command *cmd = req->cmd;
-+	u64 len;
-+
-+	switch (cmd->common.opcode) {
-+	case nvme_admin_identify:
-+		return nvmet_passthru_check_len(req, NVME_IDENTIFY_DATA_SIZE);
-+	case nvme_admin_get_log_page:
-+		len = le16_to_cpu(cmd->get_log_page.numdu);
-+		len <<= 16;
-+		len += le16_to_cpu(cmd->get_log_page.numdl);
-+		return nvmet_passthru_check_len(req, (len + 1) << 2);
-+	default:
-+		return NVME_SC_SUCCESS;
-+	}
-+}
-+
- static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
- {
- 	struct nvmet_passthru *passthru = req->passthru;
-@@ -352,6 +431,14 @@ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
- 		status = NVME_SC_INTERNAL;
- 		goto out_put_ns;
- 	}
-+
-+	if (ns)
-+		status = nvmet_passthru_check_io(req, ns);
-+	else
-+		status = nvmet_passthru_check_admin(req);
-+	if (unlikely(status))
-+		goto out_put_req;
-+
- 	nvme_init_request(rq, req->cmd);
- 	cmd = nvme_req(rq)->cmd;
- 	cmd->common.metadata = 0;
 -- 
 2.43.0
 
